@@ -4,6 +4,12 @@ Cập nhật 09/11/2026. Đây là **tài liệu duy nhất cần review** trư�
 trên cluster. Nếu tài liệu khác mâu thuẫn với file này thì dừng campaign và đối chiếu
 code/plan, không chọn ngưỡng thuận lợi hơn.
 
+> **P2 status (14/11/2026):** additive `new_pilot` đã được chuẩn bị nhưng chưa được phép
+> execution. Chỉ dry-run/read-only preflight; không dùng profile `calibrate` làm causal
+> evidence. HPA ownership, snapshot/restore, interrupted-run recovery và runtime telemetry
+> phải được xác minh trước mọi mutation. D1/D2 artifacts không được nâng cấp thành randomized
+> intervention evidence.
+
 HTTP 4xx/5xx trong profiling là telemetry của hệ thống chịu tải, không phải lỗi tiến
 trình load generator. Wrapper hiện dùng `--exit-code-on-error 0`. Với artifact cũ có
 Locust exit `1`, validator chỉ chấp nhận khi execution journal chứng minh toàn bộ arrival

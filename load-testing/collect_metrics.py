@@ -87,6 +87,27 @@ NODE_FIELDS = [
     "replicas", "replicas_desired",
 ]
 
+CLUSTER_QUERIES = {
+    "node_cpu_seconds": (
+        'sum by (instance, mode) (rate(node_cpu_seconds_total[40s]))', 'node', 'instance'
+    ),
+    "node_cpu_capacity": (
+        'kube_node_status_capacity{resource="cpu",unit="core"}', 'node', 'node'
+    ),
+    "node_cpu_allocatable": (
+        'kube_node_status_allocatable{resource="cpu",unit="core"}', 'node', 'node'
+    ),
+    "node_memory_capacity": (
+        'kube_node_status_capacity{resource="memory",unit="byte"}', 'node', 'node'
+    ),
+    "node_memory_allocatable": (
+        'kube_node_status_allocatable{resource="memory",unit="byte"}', 'node', 'node'
+    ),
+    "pod_info": (
+        'kube_pod_info{namespace="%s"}', 'pod', 'pod'
+    ),
+}
+
 
 def _service_of(key: str, by: str):
     if by == "deployment":
@@ -139,6 +160,49 @@ def collect_prometheus(base: str, ns: str, start: int, end: int, step: int, wind
         # missing so the capacity estimator can fail closed, while CPU usage
         # windows remain usable for the CPU cost model.
         fields["cpu_throttle_ratio"] = (thr / per) if thr is not None and per else None
+    return rows
+
+
+def collect_cluster_metrics(base: str, ns: str, start: int, end: int, step: int,
+                            report: dict):
+    """Collect node capacity and pod placement as additive pilot telemetry.
+
+    Missing exporters remain explicit in the report and produce no fabricated
+    CPU utilization values.
+    """
+    rows = []
+    url = f"{base.rstrip('/')}/api/v1/query_range"
+    for metric, (template, identity_label, label_key) in CLUSTER_QUERIES.items():
+        query = template % ns if '%s' in template else template
+        try:
+            response = requests.get(url, params={
+                "query": query, "start": start, "end": end, "step": step
+            }, timeout=60)
+            response.raise_for_status()
+            payload = response.json()
+            if payload.get("status") != "success":
+                raise ValueError("Prometheus did not return success")
+            result = payload["data"]["result"]
+        except Exception as exc:
+            report.setdefault("cluster_query_failures", []).append(metric)
+            report.setdefault("cluster_query_errors", {})[metric] = str(exc)
+            print(f"[collect] WARN cluster metric '{metric}' failed: {exc}", file=sys.stderr)
+            continue
+        report.setdefault("cluster_metric_series", {})[metric] = len(result)
+        for series in result:
+            labels = series.get("metric", {})
+            identity = labels.get(label_key, labels.get(identity_label, ""))
+            node = labels.get("node", labels.get("instance", ""))
+            pod = labels.get("pod", "")
+            service = _service_of(pod, "pod") if pod else ""
+            for timestamp, value in series.get("values", []):
+                number = _float(value)
+                if number is not None:
+                    rows.append([timestamp, metric, node, pod, service, number, "prometheus"])
+    report["cluster_metric_rows"] = len(rows)
+    report["cluster_metrics_available"] = sorted(
+        metric for metric, count in report.get("cluster_metric_series", {}).items() if count
+    )
     return rows
 
 
@@ -346,6 +410,8 @@ def main():
     p.add_argument("--raw-spans-out", help="optional CSV path for individual Jaeger server spans")
     p.add_argument("--skip-jaeger", action="store_true")
     p.add_argument('--calibration', action='store_true', help='also export aligned 30s CPU and raw 10s counters')
+    p.add_argument('--pilot-telemetry', action='store_true',
+                   help='collect additive node capacity and Pod placement telemetry for new_pilot only')
     args = p.parse_args()
 
     start = args.start - args.start % args.step
@@ -361,6 +427,15 @@ def main():
         ["timestamp", "service"] + NODE_FIELDS,
         [[ts, svc] + [_r(fields.get(k)) for k in NODE_FIELDS] for (ts, svc), fields in sorted(node.items())],
     )
+    if args.pilot_telemetry:
+        cluster = collect_cluster_metrics(
+            args.prometheus, args.namespace, start, end, args.step, report
+        )
+        write_csv(
+            os.path.join(args.out, "cluster_metrics.csv"),
+            ["timestamp", "metric", "node", "pod", "service", "value", "method"],
+            cluster,
+        )
 
     if args.calibration:
         driver=json.loads((Path(args.out)/'driver_report.json').read_text())

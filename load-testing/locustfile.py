@@ -393,7 +393,8 @@ class ArrivalDriver(HttpUser):
         marker = os.path.join(TRACE_DIR, 'driver_started.json')
         with open(marker + '.tmp', 'w') as stream:
             json.dump(dict(trace_start_epoch=STATS['trace_start_epoch'],
-                           scenario=SCENARIO, seed=SEED), stream)
+                           scenario=SCENARIO, seed=SEED,
+                           trace_sha256=am.trace_identity(trace)), stream)
         os.replace(marker + '.tmp', marker)
         for event_id, ev in enumerate(trace['events']):
             delay = ev['t'] - (time.monotonic() - t0)

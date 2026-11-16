@@ -21,8 +21,8 @@ Notebook RL hiện hành duy nhất là
    tải caller→callee, queue/capacity và surrogate latency; replica nằm trong 1–3;
 4. gọi frozen GAT-GRU bằng `gatgru_inference.py`;
 5. chặn PPO bằng automatic gates và `TWIN_APPROVED=False`;
-6. train PPO multi-seed, chọn best checkpoint trên validation và chỉ mở test sau khi
-   protocol đã đóng băng.
+6. giữ PPO ở audit-only cho tới khi đủ 17/17 gate và review thủ công; chưa có policy
+   được phép train/đánh giá trên cụm thật.
 
 Kaggle cần attach repository/dataset calibration và checkpoint
 `gatgru_selected_model_seed_4.pt`. Có thể override bằng:

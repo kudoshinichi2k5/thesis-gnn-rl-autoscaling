@@ -193,6 +193,29 @@
           "cartservice": 300
         }
       }
+    },
+    "new_pilot": {
+      "extends": "main",
+      "overrides": {
+        "mode": "new_pilot",
+        "pilot_id": "k3s-causal-pilot-v1",
+        "study_id": "k3s-causal-pilot-v1",
+        "data_role": "new_pilot",
+        "scenarios": ["mmpp"],
+        "load_multipliers": [0.5],
+        "treatment_services": ["frontend"],
+        "trace_replay_supported": true,
+        "pilot_seeds": [2026111601, 2026111602, 2026111603, 2026111604],
+        "minimum_pairs": 4,
+        "stable_ready_sec": 120,
+        "valid_window_count": 15,
+        "washout_sec": 180,
+        "recovery_sec": 180,
+        "max_total_app_pods": 17,
+        "sampling_percentage": 10,
+        "pilot_output": "dataset/new-pilot-causal-v1",
+        "pilot_remote_output": "/home/ubuntu/dataset/new-pilot-causal-v1"
+      }
     }
   }
 }

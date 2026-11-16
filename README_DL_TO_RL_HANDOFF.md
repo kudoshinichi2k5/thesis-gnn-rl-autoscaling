@@ -1,6 +1,8 @@
 # Bàn giao GAT-GRU cho pha phát triển Reinforcement Learning
 
-> Trạng thái kiểm tra: 29/10/2026. Tài liệu này mô tả pipeline GAT-GRU `v05_selected_features_final` đã hoàn tất training, validation và testing. RL sẽ được phát triển mới; notebook DL-RL cũ chỉ được dùng để xác định loại thông tin mà một consumer RL cần nhận từ mô hình dự báo.
+> Trạng thái kiểm tra: 14/11/2026. Tài liệu này mô tả pipeline GAT-GRU
+> `v05_selected_features_final` theo artifact bàn giao. Đây là handoff forecast, không
+> phải authorization cho PPO hoặc triển khai K3s; xem [pre-PPO gate](docs/pre_ppo_gate.md).
 
 ## Phạm vi sử dụng
 

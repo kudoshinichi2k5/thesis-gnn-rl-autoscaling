@@ -1,5 +1,10 @@
 # Load testing và thu raw dataset
 
+> **P2 status (14/11/2026):** profile `new_pilot` là additive preparation cho causal
+> screening/intervention, mặc định dry-run và fail-closed. Chưa được chạy workload, scale
+> replica hoặc sửa HPA. Ngân sách pilot là **17 Pod tổng**, gồm `redis-cart=1`; không dùng
+> `calibrate` làm bằng chứng randomized causal.
+
 > **Cập nhật 07/11/2026:** main dùng 36 study run theo split 20 train / 8 validation /
 > 8 test và 3 drift control. Mỗi run chỉ sweep một focus service, bốn service điều khiển
 > còn lại được ghim ở guard capacity;
@@ -31,6 +36,7 @@ thu raw server spans, kiểm tra dữ liệu và xuất manifest có hash. Helpe
 |---|---|---|
 | `smoke` | 4 scenario tải 0.5, `recommendationservice` 1→2→3→1 | 4 run train × (10 phút đo + 2 phút drain) |
 | `main` | 36 study run + 3 drift control | 39 execution × 35 phút = 22.75 giờ tải, chưa tính overhead; hiện bị khóa NO-GO |
+| `new_pilot` | NHPP ×0.5/×0.625; feasibility và paired AB/BA/A-A metadata | Chỉ dry-run/preflight; execution chưa được phép |
 
 Mỗi run quét tuần tự 1→2→3→1 cho năm service được PPO điều khiển, sau đó đo một
 cấu hình joint hai service. Thứ tự service được xáo trộn theo seed nhưng tái lập được.

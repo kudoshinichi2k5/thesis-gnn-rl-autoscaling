@@ -1,9 +1,13 @@
 # thesis-gnn-rl-autoscaling
 
-> **Cập nhật 07/11/2026:** synthetic recovery v4 đã PASS toàn bộ gate cho thiết kế
+> **Cập nhật 14/11/2026:** synthetic recovery v4 đã PASS toàn bộ gate cho thiết kế
 > focus-sweep 20/8/8 mới. Campaign thật vẫn **NO-GO** vì observation contract
 > (capture/own-time/downstream evidence) chưa được xác minh. Quyết định hiện hành nằm ở
 > [campaign_readiness.md](docs/campaign_readiness.md); mô tả recovery v3 bên dưới là lịch sử.
+>
+> **P2 hiện tại:** đã chuẩn bị additive `new_pilot` ở chế độ dry-run/fail-closed để
+> kiểm tra causal frontend/currencyservice; chưa chạy K3s, Locust hay scale replica.
+> Đây là chuẩn bị thí nghiệm, không phải bằng chứng nhân quả và không mở khóa PPO.
 
 > Trạng thái collection v2 (06/11/2026): **chưa chạy campaign chính thức**.
 > Xem [campaign readiness](docs/campaign_readiness.md) để dùng đúng protocol,
@@ -17,13 +21,14 @@ GVHD: TS. Huỳnh Văn Đặng. Sinh viên: Lê Trung Kiên (23520797), Trần T
 
 Repo chứa toàn bộ hạ tầng dưới dạng code: tạo máy ảo, dựng cụm Kubernetes, triển khai ứng dụng benchmark, giám sát/truy vết, sinh tải và thu thập dữ liệu. Đây là nền tảng để huấn luyện và đánh giá cơ chế autoscaling **GAT-GRU + PPO** so với **Kubernetes HPA**.
 
-**Trạng thái hiện tại (05/11/2026):** đã có dataset 32 run và bộ bàn giao GAT-GRU v05. Đường RL hiện tại là [Digital Twin + PPO trên Kaggle](notebooks/rl/train_ppo_kaggle.ipynb); campaign hiệu chỉnh Digital Twin chưa được thu đầy đủ và chưa có policy được đánh giá trên cụm thật.
+**Trạng thái hiện tại (14/11/2026):** có dataset forecast kế thừa 32 run và bộ bàn giao GAT-GRU v05. Đường RL hiện tại là [Digital Twin + PPO trên Kaggle](notebooks/rl/train_ppo_kaggle.ipynb), nhưng notebook chỉ ở audit mode; campaign hiệu chỉnh và policy trên cụm thật chưa được phê duyệt/chạy.
 
 - Phạm vi hiện tại: **NHPP, MMPP, Pareto, ON/OFF; không curriculum; Jaeger sampling 10%**. Những mục khác trong đề cương/báo cáo tiến độ cũ được giữ như lịch sử.
 - RL theo [Digital Twin bán cơ chế có hiệu chỉnh xác suất](docs/RL_DESIGN_PLAN.md): workload trace, replica lifecycle, queue/backlog, CPU work-conservation và mixture-density latency. PPO vẫn bị chặn tới khi calibration validation đạt gate.
-- Audit collection v2 hiện kết luận **NO-GO cho campaign chính thức và PPO**: recovery
+- Audit collection/P2 hiện kết luận **NO-GO cho campaign chính thức và PPO**: recovery
   chưa nhận dạng được capacity `mu`, support replica2/3 còn thiếu và observation contract
-  thực chưa được xác minh. Quyết định chuẩn nằm trong [campaign readiness](docs/campaign_readiness.md).
+  thực chưa được xác minh; causal intervention evidence vẫn thiếu. Quyết định chuẩn nằm
+  trong [campaign readiness](docs/campaign_readiness.md) và [pre-PPO gate](docs/pre_ppo_gate.md).
 - [Bàn giao DL → RL](README_DL_TO_RL_HANDOFF.md) là nguồn cho contract model; [kế hoạch RL](docs/RL_DESIGN_PLAN.md) mô tả công việc tiếp theo.
 - [Notebook RL trên Kaggle](notebooks/rl/train_ppo_kaggle.ipynb) là artifact huấn luyện duy nhất; lịch sử surrogate v5–v16 không còn nằm trên đường chạy hiện tại.
 
@@ -101,7 +106,8 @@ Môi trường chạy trên **OpenStack (UIT NetChallenge)**, gồm 5 máy ảo 
 
 **Nguyên tắc thiết kế:** giám sát và sinh tải đặt **ngoài cụm** để giảm tranh chấp tài nguyên với ứng dụng đang được đo. Chất lượng telemetry vẫn được kiểm tra riêng trong từng run.
 
-Chi tiết: [`terraform-openstack/README.md`](terraform-openstack/README.md), [`cluster-setup/README.md`](cluster-setup/README.md).
+Tổng hợp cấu hình: [`docs/cluster_configuration.md`](docs/cluster_configuration.md).
+Chi tiết triển khai: [`terraform-openstack/README.md`](terraform-openstack/README.md), [`cluster-setup/README.md`](cluster-setup/README.md).
 
 ---
 

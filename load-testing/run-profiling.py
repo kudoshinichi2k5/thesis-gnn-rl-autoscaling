@@ -14,6 +14,7 @@ import inspect
 import itertools
 import json
 import math
+import os
 import random
 import re
 import shlex
@@ -100,6 +101,37 @@ def designed_peak_rps(cell, code_root=None):
     peak = max(rates)
     _DESIGNED_PEAK_CACHE[key] = peak
     return peak
+
+
+def planned_trace_identity(scenario, load_multiplier, duration_sec, seed, code_root=None):
+    """Build the canonical trace and return its exact deterministic identity."""
+    root = Path(code_root) if code_root else Path(__file__).parent
+    arrivals = _load_local_module('pilot_arrival_models', root / 'arrival_models.py')
+    scenario_module = _load_local_module(
+        f'pilot_scenario_{scenario}', root / 'scenarios' / f'{scenario}.py'
+    )
+    config = arrivals.scaled_config(scenario_module.CONFIG, float(load_multiplier))
+    trace = arrivals.build_trace(config, int(duration_sec), int(seed))
+    return arrivals.trace_identity(trace)
+
+
+def pilot_configuration_hash(plan, scenario, load_multiplier, seed):
+    """Hash the workload and phase contract used by a matched pilot pair."""
+    fields = {
+        'scenario': scenario,
+        'load_multiplier': float(load_multiplier),
+        'seed': int(seed),
+        'duration_sec': int(plan['duration_sec']),
+        'max_concurrent': int(plan['max_concurrent']),
+        'window_sec': int(plan['window_sec']),
+        'warmup_sec': int(plan['warmup_sec']),
+        'stable_ready_sec': int(plan['stable_ready_sec']),
+        'valid_window_count': int(plan['valid_window_count']),
+        'washout_sec': int(plan['washout_sec']),
+        'recovery_sec': int(plan['recovery_sec']),
+        'sampling_percentage': int(plan['sampling_percentage']),
+    }
+    return digest(fields)
 
 
 def cell_envelope_evidence(plan, cell, code_root=None):
@@ -504,10 +536,825 @@ def validate_capture(root, profile, duration):
 SERVICES = tuple(sorted(("adservice", "cartservice", "checkoutservice", "currencyservice",
                         "emailservice", "frontend", "paymentservice", "productcatalogservice",
                         "recommendationservice", "shippingservice")))
+PILOT_REDIS_SERVICE = 'redis-cart'
+PILOT_TREATMENT_SERVICES = ('frontend',)
+PILOT_COMPONENTS = frozenset((*SERVICES, PILOT_REDIS_SERVICE))
+PILOT_ID = 'k3s-causal-pilot-v1'
+PILOT_RECOVERY_STATES = (
+    'CREATED', 'SNAPSHOTTED', 'PREFLIGHT_PASSED', 'MUTATING',
+    'RESTORING', 'RESTORED_VERIFIED',
+)
+PILOT_RECOVERY_TRANSITIONS = {
+    'CREATED': {'SNAPSHOTTED'},
+    'SNAPSHOTTED': {'PREFLIGHT_PASSED'},
+    'PREFLIGHT_PASSED': {'MUTATING'},
+    'MUTATING': {'RESTORING'},
+    'RESTORING': {'RESTORED_VERIFIED'},
+}
+PILOT_PROVENANCE_FIELDS = (
+    'pilot_id', 'pair_id', 'independent_run_id', 'scenario', 'load_multiplier',
+    'workload_seed', 'arrival_trace_hash', 'mix_id', 'randomized_order', 'period',
+    'treatment_service', 'desired', 'ready', 'pending', 'terminating', 'node_placement',
+    'stable_from', 'stable_to', 'valid_window_count', 'offered_rps', 'achieved_rps',
+    'client_completed_requests', 'client_p95_ms', 'error_rate', 'censor_count',
+    'pod_seconds', 'other_replicas_unchanged', 'HPA_ownership_verified',
+    'source_hashes', 'configuration_hash', 'trace_definition_hashes',
+)
 
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def atomic_json_write(path, payload):
+    """Persist a recovery checkpoint before exposing the replacement file."""
+    destination = Path(path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary = destination.with_name(
+        f'.{destination.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp'
+    )
+    encoded = json.dumps(payload, indent=2, sort_keys=True) + '\n'
+    try:
+        with temporary.open('w', encoding='utf-8', newline='\n') as stream:
+            stream.write(encoded)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, destination)
+        if os.name != 'nt':
+            directory_fd = os.open(str(destination.parent), os.O_RDONLY)
+            try:
+                os.fsync(directory_fd)
+            finally:
+                os.close(directory_fd)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
+
+
+def _pilot_deployment_identity(item):
+    metadata = item.get('metadata', {})
+    spec = item.get('spec', {})
+    status = item.get('status', {})
+    name = metadata.get('name')
+    if not name or not metadata.get('uid'):
+        raise ValueError('pilot deployment identity is incomplete')
+    replicas = spec.get('replicas')
+    if type(replicas) is not int or replicas < 1:
+        raise ValueError(f'invalid desired replicas for {name}')
+    return {
+        'name': name,
+        'uid': metadata['uid'],
+        'generation': metadata.get('generation'),
+        'resourceVersion': metadata.get('resourceVersion'),
+        'desired': replicas,
+        'selector': copy.deepcopy(spec.get('selector', {})),
+        'strategy': copy.deepcopy(spec.get('strategy', {})),
+        'template_generation': metadata.get('generation'),
+        'observed_generation': status.get('observedGeneration'),
+        'ready': int(status.get('readyReplicas', 0)),
+        'available': int(status.get('availableReplicas', 0)),
+        'updated': int(status.get('updatedReplicas', 0)),
+    }
+
+
+def build_pilot_recovery_snapshot(
+    deployments_payload, hpa_payload, pod_inventory, namespace, context, run_id,
+    config_hash=None, trace_hash=None, observed_at=None,
+):
+    """Build the immutable pre-mutation identity and ownership snapshot."""
+    if not namespace or not context or not run_id:
+        raise ValueError('pilot snapshot requires namespace, context and run_id')
+    items = deployments_payload.get('items', []) if isinstance(deployments_payload, dict) else None
+    hpas = hpa_payload.get('items', []) if isinstance(hpa_payload, dict) else None
+    if not isinstance(items, list) or not isinstance(hpas, list):
+        raise ValueError('pilot snapshot requires Deployment and HPA lists')
+    by_name = {}
+    for item in items:
+        identity = _pilot_deployment_identity(item)
+        if identity['name'] in PILOT_COMPONENTS:
+            if identity['name'] in by_name:
+                raise ValueError(f'duplicate pilot Deployment: {identity["name"]}')
+            by_name[identity['name']] = identity
+    if set(by_name) != PILOT_COMPONENTS:
+        missing = sorted(PILOT_COMPONENTS - set(by_name))
+        raise ValueError(f'incomplete pilot Deployment inventory: {missing}')
+    if by_name[PILOT_REDIS_SERVICE]['desired'] != 1:
+        raise ValueError('pilot Redis desired replicas must remain 1')
+    hpa_records = []
+    targeting = []
+    for item in hpas:
+        metadata = item.get('metadata', {})
+        spec = item.get('spec', {})
+        name = metadata.get('name')
+        uid = metadata.get('uid')
+        target = spec.get('scaleTargetRef', {})
+        if not name or not uid:
+            raise ValueError('pilot HPA identity is incomplete')
+        record = {
+            'name': name, 'uid': uid,
+            'resourceVersion': metadata.get('resourceVersion'),
+            'generation': metadata.get('generation'),
+            'scaleTargetRef': copy.deepcopy(target),
+            'spec': copy.deepcopy(spec),
+        }
+        hpa_records.append(record)
+        if target.get('kind') == 'Deployment' and target.get('name') in PILOT_COMPONENTS:
+            targeting.append(name)
+    if targeting:
+        raise ValueError(f'HPA targets pilot Deployment(s): {sorted(targeting)}')
+    scaling_actors = detect_pilot_scaling_actors(items)
+    if scaling_actors:
+        raise ValueError(f'other scaling actor detected: {sorted(scaling_actors)}')
+    if not isinstance(pod_inventory, dict) or 'physical_total' not in pod_inventory:
+        raise ValueError('pilot snapshot requires authoritative Pod inventory')
+    snapshot = {
+        'schema': 'k3s-pilot-recovery-v1',
+        'run_id': run_id,
+        'namespace': namespace,
+        'context': context,
+        'observed_at': time.time() if observed_at is None else observed_at,
+        'deployments': by_name,
+        'hpas': hpa_records,
+        'hpa_hash': digest(_pilot_hpa_semantic_records(hpa_records)),
+        'scaling_actors': sorted(scaling_actors),
+        'pod_inventory': copy.deepcopy(pod_inventory),
+        'config_hash': config_hash,
+        'trace_hash': trace_hash,
+    }
+    snapshot['snapshot_hash'] = digest(snapshot)
+    return snapshot
+
+
+def detect_pilot_scaling_actors(deployments):
+    """Detect known external replica writers from Deployment managed fields."""
+    allowed = {
+        'kube-controller-manager', 'deployment-controller', 'replicaset-controller',
+        'horizontal-pod-autoscaler', 'k3s',
+    }
+    actor_markers = ('autoscal', 'keda', 'operator', 'scaler', 'hpa')
+    actors = set()
+    for item in deployments:
+        if item.get('metadata', {}).get('name') not in PILOT_COMPONENTS:
+            continue
+        for field in item.get('metadata', {}).get('managedFields', []):
+            manager = str(field.get('manager', '')).lower()
+            fields = json.dumps(field.get('fieldsV1', {}), sort_keys=True).lower()
+            if ('f:replicas' not in fields or not manager
+                    or manager in allowed):
+                continue
+            if any(marker in manager for marker in actor_markers):
+                actors.add(manager)
+    return actors
+
+
+def _pilot_hpa_records(hpa_payload):
+    items = hpa_payload.get('items', []) if isinstance(hpa_payload, dict) else []
+    records = []
+    for item in items:
+        metadata = item.get('metadata', {})
+        records.append({
+            'name': metadata.get('name'), 'uid': metadata.get('uid'),
+            'resourceVersion': metadata.get('resourceVersion'),
+            'generation': metadata.get('generation'),
+            'scaleTargetRef': copy.deepcopy(item.get('spec', {}).get('scaleTargetRef', {})),
+            'spec': copy.deepcopy(item.get('spec', {})),
+        })
+    return records
+
+
+def _pilot_hpa_semantic_records(records):
+    """Exclude status-only resourceVersion churn from ownership comparisons."""
+    return sorted([
+        {key: value for key, value in record.items() if key != 'resourceVersion'}
+        for record in records
+    ], key=lambda record: (record.get('name') or '', record.get('uid') or ''))
+
+
+def validate_pilot_restore_guard(snapshot, live, owned_targets=None, max_total=17):
+    """Reject stale identities or external changes before a guarded scale write."""
+    if live.get('ownership_ok') is not True:
+        raise RuntimeError('MANUAL_RECOVERY_REQUIRED: ownership guard failed')
+    if live.get('namespace') is not None and live['namespace'] != snapshot['namespace']:
+        raise RuntimeError('MANUAL_RECOVERY_REQUIRED: namespace changed')
+    if live.get('context') is not None and live['context'] != snapshot['context']:
+        raise RuntimeError('MANUAL_RECOVERY_REQUIRED: Kubernetes context changed')
+    deployments = live.get('deployments', {})
+    if isinstance(deployments, dict) and 'items' in deployments:
+        deployments = {
+            item.get('metadata', {}).get('name'): item for item in deployments['items']
+        }
+    if not isinstance(deployments, dict):
+        raise RuntimeError('MANUAL_RECOVERY_REQUIRED: deployment inventory unavailable')
+    owned_targets = owned_targets or {}
+    for name, original in snapshot['deployments'].items():
+        item = deployments.get(name)
+        if item is None:
+            raise RuntimeError(f'MANUAL_RECOVERY_REQUIRED: missing Deployment {name}')
+        live_identity = _pilot_deployment_identity(item)
+        if live_identity['uid'] != original['uid']:
+            raise RuntimeError(f'MANUAL_RECOVERY_REQUIRED: Deployment UID changed: {name}')
+        allowed = {original['desired']}
+        if name in owned_targets:
+            allowed.add(int(owned_targets[name]))
+        if live_identity['desired'] not in allowed:
+            raise RuntimeError(f'MANUAL_RECOVERY_REQUIRED: external replica change: {name}')
+        if not live_identity['resourceVersion']:
+            raise RuntimeError(f'MANUAL_RECOVERY_REQUIRED: missing resourceVersion: {name}')
+    if digest(_pilot_hpa_semantic_records(_pilot_hpa_records(
+            live.get('hpas', {})))) != snapshot['hpa_hash']:
+        raise RuntimeError('MANUAL_RECOVERY_REQUIRED: HPA state changed')
+    inventory = live.get('pod_inventory', {})
+    if int(inventory.get('physical_total', max_total + 1)) > max_total:
+        raise RuntimeError('MANUAL_RECOVERY_REQUIRED: physical Pod budget exceeded')
+    return {
+        name: {
+            'uid': original['uid'],
+            'resourceVersion': deployments[name]['metadata']['resourceVersion'],
+            'desired': original['desired'],
+        }
+        for name, original in snapshot['deployments'].items()
+    }
+
+
+def guarded_scale_command(kubectl, service, replicas, guard):
+    """Build a scale-subresource command bound to the observed identity/version."""
+    if not guard or not guard.get('uid') or not guard.get('resourceVersion'):
+        raise RuntimeError('MANUAL_RECOVERY_REQUIRED: incomplete scale guard')
+    if service not in PILOT_COMPONENTS or type(replicas) is not int or replicas < 1:
+        raise ValueError('invalid guarded scale target')
+    return list(kubectl) + [
+        'scale', f'deployment/{service}', f'--replicas={replicas}',
+        f'--resource-version={guard["resourceVersion"]}',
+    ]
+
+
+class PilotRecoveryStore:
+    """Atomic, exclusive, resume-safe recovery checkpoint store."""
+
+    def __init__(self, root, run_id, owner_token=None):
+        self.root = Path(root)
+        self.run_id = run_id
+        self.owner_token = owner_token or uuid.uuid4().hex
+        self.path = self.root / f'{run_id}.json'
+        self.lock = self.root / f'.{run_id}.lock'
+
+    def _read(self):
+        try:
+            payload = json.loads(self.path.read_text(encoding='utf-8'))
+        except FileNotFoundError as exc:
+            raise RuntimeError(f'missing recovery checkpoint: {self.run_id}') from exc
+        except (json.JSONDecodeError, OSError) as exc:
+            raise RuntimeError(f'corrupted recovery checkpoint: {self.run_id}') from exc
+        if payload.get('run_id') != self.run_id or payload.get('state') not in PILOT_RECOVERY_STATES:
+            raise RuntimeError('invalid recovery checkpoint identity or state')
+        return payload
+
+    def create(self, namespace, context, metadata=None):
+        self.root.mkdir(parents=True, exist_ok=True)
+        try:
+            self.lock.mkdir()
+        except FileExistsError as exc:
+            raise RuntimeError('recovery run already owned') from exc
+        payload = {
+            'schema': 'k3s-pilot-recovery-v1', 'run_id': self.run_id,
+            'owner_token': self.owner_token, 'namespace': namespace,
+            'context': context, 'state': 'CREATED',
+            'created_at': time.time(), 'metadata': metadata or {},
+        }
+        try:
+            if self.path.exists():
+                raise RuntimeError('recovery checkpoint already exists')
+            atomic_json_write(self.path, payload)
+            atomic_json_write(self.lock / 'owner.json', {
+                'run_id': self.run_id, 'owner_token': self.owner_token,
+                'owner_pid': os.getpid(), 'created_at': payload['created_at'],
+            })
+        except BaseException:
+            if self.lock.exists():
+                shutil.rmtree(self.lock)
+            raise
+        return payload
+
+    def assert_owner(self, payload=None):
+        payload = self._read() if payload is None else payload
+        if payload.get('owner_token') != self.owner_token:
+            raise RuntimeError('recovery run is owned by another operator')
+        return payload
+
+    def transition(self, expected, target, **fields):
+        payload = self.assert_owner()
+        if payload['state'] != expected or target not in PILOT_RECOVERY_TRANSITIONS.get(expected, set()):
+            raise RuntimeError(f'invalid recovery transition {payload["state"]} -> {target}')
+        payload.update(fields)
+        payload['state'] = target
+        payload['updated_at'] = time.time()
+        atomic_json_write(self.path, payload)
+        return payload
+
+    def load(self):
+        return self._read()
+
+    def snapshot(self, snapshot):
+        return self.transition('CREATED', 'SNAPSHOTTED', snapshot=snapshot)
+
+    def preflight_passed(self, live_guard_hash):
+        return self.transition('SNAPSHOTTED', 'PREFLIGHT_PASSED',
+                               preflight_guard_hash=live_guard_hash)
+
+    def begin_mutation(self, live_guard, mutation_targets=None):
+        if not callable(live_guard) or not live_guard():
+            raise RuntimeError('pilot mutation guard failed')
+        return self.transition('PREFLIGHT_PASSED', 'MUTATING',
+                               mutation_started_at=time.time(),
+                               mutation_targets=mutation_targets or {})
+
+    def take_over(self, process_terminated, metadata=None):
+        """Transfer ownership only with explicit proof that the old process died."""
+        payload = self._read()
+        if payload['state'] not in ('MUTATING', 'RESTORING'):
+            raise RuntimeError(f'run is not recoverable: {payload["state"]}')
+        if not self.lock.exists():
+            raise RuntimeError('MANUAL_RECOVERY_REQUIRED: recovery lock is missing')
+        if not callable(process_terminated) or process_terminated(payload) is not True:
+            raise RuntimeError('MANUAL_RECOVERY_REQUIRED: previous owner liveness is uncertain')
+        old_token = payload.get('owner_token')
+        if self.owner_token == old_token:
+            raise RuntimeError('takeover requires a distinct owner token')
+        payload.update({
+            'previous_owner_token': old_token,
+            'owner_token': self.owner_token,
+            'owner_epoch': int(payload.get('owner_epoch', 0)) + 1,
+            'takeover_at': time.time(),
+            'takeover_metadata': metadata or {},
+        })
+        atomic_json_write(self.path, payload)
+        atomic_json_write(self.lock / 'owner.json', {
+            'run_id': self.run_id, 'owner_token': self.owner_token,
+            'owner_epoch': payload['owner_epoch'], 'takeover_at': payload['takeover_at'],
+        })
+        return payload
+
+    def begin_restore(self):
+        payload = self.assert_owner()
+        if payload['state'] == 'RESTORING':
+            return payload
+        return self.transition('MUTATING', 'RESTORING',
+                               restore_started_at=time.time())
+
+
+def verify_pilot_restore(snapshot, deployments_payload, hpa_payload, pod_inventory,
+                         stable_from, now=None, stable_ready_sec=120, max_total=17,
+                         observed_at=None, minimum_observation_epoch=None,
+                         ready_observations=None, poll_interval_sec=5,
+                         max_observation_gap_sec=None):
+    """Verify fresh cluster state with a continuous, bounded READY interval.
+
+    The collector polls capacity every ``poll_interval_sec``. Two missed polls
+    invalidate continuity; elapsed wall time alone cannot establish stability.
+    """
+    now = time.time() if now is None else now
+    if observed_at is None:
+        raise ValueError('restore verification requires a fresh observation timestamp')
+    if minimum_observation_epoch is not None and observed_at <= minimum_observation_epoch:
+        raise ValueError('restore verification observation is stale')
+    if not isinstance(ready_observations, list) or len(ready_observations) < 2:
+        raise ValueError('restore verification requires repeated READY observations')
+    if poll_interval_sec <= 0:
+        raise ValueError('restore polling interval must be positive')
+    max_gap = (2 * float(poll_interval_sec) if max_observation_gap_sec is None
+               else float(max_observation_gap_sec))
+    if max_gap <= 0:
+        raise ValueError('restore observation gap must be positive')
+    try:
+        normalized = [
+            dict(item, observed_at=float(item['observed_at']))
+            for item in ready_observations
+        ]
+    except (KeyError, TypeError, ValueError):
+        raise ValueError('restore READY observations have invalid timestamps') from None
+    observation_times = [item['observed_at'] for item in normalized]
+    if any(b <= a for a, b in zip(observation_times, observation_times[1:])):
+        raise ValueError('restore READY observations are not ordered')
+    if normalized[-1]['observed_at'] != float(observed_at):
+        raise ValueError('restore verification does not use the freshest observation')
+    stable_start = None
+    stable_end = None
+    previous = None
+    for item in normalized:
+        valid = (
+            item.get('ready') is True
+            and item.get('health_ok') is True
+            and item.get('state_valid') is True
+            and int(item.get('pending', 0)) == 0
+            and int(item.get('terminating', 0)) == 0
+            and item.get('unexpected_replicas') is not True
+        )
+        if (previous is None or item['observed_at'] - previous > max_gap or not valid):
+            stable_start = item['observed_at'] if valid else None
+        if valid and stable_start is not None:
+            stable_end = item['observed_at']
+        else:
+            stable_end = None
+        previous = item['observed_at']
+    if stable_start is None or stable_end is None or stable_end - stable_start < stable_ready_sec:
+        raise ValueError('pilot restore has no continuous stable READY interval')
+    if stable_start < float(stable_from):
+        stable_start = float(stable_from)
+    if stable_end - stable_start < stable_ready_sec:
+        raise ValueError('pilot restore stable interval began before restore boundary')
+    items = deployments_payload.get('items', []) if isinstance(deployments_payload, dict) else []
+    current = {item.get('metadata', {}).get('name'): item for item in items}
+    for name, original in snapshot['deployments'].items():
+        if name not in current:
+            raise ValueError(f'restored Deployment missing: {name}')
+        live = _pilot_deployment_identity(current[name])
+        if live['uid'] != original['uid']:
+            raise ValueError(f'Deployment UID changed: {name}')
+        if live['desired'] != original['desired'] or live['available'] < original['desired']:
+            raise ValueError(f'Deployment restore not healthy: {name}')
+        if live['observed_generation'] is not None and live['generation'] is not None:
+            if live['observed_generation'] < live['generation']:
+                raise ValueError(f'Deployment rollout incomplete: {name}')
+    hpas = hpa_payload.get('items', []) if isinstance(hpa_payload, dict) else []
+    current_hpa_records = []
+    for item in hpas:
+        metadata = item.get('metadata', {})
+        current_hpa_records.append({
+            'name': metadata.get('name'), 'uid': metadata.get('uid'),
+            'resourceVersion': metadata.get('resourceVersion'),
+            'generation': metadata.get('generation'),
+            'scaleTargetRef': copy.deepcopy(item.get('spec', {}).get('scaleTargetRef', {})),
+            'spec': copy.deepcopy(item.get('spec', {})),
+        })
+    if digest(_pilot_hpa_semantic_records(current_hpa_records)) != snapshot['hpa_hash']:
+        raise ValueError('HPA state changed during pilot')
+    if int(pod_inventory.get('physical_total', max_total + 1)) > max_total:
+        raise ValueError('restored physical Pod inventory exceeds budget')
+    if sum(pod_inventory.get('pending', {}).values()) or sum(pod_inventory.get('terminating', {}).values()):
+        raise ValueError('restored Pod inventory still has pending or terminating Pods')
+    return {
+        'verified': True, 'status': 'RESTORED_VERIFIED',
+        'stable_ready_sec': stable_end - stable_start,
+        'physical_total': int(pod_inventory['physical_total']),
+        'hpa_hash': snapshot['hpa_hash'],
+        'verified_at': now,
+        'observation_at': observed_at,
+        'authoritative': True,
+        'ready_observations': ready_observations,
+    }
+
+
+def recover_pilot_run(store, inspect_live, apply_scale, verify, authorize=False, dry_run=True):
+    """Recover an interrupted run; never resumes workload execution."""
+    payload = store.load()
+    store.assert_owner(payload)
+    if payload['state'] not in ('MUTATING', 'RESTORING'):
+        raise RuntimeError(f'run is not interrupted: {payload["state"]}')
+    if not callable(inspect_live) or not callable(apply_scale) or not callable(verify):
+        raise ValueError('recovery requires live inspection, guarded scale and verification callbacks')
+    live = inspect_live(payload)
+    if not isinstance(live, dict) or live.get('ownership_ok') is not True:
+        return {'status': 'MANUAL_RECOVERY_REQUIRED', 'reason': 'ownership or live identity conflict'}
+    if dry_run:
+        try:
+            validate_pilot_restore_guard(
+                payload['snapshot'], live, payload.get('mutation_targets', {})
+            )
+        except (RuntimeError, ValueError, KeyError) as exc:
+            return {'status': 'MANUAL_RECOVERY_REQUIRED', 'reason': str(exc)}
+        return {'status': 'DRY_RUN_RESTORE_READY', 'run_id': store.run_id,
+                'desired': payload['snapshot']['deployments'],
+                'observation_at': live.get('observed_at')}
+    if not authorize:
+        raise PermissionError('live restore requires explicit operator authorization')
+    store.begin_restore()
+    try:
+        store.assert_owner()
+        guarded = validate_pilot_restore_guard(
+            payload['snapshot'], live, payload.get('mutation_targets', {})
+        )
+        apply_scale(payload['snapshot']['deployments'], guarded)
+        fresh = inspect_live(payload)
+        restore_started_at = store.load().get('restore_started_at', 0)
+        if not fresh.get('observed_at') or fresh['observed_at'] <= restore_started_at:
+            raise RuntimeError('restore verification observation is stale')
+        if (fresh.get('authoritative') is not True
+                or not isinstance(fresh.get('ready_observations'), list)
+                or len(fresh['ready_observations']) < 2):
+            raise RuntimeError('restore verification lacks authoritative READY observations')
+        store.assert_owner()
+        result = verify(payload['snapshot'], fresh)
+        if (not isinstance(result, dict) or result.get('verified') is not True
+                or result.get('authoritative') is not True
+                or result.get('observation_at') != fresh['observed_at']):
+            raise RuntimeError('restore verification did not pass')
+        store.assert_owner()
+        store.transition('RESTORING', 'RESTORED_VERIFIED', verification=result)
+        return result
+    except BaseException as exc:
+        return {'status': 'MANUAL_RECOVERY_REQUIRED', 'reason': repr(exc)}
+
+
+def pilot_budget(plan, desired, actual=None):
+    """Validate the new-pilot budget, including the fixed Redis pod.
+
+    Desired replicas and observed physical pods are separate gates: a rollout
+    may temporarily exceed the desired budget, but that surplus is never
+    silently accepted as a valid treatment window.
+    """
+    expected = set(SERVICES)
+    if set(desired) != expected or any(type(v) is not int or v < 1 for v in desired.values()):
+        raise ValueError('new_pilot desired state must specify every stateless service exactly once')
+    if desired.get('redis-cart', 1) != 1:
+        raise ValueError('new_pilot Redis must remain fixed at one pod')
+    desired_total = sum(desired.values()) + 1
+    if desired_total > plan['max_total_app_pods']:
+        raise ValueError(f'new_pilot desired budget exceeded: {desired_total} > {plan["max_total_app_pods"]}')
+    result = dict(redis=1, desired_total=desired_total, budget=plan['max_total_app_pods'])
+    if actual is not None:
+        required = ('ready', 'pending', 'terminating', 'physical')
+        expected_services = set(SERVICES) | {PILOT_REDIS_SERVICE}
+        if any(set(actual.get(key, {})) != expected_services for key in required):
+            raise ValueError('new_pilot actual state contains unidentified services')
+        values = {key: actual[key] for key in required}
+        if any(type(value) is not int or value < 0 for group in values.values()
+               for value in group.values()):
+            raise ValueError('new_pilot actual state contains invalid pod counts')
+        physical_total = sum(values['physical'].values())
+        result.update(
+            ready_total=sum(values['ready'].values()),
+            pending_total=sum(values['pending'].values()),
+            terminating_total=sum(values['terminating'].values()),
+            physical_total=physical_total,
+            actual_budget_valid=physical_total <= plan['max_total_app_pods'],
+        )
+        if not result['actual_budget_valid']:
+            raise ValueError(f'new_pilot physical budget exceeded: {physical_total} > {plan["max_total_app_pods"]}')
+    return result
+
+
+def build_pilot_pod_inventory(pods_payload, replicasets_payload, max_total=17, observed_at=None):
+    """Resolve the complete Online Boutique Pod inventory from Kubernetes API objects."""
+    pods = pods_payload.get('items', []) if isinstance(pods_payload, dict) else None
+    replicasets = replicasets_payload.get('items', []) if isinstance(replicasets_payload, dict) else None
+    if not isinstance(pods, list) or not isinstance(replicasets, list):
+        raise ValueError('new_pilot Pod inventory requires Kubernetes Pod and ReplicaSet lists')
+
+    referenced_rs_names = {
+        owner.get('name')
+        for pod in pods
+        for owner in pod.get('metadata', {}).get('ownerReferences', [])
+        if owner.get('kind') == 'ReplicaSet'
+    }
+    rs_services = {}
+    for replica_set in replicasets:
+        metadata = replica_set.get('metadata', {})
+        name = metadata.get('name')
+        if not name:
+            raise ValueError('new_pilot ReplicaSet is missing metadata.name')
+        if name not in referenced_rs_names:
+            continue
+        owners = [
+            owner for owner in metadata.get('ownerReferences', [])
+            if owner.get('controller') is True or len(metadata.get('ownerReferences', [])) == 1
+        ]
+        deployment_owners = [
+            owner.get('name') for owner in owners if owner.get('kind') == 'Deployment'
+        ]
+        if len(deployment_owners) != 1 or deployment_owners[0] not in PILOT_COMPONENTS:
+            raise ValueError(f'new_pilot ReplicaSet ownership is ambiguous: {name}')
+        rs_services[name] = deployment_owners[0]
+
+    counts = {key: {service: 0 for service in PILOT_COMPONENTS}
+              for key in ('ready', 'pending', 'terminating', 'physical')}
+    records = []
+    seen_uids = set()
+    placement = {service: [] for service in PILOT_COMPONENTS}
+
+    for pod in pods:
+        metadata = pod.get('metadata', {})
+        uid = metadata.get('uid')
+        name = metadata.get('name')
+        if not uid or not name or uid in seen_uids:
+            raise ValueError(f'new_pilot Pod identity is missing or duplicated: {name or uid}')
+        seen_uids.add(uid)
+        labels = metadata.get('labels', {})
+        label_services = {
+            labels.get('app'),
+            labels.get('app.kubernetes.io/name'),
+            labels.get('app.kubernetes.io/component'),
+        } & PILOT_COMPONENTS
+        owner_refs = metadata.get('ownerReferences', [])
+        controllers = [
+            owner for owner in owner_refs
+            if owner.get('controller') is True or len(owner_refs) == 1
+        ]
+        owner_services = set()
+        for owner in controllers:
+            if owner.get('kind') == 'ReplicaSet':
+                service = rs_services.get(owner.get('name'))
+                if service is None:
+                    raise ValueError(f'new_pilot Pod references unknown ReplicaSet: {name}')
+                owner_services.add(service)
+            elif owner.get('kind') == 'Deployment' and owner.get('name') in PILOT_COMPONENTS:
+                owner_services.add(owner['name'])
+        candidates = label_services | owner_services
+        if len(candidates) != 1:
+            raise ValueError(f'new_pilot Pod ownership is ambiguous: {name}')
+        service = next(iter(candidates))
+        if label_services and owner_services and label_services != owner_services:
+            raise ValueError(f'new_pilot Pod label/owner mismatch: {name}')
+
+        status = pod.get('status', {})
+        phase = status.get('phase')
+        deletion_timestamp = metadata.get('deletionTimestamp')
+        container_statuses = status.get('containerStatuses', [])
+        ready_condition = any(
+            condition.get('type') == 'Ready' and condition.get('status') == 'True'
+            for condition in status.get('conditions', [])
+        )
+        containers_ready = bool(container_statuses) and all(
+            item.get('ready') is True for item in container_statuses
+        )
+        ready = phase == 'Running' and ready_condition and containers_ready and not deletion_timestamp
+        terminating = bool(deletion_timestamp)
+        pending = not ready and not terminating
+        node_name = pod.get('spec', {}).get('nodeName')
+        if ready and not node_name:
+            raise ValueError(f'new_pilot Ready Pod has no nodeName: {name}')
+
+        counts['physical'][service] += 1
+        if ready:
+            counts['ready'][service] += 1
+        if pending:
+            counts['pending'][service] += 1
+        if terminating:
+            counts['terminating'][service] += 1
+        placement[service].append(node_name or '')
+        records.append({
+            'uid': uid, 'name': name, 'service': service, 'node_name': node_name or '',
+            'phase': phase, 'ready': ready, 'pending': pending,
+            'terminating': terminating, 'deletion_timestamp': deletion_timestamp,
+            'owner_references': owner_refs,
+        })
+
+    physical_total = sum(counts['physical'].values())
+    if physical_total > max_total:
+        raise ValueError(f'new_pilot physical budget exceeded: {physical_total} > {max_total}')
+    return {
+        **counts,
+        'physical_total': physical_total,
+        'pods': records,
+        'node_placement': placement,
+        'node_placement_verified': all(
+            record['node_name'] for record in records if record['ready']
+        ),
+        'observed_at': observed_at,
+    }
+
+
+def new_pilot_pairs(plan):
+    """Create deterministic AB/BA pair metadata without touching a cluster."""
+    seeds = plan['pilot_seeds']
+    if len(seeds) < plan['minimum_pairs']:
+        raise ValueError('new_pilot needs unique seeds for every independent pair')
+    pairs = []
+    for load_multiplier in plan['load_multipliers']:
+        load_tag = str(load_multiplier).replace('.', 'p')
+        for service in plan['treatment_services']:
+            assignments = ['A', 'B'] * (plan['minimum_pairs'] // 2)
+            if len(assignments) != plan['minimum_pairs']:
+                raise ValueError('new_pilot minimum_pairs must be even for balanced AB/BA')
+            random.Random(f'{plan["pilot_id"]}:{service}:{load_multiplier}:assignment').shuffle(assignments)
+            for index in range(plan['minimum_pairs']):
+                first = assignments[index]
+                second = 'B' if first == 'A' else 'A'
+                trace_hash = planned_trace_identity(
+                    plan['scenarios'][0], load_multiplier, plan['duration_sec'], seeds[index]
+                )
+                pairs.append(dict(
+                    pilot_id=plan['pilot_id'],
+                    pair_id=f'{service}-{load_tag}-pair-{index + 1:02d}',
+                    independent_run_id=f'{service}-{load_tag}-ind-{index + 1:02d}',
+                    scenario=plan['scenarios'][0], treatment_service=service,
+                    load_multiplier=load_multiplier,
+                    randomized_order=[first, second], workload_seed=seeds[index],
+                    arrival_trace_hash=trace_hash,
+                    configuration_hash=pilot_configuration_hash(
+                        plan, plan['scenarios'][0], load_multiplier, seeds[index]
+                    ),
+                    phase_timing={
+                        key: plan[key] for key in (
+                            'warmup_sec', 'stable_ready_sec', 'valid_window_count',
+                            'window_sec', 'washout_sec', 'recovery_sec'
+                        )
+                    },
+                    treatment_levels={'A': 1, 'B': 2},
+                    trace_replay='canonical_arrival_models.build_trace',
+                    trace_definition_hashes=trace_definition_hashes(),
+                    placebo=False,
+                ))
+        for index in range(plan['minimum_pairs']):
+            trace_hash = planned_trace_identity(
+                plan['scenarios'][0], load_multiplier, plan['duration_sec'], seeds[index]
+            )
+            pairs.append(dict(
+                pilot_id=plan['pilot_id'], pair_id=f'aa-{load_tag}-pair-{index + 1:02d}',
+                independent_run_id=f'aa-{load_tag}-ind-{index + 1:02d}',
+                scenario=plan['scenarios'][0], treatment_service=None,
+                load_multiplier=load_multiplier,
+                randomized_order=['A', 'A'], workload_seed=seeds[index], placebo=True,
+                arrival_trace_hash=trace_hash,
+                configuration_hash=pilot_configuration_hash(
+                    plan, plan['scenarios'][0], load_multiplier, seeds[index]
+                ),
+                phase_timing={
+                    key: plan[key] for key in (
+                        'warmup_sec', 'stable_ready_sec', 'valid_window_count',
+                        'window_sec', 'washout_sec', 'recovery_sec'
+                    )
+                },
+                treatment_levels={'A': 1, 'B': 1},
+                trace_replay='canonical_arrival_models.build_trace',
+                trace_definition_hashes=trace_definition_hashes(),
+            ))
+    return pairs
+
+
+def new_pilot_plan(plan):
+    """Return a dry-run-only causal protocol with explicit timing estimates."""
+    if plan.get('mode') != 'new_pilot':
+        raise ValueError('not a new_pilot plan')
+    if plan.get('pilot_id') != PILOT_ID:
+        raise ValueError('unexpected new_pilot identifier')
+    if plan.get('max_total_app_pods') != 17:
+        raise ValueError('new_pilot budget must remain 17 including redis-cart')
+    if plan.get('window_sec') != 30 or plan.get('stable_ready_sec') != 120:
+        raise ValueError('new_pilot gate contract requires 30s windows and 120s READY stability')
+    if plan.get('valid_window_count') < 15 or plan.get('minimum_pairs') < 4:
+        raise ValueError('new_pilot gate minimums were weakened')
+    if plan.get('scenarios') != ['mmpp']:
+        raise ValueError('new_pilot diagnostic is exactly frontend x MMPP')
+    if plan.get('load_multipliers') != [0.5]:
+        raise ValueError('new_pilot load grid must be exactly MMPP x0.5')
+    if plan.get('treatment_services') != list(PILOT_TREATMENT_SERVICES):
+        raise ValueError('new_pilot treatment must be frontend only')
+    if not plan.get('trace_replay_supported', False):
+        raise ValueError('new_pilot requires exact canonical trace replay support')
+    base = dict(plan['configurations'][0])
+    pilot_budget(plan, base)
+    states = []
+    for frontend in (1, 2):
+        state = dict(base, frontend=frontend)
+        pilot_budget(plan, state)
+        states.append(state)
+    pairs = new_pilot_pairs(plan)
+    if sum(p['randomized_order'] == ['A', 'B'] for p in pairs if not p['placebo']) == 0:
+        raise ValueError('new_pilot randomization produced no AB assignment')
+    if sum(p['randomized_order'] == ['B', 'A'] for p in pairs if not p['placebo']) == 0:
+        raise ValueError('new_pilot randomization produced no BA assignment')
+    phase_sec = plan['stable_ready_sec'] + plan['valid_window_count'] * plan['window_sec']
+    pair_estimate = plan['warmup_sec'] + 2 * (phase_sec + plan['washout_sec']) + plan['recovery_sec']
+    return dict(
+        pilot_id=plan['pilot_id'], budget_scope='all 10 stateless services + redis-cart',
+        budget=plan['max_total_app_pods'], states=states, pairs=pairs,
+        phase_sec=phase_sec, estimated_pair_duration_sec=pair_estimate,
+        estimated_total_duration_sec=pair_estimate * len(pairs),
+        execution_default='dry-run',
+        source_hashes={
+            'collection': collection_lock_hashes(plan.get('_path')),
+            'trace_definitions': trace_definition_hashes(),
+        },
+    )
+
+
+def validate_pilot_pair_evidence(record):
+    """Reject hand-authored or incomplete evidence before v9 validation."""
+    missing = [field for field in PILOT_PROVENANCE_FIELDS if field not in record]
+    if missing:
+        raise ValueError(f'new_pilot evidence missing fields: {missing}')
+    if record['pilot_id'] != PILOT_ID or record['scenario'] != 'mmpp':
+        raise ValueError('new_pilot evidence identity mismatch')
+    if record.get('placebo', False):
+        raise ValueError('A/A placebo cannot be promoted to treatment evidence')
+    if record['randomized_order'] not in (['A', 'B'], ['B', 'A']):
+        raise ValueError('treatment evidence must have AB or BA assignment')
+    if (record.get('scenario') != 'mmpp' or float(record.get('load_multiplier', -1)) != 0.5
+            or not isinstance(record.get('arrival_trace_hash'), str)
+            or len(record['arrival_trace_hash']) != 64
+            or not isinstance(record.get('configuration_hash'), str)
+            or len(record['configuration_hash']) != 64):
+        raise ValueError('new_pilot evidence has invalid workload or trace identity')
+    if record['valid_window_count'] < 15 or record['stable_to'] - record['stable_from'] < 120:
+        raise ValueError('new_pilot evidence does not meet stable/window minimums')
+    if record['censor_count'] != 0 or record['client_completed_requests'] < 100:
+        raise ValueError('new_pilot evidence is censored or below request minimum')
+    if record['HPA_ownership_verified'] is not True or record['other_replicas_unchanged'] is not True:
+        raise ValueError('new_pilot ownership/isolated-treatment evidence is not verified')
+    for key in ('desired', 'ready', 'pending', 'terminating'):
+        if not isinstance(record[key], dict):
+            raise ValueError(f'new_pilot {key} must come from capacity records')
+    return True
 
 
 def read_json(path):
@@ -1252,6 +2099,219 @@ def command(argv):
     return subprocess.check_output(argv, text=True, timeout=30).strip()
 
 
+def new_pilot_read_only_preflight(args, plan):
+    """Inspect ownership and current capacity without changing cluster state."""
+    observed_at = time.time()
+    safe_commands = [
+        f'kubectl --context <context> -n <namespace> get deployments,rs,pods,hpa -o json',
+        f'kubectl --context <context> get nodes -o json',
+        f'kubectl --context <context> auth can-i list deployments,hpa,rs,pods -n <namespace>',
+        f'kubectl --context <context> auth can-i list nodes; '
+        f'kubectl --context <context> auth can-i get namespaces',
+    ]
+    if not getattr(args, 'kube_context', None):
+        return {
+            'status': 'BLOCKED', 'reason_codes': ['EXPLICIT_CONTEXT_REQUIRED'],
+            'observed_at': observed_at, 'namespace': args.namespace,
+            'safe_commands': safe_commands,
+        }
+    cluster = ['kubectl', '--context', args.kube_context, '--request-timeout=15s']
+    kubectl = cluster + ['-n', args.namespace]
+    try:
+        version = json.loads(command(cluster + ['version', '-o', 'json']))
+        namespace_payload = json.loads(command(cluster + ['get', 'namespace', args.namespace, '-o', 'json']))
+        hpa = json.loads(command(kubectl + ['get', 'hpa', '-o', 'json']))
+        deployments = json.loads(command(kubectl + ['get', 'deployments', '-o', 'json']))
+        replicasets = json.loads(command(kubectl + ['get', 'replicasets', '-o', 'json']))
+        pods = json.loads(command(kubectl + ['get', 'pods', '-o', 'json']))
+        nodes = json.loads(command(cluster + ['get', 'nodes', '-o', 'json']))
+        rbac = {}
+        for resource in ('deployments', 'horizontalpodautoscalers', 'replicasets', 'pods'):
+            rbac[resource] = command(
+                cluster + ['auth', 'can-i', 'list', resource, '-n', args.namespace]
+            ).lower() == 'yes'
+        rbac['nodes'] = command(
+            cluster + ['auth', 'can-i', 'list', 'nodes']
+        ).lower() == 'yes'
+        rbac['namespace_get'] = command(
+            cluster + ['auth', 'can-i', 'get', 'namespaces']
+        ).lower() == 'yes'
+        if not all(rbac.values()):
+            return {
+                'status': 'BLOCKED', 'reason_codes': ['RBAC_READ_INCOMPLETE'],
+                'observed_at': observed_at, 'namespace': args.namespace,
+                'context': args.kube_context, 'rbac': rbac, 'safe_commands': safe_commands,
+            }
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError, ValueError,
+            json.JSONDecodeError) as exc:
+        return {
+            'status': 'BLOCKED', 'reason_codes': ['READ_FAILED'],
+            'observed_at': observed_at, 'namespace': args.namespace,
+            'context': args.kube_context, 'error_type': type(exc).__name__,
+            'safe_commands': safe_commands,
+        }
+    payloads = {
+        'deployments': deployments, 'hpa': hpa, 'replicasets': replicasets,
+        'pods': pods, 'nodes': nodes,
+    }
+    if any(not isinstance(payload, dict) or not isinstance(payload.get('items'), list)
+           for payload in payloads.values()):
+        return {
+            'status': 'BLOCKED', 'reason_codes': ['INCOMPLETE_LIST_RESPONSE'],
+            'observed_at': observed_at, 'namespace': args.namespace,
+            'context': args.kube_context, 'safe_commands': safe_commands,
+        }
+    if namespace_payload.get('metadata', {}).get('name') != args.namespace:
+        return {
+            'status': 'BLOCKED', 'reason_codes': ['NAMESPACE_IDENTITY_MISMATCH'],
+            'observed_at': observed_at, 'namespace': args.namespace,
+            'context': args.kube_context, 'safe_commands': safe_commands,
+        }
+    if not version.get('serverVersion', {}).get('gitVersion'):
+        return {
+            'status': 'UNKNOWN', 'reason_codes': ['API_VERSION_UNAVAILABLE'],
+            'observed_at': observed_at, 'namespace': args.namespace,
+            'context': args.kube_context, 'safe_commands': safe_commands,
+        }
+    by_name = {item.get('metadata', {}).get('name'): item
+               for item in deployments.get('items', [])}
+    if (set(SERVICES) | {PILOT_REDIS_SERVICE}) - set(by_name):
+        return {
+            'status': 'BLOCKED', 'reason_codes': ['INCOMPLETE_DEPLOYMENT_INVENTORY'],
+            'observed_at': observed_at, 'namespace': args.namespace,
+            'context': args.kube_context, 'safe_commands': safe_commands,
+        }
+    desired = {service: int(by_name[service]['spec']['replicas']) for service in SERVICES}
+    try:
+        inventory = build_pilot_pod_inventory(
+            pods, replicasets, max_total=plan['max_total_app_pods'],
+            observed_at=time.time(),
+        )
+    except ValueError as exc:
+        return {
+            'status': 'BLOCKED', 'reason_codes': ['INCOMPLETE_POD_INVENTORY'],
+            'observed_at': observed_at, 'namespace': args.namespace,
+            'context': args.kube_context, 'error_type': type(exc).__name__,
+            'safe_commands': safe_commands,
+        }
+    try:
+        snapshot = build_pilot_recovery_snapshot(
+            deployments, hpa, inventory, args.namespace, args.kube_context,
+            f'preflight-{int(observed_at)}', observed_at=observed_at,
+        )
+    except ValueError as exc:
+        return {
+            'status': 'BLOCKED', 'reason_codes': ['OWNERSHIP_OR_SCALER_CONFLICT'],
+            'observed_at': observed_at, 'namespace': args.namespace,
+            'context': args.kube_context, 'error_type': type(exc).__name__,
+            'safe_commands': safe_commands,
+        }
+    node_records = []
+    node_names = {item.get('metadata', {}).get('name') for item in nodes.get('items', [])}
+    for node in nodes.get('items', []):
+        metadata = node.get('metadata', {})
+        allocatable = node.get('status', {}).get('allocatable', {})
+        if not allocatable.get('cpu') or not allocatable.get('memory'):
+            return {
+                'status': 'BLOCKED', 'reason_codes': ['NODE_ALLOCATABLE_UNAVAILABLE'],
+                'observed_at': observed_at, 'namespace': args.namespace,
+                'context': args.kube_context, 'safe_commands': safe_commands,
+            }
+        conditions = node.get('status', {}).get('conditions', [])
+        condition_map = {item.get('type'): item.get('status') for item in conditions}
+        pressure = {
+            item.get('type'): item.get('status')
+            for item in conditions if item.get('type') in ('MemoryPressure', 'DiskPressure', 'PIDPressure')
+        }
+        node_records.append({
+            'name': metadata.get('name'),
+            'uid': metadata.get('uid'),
+            'ready': condition_map.get('Ready') == 'True',
+            'allocatable': copy.deepcopy(allocatable),
+            'pressure': pressure,
+        })
+    placement_nodes = {
+        record['node_name'] for record in inventory['pods'] if record['node_name']
+    }
+    node_mismatch = sorted(placement_nodes - node_names)
+    desired_budget = sum(desired.values()) + 1
+    physical_budget = inventory['physical_total']
+    baseline_restorable = (
+        desired_budget <= plan['max_total_app_pods']
+        and physical_budget <= plan['max_total_app_pods']
+        and not sum(inventory['pending'].values())
+        and not sum(inventory['terminating'].values())
+    )
+    dependencies = {
+        'locust': {'status': 'UNKNOWN', 'reason': 'existing probe requires loadgen SSH'},
+        'metrics': {'status': 'UNKNOWN', 'reason': 'existing probe requires observability SSH'},
+        'tracing': {'status': 'UNKNOWN', 'reason': 'existing probe requires observability SSH'},
+    }
+    reason_codes = []
+    if node_mismatch:
+        reason_codes.append('POD_NODE_MAPPING_MISMATCH')
+    if not all(record['ready'] for record in node_records):
+        reason_codes.append('NODE_NOT_READY')
+    if any(value == 'True' for record in node_records for value in record['pressure'].values()):
+        reason_codes.append('NODE_RESOURCE_PRESSURE')
+    if not baseline_restorable:
+        reason_codes.append('BASELINE_NOT_RESTORABLE')
+    if node_mismatch or reason_codes:
+        status = 'BLOCKED'
+    else:
+        status = 'UNKNOWN' if any(value['status'] == 'UNKNOWN' for value in dependencies.values()) else 'PASS'
+    actual = {
+        key: inventory[key] for key in ('ready', 'pending', 'terminating', 'physical')
+    }
+    budget = pilot_budget(plan, desired, actual)
+    return dict(
+        status=status, reason_codes=reason_codes, observed_at=observed_at,
+        namespace=args.namespace, context=args.kube_context,
+        api_version={
+            'client': version.get('clientVersion', {}).get('gitVersion'),
+            'server': version.get('serverVersion', {}).get('gitVersion'),
+        },
+        namespace_identity={
+            key: namespace_payload.get('metadata', {}).get(key)
+            for key in ('name', 'uid', 'resourceVersion')
+        },
+        rbac=rbac, hpa_count=len(hpa.get('items', [])),
+        hpas=_pilot_hpa_records(hpa), desired=desired, budget=budget,
+        baseline_restorable=baseline_restorable,
+        hpa_ownership_verified=True,
+        scaling_actors=snapshot['scaling_actors'],
+        nodes=node_records, node_mapping_mismatch=node_mismatch,
+        dependencies=dependencies,
+        node_placement_verified=inventory['node_placement_verified'],
+        node_placement=inventory['node_placement'],
+        pod_inventory=inventory['pods'],
+        inventory_observed_at=inventory['observed_at'],
+        safe_commands=safe_commands,
+    )
+
+
+def run_new_pilot(args):
+    plan = load_plan(args.plan, args.profile)
+    plan['_path'] = args.plan
+    protocol = new_pilot_plan(plan)
+    print(json.dumps(protocol, indent=2, sort_keys=True))
+    if args.pilot_execute:
+        if not args.approved_pilot_execution:
+            raise RuntimeError(
+                'new_pilot execution is fail-closed: pass --approved-pilot-execution '
+                'only after protocol review and explicit user approval'
+            )
+        raise RuntimeError(
+            'new_pilot execution is not enabled in this preparation change; '
+            'run the read-only preflight and review the generated pair plan first'
+        )
+    if args.preflight_only:
+        result = new_pilot_read_only_preflight(args, plan)
+        print(json.dumps(result, indent=2, sort_keys=True))
+    else:
+        print('new_pilot dry-run PASS: no workload, scaling, HPA mutation, or data collection started.')
+
+
 def span_drop_counters(payload):
     counters={}
     for line in payload.splitlines():
@@ -1507,6 +2567,8 @@ def campaign_lock(args):
 
 
 def run(args):
+    if args.profile == 'new_pilot':
+        return run_new_pilot(args)
     if args.analyze_collected:
         plan = load_plan(args.plan, args.profile)
         result = analyze_collected(args.output, plan, args.analysis_report)
@@ -2111,7 +3173,7 @@ def run_impl(args):
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plan', default=str(Path(__file__).with_name('profiling-plan.json')))
-    parser.add_argument('--profile', choices=('main', 'smoke','diagnostic'), default='main')
+    parser.add_argument('--profile', choices=('main', 'smoke', 'diagnostic', 'new_pilot'), default='main')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--confirm', action='store_true',
                       help='legacy alias for --collect-only')
@@ -2130,6 +3192,8 @@ def parse_args(argv=None):
     parser.add_argument('--ssh-target', help='user@loadgen-host')
     parser.add_argument('--observability-ssh-target', help='user@observability-host')
     parser.add_argument('--k3s-ssh-target', help='user@K3s control-plane host')
+    parser.add_argument('--kube-context',
+                        help='explicit Kubernetes context for read-only pilot preflight')
     parser.add_argument('--direct-worker-ssh', action='store_true',
                         help='reach K3s worker private IPs directly (controller runs inside the cluster network)')
     parser.add_argument('--ssh-key')
@@ -2157,9 +3221,14 @@ def parse_args(argv=None):
                         help='collect/preview only this configured load multiplier')
     parser.add_argument('--repeat', type=int,
                         help='collect/preview only this configured repeat index')
+    parser.add_argument('--pilot-execute', action='store_true',
+                        help='request new_pilot execution; always requires explicit approval and is fail-closed')
+    parser.add_argument('--approved-pilot-execution', action='store_true',
+                        help='explicit reviewed approval gate for new_pilot execution')
     args = parser.parse_args(argv)
     folder = {'main':'digital-twin-calibration-v2-official-v6-2', 'smoke':'digital-twin-smoke-v2',
-              'diagnostic':'digital-twin-diagnostic-v5'}[args.profile]
+              'diagnostic':'digital-twin-diagnostic-v5',
+              'new_pilot':'new-pilot-causal-v1'}[args.profile]
     if args.output is None: args.output = f'dataset/{folder}'
     if args.remote_results is None: args.remote_results = f'/home/ubuntu/dataset/{folder}'
     return args

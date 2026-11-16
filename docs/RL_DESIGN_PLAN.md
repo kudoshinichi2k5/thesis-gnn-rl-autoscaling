@@ -11,6 +11,10 @@
 > chỉ từ latency cao. Notebook đã chặn fitting legacy. Hướng Twin vẫn giữ, nhưng adapter
 > session-aware và bằng chứng own-time/capture còn phải hoàn thiện trước train.
 
+> **P2 status (14/11/2026):** `new_pilot` chỉ là bước chuẩn bị. Chưa được chạy K3s/Locust,
+> chưa có causal claim, chưa train PPO và chưa mở sealed TEST. D1/D2 vẫn là bằng chứng
+> observational/developmental; dùng [pre-PPO gate](pre_ppo_gate.md) làm nguồn authorization.
+
 Cập nhật 05/11/2026. Hướng chính thức là **Digital Twin bán cơ chế có hiệu chỉnh xác
 suất**, không dùng lookup table và không dùng MLP dự đoán toàn bộ trạng thái kế tiếp.
 Phạm vi giữ nguyên bốn workload NHPP/MMPP/ON-OFF/Pareto, Jaeger sampling 10%, không
@@ -114,7 +118,7 @@ calibration v1**; không được diễn giải `MỘT PHẦN` thành đã kiể
 | Mục | Trạng thái | Bằng chứng hiện tại | Quyết định |
 |---|---|---|---|
 | M1 — tải ngoại sinh và fan-out | **ĐÚNG về cấu trúc** | `designed_rate.csv` cung cấp tải mở; `GraphLoadModel` lan truyền caller→callee bằng fan-out fit trên train | Giữ. Validation phải kiểm tra normalized MAE của tải từng service; không dùng trực tiếp `frontend × traffic_ratio` cho mọi service. |
-| M2 — vòng đời Pod | **MỘT PHẦN** | Có desired/pending/ready, startup-delay theo service, scale-down capacity cho request mới, cooldown và giới hạn replica/tổng Pod | `max_total_app_pods=16` là budget thí nghiệm, không phải capacity scheduler đã đo. Terminating/in-flight drain và Pod Pending vì thiếu CPU/RAM node chưa được mô hình hóa; không tự thêm drop penalty khi chưa đo. |
+| M2 — vòng đời Pod | **MỘT PHẦN** | Có desired/pending/ready, startup-delay theo service, scale-down capacity cho request mới, cooldown và giới hạn replica/tổng Pod | Pilot mới dùng ngân sách **17 Pod tổng**, gồm 10 stateless service và `redis-cart=1`; đây là budget validity, không phải capacity scheduler đã đo. Terminating/in-flight drain và Pod Pending vì thiếu CPU/RAM node chưa được mô hình hóa; không tự thêm drop penalty khi chưa đo. |
 | M3 — hàng đợi service | **MỘT PHẦN, khác spec có chủ đích** | Có capacity `mu × ready`, completed work và backlog bảo toàn công việc | Không tự nhận là G/G/c đầy đủ. Concurrency và service-time chưa nhận dạng được; latency dùng phân phối MDN trên raw span thay vì hồi quy P95 hoặc công thức M/M/c giả định. |
 | M4 — latency đầu-cuối | **KHÁC SPEC có chủ đích** | Reward dùng frontend server-span P95, vốn đã bao quanh request frontend; edge latency vẫn nằm trong graph observation | Không cộng critical path vào frontend P95 vì sẽ có nguy cơ double-count. Chỉ đổi nếu trace sau này cung cấp decomposition không chồng lặp và kiểm tra được. |
 | M5 — CPU | **MỘT PHẦN** | CPU app = idle/Pod + completed RPS × cost/request; collector tách CPU sidecar | Giữ CPU app cùng contract GAT-GRU. Sidecar được lưu để audit cluster pressure, chưa nhân cứng hệ số chung vì hệ số phải fit theo service. |

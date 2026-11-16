@@ -23,6 +23,7 @@ import json
 import math
 import os
 import random
+import hashlib
 
 # ----------------------------------------------------------------------------- distributions
 
@@ -234,6 +235,20 @@ def expected_mean_rps(cfg):
     return cfg['n_sources'] * on / (on + off) * cfg['rate_on']
 
 
+def trace_identity(trace):
+    """Return a stable identity for the canonical generated arrival trace."""
+    payload = {
+        'model': trace['model'],
+        'seed': int(trace['seed']),
+        'duration': int(trace['duration']),
+        'meta': trace['meta'],
+        'events': trace['events'],
+        'rate': trace['rate'],
+    }
+    encoded = json.dumps(payload, sort_keys=True, separators=(',', ':')).encode('utf-8')
+    return hashlib.sha256(encoded).hexdigest()
+
+
 def theoretical_hurst(cfg):
     """ON/OFF with Pareto tails: H = (3 - alpha_min) / 2 (Taqqu, Willinger & Sherman 1997)."""
     a = min(cfg['on']['alpha'], cfg['off']['alpha'])
@@ -254,6 +269,7 @@ def write_trace(trace, out_dir):
             w.writerow([r['t'], r['state'], round(r['lambda_sessions'], 5), round(r['expected_rps'], 5)])
     summary = {k: trace[k] for k in ('model', 'seed', 'duration', 'meta', 'expected_mean_rps', 'designed_mean_rps')}
     summary['n_events'] = len(trace['events'])
+    summary['trace_sha256'] = trace_identity(trace)
     summary['rate_units'] = {
         'expected_rps': 'expected top-level HTTP operations/second; excludes redirect hops; not realized RPS',
         'lambda_sessions': ('active sources (legacy column name)' if trace['model'] == 'onoff'

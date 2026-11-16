@@ -66,6 +66,621 @@ class PlanTests(unittest.TestCase):
             self.assertTrue(all(sum(event["replicas"].values()) <= self.main["max_total_app_pods"]
                                 for event in cell["schedule"]))
 
+    def test_new_pilot_budget_includes_redis_and_is_additive(self):
+        pilot = profiling.load_plan(HERE / "profiling-plan.json", "new_pilot")
+        protocol = profiling.new_pilot_plan(pilot)
+        self.assertEqual(protocol["budget_scope"], "all 10 stateless services + redis-cart")
+        base = dict(pilot["configurations"][0])
+        self.assertEqual(profiling.pilot_budget(pilot, base)["desired_total"], 11)
+        with self.assertRaisesRegex(ValueError, "physical budget exceeded"):
+            actual = {key: {service: 0 for service in (*profiling.SERVICES, "redis-cart")}
+                      for key in ("ready", "pending", "terminating", "physical")}
+            actual["physical"]["frontend"] = 9
+            actual["physical"]["currencyservice"] = 9
+            profiling.pilot_budget(pilot, base, actual)
+
+    def test_new_pilot_pairs_are_balanced_and_placebo_is_not_treatment(self):
+        pilot = profiling.load_plan(HERE / "profiling-plan.json", "new_pilot")
+        pairs = profiling.new_pilot_pairs(pilot)
+        treatment = [pair for pair in pairs if not pair["placebo"]]
+        self.assertEqual(len(treatment), 4)
+        self.assertEqual(
+            {tuple(pair["randomized_order"]) for pair in treatment},
+            {("A", "B"), ("B", "A")},
+        )
+        orders = [tuple(pair["randomized_order"]) for pair in treatment]
+        self.assertEqual(orders.count(("A", "B")), 2)
+        self.assertEqual(orders.count(("B", "A")), 2)
+        self.assertEqual({pair["treatment_service"] for pair in treatment}, {"frontend"})
+        self.assertEqual({pair["load_multiplier"] for pair in treatment}, {0.5})
+        self.assertEqual({pair["scenario"] for pair in treatment}, {"mmpp"})
+        self.assertEqual(sum(pair["placebo"] for pair in pairs), 4)
+        self.assertTrue(all(pair["treatment_service"] is None for pair in pairs if pair["placebo"]))
+        self.assertEqual(
+            len({pair["arrival_trace_hash"] for pair in pairs}), 4,
+        )
+        self.assertTrue(all(pair["configuration_hash"] for pair in pairs))
+
+    def test_new_pilot_gate_minimums_are_not_weakened(self):
+        pilot = profiling.load_plan(HERE / "profiling-plan.json", "new_pilot")
+        self.assertGreaterEqual(pilot["valid_window_count"], 15)
+        self.assertGreaterEqual(pilot["stable_ready_sec"], 120)
+        self.assertEqual(pilot["minimum_pairs"], 4)
+
+    def _preflight_args(self):
+        return profiling.parse_args([
+            "--profile", "new_pilot", "--preflight-only",
+            "--kube-context", "k3s-test", "--namespace", "online-boutique",
+        ])
+
+    def _preflight_command(self, deployments, hpa, replicasets, pods, nodes,
+                           version=None, namespace=None):
+        version = version or {
+            "clientVersion": {"gitVersion": "v1.30.0"},
+            "serverVersion": {"gitVersion": "v1.29.0+k3s1"},
+        }
+        namespace = namespace or {
+            "metadata": {"name": "online-boutique", "uid": "ns-1", "resourceVersion": "10"},
+        }
+        payloads = {
+            "hpa": hpa, "deployments": deployments, "replicasets": replicasets,
+            "pods": pods, "nodes": nodes,
+        }
+        def fake_command(argv):
+            if "version" in argv:
+                return json.dumps(version)
+            if "auth" in argv:
+                return "yes"
+            if argv[argv.index("get") + 1] == "namespace":
+                return json.dumps(namespace)
+            resource = argv[argv.index("get") + 1]
+            return json.dumps(payloads[resource])
+        return fake_command
+
+    def test_preflight_positive_path_covers_all_resources_and_budgets(self):
+        deployments, hpa, inventory = self._recovery_objects()
+        pods, replicasets = self._pod_objects()
+        nodes = {"items": [{
+            "metadata": {"name": "worker-0", "uid": "node-0"},
+            "status": {
+                "allocatable": {"cpu": "4", "memory": "8Gi"},
+                "conditions": [{"type": "Ready", "status": "True"},
+                               {"type": "MemoryPressure", "status": "False"}],
+            },
+        }, {
+            "metadata": {"name": "worker-1", "uid": "node-1"},
+            "status": {
+                "allocatable": {"cpu": "4", "memory": "8Gi"},
+                "conditions": [{"type": "Ready", "status": "True"}],
+            },
+        }]}
+        args = self._preflight_args()
+        plan = profiling.load_plan(HERE / "profiling-plan.json", "new_pilot")
+        with patch.object(profiling, "command", side_effect=self._preflight_command(
+                deployments, hpa, replicasets, pods, nodes)):
+            result = profiling.new_pilot_read_only_preflight(args, plan)
+        self.assertEqual(result["status"], "UNKNOWN")
+        self.assertEqual(result["hpa_count"], 0)
+        self.assertEqual(set(result["desired"]), set(profiling.SERVICES))
+        self.assertEqual(result["budget"]["physical_total"], 11)
+        self.assertEqual(len(result["nodes"]), 2)
+        self.assertEqual(result["dependencies"]["locust"]["status"], "UNKNOWN")
+
+    def test_preflight_blocks_missing_lists_allocatable_and_competing_scaler(self):
+        deployments, hpa, inventory = self._recovery_objects()
+        pods, replicasets = self._pod_objects()
+        nodes = {"items": [{
+            "metadata": {"name": "worker-0", "uid": "node-0"},
+            "status": {"conditions": [{"type": "Ready", "status": "True"}]},
+        }]}
+        args = self._preflight_args()
+        plan = profiling.load_plan(HERE / "profiling-plan.json", "new_pilot")
+        with patch.object(profiling, "command", side_effect=self._preflight_command(
+                deployments, hpa, replicasets, pods, nodes)):
+            result = profiling.new_pilot_read_only_preflight(args, plan)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertIn("NODE_ALLOCATABLE_UNAVAILABLE", result["reason_codes"])
+
+        incomplete = copy.deepcopy(pods)
+        incomplete.pop("items")
+        with patch.object(profiling, "command", side_effect=self._preflight_command(
+                deployments, hpa, replicasets, incomplete, {
+                    "items": [{"metadata": {"name": "worker-0"},
+                               "status": {"allocatable": {"cpu": "4", "memory": "8Gi"},
+                                          "conditions": [{"type": "Ready", "status": "True"}]}}]})):
+            result = profiling.new_pilot_read_only_preflight(args, plan)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertIn("INCOMPLETE_LIST_RESPONSE", result["reason_codes"])
+
+        mismatched_nodes = {
+            "items": [{
+                "metadata": {"name": "worker-0"},
+                "status": {
+                    "allocatable": {"cpu": "4", "memory": "8Gi"},
+                    "conditions": [{"type": "Ready", "status": "True"}],
+                },
+            }],
+        }
+        with patch.object(profiling, "command", side_effect=self._preflight_command(
+                deployments, hpa, replicasets, pods, mismatched_nodes,
+                namespace={"metadata": {"name": "wrong-namespace", "uid": "ns-2"}})):
+            result = profiling.new_pilot_read_only_preflight(args, plan)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertIn("NAMESPACE_IDENTITY_MISMATCH", result["reason_codes"])
+
+        competing = copy.deepcopy(deployments)
+        competing["items"][0]["metadata"]["managedFields"] = [{
+            "manager": "keda-operator", "fieldsV1": {"f:spec": {"f:replicas": {}}},
+        }]
+        with patch.object(profiling, "command", side_effect=self._preflight_command(
+                competing, hpa, replicasets, pods, {
+                    "items": [{"metadata": {"name": "worker-0"},
+                               "status": {"allocatable": {"cpu": "4", "memory": "8Gi"},
+                                          "conditions": [{"type": "Ready", "status": "True"}]}}]})):
+            result = profiling.new_pilot_read_only_preflight(args, plan)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertIn("OWNERSHIP_OR_SCALER_CONFLICT", result["reason_codes"])
+
+    def test_new_pilot_evidence_rejects_missing_and_placebo_records(self):
+        with self.assertRaisesRegex(ValueError, "missing fields"):
+            profiling.validate_pilot_pair_evidence({})
+        record = {field: 1 for field in profiling.PILOT_PROVENANCE_FIELDS}
+        record.update(
+            pilot_id=profiling.PILOT_ID, scenario="mmpp",
+            randomized_order=["A", "B"], stable_from=0, stable_to=120,
+            valid_window_count=15, censor_count=0,
+            client_completed_requests=100, HPA_ownership_verified=True,
+            other_replicas_unchanged=True, desired={}, ready={}, pending={}, terminating={},
+            placebo=True,
+        )
+        with self.assertRaisesRegex(ValueError, "placebo"):
+            profiling.validate_pilot_pair_evidence(record)
+
+    def _pod_objects(self, *, pending=False, terminating=False, missing_node=False):
+        components = list(profiling.SERVICES) + ["redis-cart"]
+        replica_sets = []
+        pods = []
+        for index, service in enumerate(components):
+            rs_name = f"{service}-rs"
+            replica_sets.append({
+                "metadata": {
+                    "name": rs_name,
+                    "ownerReferences": [{"kind": "Deployment", "name": service, "controller": True}],
+                },
+            })
+            status = {
+                "phase": "Pending" if pending and service == "frontend" else "Running",
+                "conditions": ([] if pending and service == "frontend" else
+                               [{"type": "Ready", "status": "True"}]),
+                "containerStatuses": ([] if pending and service == "frontend" else
+                                      [{"ready": True}]),
+            }
+            metadata = {
+                "name": f"{service}-pod",
+                "uid": f"uid-{index}",
+                "labels": {"app": service},
+                "ownerReferences": [{"kind": "ReplicaSet", "name": rs_name, "controller": True}],
+            }
+            if terminating and service == "currencyservice":
+                metadata["deletionTimestamp"] = "2026-11-16T00:00:00Z"
+            pod = {
+                "metadata": metadata,
+                "spec": {"nodeName": "" if missing_node and service == "frontend" else f"worker-{index % 2}"},
+                "status": status,
+            }
+            pods.append(pod)
+        return {"items": pods}, {"items": replica_sets}
+
+    def test_pod_inventory_counts_pending_terminating_and_old_replicaset(self):
+        pods, replicasets = self._pod_objects(pending=True, terminating=True)
+        old = copy.deepcopy(pods["items"][1])
+        old["metadata"]["name"] = "frontend-old-pod"
+        old["metadata"]["uid"] = "uid-old"
+        old["metadata"]["labels"]["app"] = "frontend"
+        old["metadata"]["ownerReferences"] = [{"kind": "ReplicaSet", "name": "frontend-old-rs",
+                                               "controller": True}]
+        replicasets["items"].append({
+            "metadata": {
+                "name": "frontend-old-rs",
+                "ownerReferences": [{"kind": "Deployment", "name": "frontend", "controller": True}],
+            },
+        })
+        pods["items"].append(old)
+        inventory = profiling.build_pilot_pod_inventory(pods, replicasets)
+        self.assertEqual(inventory["physical_total"], 12)
+        self.assertEqual(inventory["pending"]["frontend"], 1)
+        self.assertEqual(inventory["terminating"]["currencyservice"], 1)
+        self.assertEqual(inventory["physical"]["frontend"], 2)
+
+    def test_pod_inventory_fails_closed_for_ready_missing_node_or_unknown_owner(self):
+        pods, replicasets = self._pod_objects(missing_node=True)
+        with self.assertRaisesRegex(ValueError, "no nodeName"):
+            profiling.build_pilot_pod_inventory(pods, replicasets)
+        pods, replicasets = self._pod_objects()
+        pods["items"][0]["metadata"]["ownerReferences"][0]["name"] = "missing-rs"
+        with self.assertRaisesRegex(ValueError, "unknown ReplicaSet"):
+            profiling.build_pilot_pod_inventory(pods, replicasets)
+
+    def test_pod_inventory_rejects_physical_budget_overflow(self):
+        pods, replicasets = self._pod_objects()
+        for index in range(7):
+            extra = copy.deepcopy(pods["items"][0])
+            extra["metadata"]["name"] = f"frontend-extra-{index}"
+            extra["metadata"]["uid"] = f"uid-extra-{index}"
+            pods["items"].append(extra)
+        with self.assertRaisesRegex(ValueError, "physical budget exceeded"):
+            profiling.build_pilot_pod_inventory(pods, replicasets)
+
+    def test_mmpp_trace_identity_is_reproducible_for_matched_conditions(self):
+        pilot = profiling.load_plan(HERE / "profiling-plan.json", "new_pilot")
+        first = profiling.new_pilot_pairs(pilot)[0]
+        same = profiling.planned_trace_identity(
+            "mmpp", 0.5, pilot["duration_sec"], first["workload_seed"]
+        )
+        self.assertEqual(first["arrival_trace_hash"], same)
+        self.assertEqual(
+            profiling.planned_trace_identity("mmpp", 0.5, pilot["duration_sec"], first["workload_seed"]),
+            same,
+        )
+
+    def _recovery_objects(self):
+        deployments = []
+        for index, service in enumerate(sorted(profiling.PILOT_COMPONENTS)):
+            deployments.append({
+                "metadata": {
+                    "name": service, "uid": f"deployment-{service}",
+                    "generation": 3, "resourceVersion": str(100 + index),
+                },
+                "spec": {"replicas": 1, "selector": {"app": service},
+                         "strategy": {"type": "RollingUpdate"}},
+                "status": {"observedGeneration": 3, "readyReplicas": 1,
+                            "availableReplicas": 1, "updatedReplicas": 1},
+            })
+        pods, replicasets = self._pod_objects()
+        inventory = profiling.build_pilot_pod_inventory(pods, replicasets)
+        return {"items": deployments}, {"items": []}, inventory
+
+    def _ready_observations(self, end=200, step=5):
+        return [
+            {
+                "observed_at": timestamp, "ready": True, "health_ok": True,
+                "state_valid": True, "pending": 0, "terminating": 0,
+                "unexpected_replicas": False,
+            }
+            for timestamp in range(0, end + 1, step)
+        ]
+
+    def test_recovery_snapshot_captures_all_deployments_and_rejects_target_hpa(self):
+        deployments, hpas, inventory = self._recovery_objects()
+        snapshot = profiling.build_pilot_recovery_snapshot(
+            deployments, hpas, inventory, "online-boutique", "test-context", "run-1",
+            config_hash="config", trace_hash="trace", observed_at=10,
+        )
+        self.assertEqual(set(snapshot["deployments"]), profiling.PILOT_COMPONENTS)
+        self.assertEqual(snapshot["deployments"]["redis-cart"]["desired"], 1)
+        hpas["items"].append({
+            "metadata": {"name": "frontend-hpa", "uid": "hpa-1"},
+            "spec": {"scaleTargetRef": {"kind": "Deployment", "name": "frontend"},
+                     "minReplicas": 1, "maxReplicas": 2},
+        })
+        with self.assertRaisesRegex(ValueError, "HPA targets"):
+            profiling.build_pilot_recovery_snapshot(
+                deployments, hpas, inventory, "online-boutique", "test-context", "run-2",
+            )
+        deployments["items"][0]["metadata"]["managedFields"] = [{
+            "manager": "keda-operator", "fieldsV1": {"f:spec": {"f:replicas": {}}},
+        }]
+        with self.assertRaisesRegex(ValueError, "scaling actor"):
+            profiling.build_pilot_recovery_snapshot(
+                deployments, {"items": []}, inventory,
+                "online-boutique", "test-context", "run-3",
+            )
+
+    def test_recovery_store_persists_atomic_state_and_rejects_duplicate_owner(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            first = profiling.PilotRecoveryStore(tmp, "run-1", owner_token="owner-1")
+            first.create("online-boutique", "test-context")
+            with self.assertRaisesRegex(RuntimeError, "already owned"):
+                profiling.PilotRecoveryStore(tmp, "run-1", owner_token="owner-2").create(
+                    "online-boutique", "test-context"
+                )
+            first.snapshot({"snapshot_hash": "s"})
+            first.preflight_passed("guard")
+            self.assertEqual(first.load()["state"], "PREFLIGHT_PASSED")
+            first.begin_mutation(lambda: True)
+            self.assertEqual(first.load()["state"], "MUTATING")
+            self.assertTrue(first.path.read_text(encoding="utf-8").endswith("\n"))
+
+    def test_foreign_owner_in_restoring_state_has_zero_scale_calls(self):
+        deployments, hpas, inventory = self._recovery_objects()
+        snapshot = profiling.build_pilot_recovery_snapshot(
+            deployments, hpas, inventory, "online-boutique", "test-context", "run-owner",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            owner = profiling.PilotRecoveryStore(tmp, "run-owner", owner_token="owner-a")
+            owner.create("online-boutique", "test-context")
+            owner.snapshot(snapshot)
+            owner.preflight_passed("guard")
+            owner.begin_mutation(lambda: True)
+            owner.begin_restore()
+            foreign = profiling.PilotRecoveryStore(tmp, "run-owner", owner_token="owner-b")
+            scaled = []
+            with self.assertRaisesRegex(RuntimeError, "owned by another"):
+                profiling.recover_pilot_run(
+                    foreign, lambda payload: self.fail("foreign owner inspected"),
+                    lambda *args: scaled.append(args),
+                    lambda *args: {"verified": True}, authorize=True, dry_run=False,
+                )
+            self.assertEqual(scaled, [])
+
+    def test_takeover_requires_proven_process_death_and_fences_old_owner(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            owner = profiling.PilotRecoveryStore(tmp, "run-takeover", owner_token="owner-a")
+            owner.create("online-boutique", "test-context")
+            owner.snapshot({"snapshot_hash": "s"})
+            owner.preflight_passed("guard")
+            owner.begin_mutation(lambda: True)
+            successor = profiling.PilotRecoveryStore(tmp, "run-takeover", owner_token="owner-b")
+            with self.assertRaisesRegex(RuntimeError, "liveness is uncertain"):
+                successor.take_over(lambda payload: False)
+            successor.take_over(lambda payload: True, metadata={"proof": "mock-process-exit"})
+            with self.assertRaisesRegex(RuntimeError, "owned by another"):
+                owner.begin_restore()
+            successor.begin_restore()
+            self.assertEqual(successor.load()["owner_epoch"], 1)
+
+    def test_failure_after_scale_callback_stays_restoring(self):
+        deployments, hpas, inventory = self._recovery_objects()
+        snapshot = profiling.build_pilot_recovery_snapshot(
+            deployments, hpas, inventory, "online-boutique", "test-context", "run-crash",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            store = profiling.PilotRecoveryStore(tmp, "run-crash", owner_token="owner")
+            store.create("online-boutique", "test-context")
+            store.snapshot(snapshot)
+            store.preflight_passed("guard")
+            store.begin_mutation(lambda: True)
+            calls = []
+            now = time.time()
+            inspected = lambda payload: {
+                "ownership_ok": True, "deployments": deployments,
+                "hpas": hpas, "pod_inventory": inventory,
+                "observed_at": time.time(), "authoritative": True,
+                "ready_observations": [
+                    {"observed_at": now, "ready": True},
+                    {"observed_at": time.time(), "ready": True},
+                ],
+            }
+            result = profiling.recover_pilot_run(
+                store, inspected,
+                lambda *args: (calls.append(args), (_ for _ in ()).throw(RuntimeError("crash")))[1],
+                lambda *args: self.fail("verification must not run"),
+                authorize=True, dry_run=False,
+            )
+            self.assertEqual(result["status"], "MANUAL_RECOVERY_REQUIRED")
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(store.load()["state"], "RESTORING")
+
+    def test_recovery_dry_run_never_scales_and_live_restore_requires_verification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            deployments, hpas, inventory = self._recovery_objects()
+            snapshot = profiling.build_pilot_recovery_snapshot(
+                deployments, hpas, inventory, "online-boutique", "test-context", "run-2",
+            )
+            store = profiling.PilotRecoveryStore(tmp, "run-2", owner_token="owner")
+            store.create("online-boutique", "test-context")
+            store.snapshot(snapshot)
+            store.preflight_passed("guard")
+            store.begin_mutation(lambda: True)
+            scaled = []
+            inspected = lambda payload: {
+                "ownership_ok": True, "deployments": deployments,
+                "hpas": hpas, "pod_inventory": inventory, "observed_at": time.time(),
+                "authoritative": True,
+                "ready_observations": [
+                    {"observed_at": time.time() - 120, "ready": True},
+                    {"observed_at": time.time(), "ready": True},
+                ],
+            }
+            dry = profiling.recover_pilot_run(
+                store, inspected, lambda *args: scaled.append(args),
+                lambda *args: {"verified": True}, dry_run=True,
+            )
+            self.assertEqual(dry["status"], "DRY_RUN_RESTORE_READY")
+            self.assertEqual(scaled, [])
+            with self.assertRaises(PermissionError):
+                profiling.recover_pilot_run(
+                    store, inspected, lambda *args: scaled.append(args),
+                    lambda *args: {"verified": True}, authorize=False, dry_run=False,
+                )
+            result = profiling.recover_pilot_run(
+                store, inspected, lambda *args: scaled.append(args),
+                lambda *args: {"verified": True}, authorize=True, dry_run=False,
+            )
+            self.assertEqual(result["status"], "MANUAL_RECOVERY_REQUIRED")
+            self.assertEqual(store.load()["state"], "RESTORING")
+            self.assertEqual(len(scaled), 1)
+            valid = profiling.recover_pilot_run(
+                store, inspected, lambda *args: scaled.append(args),
+                lambda snapshot, live: {
+                    "verified": True, "authoritative": True,
+                    "observation_at": live["observed_at"],
+                }, authorize=True, dry_run=False,
+            )
+            self.assertTrue(valid["verified"])
+            self.assertEqual(store.load()["state"], "RESTORED_VERIFIED")
+
+    def test_recovery_dry_run_rejects_external_replica_change_without_mutation(self):
+        deployments, hpas, inventory = self._recovery_objects()
+        snapshot = profiling.build_pilot_recovery_snapshot(
+            deployments, hpas, inventory, "online-boutique", "test-context", "run-dry-conflict",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            store = profiling.PilotRecoveryStore(tmp, "run-dry-conflict", owner_token="owner")
+            store.create("online-boutique", "test-context")
+            store.snapshot(snapshot)
+            store.preflight_passed("guard")
+            store.begin_mutation(lambda: True)
+            changed = copy.deepcopy(deployments)
+            changed["items"][0]["spec"]["replicas"] = 2
+            scaled = []
+            result = profiling.recover_pilot_run(
+                store,
+                lambda payload: {
+                    "ownership_ok": True, "deployments": changed,
+                    "hpas": hpas, "pod_inventory": inventory, "observed_at": time.time(),
+                },
+                lambda *args: scaled.append(args),
+                lambda *args: {"verified": True},
+                dry_run=True,
+            )
+            self.assertEqual(result["status"], "MANUAL_RECOVERY_REQUIRED")
+            self.assertEqual(scaled, [])
+
+    def test_recovery_conflict_and_failed_restore_require_manual_recovery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = profiling.PilotRecoveryStore(tmp, "run-3", owner_token="owner")
+            store.create("online-boutique", "test-context")
+            store.snapshot({"deployments": {}})
+            store.preflight_passed("guard")
+            store.begin_mutation(lambda: True)
+            conflict = profiling.recover_pilot_run(
+                store, lambda payload: {"ownership_ok": False},
+                lambda *args: self.fail("must not scale"),
+                lambda *args: {"verified": True}, authorize=True, dry_run=False,
+            )
+            self.assertEqual(conflict["status"], "MANUAL_RECOVERY_REQUIRED")
+
+            failed = profiling.recover_pilot_run(
+                store, lambda payload: {"ownership_ok": True},
+                lambda *args: None,
+                lambda *args: (_ for _ in ()).throw(ValueError("stale resourceVersion")),
+                authorize=True, dry_run=False,
+            )
+            self.assertEqual(failed["status"], "MANUAL_RECOVERY_REQUIRED")
+            self.assertEqual(store.load()["state"], "RESTORING")
+
+    def test_restore_verification_rejects_uid_hpa_and_unsettled_pods(self):
+        deployments, hpas, inventory = self._recovery_objects()
+        snapshot = profiling.build_pilot_recovery_snapshot(
+            deployments, hpas, inventory, "online-boutique", "test-context", "run-4",
+            observed_at=10,
+        )
+        live = copy.deepcopy(deployments)
+        live["items"][0]["metadata"]["uid"] = "replacement"
+        with self.assertRaisesRegex(ValueError, "UID changed"):
+            profiling.verify_pilot_restore(
+                snapshot, live, hpas, inventory, stable_from=0, now=200, observed_at=200,
+                ready_observations=self._ready_observations(),
+            )
+        live = copy.deepcopy(deployments)
+        changed_hpa = {"items": [{
+            "metadata": {"name": "new-hpa", "uid": "new"},
+            "spec": {"scaleTargetRef": {"kind": "Deployment", "name": "other"}},
+        }]}
+        with self.assertRaisesRegex(ValueError, "HPA state changed"):
+            profiling.verify_pilot_restore(
+                snapshot, live, changed_hpa, inventory, stable_from=0, now=200, observed_at=200,
+                ready_observations=self._ready_observations(),
+            )
+        unsettled = copy.deepcopy(inventory)
+        unsettled["pending"]["frontend"] = 1
+        with self.assertRaisesRegex(ValueError, "pending"):
+            profiling.verify_pilot_restore(
+                snapshot, live, hpas, unsettled, stable_from=0, now=200, observed_at=200,
+                ready_observations=self._ready_observations(),
+            )
+
+    def test_restore_guard_rejects_external_replica_change_and_corrupt_checkpoint(self):
+        deployments, hpas, inventory = self._recovery_objects()
+        snapshot = profiling.build_pilot_recovery_snapshot(
+            deployments, hpas, inventory, "online-boutique", "test-context", "run-5",
+        )
+        self.assertEqual(
+            len(profiling.validate_pilot_restore_guard(
+                snapshot, {"ownership_ok": True, "deployments": deployments,
+                           "hpas": hpas, "pod_inventory": inventory},
+            )),
+            len(profiling.PILOT_COMPONENTS),
+        )
+        changed = copy.deepcopy(deployments)
+        changed["items"][0]["spec"]["replicas"] = 2
+        with self.assertRaisesRegex(RuntimeError, "external replica"):
+            profiling.validate_pilot_restore_guard(
+                snapshot, {"ownership_ok": True, "deployments": changed,
+                           "hpas": hpas, "pod_inventory": inventory},
+            )
+        with tempfile.TemporaryDirectory() as tmp:
+            missing = profiling.PilotRecoveryStore(tmp, "missing")
+            with self.assertRaisesRegex(RuntimeError, "missing recovery"):
+                missing.load()
+            missing.path.write_text("{", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "corrupted"):
+                missing.load()
+
+    def test_hpa_status_resource_version_churn_is_not_a_false_conflict(self):
+        deployments, hpas, inventory = self._recovery_objects()
+        hpas = {"items": [{
+            "metadata": {"name": "unrelated-hpa", "uid": "hpa-1", "resourceVersion": "10",
+                         "generation": 1},
+            "spec": {"scaleTargetRef": {"kind": "Deployment", "name": "outside"},
+                     "minReplicas": 1, "maxReplicas": 2},
+        }]}
+        snapshot = profiling.build_pilot_recovery_snapshot(
+            deployments, hpas, inventory, "online-boutique", "test-context", "run-hpa",
+        )
+        changed_hpa = copy.deepcopy(hpas)
+        changed_hpa["items"][0]["metadata"]["resourceVersion"] = "11"
+        self.assertEqual(
+            len(profiling.validate_pilot_restore_guard(
+                snapshot, {"ownership_ok": True, "deployments": deployments,
+                           "hpas": changed_hpa, "pod_inventory": inventory},
+            )),
+            len(profiling.PILOT_COMPONENTS),
+        )
+
+    def test_restore_verification_rejects_stale_observation(self):
+        deployments, hpas, inventory = self._recovery_objects()
+        snapshot = profiling.build_pilot_recovery_snapshot(
+            deployments, hpas, inventory, "online-boutique", "test-context", "run-stale",
+        )
+        with self.assertRaisesRegex(ValueError, "stale"):
+            profiling.verify_pilot_restore(
+                snapshot, deployments, hpas, inventory, stable_from=0, now=200,
+                observed_at=50, minimum_observation_epoch=100,
+                ready_observations=self._ready_observations(end=50),
+            )
+
+    def test_restore_verification_rejects_119_second_ready_gap(self):
+        deployments, hpas, inventory = self._recovery_objects()
+        snapshot = profiling.build_pilot_recovery_snapshot(
+            deployments, hpas, inventory, "online-boutique", "test-context", "run-gap",
+        )
+        observations = [
+            {
+                "observed_at": timestamp, "ready": True, "health_ok": True,
+                "state_valid": True, "pending": 0, "terminating": 0,
+                "unexpected_replicas": False,
+            }
+            for timestamp in (0, 119, 120)
+        ]
+        with self.assertRaisesRegex(ValueError, "continuous"):
+            profiling.verify_pilot_restore(
+                snapshot, deployments, hpas, inventory, stable_from=0, now=120,
+                observed_at=120, ready_observations=observations,
+            )
+
+    def test_guarded_scale_command_requires_identity_and_resource_version(self):
+        guard = {"uid": "deployment-frontend", "resourceVersion": "42"}
+        self.assertEqual(
+            profiling.guarded_scale_command(
+                ["kubectl", "-n", "online-boutique"], "frontend", 1, guard
+            )[-1],
+            "--resource-version=42",
+        )
+        with self.assertRaisesRegex(RuntimeError, "incomplete scale guard"):
+            profiling.guarded_scale_command(["kubectl"], "frontend", 1, {"uid": "x"})
+
     def test_schedule_isolates_focus_service_and_returns_to_baseline(self):
         focus = "cartservice"
         events = profiling.schedule_for(self.main, 42, 0, "calibrate", focus_service=focus)
@@ -278,6 +893,15 @@ class CliTests(unittest.TestCase):
              redirect_stdout(io.StringIO()), \
              self.assertRaisesRegex(ValueError, "max-concurrent"):
             profiling.run(args)
+
+    def test_new_pilot_preflight_requires_explicit_context_without_cluster_access(self):
+        args = profiling.parse_args(["--profile", "new_pilot", "--preflight-only"])
+        plan = profiling.load_plan(HERE / "profiling-plan.json", "new_pilot")
+        with patch.object(profiling, "command", side_effect=AssertionError("cluster call")):
+            result = profiling.new_pilot_read_only_preflight(args, plan)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertIn("EXPLICIT_CONTEXT_REQUIRED", result["reason_codes"])
+        self.assertTrue(all("kubectl" in command for command in result["safe_commands"]))
 
     def test_early_loadgen_exit_reports_driver_abort_evidence(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -11,8 +11,12 @@ kltn-env
 
 # Local Python environments and disposable caches
 .venv/
+.venv-*/
+.pytest_cache/
 __pycache__/
 *.py[cod]
+*.bak
+*.log
 .tmp-*/
 
 # Local calibration/smoke captures are large raw evidence; export/upload them separately.
@@ -21,3 +25,4 @@ dataset/digital-twin-smoke-*/
 
 # Generated RL pilot/review outputs; keep locally or publish outside source control.
 artifacts/rl/
+outputs/

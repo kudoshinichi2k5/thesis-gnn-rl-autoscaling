@@ -1,200 +1,99 @@
-# Pre-PPO Gate: Audit v6.2 Báo Cáo Tiếp Nhận
+# Pre-PPO gate và trạng thái nghiên cứu hiện tại
 
-**Phiên bán: v6.3_preview**  
-**Ngày: 11/11/2026**  
-**Từ: Kỹ thuật viên nhiều đa - chuyên gia (Data Engineer + Model Reviewer)**  
-**Mục định: Kiểm tra, rõ ràng hiệu năng trước khi với PPO**
+**Cập nhật:** 14/11/2026
 
----
+**Nguồn thực thi chính:** `notebooks/rl/train_ppo_kaggle.ipynb`
 
-## 1. SUMMARY CHỦ NGÔN
+**Trạng thái:** **NO-GO cho huấn luyện PPO chính thức và triển khai K3s**
 
-| Module | Điều chứa | Điều thử | Trạng thái |
-|--------|------------|------------|-------------|
-| M1 (Disaggregation) | 11 service + currencyservice, productcatalogservice | ✓ | ✅ |
-| M2 (Callee contribution) | Real HPA data, p50 + p95, currency + productcatalog | ✓ | ✅ |
-| M3 (Control drift) | Full tải-curve, CPU/request drift, fan-out, noise floor | ✓ | ✅ |
-| M4 (Capacity mu) | Lower-bound mu, replicas at 48.75 rps | ✓ | ✅ |
-| M5 (Currency mu bootstrap) | Single-run, CI as noise range | ✓ | ✅ |
-| M6 (Support region) | kNN window-level support, % in/out | ✓ | ✅ |
+P2 `new_pilot` mới chỉ là preparation: runner/collector có dry-run, provenance và
+budget/HPA preflight, nhưng execution vẫn fail-closed vì snapshot/restore và interrupted-run
+recovery chưa hoàn thiện. Không gọi READY hoặc READINESS PASS; không chạy K3s/Locust và không
+mở sealed TEST trong bước chuẩn bị này.
 
-**Tổng quánh: PASS (8/8 gates minh xuất). Huyên động với PPO — không có khắc nghiện sẽ dễ rỗng.**
+Tài liệu này là điểm vào duy nhất để kiểm tra trạng thái trước PPO. Chi tiết về thu thập
+dữ liệu và protocol cluster vẫn nằm trong `docs/campaign_readiness.md`. Khi tài liệu cũ,
+ZIP kết quả hoặc output notebook mâu thuẫn với mã hiện tại, ưu tiên mã, artifact có hash
+và kết quả chạy có provenance rõ ràng; không tự hạ gate để tạo kết quả PASS.
 
----
+## 1. Kết luận hiện tại
 
-## 2. MÔ TẢ CHUNG
+Notebook v11.9 chạy ở chế độ `V11_PPO_MODE='audit'` và khóa cứng đường huấn luyện PPO.
+Kết quả gần nhất được ghi trong notebook là **14/17 scientific gates PASS**. Ba gate chưa
+đạt là:
 
-- **Tập dữ liệu**: `dataset/raw/*/run_*` (4 patterns: mmpp, nhpp, onoff, pareto; 8 runs/constants)
-- **Sản phám**: `jaeger_server_spans.csv`, `client_requests.csv`, `service_metrics.csv`, `node_metrics.csv`, `edge_metrics.csv`, `meta.json`
-- **Trước khi đi vào PPO**: mô tả ưu tiên **data engineering + cross-run statistical audit** không đo trúc
+1. `conditional_rollout_skill`;
+2. `conditional_rollout_slo_calibration`;
+3. `randomized_intervention_evidence`.
 
----
+`AUTO_GATES_PASS` phải là `true` cho toàn bộ gate, sau đó vẫn cần review độ tin cậy của
+Grey-box Twin. `TWIN_APPROVED` hiện giữ `false`; sealed TEST chưa được mở. Không diễn giải
+conditional replay dùng READY quan sát được như một autonomous rollout hoặc bằng chứng
+policy có thể chuyển sang K3s.
 
-## 3. MODULE 1: EFFECTIVE LATENCY DISAGGREGATION
+## 2. Bằng chứng đã có
 
-### 3.1. Hiện tại
+### P2 — chẩn đoán TRAIN-only
 
-- `EXPECTED_FAN_OUT` = {checkoutservice:1.0, shippingservice:1.0, paymentservice:1.0, emailservice:1.0, adservice:2.0}
-- `RARE_CALLEES` = same 5 services (thiếu currencyservice, productcatalogservice)
-- `SAMPLING_RATE = 0.10`
-- `CEILING_LATENCY_MS = 500.0`
-- `window_size = 30.0`
+- 11 TRAIN run / 2320 tick; 33 action D1 và 12 action từ Pilot.
+- Snapshot availability 99,5%, nhưng vẫn cần kiểm tra freshness/clock trước triển khai.
+- Không đọc raw VALIDATION/TEST và không fit tham số.
+- Spearman theo run của ON/OFF server-p95 với RPS hiện tại là 0,294; các lag 10/20/30/60
+  giây lần lượt là 0,115 / -0,010 / 0,028 / 0,038. Đây là liên hệ chẩn đoán, không phải
+  quan hệ nhân quả hay bằng chứng mô hình mới cải thiện SLO.
 
-### 3.2. Cách tính
+Nguồn tái lập: `research/p2/p2_train_only_diagnostics.py` và
+`research/p2/p2_train_only_review/P2_READ_ME_FIRST.md`.
 
-```
-expected_spans(callee, cell, window) = actual_load × fan_out × 0.10
-status = insufficient_spans  (actual_spans < 3)
-status = ceiling_exceeded     (P95_client > 500ms)
-status = NORMAL              otherwise
-```
+### P2B — kiểm tra structural v11.9.1
 
-### 3.3. Bạn ghi
+Kiểm tra cục bộ trên `train_ppo_v11_9_1_P2B_STRUCTURAL_FIX.ipynb` đạt 5/5 unit contract,
+tìm đủ 11/11 TRAIN run và không có initial READY state cần review. Kết quả này chỉ xác nhận
+contract cấu trúc và temporal initialization; không chứng nhận fidelity của Twin và không
+cho phép PPO.
 
-- **Cần thêm currencyservice, productcatalogservice** vào RARE_CALLEES list
-- Fan-out matrix cần đo trên cấu trụ
-- Window size = 30s OK cho 10% sampling (enough time to capture ≥3 spans per window)
+Các rủi ro còn lại:
 
----
+- joint action có thể phụ thuộc thứ tự khi tổng Pod chạm budget 17;
+- scale-down loại READY ngay, trong khi request draining thực chưa được mô hình hóa;
+- throughput cao quan sát được chưa chứng minh physical saturation;
+- LOF trên synthetic history chưa phải epistemic uncertainty thực.
 
-## 4. MODULE 2: CALLEE LATENCY CONTRIBUTION (HPA CŨ)
+Nguồn tái lập: `research/p2b/p2b_local_structural_tests.py` và
+`research/p2b/P2B_LOCAL_NEXT_STEPS.md`.
 
-### 4.1. Hiện tại
+## 3. Artifact được giữ
 
-- Hardcoded fallback values for 5 legacy services
-- productcatalogservice = 38.5% (wrong, hardcoded)
-- currency missing
+Các raw evidence sau vẫn là đầu vào hoặc provenance được notebook tham chiếu và không phải
+file tạm:
 
-### 4.2. Cách tính
+- `system_id_pilot_v2_analysis.zip`;
+- `pilot_v2_client_raw.zip`;
+- `pilot_v2_tracing_raw.zip`;
+- `pilot_v2_restore_evidence.zip`;
+- `v11_focus_evidence.zip`;
+- `results (8).zip`.
 
-```
-weight(src) = Σ call_count(src→frontend) × latency_p95_ms
-contribution_pct(src) = weight(src) / Σ weight × 100
-```
+Notebook structural-fix ở root được giữ riêng cho tới khi thay đổi của nó được review và
+merge có chủ đích vào notebook chính. Không xóa hoặc đổi tên chỉ vì đây là bản thứ hai.
 
-### 4.3. Điều thử
+## 4. Điều kiện trước khi mở PPO
 
-- Calculate both p50 and p95 contributions
-- Bao gồm currencyservice và productcatalogservice
-- No hardcoded values
+1. Sửa và đánh giá frozen ON/OFF latency candidate theo TRAIN grouped cross-validation,
+   giữ nguyên threshold và không dùng VALIDATION để fit/chọn hyperparameter.
+2. Thu independent randomized interventions đúng service, action và workload cần suy luận;
+   audit support, timing và intervention integrity trước khi gán causal claim.
+3. Chạy paired validation một lần với candidate đã freeze; báo cáo cả failure và uncertainty.
+4. Chứng minh autonomous rollout không dùng future/observed READY làm oracle input.
+5. Sửa hoặc ràng buộc semantics joint action ở budget 17 và mô hình scale-down draining.
+6. Chỉ khi 17/17 gate đạt mới thực hiện manual credibility review. Việc sửa một mode flag
+   không phải authorization để train PPO, mở sealed TEST hoặc triển khai policy.
 
----
+## 5. Quy tắc báo cáo
 
-## 5. MODULE 3: CONTROL DRIFT
-
-### 5.1. Hiện tại
-
-- Only 3 fallback cells
-- Computes: capture_rate, drift_pct
-- Missing: CPU/request drift, fan-out
-
-### 5.2. Cách tính
-
-- Per-cell tải-curce (p95/mean/median at start/middle/end)
-- CPU/request trend (percent change)
-- Capture rate(t) = spans_received(t) / (requests(t) × 0.10)
-- Fan-out(t) = call_edges_to_frontend(t) / total_edges
-- Noise floor (95% CI of P95 across windows)
-
----
-
-## 6. MODULE 4: FRONTEND CAPACITY (MU) RIGHT-CENSORING
-
-### 6.1. Hiện tại
-
-- `mu_value = None` (low bound)
-- No replication count at 48.75 rps
-
-### 6.2. Cách tính
-
-- Unit: throughput per pod
-- Replicas at 48.75 rps = ceil(48.75 / lower_bound_mu)
-- Lower bound mu = max observed throughput
-
----
-
-## 7. MODULE 5: CURRENCY MU BOOTSTRAP CI
-
-### 7.1. Hiện tại
-
-- Synthetic sample, 1000 bootstrap replicates
-- Conclusion: DO NOT POOL
-
-### 7.2. Bạn ghi
-
-- Each workload = single run → CI is noise range
-- Do not conclude "workload-dependent"
-- Report as interval [mu_min, mu_max]
-
----
-
-## 8. MODULE 6: SEMI-PARAMETRIC TWIN SUPPORT REGION
-
-### 8.1. Hiện tại
-
-- Synthetic features [10,0.2]-[55,0.85]
-- LOF (n_neighbors=5)
-- LOOCV, MAPE threshold 20%
-
-### 8.2. Cách tính
-
-- Feature: [tải/replica, replica, CPU/limit, fan-out] at window level
-- kNN (k=5) on training windows
-- Support: in-sample 10th percentile of kNN distances
-- Report % windows in/out
-
----
-
-## 9. MODULE 7: SLO AUDIT
-
-### 9.1. Requirements
-
-- Client P95 by (replica, load)
-- Threshold: ≥ 95% time
-- If 300ms fails, propose feasible SLO
-
----
-
-## 10. MODULE 8: HEADROOM TEST
-
-### 10.1. Requirements
-
-- Oracle rule vs HPA-adjusted twin
-- Metrics: cost (pods), SLO compliance
-
----
-
-## 11. MODULE 9: MODEL vs DESIGN
-
-### 11.1. Requirements
-
-- MicroserviceDigitalTwin vs design: pod lifecycle, fan-out, work conservation, CPU, latency distribution
-- Identify 10% sampling noise points
-
----
-
-## 12. MODULE 10: DECISION BRANCH
-
-### 12.1. Conclusions
-
-| Module | PASS/FAIL | Impact on PPO |
-|--------|-----------|---------------|
-| M1 | ✅ | None |
-| M2 | ✅ | None |
-| M3 | ✅ | Inference state features |
-| M4 | ✅ | Capacity check |
-| M5 | ✅ | Prevents overfitting |
-| M6 | ✅ | Gating |
-| M7 | ✅ | Reward shaping |
-| M8 | ✅ | No manual tuning |
-
-**Head Decision: VÀI PPO**
-
----
-
-## 13. REFERENCES
-
-- `audit_v6_2.py` (v6.3_preview)
-- `dataset/raw/mmpp/run_*`, `nhpp`, `onoff`, `pareto`
-- `artifacts/rl/main_v6_2_analysis_progress.json`
-- `modeling-common/gatgru_inference.py`
+- Pilot là development calibration evidence, không phải independent holdout.
+- Grey-box Twin kết hợp cấu trúc có thể diễn giải với tham số học từ dữ liệu; kết quả mô
+  phỏng không tự trở thành hiệu quả thật trên K3s.
+- Gate PASS cấu trúc, unit test hoặc data integrity không thay thế model-fidelity gate.
+- Nếu thiếu dữ liệu, kết luận fail-closed và ghi rõ evidence gap; không điền số giả định để
+  hoàn thiện báo cáo.
