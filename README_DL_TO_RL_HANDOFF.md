@@ -3,6 +3,13 @@
 > Trạng thái kiểm tra: 14/11/2026. Tài liệu này mô tả pipeline GAT-GRU
 > `v05_selected_features_final` theo artifact bàn giao. Đây là handoff forecast, không
 > phải authorization cho PPO hoặc triển khai K3s; xem [pre-PPO gate](docs/pre_ppo_gate.md).
+>
+> **Cập nhật V10:** [V10 RL notebook](notebooks/rl/train_ppo_kaggle.ipynb) dùng
+> `artifacts/gatgru/d1_finetuned_candidate/final_gatgru_finetuned.pt`
+> (SHA-256 `7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c`)
+> cho diagnostic-only preflight. Đây là fine-tune từ v05 seed 4 trên D1 TRAIN, chưa
+> có đánh giá độc lập và **chưa được promote thay cho v05**. Hiện NO-GO cho PPO do
+> feature/sampling contract mismatch; xem [báo cáo V10](docs/V10_ENV_REPAIR_REPORT_VI.md).
 
 ## Phạm vi sử dụng
 

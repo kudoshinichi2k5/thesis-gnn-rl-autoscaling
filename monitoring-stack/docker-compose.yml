@@ -8,6 +8,7 @@ services:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./file_sd:/etc/prometheus/file_sd:ro
       - ./prometheus-remote-token.txt:/var/run/secrets/kubernetes.io/serviceaccount/token:ro
+      - ./k3s-ca.crt:/etc/prometheus/k3s-ca.crt:ro
       - prom_data:/prometheus
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
@@ -33,6 +34,7 @@ services:
     container_name: kube-state-metrics
     volumes:
       - ./ksm-kubeconfig:/kubeconfig:ro
+      - ./k3s-ca.crt:/etc/kubernetes/k3s-ca.crt:ro
     command:
       - '--kubeconfig=/kubeconfig'
     restart: unless-stopped

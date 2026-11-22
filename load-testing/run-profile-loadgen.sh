@@ -83,7 +83,7 @@ WALL_END="$(date +%s)"
 
 # Anchor telemetry to the driver's actual open-loop clock. The extra Locust
 # runtime is drain-only and must not leak into Digital Twin fitting.
-read -r START END < <("${VENV}/bin/python" - "$RUN_PATH/driver_report.json" "$RUN_DURATION_SEC" <<'PY'
+BOUNDS="$("${VENV}/bin/python" - "$RUN_PATH/driver_report.json" "$RUN_DURATION_SEC" <<'PY'
 import json
 import math
 import sys
@@ -93,10 +93,13 @@ with open(sys.argv[1]) as stream:
 if report.get('execution_logging_error'):
     raise SystemExit('Driver aborted: ' + str(report['execution_logging_error']))
 origin = float(report["trace_start_epoch"])
+if not math.isfinite(origin):
+    raise SystemExit('Driver trace start is not finite')
 duration = int(sys.argv[2])
 print(math.floor(origin), math.ceil(origin + duration))
 PY
-)
+)"
+read -r START END <<< "$BOUNDS"
 
 SCENARIO="$SCENARIO" SEED="$SEED" START="$START" END="$END" \
   RUN_DURATION_SEC="$RUN_DURATION_SEC" STEP_SEC="$STEP_SEC" \
@@ -113,11 +116,15 @@ run_path = Path(os.environ["RUN_PATH"])
 trace_path = run_path / "arrival_trace.csv"
 trace_sha256 = hashlib.sha256(trace_path.read_bytes()).hexdigest() if trace_path.exists() else None
 profile = json.loads(os.environ["PROFILE_CELL_JSON"])
+driver = json.loads((run_path / "driver_report.json").read_text())
+profile["actual_trace_start_epoch"] = driver["trace_start_epoch"]
 code_files = [
     Path(os.environ["LOAD_TEST_DIR"]) / "locustfile.py",
     Path(os.environ["LOAD_TEST_DIR"]) / "arrival_models.py",
     Path(os.environ["LOAD_TEST_DIR"]) / "collect_metrics.py",
+    Path(os.environ["LOAD_TEST_DIR"]) / "calibration.py",
     Path(os.environ["LOAD_TEST_DIR"]) / "run-profile-loadgen.sh",
+    Path(os.environ["LOAD_TEST_DIR"]) / "scenarios" / "__init__.py",
     Path(os.environ["LOAD_TEST_DIR"]) / "scenarios" / f"{os.environ['SCENARIO']}.py",
 ]
 collection_lock = json.loads(os.environ["COLLECTION_LOCK_JSON"])
@@ -133,7 +140,7 @@ metadata = {
     "arrival_model": "open_request" if os.environ["SCENARIO"] == "onoff" else "partly_open_session",
     "execution_schema_version": 1,
     "calibration_schema_version": 2,
-    "execution_artifacts": ["sessions.csv", "client_requests.csv", "in_flight.csv", "loadgen_resources.csv"],
+    "execution_artifacts": ["sessions.csv", "client_requests.csv", "in_flight.csv", "loadgen_resources.csv", "latest_health.json"],
     "request_count_unit": "top-level HTTP operation including automatic redirect chain",
     "seed": int(os.environ["SEED"]),
     "repeat": profile["repeat"],
@@ -152,7 +159,7 @@ metadata = {
     "hpa_disabled": True,
     "trace_sampling_percentage": os.environ.get("TRACE_SAMPLING_PERCENTAGE", "unknown"),
     "trace_sampling_note": "Sampling fixed at 10%; Jaeger provides sampled latency, Prometheus provides resources/capacity.",
-    "baseline_replica_policy": "initial full K in profiling.replicas; redis-cart=1",
+    "baseline_replica_policy": "initial replica vector in profiling.replicas",
     "replica_schedule": profile.get("schedule", []),
     "trace_sha256": trace_sha256,
     "code_sha256": {

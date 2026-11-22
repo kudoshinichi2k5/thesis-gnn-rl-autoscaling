@@ -1,0 +1,117 @@
+{
+  "schema": "continuous-intervention-registration-v1",
+  "pilot_id": "frontend-continuous-four-arm-v4-atomic-health",
+  "service": "frontend",
+  "scenario": "mmpp",
+  "load_multiplier": 0.5,
+  "seed": 2026112001,
+  "trace_identity": "d616dc8398b0b33a3db69f7425c372c9ebc9502fedb0eae536f750b0072d6c32",
+  "trace_event_count": 592,
+  "order": [
+    "HOLD_1",
+    "UP_1_TO_2",
+    "HOLD_2",
+    "DOWN_2_TO_1"
+  ],
+  "arms": {
+    "HOLD_1": "arm-01-hold-1",
+    "UP_1_TO_2": "arm-02-up-1-to-2",
+    "HOLD_2": "arm-03-hold-2",
+    "DOWN_2_TO_1": "arm-04-down-2-to-1"
+  },
+  "baseline_frontend_replicas": 1,
+  "duration_sec": 420,
+  "planned_sec": 120,
+  "stable_offset_sec": 180,
+  "drain_sec": 120,
+  "arm_initialization_stable_sec": 60,
+  "recovery_sec": 180,
+  "ready_timeout_sec": 300,
+  "driver_marker_timeout_sec": 60,
+  "poll_sec": 2,
+  "readiness_max_observation_gap_sec": 8,
+  "readiness_max_observation_age_sec": 10,
+  "readiness_max_probe_sec": 6,
+  "readiness_timing_contract": {
+    "nominal_poll_is_cadence_only": true,
+    "gap_basis": "observation-completion-to-observation-completion",
+    "max_gap_evidence_sec": 6.693,
+    "max_probe_evidence_sec": 4.545,
+    "margin_sec": 1.307,
+    "rationale": "Measured slow-probe gaps reached 6.693s; the 8s bound preserves freshness while allowing bounded API acquisition."
+  },
+  "online_health_contract": {
+    "schema": "continuous-loadgen-health-v1",
+    "transport": "atomic latest_health.json replacing concurrent CSV-tail reads",
+    "sequence_required": true,
+    "clock_correction": "remote timestamp minus measured controller-to-loadgen offset",
+    "failure_categories": [
+      "SSH_SNAPSHOT_READ_FAILURE",
+      "INSTRUMENTATION_FAILURE",
+      "REMOTE_PROCESS_FAILURE",
+      "STALE_TELEMETRY",
+      "HTTP_SAFETY_ABORT",
+      "SAFETY_ABORT",
+      "DRIVER_NOT_RUNNING"
+    ]
+  },
+  "max_lateness_sec": 15,
+  "max_observation_age_sec": 5,
+  "max_clock_error_sec": 0.1,
+  "max_concurrent": 400,
+  "max_physical_pods_including_redis": 17,
+  "slo_ms": 500,
+  "registered_runtime_sec_before_overhead": 2580,
+  "lock_name": "continuous-intervention-executor-lock",
+  "abort_rules": {
+    "window_sec": 30,
+    "min_requests": 100,
+    "max_http_error_fraction": 0.3,
+    "max_client_p95_ms": 10000,
+    "max_dropped": 0,
+    "min_lag_samples": 20,
+    "max_scheduling_p99_ms": 1000,
+    "min_loadgen_available_mib": 256,
+    "max_sampler_gap_sec": 5
+  },
+  "source_sha256": {
+    "load-testing/continuous_intervention.py": "621ca2c31a06dec9da8d3631c82b77e0f7230c70041a485274cf264a08f001bf",
+    "load-testing/instrumentation_smoke.py": "f927aa511e1dd83e6e03df146635d640917987041c8d2dc4ddb5a99640ea9165",
+    "load-testing/continuous_capture.py": "b32cbaf1fe8d8aedd7379a0cc245aac09438896125d1019b6ac8646a55bfee12",
+    "load-testing/cross_scenario_live_executor.py": "671ec7aed02a5e6e7b1e6223ca5e691c4da061a2121653f41a0b5422059468b6",
+    "load-testing/run-profile-loadgen.sh": "0ccc326eebfdf960fc9a951b661aa4e6d7ee0f8521c7c1b9af6cc77a0253ac46",
+    "load-testing/locustfile.py": "ef9bbc6ed73e48ce155fb2a1098d9e08f4616009710b6e8fb18ee73a8e40a3de",
+    "load-testing/collect_metrics.py": "1917b09edfec300d76979c1b2afababce8fa96d9662f361f14d7ef80282e2f86",
+    "load-testing/arrival_models.py": "dd6fe9c916305c6de5dfcabac971cdc8bb62035ae43c332ca6f74ec869c13225",
+    "load-testing/scenarios/mmpp.py": "b367822bd0e9fef0d0eefbba6a63b07022a2bd0ba4fb69d6778c4cf01724e474",
+    "research/analyze_continuous_requests.py": "1b08aae3c8242b981be4b988d8cf27c7b3237d1f6bc79cc0881012a6d9cfa59d"
+  },
+  "remote_source_sha256": {
+    "arrival_models.py": "dd6fe9c916305c6de5dfcabac971cdc8bb62035ae43c332ca6f74ec869c13225",
+    "collect_metrics.py": "1917b09edfec300d76979c1b2afababce8fa96d9662f361f14d7ef80282e2f86",
+    "locustfile.py": "ef9bbc6ed73e48ce155fb2a1098d9e08f4616009710b6e8fb18ee73a8e40a3de",
+    "run-profile-loadgen.sh": "0ccc326eebfdf960fc9a951b661aa4e6d7ee0f8521c7c1b9af6cc77a0253ac46",
+    "scenarios/mmpp.py": "b367822bd0e9fef0d0eefbba6a63b07022a2bd0ba4fb69d6778c4cf01724e474"
+  },
+  "supersedes_registration": "continuous-intervention-frontend-v3.json",
+  "failed_outputs_preserved": true,
+  "integrity_scope": "pilot v4 registration only; v2/v3 outputs, registrations, P2 v3 and historical manifests remain immutable",
+  "claim_scope": "engineering measurement pilot; not independent confirmation or statistical sufficiency",
+  "registration_revision": "v4-atomic-health",
+  "sync_allowlist": {
+    "controller_local": [
+      "load-testing/continuous_intervention.py",
+      "load-testing/instrumentation_smoke.py",
+      "load-testing/continuous_capture.py",
+      "load-testing/cross_scenario_live_executor.py",
+      "research/analyze_continuous_requests.py"
+    ],
+    "loadgen_remote": [
+      "load-testing/arrival_models.py",
+      "load-testing/collect_metrics.py",
+      "load-testing/locustfile.py",
+      "load-testing/run-profile-loadgen.sh",
+      "load-testing/scenarios/mmpp.py"
+    ]
+  }
+}

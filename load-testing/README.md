@@ -421,7 +421,7 @@ Pipeline chính dùng cache trong `dataset/processed/gatgru/`, contract trong `c
 | 2 | `notebooks/gatgru/feature_selection_gatgru.ipynb` và các notebook ablation | Báo cáo validation trong `artifacts/gatgru/` và feature contract trong `configs/gatgru/` |
 | 3 | `notebooks/gatgru/train_gatgru_v05_selected_features_final.ipynb` | Checkpoint, prediction và metrics trong `artifacts/gatgru/v05_selected_features_final/` |
 
-Sau đó chạy phần LSTM trong [`../notebooks/lstm/`](../notebooks/lstm/README.md) và notebook đánh giá trong `notebooks/comparison/`. Mọi mô hình đọc **cùng các run** trong `dataset/raw/` và cùng `dataset/splits.json`.
+Sau đó chạy phần LSTM trong `notebooks/lstm/` theo [quy trình modeling dùng chung](../modeling-common/README.md#baseline-lstm-so-với-gat-gru) và notebook đánh giá trong `notebooks/comparison/`. Mọi mô hình đọc **cùng các run** trong `dataset/raw/` và cùng `dataset/splits.json`.
 
 - `dataset/processed/` là cache dẫn xuất và bị Git ignore; raw dataset trong `dataset/raw/` được Git track và phải push.
 - `h = 6` bước (dự báo 60s tới, đủ bao thời gian một pod mới sẵn sàng) được cố định. Window `w` ∈ {6, 12, 18} được tune.

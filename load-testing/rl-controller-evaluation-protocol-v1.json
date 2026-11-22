@@ -1,0 +1,166 @@
+{
+  "schema": "rl-controller-evaluation-protocol-v1",
+  "status": "CHI_THIET_KE_KHONG_CHAY_CLUSTER",
+  "supersedes_nothing": [
+    "cross-scenario-intervention-v3.json giữ nguyên và tiếp tục đo estimand steady-state frontend khi không có HPA"
+  ],
+  "study": {
+    "estimand": "Chênh lệch ghép cặp giữa các controller trên cùng workload trace đã đăng ký và cùng vector Deployment ban đầu",
+    "design": "Thứ tự cố định có counterbalance; không randomized",
+    "independent_unit": "Nhóm workload trace; cửa sổ và dòng telemetry là phép đo lặp, không phải replicate độc lập",
+    "registered_trace_population": "12 trace scenario/seed của v3 cùng load multiplier đã đăng ký; giữ nguyên ánh xạ seed-trace và trace identity được sinh",
+    "pairs_or_traces_added": 0,
+    "sealed_TEST_opened": false
+  },
+  "arms": [
+    {
+      "id": "hpa_budget_matched",
+      "controller": "Kubernetes HPA",
+      "configuration": {
+        "target": "CPU ContainerResource của container server",
+        "target_utilization_pct": 70,
+        "service_set": [
+          "frontend",
+          "cartservice",
+          "currencyservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ],
+        "noncontrolled_application_replicas": "Giữ cố định theo vector ban đầu dùng chung",
+        "redis_cart_replicas": 1,
+        "max_replicas_per_controlled_service": 3,
+        "scale_up_behavior": "Giữ nguyên behavior của HPA hiện có",
+        "scale_down_stabilization_sec": 300
+      },
+      "budget": {
+        "physical_pod_hard_cap_including_starting_terminating_and_redis": 17,
+        "enforcement": "Chưa chứng minh enforcement. ResourceQuota không mặc định đảm bảo đếm đúng Pod terminating/starting; cần admission guard có kiểm thử server-side và xử lý cạnh tranh đồng thời trước workload",
+        "required_record": "HPA desired replicas, Pod được admission, quota rejection, Pod pending và terminating"
+      },
+      "interpretation": "HPA giới hạn theo budget và dùng cùng service set; không phải HPA mặc định max-10 không giới hạn trên 10 service"
+    },
+    {
+      "id": "predictive_sizing_heuristic",
+      "controller": "Quy tắc sizing từ forecast GAT-GRU, không dùng RL",
+      "observation": "Cùng forecast, mapping CPU và as-of với predictive PPO",
+      "action": "Cùng service, bước, cooldown, physical budget và admission guard; mọi sai khác phải được đăng ký và báo cáo",
+      "status": "Chỉ có đường shadow scale-up; chưa đủ điều kiện chạy live hoặc downscale"
+    },
+    {
+      "id": "reactive_ppo",
+      "controller": "PPO không có thông tin dự báo",
+      "observation": "Giữ thứ tự v2 gồm 100 chiều; block forecast +30s/+60s dùng giá trị persistence từ rps_in và cpu_cores hiện tại theo as-of",
+      "action": "the unchanged five-service MultiDiscrete([3] * 5) action contract",
+      "required_artifacts": [
+        "Checkpoint reactive PPO",
+        "Thống kê VecNormalize đã đóng băng",
+        "Cấu hình huấn luyện và ánh xạ action"
+      ],
+      "status": "Chưa thể chạy cho tới khi có artifact đóng băng và nguồn observation/reward được hỗ trợ"
+    },
+    {
+      "id": "predictive_gatgru_ppo",
+      "controller": "Forecast GAT-GRU đóng băng kết hợp PPO",
+      "observation": "Giữ thứ tự v2 gồm 100 chiều, dùng forecast rps_in và CPU +30s/+60s đã chuyển về operational",
+      "action": "the unchanged five-service MultiDiscrete([3] * 5) action contract",
+      "required_artifacts": [
+        "Checkpoint GAT-GRU đóng băng và cầu serving đã xác minh",
+        "Checkpoint predictive PPO",
+        "Thống kê VecNormalize đã đóng băng",
+        "Ánh xạ population CPU theo container đã xác minh"
+      ],
+      "status": "Đã có artifact forecast; policy và các gate telemetry runtime chưa xác minh"
+    }
+  ],
+  "matched_execution": {
+    "initial_state": "Một snapshot đầy đủ, authoritative cho mỗi trace block; restore và xác minh vector desired/ready/physical/pending/terminating cùng replicas nền giống nhau trước từng arm",
+    "workload": "Cùng generator, seed, load multiplier và event schedule đã xác minh trên cả bốn arm; so sánh trace thực tế và driver counters, không mặc định thực thi giống hệt",
+    "controller_isolation": "Mỗi period chỉ bật một controller; tắt HPA ở ba arm còn lại và tắt các controller khác trong HPA arm",
+    "action_comparability": "Phải xác minh guard áp dụng cùng tập service, min/max replicas, bước, cooldown, drain và physical budget cho mọi arm, kể cả HPA; nếu không, báo cáo bất đối xứng thay vì gọi budget/action matched.",
+    "physical_pod_budget": 17,
+    "timing_sec": {
+      "baseline_ready": 120,
+      "workload_duration": 2100,
+      "post_trace_drain": 120,
+      "washout": 180,
+      "recovery_and_restore_verification": 180,
+      "minimum_per_arm_period": 2700
+    },
+    "counterbalance": {
+      "orders": [
+        ["hpa_budget_matched", "reactive_ppo", "predictive_gatgru_ppo", "predictive_sizing_heuristic"],
+        ["reactive_ppo", "predictive_gatgru_ppo", "predictive_sizing_heuristic", "hpa_budget_matched"],
+        ["predictive_gatgru_ppo", "predictive_sizing_heuristic", "hpa_budget_matched", "reactive_ppo"],
+        ["predictive_sizing_heuristic", "hpa_budget_matched", "reactive_ppo", "predictive_gatgru_ppo"]
+      ],
+      "allocation": "Dùng mỗi thứ tự ba lần trên 12 trace block theo lịch cố định; cân bằng vị trí, không random và không cân bằng mọi cặp kề"
+    },
+    "minimum_registered_runtime": {
+      "arm_periods": 48,
+      "trace_workload_hours_only": 28,
+      "including_registered_ready_drain_washout_recovery_hours": 36,
+      "excludes": "Thiết lập cluster, preflight thất bại, recovery an toàn bổ sung và thời gian chờ operator"
+    }
+  },
+  "evaluation_designs": {
+    "engineering_pilot": "Không coi pilot tuning/debug là đánh giá khoa học; trace development đã dùng không phải xác nhận độc lập.",
+    "minimum": "4 trace block x 4 arm = 16 period, ít nhất 12 giờ kể cả overhead đăng ký; thăm dò, không tuyên bố đủ power.",
+    "recommended": "8 trace block x 4 arm = 32 period, ít nhất 24 giờ; không chứng minh đủ power.",
+    "full": "12 trace block x 4 arm = 48 period, ít nhất 36 giờ; không chứng minh đủ power.",
+    "provenance_gate": "Đối chiếu seed, sự kiện được lập lịch, hash và nguồn của từng trace với toàn bộ development; chỉ gọi scientific evaluation độc lập nếu chứng minh không trùng và được phê duyệt trước khi mở bất kỳ TEST sealed."
+  },
+  "measurement": {
+    "client_operation": "Một HTTP operation cấp cao nhất, bao gồm chuỗi redirect tự động",
+    "request_population": "Operation có t_start trong [actual driver trace_start_epoch, actual trace_start_epoch + 2100 giây)",
+    "period_p95": "Latency nearest-rank trên toàn start cohort 2100 giây cho operation không bị censor và có latency quan sát; gồm HTTP error và timeout nếu có latency",
+    "period_slo_threshold_ms": 500,
+    "window_analysis": "Báo riêng 70 cửa sổ start-cohort 30 giây toàn episode 2100 giây và estimand 15 cửa sổ đầu 450 giây; không coi window là replicate độc lập hoặc thay đổi contract v3",
+    "no_traffic_window": "NO_TRAFFIC, p95 và SLO không xác định; không diễn giải là thiếu telemetry",
+    "denominator": "Số start-cohort start = completion thành công + HTTP/transport error + timeout + unfinished",
+    "slo_denominator_and_censoring": "Mẫu số là toàn bộ operation start trong period/window. Vi phạm đã biết: latency quan sát >500ms và timeout đã đạt 500ms. Censored chưa đạt 500ms không tự coi là thành công; báo cận dưới = vi phạm đã biết / starts và cận trên = (vi phạm đã biết + trạng thái chưa xác định) / starts, đồng thời báo HTTP/transport errors riêng; không đếm trùng. p95 chỉ trên latency quan sát, báo số và tỷ lệ censored.",
+    "primary_metrics": [
+      "Client p95 theo period",
+      "Tỷ lệ vi phạm SLO theo period",
+      "p95 và tỷ lệ vi phạm SLO theo window",
+      "Tỷ lệ HTTP error",
+      "Số timeout, unfinished và censored",
+      "RPS offered và achieved",
+      "Pod-second vật lý, bao gồm Redis",
+      "CPU request-core-second",
+      "Scaling churn: thay đổi replica, reversal, action bị block/reject"
+    ],
+    "secondary_metrics": [
+      "Inventory READY/pending/terminating",
+      "CPU và throttling",
+      "Frontend server-span p95, tách biệt rõ với client operation p95",
+      "Chênh lệch HPA desired và replica được admission",
+      "Timestamp action và Pod lifecycle"
+    ],
+    "comparison": "Ghép cặp trong trace block; báo cáo riêng estimand period và window; không suy luận significance cấp controller từ các window"
+  },
+  "safety": {
+    "maximum_physical_pods": 17,
+    "redis_cart_fixed_replicas": 1,
+    "abort_if_http_error_fraction_exceeds": 0.3,
+    "abort_if_client_p95_ms_exceeds": 10000,
+    "abort_if_dropped_workload_events_exceed": 0,
+    "abort_if_unfinished_at_acceptance_exceeds": 0,
+    "abort_protection": "Hard Pod admission cap và kiểm tra online workload-error/p95/dropped-event; chỉ kiểm tra threshold cuối period là không đủ",
+    "restore_gate": "Xác nhận workload remote đã dừng, lấy inventory đầy đủ mới, restore baseline và xác minh observation READY ổn định mới"
+  },
+  "entry_gates": [
+    "Checkpoint reactive/predictive PPO đóng băng và artifact VecNormalize tương ứng",
+    "Giải quyết blocker simulator về p95, error, cooldown, lịch sử action và reward trước khi huấn luyện hoặc đánh giá policy",
+    "Xác minh mapping telemetry runtime mới và định danh population CPU forecast/container",
+    "Xác minh admission enforcement phía server giới hạn 17 Pod và tính cả Pod starting/terminating",
+    "Xác thực seed-to-trace identity và đồng hồ actual trace-start trong dry run offline",
+    "Có ủy quyền tường minh của người dùng trước mọi Kubernetes mutation hoặc workload execution"
+  ],
+  "nonclaims": [
+    "Không thay đổi P2 v3 và không dùng P2 v3 để tuyên bố đã xác thực transition PPO tự trị",
+    "Counterbalance không phải randomization",
+    "Validation lịch sử không phải xác nhận độc lập",
+    "HPA arm không phải cấu hình HPA mặc định không giới hạn",
+    "Không tuyên bố đã có kết quả đánh giá, artifact PPO đã huấn luyện hoặc live readiness"
+  ]
+}

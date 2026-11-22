@@ -1,5 +1,6 @@
 cluster-setup/prometheus-remote-token.txt
 monitoring-stack/ksm-kubeconfig
+monitoring-stack/k3s-ca.crt
 monitoring-stack/prometheus-remote-token.txt
 monitoring-stack/jaeger-data/
 cluster-setup/node-ips.env

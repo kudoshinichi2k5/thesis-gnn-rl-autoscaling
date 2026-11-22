@@ -316,22 +316,41 @@ def joint_schedule_for(plan, seed, repeat, salt=''):
     return events
 
 
-def observe(kubectl, services):
+def observe(kubectl, services, include_pod_inventory=False, max_total=17):
     data = json.loads(subprocess.check_output(kubectl + ['get', 'deployments', '-o', 'json'],
                                               text=True, timeout=15))
     by_name = {d['metadata']['name']: d for d in data['items']}
+    inventory = None
+    if include_pod_inventory:
+        pods = json.loads(subprocess.check_output(
+            kubectl + ['get', 'pods', '-o', 'json'], text=True, timeout=15
+        ))
+        replicasets = json.loads(subprocess.check_output(
+            kubectl + ['get', 'replicasets', '-o', 'json'], text=True, timeout=15
+        ))
+        inventory = build_pilot_pod_inventory(pods, replicasets, max_total=max_total)
     observed = {}
     for service in services:
         deployment = by_name[service]
         status = deployment.get('status', {})
         ready = int(status.get('readyReplicas', 0))
         total = int(status.get('replicas', 0))
+        physical = total
+        pending = max(0, total - ready)
+        terminating = 0
+        if inventory is not None:
+            physical = inventory['physical'][service]
+            ready = inventory['ready'][service]
+            pending = inventory['pending'][service]
+            terminating = inventory['terminating'][service]
         observed[service] = dict(
             desired=int(deployment['spec']['replicas']),
             ready=ready,
             available=int(status.get('availableReplicas', 0)),
             total=total,
-            pending=max(0, total - ready),
+            physical=physical,
+            pending=pending,
+            terminating=terminating,
         )
     return observed
 
@@ -385,6 +404,10 @@ def execute_capture(process, ssh, remote, kubectl, plan, profile, journal,
     loadgen finish before the outer runner restores capacity. No cluster is launched here.
     """
     services = sorted(profile['replicas'])
+    pilot_capture = profile.get('pilot_id') == PILOT_ID
+    snapshot_services = services + ([PILOT_REDIS_SERVICE] if pilot_capture else [])
+    observe_kwargs = dict(include_pod_inventory=pilot_capture,
+                          max_total=plan.get('max_total_app_pods', 17))
     with Path(journal).open('x', encoding='utf-8', buffering=1) as stream:
         def emit(kind, **fields):
             stream.write(json.dumps(dict(kind=kind, epoch=time.time(), **fields)) + '\n')
@@ -421,7 +444,7 @@ def execute_capture(process, ssh, remote, kubectl, plan, profile, journal,
                     event = profile['schedule'][index]
                     if elapsed - event['at_sec'] > plan['max_action_lateness_sec']:
                         raise RuntimeError('missed action deadline')
-                    before_state = observe(kubectl, services)
+                    before_state = observe(kubectl, services, **observe_kwargs)
                     emit('action_start', index=index, planned_sec=event['at_sec'],
                          target=event['replicas'], before=before_state)
                     commands=[]
@@ -440,7 +463,7 @@ def execute_capture(process, ssh, remote, kubectl, plan, profile, journal,
                              started_epoch=started,completed_epoch=time.time(),stdout=stdout.strip())
                     emit('action_end', index=index)
                     index += 1
-                emit('snapshot', state=observe(kubectl, services))
+                emit('snapshot', state=observe(kubectl, snapshot_services, **observe_kwargs))
                 if health_check is not None and elapsed>=next_health:
                     emit('health',metrics=health_check())
                     next_health=elapsed+30
@@ -508,15 +531,27 @@ def validate_capture(root, profile, duration):
     if max(gaps) > 30:
         raise ValueError('capacity capture gap exceeds 30s')
     services = set(profile['replicas'])
+    if profile.get('pilot_id') == PILOT_ID:
+        services.add(PILOT_REDIS_SERVICE)
     for snapshot in snapshots:
         if set(snapshot['state']) != services:
             raise ValueError('missing capacity service')
         for value in snapshot['state'].values():
-            if any(type(value[k]) is not int or value[k] < 0 for k in ('desired','ready','available','total')):
+            required_counts = ('desired', 'ready', 'available', 'total')
+            if any(type(value[k]) is not int or value[k] < 0 for k in required_counts):
                 raise ValueError('invalid capacity count')
-            if 'pending' in value and (type(value['pending']) is not int
-                                       or value['pending'] != max(0, value['total']-value['ready'])):
+            if (profile.get('pilot_id') != PILOT_ID and 'pending' in value
+                    and (type(value['pending']) is not int
+                         or value['pending'] != max(0, value['total']-value['ready']))):
                 raise ValueError('invalid pending capacity count')
+            if 'physical' in value and (
+                    type(value['physical']) is not int or value['physical'] < value['ready']):
+                raise ValueError('invalid physical capacity count')
+            if profile.get('pilot_id') == PILOT_ID:
+                if type(value.get('pending')) is not int or type(value.get('terminating')) is not int:
+                    raise ValueError('pilot capacity observation lacks Pod lifecycle counts')
+                if value['pending'] < 0 or value['terminating'] < 0:
+                    raise ValueError('invalid pilot Pod lifecycle count')
     # Confirm each plateau was actually attained; a successful scale command alone is insufficient.
     plateaus = [(origin, profile['replicas'])] + [(e['epoch'], e['target']) for e in starts]
     for i, (begin, target) in enumerate(plateaus):
@@ -755,7 +790,11 @@ def validate_pilot_restore_guard(snapshot, live, owned_targets=None, max_total=1
             raise RuntimeError(f'MANUAL_RECOVERY_REQUIRED: Deployment UID changed: {name}')
         allowed = {original['desired']}
         if name in owned_targets:
-            allowed.add(int(owned_targets[name]))
+            registered = owned_targets[name]
+            registered = registered if isinstance(registered, (list, tuple, set)) else [registered]
+            if any(type(value) is not int or value < 1 for value in registered):
+                raise RuntimeError(f'MANUAL_RECOVERY_REQUIRED: invalid registered target: {name}')
+            allowed.update(registered)
         if live_identity['desired'] not in allowed:
             raise RuntimeError(f'MANUAL_RECOVERY_REQUIRED: external replica change: {name}')
         if not live_identity['resourceVersion']:
@@ -1004,6 +1043,36 @@ def verify_pilot_restore(snapshot, deployments_payload, hpa_payload, pod_invento
     }
 
 
+def fresh_restore_ready_observations(snapshot, live, history):
+    """Append the authoritative post-restore inspect used by verification."""
+    if not isinstance(history, list) or not history:
+        raise ValueError('restore has no READY history')
+    observed_at = float(live.get('observed_at', 0))
+    if observed_at <= float(history[-1]['observed_at']):
+        raise ValueError('restore final observation is not fresh')
+    deployments = live.get('deployments', {})
+    items = deployments.get('items', []) if isinstance(deployments, dict) else []
+    current = {item.get('metadata', {}).get('name'): item for item in items}
+    inventory = live.get('pod_inventory', {})
+    state_valid = live.get('ownership_ok') is True and all(
+        name in current
+        and _pilot_deployment_identity(current[name])['uid'] == original['uid']
+        and _pilot_deployment_identity(current[name])['desired'] == original['desired']
+        and _pilot_deployment_identity(current[name])['ready'] >= original['desired']
+        and _pilot_deployment_identity(current[name])['available'] >= original['desired']
+        for name, original in snapshot['deployments'].items()
+    )
+    pending = sum(inventory.get('pending', {}).values())
+    terminating = sum(inventory.get('terminating', {}).values())
+    result = list(history)
+    result.append({
+        'observed_at': observed_at, 'ready': state_valid, 'health_ok': state_valid,
+        'state_valid': state_valid, 'pending': pending, 'terminating': terminating,
+        'unexpected_replicas': not state_valid,
+    })
+    return result
+
+
 def recover_pilot_run(store, inspect_live, apply_scale, verify, authorize=False, dry_run=True):
     """Recover an interrupted run; never resumes workload execution."""
     payload = store.load()
@@ -1042,6 +1111,21 @@ def recover_pilot_run(store, inspect_live, apply_scale, verify, authorize=False,
                 or not isinstance(fresh.get('ready_observations'), list)
                 or len(fresh['ready_observations']) < 2):
             raise RuntimeError('restore verification lacks authoritative READY observations')
+        try:
+            freshest_ready_at = float(fresh['ready_observations'][-1]['observed_at'])
+            fresh_observed_at = float(fresh['observed_at'])
+        except (KeyError, TypeError, ValueError):
+            raise RuntimeError('restore verification has invalid READY observation timestamp') from None
+        if freshest_ready_at != fresh_observed_at:
+            try:
+                fresh = dict(fresh)
+                fresh['ready_observations'] = fresh_restore_ready_observations(
+                    payload['snapshot'], fresh, fresh['ready_observations']
+                )
+            except (KeyError, TypeError, ValueError) as exc:
+                raise RuntimeError(
+                    f'restore verification cannot append fresh READY observation: {exc}'
+                ) from exc
         store.assert_owner()
         result = verify(payload['snapshot'], fresh)
         if (not isinstance(result, dict) or result.get('verified') is not True
@@ -1314,12 +1398,25 @@ def new_pilot_plan(plan):
     if sum(p['randomized_order'] == ['B', 'A'] for p in pairs if not p['placebo']) == 0:
         raise ValueError('new_pilot randomization produced no BA assignment')
     phase_sec = plan['stable_ready_sec'] + plan['valid_window_count'] * plan['window_sec']
-    pair_estimate = plan['warmup_sec'] + 2 * (phase_sec + plan['washout_sec']) + plan['recovery_sec']
+    # The actual adapter replays TWO complete duration_sec workloads, not just
+    # valid measurement windows. The fourth READY interval is the restore gate;
+    # recovery_sec is enforced during restore when longer than stable_ready_sec.
+    restore_ready_sec = max(plan['stable_ready_sec'], plan['recovery_sec'])
+    pair_minimum_sec = (2 * plan['duration_sec'] + 3 * plan['stable_ready_sec']
+                        + restore_ready_sec + plan['washout_sec'])
+    # Draining is bounded separately from time spent exporting/SSH/validation.
+    # This is a lower-bound planning value, NOT a guaranteed finish estimate.
+    pair_estimate = pair_minimum_sec + 2 * plan['drain_sec']
     return dict(
         pilot_id=plan['pilot_id'], budget_scope='all 10 stateless services + redis-cart',
         budget=plan['max_total_app_pods'], states=states, pairs=pairs,
-        phase_sec=phase_sec, estimated_pair_duration_sec=pair_estimate,
+        phase_sec=phase_sec,
+        minimum_pair_duration_sec_excluding_drain=pair_minimum_sec,
+        estimated_pair_duration_sec=pair_estimate,
         estimated_total_duration_sec=pair_estimate * len(pairs),
+        timing_interpretation=('estimated_pair_duration_sec is a lower-bound plan '
+                               'including drain but excluding remote export, SSH, '
+                               'rollout overhead and retries'),
         execution_default='dry-run',
         source_hashes={
             'collection': collection_lock_hashes(plan.get('_path')),
@@ -1354,6 +1451,37 @@ def validate_pilot_pair_evidence(record):
     for key in ('desired', 'ready', 'pending', 'terminating'):
         if not isinstance(record[key], dict):
             raise ValueError(f'new_pilot {key} must come from capacity records')
+    return True
+
+
+def validate_pilot_placebo_evidence(record):
+    """Keep A/A evidence as a drift/control record, never as treatment evidence."""
+    missing = [field for field in PILOT_PROVENANCE_FIELDS if field not in record]
+    if missing:
+        raise ValueError(f'new_pilot A/A evidence missing fields: {missing}')
+    if (record.get('pilot_id') != PILOT_ID or record.get('scenario') != 'mmpp'
+            or float(record.get('load_multiplier', -1)) != 0.5
+            or record.get('placebo') is not True
+            or record.get('randomized_order') != ['A', 'A']
+            or record.get('treatment_service') is not None
+            or not isinstance(record.get('arrival_trace_hash'), str)
+            or len(record['arrival_trace_hash']) != 64
+            or not isinstance(record.get('configuration_hash'), str)
+            or len(record['configuration_hash']) != 64):
+        raise ValueError('new_pilot A/A control evidence identity mismatch')
+    if (record.get('valid_window_count', 0) < 15
+            or record.get('stable_to', 0) - record.get('stable_from', 0) < 120
+            or record.get('client_completed_requests', 0) < 100
+            or record.get('censor_count') != 0
+            or record.get('HPA_ownership_verified') is not True
+            or record.get('other_replicas_unchanged') is not True):
+        raise ValueError('new_pilot A/A evidence lacks valid stable/control windows')
+    for key in ('desired', 'ready', 'pending', 'terminating'):
+        if not isinstance(record[key], dict):
+            raise ValueError(f'new_pilot A/A evidence missing {key} capacity')
+    # Enforce baseline-only; no accidental B exposure in the placebo analysis.
+    if record['desired'].get('frontend') != 1:
+        raise ValueError('new_pilot A/A is not baseline replica 1')
     return True
 
 
@@ -2290,7 +2418,1196 @@ def new_pilot_read_only_preflight(args, plan):
     )
 
 
-def run_new_pilot(args):
+def execute_new_pilot_guarded(plan, protocol, preflight, runtime, recovery_root,
+                              selected_pair_id):
+    """Execute registered pairs through a guarded, recoverable runtime adapter."""
+    required = ('probe_dependencies', 'snapshot', 'inspect', 'scale', 'wait_ready',
+                'run_period', 'validate_period', 'washout', 'apply_restore', 'verify_restore')
+    missing = [name for name in required if not callable(runtime.get(name))]
+    if missing:
+        raise ValueError(f'new_pilot runtime missing callbacks: {missing}')
+    if preflight.get('status') not in ('UNKNOWN', 'PASS'):
+        raise RuntimeError('new_pilot preflight is BLOCKED or invalid')
+    dependencies = runtime['probe_dependencies']()
+    required_dependencies = ('locust', 'prometheus', 'jaeger', 'clock', 'instrumentation')
+    if (set(dependencies) != set(required_dependencies)
+            or any(dependencies[name].get('status') != 'PASS'
+                   for name in required_dependencies)):
+        raise RuntimeError('new_pilot dependencies are not all PASS')
+
+    baseline = dict(plan['configurations'][0])
+    pilot_budget(plan, baseline)
+    selected = [pair for pair in protocol['pairs']
+                if pair['pair_id'] == selected_pair_id]
+    if len(selected) != 1:
+        raise ValueError('execution requires exactly one registered pair_id')
+    results = []
+    for pair in selected:
+        run_id = pair['independent_run_id']
+        store = PilotRecoveryStore(recovery_root, run_id)
+        store.create(preflight['namespace'], preflight['context'], metadata={
+            'pair_id': pair['pair_id'], 'arrival_trace_hash': pair['arrival_trace_hash'],
+        })
+        snapshot = runtime['snapshot'](pair)
+        store.snapshot(snapshot)
+        store.preflight_passed(digest({
+            'preflight': preflight, 'dependencies': dependencies,
+            'snapshot_hash': snapshot['snapshot_hash'],
+        }))
+        targets = {'A': dict(baseline), 'B': dict(baseline, frontend=2)}
+        mutation_targets = {
+            name: sorted({target[name] for target in targets.values()})
+            for name in baseline
+        }
+        store.begin_mutation(
+            lambda: validate_pilot_restore_guard(
+                snapshot, runtime['inspect'](pair), mutation_targets
+            ) is not None,
+            mutation_targets=mutation_targets,
+        )
+        pair_results = []
+        failure = None
+        def guarded_scale(target):
+            live = runtime['inspect'](pair)
+            guards = validate_pilot_restore_guard(snapshot, live, mutation_targets)
+            actual = live.get('pod_inventory')
+            required_inventory = ('ready', 'pending', 'terminating', 'physical')
+            if not isinstance(actual, dict) or any(key not in actual for key in required_inventory):
+                raise RuntimeError('new_pilot fresh Pod inventory is incomplete')
+            pilot_budget(plan, target, actual)
+            runtime['scale'](target, guards, pair)
+        try:
+            guarded_scale(baseline)
+            runtime['wait_ready'](baseline, plan['stable_ready_sec'], pair, 'baseline')
+            for period, level in enumerate(pair['randomized_order'], 1):
+                target = targets[level]
+                pilot_budget(plan, target)
+                guarded_scale(target)
+                ready = runtime['wait_ready'](
+                    target, plan['stable_ready_sec'], pair, f'period-{period}'
+                )
+                raw_period = runtime['run_period'](pair, period, level, target, ready)
+                evidence = runtime['validate_period'](raw_period, target, pair, period)
+                if pair.get('placebo'):
+                    validate_pilot_placebo_evidence(evidence)
+                else:
+                    validate_pilot_pair_evidence(evidence)
+                pair_results.append(evidence)
+                if period < len(pair['randomized_order']):
+                    runtime['washout'](plan['washout_sec'], pair, period)
+            results.append({'pair_id': pair['pair_id'], 'periods': pair_results})
+        except BaseException as exc:
+            failure = exc
+        finally:
+            restored = recover_pilot_run(
+                store, lambda payload: runtime['inspect'](pair),
+                lambda deployments, guards: runtime['apply_restore'](
+                    deployments, guards, pair
+                ),
+                lambda recovery_snapshot, live: runtime['verify_restore'](
+                    recovery_snapshot, live, pair
+                ), authorize=True, dry_run=False,
+            )
+            if restored.get('verified') is not True:
+                raise RuntimeError(f'new_pilot restore failed: {restored}') from failure
+        if failure is not None:
+            raise failure
+    return {'status': 'COMPLETE_RESTORED', 'pairs': results, 'dependencies': dependencies}
+
+
+def validate_pilot_raw_period(raw_period, target, pair, period, plan):
+    """Bind P2 evidence to validated raw acquisition, not hand-authored summaries."""
+    if not isinstance(raw_period, dict) or set(('root', 'profile', 'ready')) - set(raw_period):
+        raise ValueError('pilot period lacks raw root/profile/READY evidence')
+    root = Path(raw_period['root'])
+    profile = raw_period['profile']
+    if (profile.get('replicas') != target or profile.get('seed') != pair['workload_seed']
+            or profile.get('duration_sec') != plan['duration_sec']):
+        raise ValueError('pilot raw profile target, seed or registered duration mismatch')
+    meta, driver = validate_run(root, profile, plan['max_unstarted_fraction'])
+    started = read_json(root / 'driver_started.json')
+    expected_trace = planned_trace_identity(
+        pair['scenario'], pair['load_multiplier'], profile['duration_sec'],
+        pair['workload_seed'],
+    )
+    if expected_trace != pair['arrival_trace_hash']:
+        raise ValueError('registered trace identity does not match registered duration')
+    if started.get('trace_sha256') != expected_trace:
+        raise ValueError('pilot emitted trace differs from registered arrival trace')
+    requests = csv_rows(root / 'client_requests.csv')
+    if not requests or driver['requests_completed'] != len(requests):
+        raise ValueError('pilot raw client completion mismatch')
+    journal = [json.loads(line) for line in (root / 'capacity_events.jsonl').read_text().splitlines()]
+    snapshots = [row for row in journal if row.get('kind') == 'snapshot']
+    origin = float(driver['trace_start_epoch'])
+    expected_state = dict(target, **{PILOT_REDIS_SERVICE: 1})
+    max_gap = max(2 * float(plan['capacity_poll_sec']), 1.0)
+    if plan['warmup_sec'] + plan['valid_window_count'] * plan['window_sec'] > profile['duration_sec']:
+        raise ValueError('pilot warmup plus valid windows exceeds workload duration')
+    snapshot_times = [float(row['epoch']) for row in snapshots]
+    if any(not math.isfinite(value) for value in snapshot_times):
+        raise ValueError('pilot raw capacity observation has invalid timestamp')
+    if any(b <= a for a, b in zip(snapshot_times, snapshot_times[1:])):
+        raise ValueError('pilot raw capacity observations are not strictly ordered')
+    valid_windows = []
+    for index in range((profile['duration_sec'] - plan['warmup_sec']) // plan['window_sec']):
+        start = origin + plan['warmup_sec'] + index * plan['window_sec']
+        end = start + plan['window_sec']
+        rows = [row for row in snapshots if start <= float(row['epoch']) < end]
+        if not rows:
+            continue
+        # Every interval, including interior gaps, needs bounded observations.
+        observed_epochs = [float(row['epoch']) for row in rows]
+        coverage_gaps = ([observed_epochs[0] - start]
+                         + [right - left for left, right in
+                            zip(observed_epochs, observed_epochs[1:])]
+                         + [end - observed_epochs[-1]])
+        if any(not math.isfinite(gap) or gap < 0 or gap > max_gap
+               for gap in coverage_gaps):
+            continue
+        if any(end > float(item['epoch']) > start
+               for item in journal
+               if item.get('kind') in ('action_start', 'action_end')):
+            continue
+        if rows and any(
+                set(row.get('state', {})) != set(expected_state)
+                or any(set(state) < {
+                    'desired', 'ready', 'available', 'total', 'physical',
+                    'pending', 'terminating'
+                } for state in row['state'].values())
+                for row in rows):
+            raise ValueError('pilot raw capacity observation lacks READY/Pending/Terminating evidence')
+        if len(rows) < 2:
+            continue
+        if rows and all(
+            all(
+                state['desired'] == expected_state[name] and state['ready'] == expected_state[name]
+                and state['available'] == expected_state[name] and state['total'] == expected_state[name]
+                and state['physical'] == expected_state[name]
+                and state['pending'] == 0 and state['terminating'] == 0
+                for name, state in row['state'].items()
+            ) for row in rows
+        ):
+            valid_windows.append((start, end, rows))
+    if len(valid_windows) < plan['valid_window_count']:
+        raise ValueError('pilot raw data has insufficient stable 30s windows')
+    selected_windows = valid_windows[:plan['valid_window_count']]
+    selected_requests = [row for row in requests if any(
+        start <= float(row['t_start']) < end for start, end, _ in selected_windows
+    )]
+    if len(selected_requests) < 100:
+        raise ValueError('pilot stable windows have insufficient client outcomes')
+    latencies = sorted(float(row['latency_ms']) for row in selected_requests)
+    p95 = latencies[max(0, math.ceil(.95 * len(latencies)) - 1)]
+    failures = sum(
+        bool(row.get('error')) or int(row.get('status') or 0) >= 400
+        for row in selected_requests
+    )
+    timeouts = sum('timeout' in str(row.get('error', '')).lower()
+                   for row in selected_requests)
+    capacity = csv_rows(root / 'node_metrics.csv')
+    observed = {row['service'] for row in capacity
+                if int(float(row['replicas_desired'])) == target.get(row['service'])
+                and int(float(row['replicas'])) == target.get(row['service'])}
+    if observed != set(target):
+        raise ValueError('pilot raw capacity never observed the complete target')
+    ready = raw_period['ready']
+    before = raw_period.get('live_before')
+    after = raw_period.get('live_after')
+    if not isinstance(before, dict) or not isinstance(after, dict):
+        raise ValueError('pilot period lacks before/after ownership observations')
+    before_inventory = before.get('pod_inventory', {})
+    after_inventory = after.get('pod_inventory', {})
+    required = ('ready', 'pending', 'terminating', 'physical')
+    if any(key not in before_inventory or key not in after_inventory for key in required):
+        raise ValueError('pilot period lacks complete Pod inventory evidence')
+    hpa_verified = (
+        before.get('ownership_ok') is True and after.get('ownership_ok') is True
+        and digest(_pilot_hpa_semantic_records(_pilot_hpa_records(before.get('hpas', {}))))
+        == digest(_pilot_hpa_semantic_records(_pilot_hpa_records(after.get('hpas', {}))))
+    )
+    window_states = [row['state'] for _, _, rows in selected_windows for row in rows]
+    other_unchanged = all(
+        state[field] == expected_state[name] if field != 'pending' and field != 'terminating'
+        else state[field] == 0
+        for state in window_states
+        for name, state in state.items() if name != pair['treatment_service']
+        for field in ('desired', 'ready', 'available', 'total', 'physical',
+                      'pending', 'terminating')
+    )
+    if not hpa_verified or not other_unchanged:
+        raise ValueError('pilot ownership or isolated-treatment evidence is invalid')
+    window_ready = {
+        name: min(state[name]['ready'] for state in window_states)
+        for name in target
+    }
+    window_pending = {
+        name: max(state[name]['pending'] for state in window_states)
+        for name in target
+    }
+    window_terminating = {
+        name: max(state[name]['terminating'] for state in window_states)
+        for name in target
+    }
+    pod_seconds = 0.0
+    for start, end, rows in selected_windows:
+        # Disjoint, time-weighted intervals. All rows in a valid window have
+        # matching physical counts and gaps <= max_gap; no overlap is allowed.
+        boundaries = [start] + [float(row['epoch']) for row in rows[1:]] + [end]
+        for row, left, right in zip(rows, boundaries, boundaries[1:]):
+            if not (math.isfinite(left) and math.isfinite(right) and 0 <= left < right):
+                raise ValueError('pilot Pod-seconds interval invalid')
+            physical = sum(row['state'][name]['physical'] for name in expected_state)
+            pod_seconds += physical * (right - left)
+    evidence = {
+        'pilot_id': PILOT_ID, 'pair_id': pair['pair_id'],
+        'independent_run_id': pair['independent_run_id'], 'scenario': pair['scenario'],
+        'load_multiplier': pair['load_multiplier'], 'workload_seed': pair['workload_seed'],
+        'arrival_trace_hash': pair['arrival_trace_hash'],
+        'mix_id': digest({'scenario': pair['scenario'], 'seed': pair['workload_seed']}),
+        'randomized_order': pair['randomized_order'], 'period': period,
+        'treatment_service': pair['treatment_service'], 'desired': dict(target),
+        'ready': window_ready,
+        'pending': window_pending,
+        'terminating': window_terminating,
+        'node_placement': ready.get('node_placement', {}),
+        'stable_from': ready['stable_from'], 'stable_to': ready['stable_to'],
+        'valid_window_count': len(selected_windows),
+        'offered_rps': driver['planned'] / profile['duration_sec'],
+        'achieved_rps': len(selected_requests) / (len(selected_windows) * plan['window_sec']),
+        'client_completed_requests': len(selected_requests), 'client_p95_ms': p95,
+        'error_rate': failures / len(selected_requests), 'timeout_count': timeouts,
+        'censor_count': (driver.get('dropped', 0) + driver.get('unfinished', 0)
+                         + driver.get('request_censored', 0)),
+        'pod_seconds': pod_seconds,
+        'other_replicas_unchanged': other_unchanged,
+        'HPA_ownership_verified': hpa_verified,
+        'source_hashes': {
+            'collection': collection_lock_hashes(plan.get('_path')),
+            'trace_definitions': trace_definition_hashes(),
+        },
+        'configuration_hash': pair['configuration_hash'],
+        'trace_definition_hashes': pair['trace_definition_hashes'],
+        'placebo': bool(pair.get('placebo', False)),
+    }
+    return evidence
+
+
+class ProbeUnverified(RuntimeError):
+    """A read-only capability probe could not establish evidence either way."""
+
+
+def envoy_random_sampling_percentages(config_dump):
+    """Extract configured HCM random-sampling percentages from an Envoy dump."""
+    values = []
+    stack = [config_dump]
+    while stack:
+        current = stack.pop()
+        if isinstance(current, dict):
+            tracing = current.get('tracing')
+            if not isinstance(tracing, dict):
+                tracing = current.get('Tracing')
+            if isinstance(tracing, dict):
+                random_sampling = tracing.get('randomSampling', tracing.get('random_sampling'))
+                if isinstance(random_sampling, dict):
+                    random_sampling = random_sampling.get('value')
+                if isinstance(random_sampling, (int, float)) and not isinstance(random_sampling, bool):
+                    values.append(float(random_sampling))
+            stack.extend(current.values())
+        elif isinstance(current, list):
+            stack.extend(current)
+    if not values:
+        raise ProbeUnverified('Envoy config dump has no HCM random-sampling evidence')
+    if any(not math.isfinite(value) or not 0 <= value <= 100 for value in values):
+        raise RuntimeError('Envoy config dump contains invalid sampling percentages')
+    return values
+
+
+def envoy_tracing_provider_names(config_dump):
+    names = []
+    stack = [config_dump]
+    while stack:
+        current = stack.pop()
+        if isinstance(current, dict):
+            tracing = current.get('tracing')
+            if not isinstance(tracing, dict):
+                tracing = current.get('Tracing')
+            if isinstance(tracing, dict):
+                provider = tracing.get('provider', tracing.get('Provider'))
+                if isinstance(provider, dict):
+                    name = provider.get('name') or provider.get('Name')
+                    typed = provider.get('typedConfig', provider.get('typed_config', {}))
+                    type_name = typed.get('@type', '') if isinstance(typed, dict) else ''
+                    if name:
+                        names.append(str(name))
+                    if type_name:
+                        names.append(str(type_name))
+            stack.extend(current.values())
+        elif isinstance(current, list):
+            stack.extend(current)
+    return names
+
+
+def prometheus_job_names(config_text):
+    """Extract scrape job names from the checked-in Prometheus config."""
+    jobs = set(re.findall(
+        r"(?m)^\s*-\s*job_name:\s*['\"]?([^'\"\s]+)", config_text
+    ))
+    if not jobs:
+        raise ValueError('Prometheus config has no scrape jobs')
+    return jobs
+
+
+def probe_new_pilot_dependencies(args, plan):
+    """Fail-closed SSH probes used only immediately before approved execution."""
+    names = ('locust', 'prometheus', 'jaeger', 'clock', 'instrumentation')
+    result = {name: {'status': 'UNVERIFIED', 'reason': 'missing SSH configuration'}
+              for name in names}
+    if (not args.ssh_target or not args.observability_ssh_target
+            or not args.k3s_ssh_target or not args.ssh_key):
+        return result
+    ssh = ['ssh', '-i', str(Path(args.ssh_key).expanduser()), '-o', 'BatchMode=yes',
+           '-o', 'ConnectTimeout=10', '-o', 'ControlMaster=auto',
+           '-o', 'ControlPersist=120', '-o', 'ControlPath=/tmp/twin-pilot-%C']
+    loadgen = ssh + [args.ssh_target]
+    observability = ssh + [args.observability_ssh_target]
+    k3s = ssh + [args.k3s_ssh_target]
+
+    def command(argv):
+        return subprocess.check_output(
+            argv, stderr=subprocess.STDOUT, text=True, timeout=30
+        ).strip()
+
+    def run_gate(name, callback):
+        try:
+            details = callback()
+            if details is None:
+                details = {}
+            if not isinstance(details, dict):
+                raise RuntimeError(f"{name}: unexpected probe result type: {type(details).__name__}")
+            if 'status' in details:
+                raise RuntimeError(f"{name}: probe must not override status")
+            result[name] = dict(status='PASS', **details)
+        except ProbeUnverified as exc:
+            result[name] = {'status': 'UNVERIFIED',
+                            'reason': str(exc) or type(exc).__name__}
+        except subprocess.CalledProcessError as exc:
+            output = str(exc.output or '').lower()
+            if 'connection timed out' in output or 'operation timed out' in output:
+                failure_class = 'ssh_timeout'
+            elif ('could not open a connection to your authentication agent' in output
+                  or 'agent refused operation' in output):
+                failure_class = 'ssh_agent_unavailable'
+            elif 'permission denied' in output:
+                failure_class = 'ssh_authentication_failure'
+            elif 'could not resolve hostname' in output:
+                failure_class = 'ssh_name_resolution_or_route_failure'
+            else:
+                failure_class = 'remote_command_failure'
+            result[name] = {
+                'status': 'UNVERIFIED', 'failure_class': failure_class,
+                'reason': 'remote probe command exited unsuccessfully',
+            }
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            result[name] = {'status': 'UNVERIFIED',
+                            'reason': str(exc) or type(exc).__name__}
+        except (ValueError, RuntimeError, json.JSONDecodeError) as exc:
+            result[name] = {'status': 'FAIL',
+                            'reason': str(exc) or type(exc).__name__}
+
+    def check_locust():
+        command(loadgen + [shlex.join([
+            'test', '-r', f'{args.remote_dir}/run-profile-loadgen.sh'
+        ])])
+        command(loadgen + [shlex.join(['test', '-x', f'{args.remote_dir}/.venv/bin/locust'])])
+
+    def check_prometheus():
+        """Verify fresh, complete Istio + Kubernetes metric coverage (fail closed).
+
+        Uses a SINGLE shell-quoted remote command per PromQL request.  An absence
+        of 4xx/5xx time series is legitimate, as long as the response_code label
+        is present on the actual request counter series.
+        """
+        base = 'http://127.0.0.1:9090'
+
+        def prom_api(path):
+            remote_cmd = shlex.join(['curl', '-fsS', '--max-time', '10', base + path])
+            data = json.loads(command(observability + [remote_cmd]))
+            if data.get('status') != 'success':
+                raise RuntimeError(f'Prometheus API request failed: {path}')
+            return data
+
+        def query(expression):
+            remote_cmd = shlex.join([
+                'curl', '-fsSG', '--max-time', '10',
+                '--data-urlencode', f'query={expression}', base + '/api/v1/query',
+            ])
+            payload = json.loads(command(observability + [remote_cmd]))
+            if payload.get('status') != 'success':
+                raise RuntimeError(f'Prometheus query failed: {expression}')
+            return payload.get('data', {}).get('result', [])
+
+        ready = command(observability + [
+            shlex.join(['curl', '-fsS', '--max-time', '10', base + '/-/ready'])
+        ])
+        if 'ready' not in ready.lower():
+            raise RuntimeError('Prometheus is not ready')
+
+        prom_config_path = Path(__file__).parent.parent / 'monitoring-stack' / 'prometheus.yml'
+        expected_config = prom_config_path.read_text(encoding='utf-8')
+        required_jobs = prometheus_job_names(expected_config)
+        prom_config = prom_api('/api/v1/status/config').get('data', {}).get('yaml', '')
+        if not prom_config or prometheus_job_names(prom_config) != required_jobs:
+            raise RuntimeError('live Prometheus scrape-job configuration differs from source')
+        build_info = prom_api('/api/v1/status/buildinfo').get('data', {})
+        expected_version = re.search(
+            r'(?m)^\s*image:\s*prom/prometheus:v?([0-9][0-9.]+)\s*$',
+            (Path(__file__).parent.parent / 'monitoring-stack' / 'docker-compose.yml')
+            .read_text(encoding='utf-8')
+        )
+        if (not expected_version
+                or str(build_info.get('version', '')).lstrip('v') != expected_version.group(1)):
+            raise RuntimeError('running Prometheus version differs from pinned deployment image')
+
+        targets = prom_api('/api/v1/targets?state=active').get('data', {}).get('activeTargets', [])
+        up_jobs = {item.get('labels', {}).get('job') for item in targets
+                   if item.get('health') == 'up'}
+        if not required_jobs <= up_jobs:
+            raise RuntimeError(f'Prometheus target coverage missing: {sorted(required_jobs - up_jobs)}')
+        for item in targets:
+            if item.get('labels', {}).get('job') in required_jobs and item.get('health') != 'up':
+                raise RuntimeError(f'Prometheus required target DOWN: '
+                                   f'{item.get("labels", {}).get("job")}/'
+                                   f'{item.get("labels", {}).get("pod", "unknown")}: '
+                                   f'{item.get("lastError", "")}')
+
+        # Target jobs being UP does not imply all application Pods are scraped.
+        istio_job = next(
+            (job for job in required_jobs if job.startswith('istio-envoy-')), None
+        )
+        if not istio_job:
+            raise RuntimeError('Prometheus config has no Istio Envoy scrape job')
+        istio_targets = [item for item in targets
+                         if item.get('labels', {}).get('job') == istio_job]
+        if not istio_targets:
+            raise RuntimeError(f'Prometheus has no {istio_job} targets')
+        kubelet_job = next((job for job in required_jobs if job.startswith('kubelet-')), None)
+        kubelet_targets = [item for item in targets
+                           if item.get('labels', {}).get('job') == kubelet_job]
+        node_payload = json.loads(command([
+            'kubectl', '--context', args.kube_context, '--request-timeout=15s',
+            'get', 'nodes', '-o', 'json',
+        ]))
+        expected_nodes = {
+            item.get('metadata', {}).get('name') for item in node_payload.get('items', [])
+        }
+        actual_nodes = {item.get('labels', {}).get('node') for item in kubelet_targets}
+        if (not kubelet_job or not expected_nodes or actual_nodes != expected_nodes
+                or len(kubelet_targets) != len(actual_nodes)
+                or any(item.get('health') != 'up' for item in kubelet_targets)):
+            raise RuntimeError('Prometheus kubelet target/node label coverage differs from Kubernetes')
+        expected_payload = json.loads(command([
+            'kubectl', '--context', args.kube_context, '--request-timeout=15s',
+            '-n', args.namespace, 'get', 'pods', '-o', 'json',
+        ]))
+        expected_pods = {
+            pod.get('metadata', {}).get('name')
+            for pod in expected_payload.get('items', [])
+            if (pod.get('metadata', {}).get('labels', {}).get('app') in PILOT_COMPONENTS
+                and (pod.get('metadata', {}).get('annotations', {}).get(
+                    'sidecar.istio.io/status')
+                     or any(container.get('name') == 'istio-proxy'
+                            for container in pod.get('spec', {}).get('containers', []))))
+            and not pod.get('metadata', {}).get('deletionTimestamp')
+        }
+        actual_pods = set()
+        for item in istio_targets:
+            labels = item.get('discoveredLabels', {})
+            if labels.get('__meta_kubernetes_namespace') != args.namespace:
+                continue
+            pod_name = labels.get('__meta_kubernetes_pod_name')
+            if pod_name:
+                actual_pods.add(pod_name)
+        if (not expected_pods or actual_pods != expected_pods
+                or len(istio_targets) != len(actual_pods)):
+            raise RuntimeError('Istio scrape pod coverage differs from Kubernetes inventory: '
+                               f'expected={len(expected_pods)}, scraped={len(actual_pods)}, '
+                               f'missing={sorted(expected_pods - actual_pods)}, '
+                               f'extra={sorted(str(x) for x in actual_pods - expected_pods)}')
+
+        # PromQL values are based on the CURRENT exporter labels, not legacy
+        # "namespace" on Istio service request counters.
+        ns = args.namespace
+        metric_queries = {
+            'istio_request_count': (
+                f'count(istio_requests_total{{job="{istio_job}",'
+                f'destination_workload_namespace="{ns}"}})'
+            ),
+            'istio_response_code_label': (
+                f'count(istio_requests_total{{job="{istio_job}",'
+                f'destination_workload_namespace="{ns}",response_code=~".+"}})'
+            ),
+            'istio_latency_histogram': (
+                f'count(istio_request_duration_milliseconds_bucket{{'
+                f'job="{istio_job}",destination_workload_namespace="{ns}"}})'
+            ),
+            'cpu': (f'count(container_cpu_usage_seconds_total{{namespace="{ns}",'
+                    'pod=~".+",container!~"istio-proxy|istio-init|POD|"})'),
+            'memory': (f'count(container_memory_working_set_bytes{{namespace="{ns}",'
+                       'pod=~".+",container!~"istio-proxy|istio-init|POD|"})'),
+            'network_rx': (f'count(container_network_receive_bytes_total{{namespace="{ns}",'
+                           'pod=~".+",interface="eth0"})'),
+            'network_tx': (f'count(container_network_transmit_bytes_total{{namespace="{ns}",'
+                           'pod=~".+",interface="eth0"})'),
+            'cpu_throttle': (f'count(container_cpu_cfs_throttled_periods_total{{namespace="{ns}",'
+                             'pod=~".+",container!~"istio-proxy|istio-init|POD|"})'),
+            'cpu_periods': (f'count(container_cpu_cfs_periods_total{{namespace="{ns}",'
+                            'pod=~".+",container!~"istio-proxy|istio-init|POD|"})'),
+            'cpu_requests': (f'count(kube_pod_container_resource_requests{{namespace="{ns}",'
+                             'pod=~".+",container!="istio-proxy",resource="cpu"})'),
+            'cpu_limits': (f'count(kube_pod_container_resource_limits{{namespace="{ns}",'
+                           'pod=~".+",container!="istio-proxy",resource="cpu"})'),
+            'restarts': (f'count(kube_pod_container_status_restarts_total{{namespace="{ns}",'
+                         'pod=~".+",container!="istio-proxy"})'),
+            'replicas_available': (
+                f'count(kube_deployment_status_replicas_available{{namespace="{ns}",deployment=~".+"}})'
+            ),
+            'replicas_desired': (
+                f'count(kube_deployment_spec_replicas{{namespace="{ns}",deployment=~".+"}})'
+            ),
+        }
+        missing = []
+        for name, expression in metric_queries.items():
+            samples = query(expression)
+            if not samples:
+                missing.append(name)
+            else:
+                try:
+                    count_value = float(samples[0]['value'][1])
+                except (TypeError, ValueError, IndexError, KeyError):
+                    raise RuntimeError(f'Prometheus metric query value malformed: {name}') from None
+                if not math.isfinite(count_value) or count_value <= 0:
+                    missing.append(name)
+        if 'istio_request_count' in missing:
+            raise ProbeUnverified(
+                'Prometheus is healthy but has no retained frontend request series to '
+                'verify request labels before workload'
+            )
+        if missing:
+            raise RuntimeError(f'Prometheus raw metric coverage missing: {missing}')
+
+        # Scrapes must be CURRENT, not merely backed by old retained time series.
+        freshness_queries = {
+            'target': 'max(time()-timestamp(up))',
+            'istio': f'max(time()-timestamp(up{{job="{istio_job}"}}))',
+            'cpu': f'max(time()-timestamp(container_cpu_usage_seconds_total{{namespace="{ns}"}}))',
+            'replicas': f'max(time()-timestamp(kube_deployment_status_replicas_available{{namespace="{ns}"}}))',
+        }
+        interval_pattern = (
+            r'(?m)^\s*scrape_interval:\s*([0-9]+(?:\.[0-9]+)?)(ms|s|m|h)?\s*$'
+        )
+        expected_interval = re.search(interval_pattern, expected_config)
+        active_interval = re.search(interval_pattern, prom_config)
+        if not expected_interval or not active_interval:
+            raise RuntimeError('Prometheus scrape interval cannot be parsed')
+        if expected_interval.groups() != active_interval.groups():
+            raise RuntimeError('live Prometheus scrape interval differs from source')
+        interval_value = float(active_interval.group(1))
+        interval_scale = {'ms': .001, 's': 1.0, 'm': 60.0, 'h': 3600.0,
+                          None: 1.0}[active_interval.group(2)]
+        maximum_sample_age = interval_value * interval_scale * 3
+        observed_ages = {}
+        for label, expression in freshness_queries.items():
+            samples = query(expression)
+            if not samples:
+                raise RuntimeError(f'Prometheus scrape freshness unavailable: {expression}')
+            try:
+                age = float(samples[0]['value'][1])
+            except (TypeError, ValueError, KeyError, IndexError):
+                raise RuntimeError('Prometheus scrape freshness malformed') from None
+            if not math.isfinite(age) or age < 0 or age > maximum_sample_age:
+                raise RuntimeError(f'Prometheus {label} samples are stale: age={age:.3f}s')
+            observed_ages[label] = age
+
+        token_path_match = re.search(
+            r'(?m)^\s*bearer_token_file:\s*([^\s#]+)', prom_config
+        )
+        if not token_path_match:
+            raise ProbeUnverified('Prometheus live config exposes no bearer_token_file lifetime')
+        token_path = token_path_match.group(1)
+        token_info_script = (
+            'import base64,json,subprocess,sys; '
+            'token=subprocess.check_output(["docker","exec","prometheus","cat",sys.argv[1]],'
+            'stderr=subprocess.DEVNULL).decode().strip(); '
+            'parts=token.split("."); '
+            'payload=json.loads(base64.urlsafe_b64decode(parts[1]+"="*((4-len(parts[1])%4)%4))) '
+            'if len(parts)==3 else {}; '
+            'print(json.dumps({"exp":payload.get("exp")}))'
+        )
+        token_info_cmd = shlex.join(['python3', '-c', token_info_script, token_path])
+        token_info = json.loads(command(observability + [token_info_cmd]))
+        token_expiration = token_info.get('exp')
+        if (isinstance(token_expiration, bool)
+                or not isinstance(token_expiration, (int, float))
+                or not math.isfinite(token_expiration)):
+            raise ProbeUnverified('Prometheus bearer token has no verifiable expiry claim')
+        required_ttl = getattr(args, 'required_monitoring_ttl_sec', None)
+        if required_ttl is None:
+            required_ttl = plan.get('duration_sec', 0)
+        if isinstance(required_ttl, bool) or not isinstance(required_ttl, (int, float)) or required_ttl <= 0:
+            raise ProbeUnverified('required monitoring credential lifetime is unavailable')
+        token_ttl = token_expiration - time.time()
+        if token_ttl < required_ttl:
+            raise RuntimeError(
+                f'Prometheus bearer token expires in {token_ttl:.0f}s, '
+                f'below required {required_ttl:.0f}s'
+            )
+
+        # Diagnostic only: HTTP error series can legitimately be absent when there
+        # were no errors. Don't turn zero application errors into a fake failure.
+        error_series = query(
+            f'count(istio_requests_total{{job="{istio_job}",'
+            f'destination_workload_namespace="{ns}",response_code=~"4..|5.."}})'
+        )
+        return {
+            'targets_up': len(istio_targets),
+            'pods_covered': len(expected_pods),
+            'metric_groups': sorted(metric_queries),
+            'freshness_age_sec': observed_ages,
+            'token_expiration_epoch': token_expiration,
+            'token_ttl_sec': token_ttl,
+            'required_token_ttl_sec': required_ttl,
+            'observed_http_error_series': int(float(error_series[0]['value'][1]))
+            if error_series else 0,
+        }
+
+    def check_jaeger():
+        jaeger_compose = (
+            Path(__file__).parent.parent / 'monitoring-stack' / 'docker-compose.yml'
+        ).read_text(encoding='utf-8')
+        expected_jaeger_version = re.search(
+            r'(?m)^\s*image:\s*jaegertracing/all-in-one:v?([0-9][0-9.]+)\s*$',
+            jaeger_compose
+        )
+        actual_image = command(observability + [
+            shlex.join(['docker', 'inspect', '--format', '{{.Config.Image}}', 'jaeger'])
+        ])
+        if not expected_jaeger_version or actual_image.split(':')[-1] != expected_jaeger_version.group(1):
+            raise RuntimeError('running Jaeger version differs from pinned deployment image')
+        services = json.loads(command(observability + [
+            'curl -fsS --max-time 10 http://127.0.0.1:16686/api/services'
+        ]))
+        if not isinstance(services.get('data'), list):
+            raise RuntimeError('Jaeger services API malformed')
+        frontend_service = next(
+            (name for name in (f'frontend.{args.namespace}', 'frontend')
+             if name in services['data']),
+            None,
+        )
+        if frontend_service is None:
+            raise ProbeUnverified('Jaeger API is reachable but has no registered frontend service')
+        traces = json.loads(command(observability + [
+            'curl -fsS --max-time 10 '
+            + shlex.quote(
+                f'http://127.0.0.1:16686/api/traces?service={frontend_service}&limit=1&lookback=1h'
+            )
+        ]))
+        if not traces.get('data'):
+            raise ProbeUnverified('Jaeger API is reachable but has no recent frontend trace')
+
+        telemetry = json.loads(command([
+            'kubectl', '--context', args.kube_context, '--request-timeout=15s',
+            'get', 'telemetry', '-A', '-o', 'json',
+        ]))
+        telemetry_items = telemetry.get('items', [])
+        if (len(telemetry_items) != 1
+                or telemetry_items[0].get('metadata', {}).get('name') != 'mesh-default'
+                or telemetry_items[0].get('metadata', {}).get('namespace') != 'istio-system'):
+            raise RuntimeError('effective tracing policy has unreviewed Telemetry overrides')
+        tracing = telemetry_items[0].get('spec', {}).get('tracing', [])
+        if (len(tracing) != 1
+                or tracing[0].get('randomSamplingPercentage') != 10
+                or [item.get('name') for item in tracing[0].get('providers', [])]
+                != ['external-jaeger']):
+            raise RuntimeError('mesh Telemetry is not configured for external Jaeger at 10%')
+
+        pods = json.loads(command([
+            'kubectl', '--context', args.kube_context, '--request-timeout=15s',
+            '-n', args.namespace, 'get', 'pods', '-o', 'json',
+        ])).get('items', [])
+        app_pods = [
+            pod for pod in pods
+            if pod.get('metadata', {}).get('labels', {}).get('app') in PILOT_COMPONENTS
+            and not pod.get('metadata', {}).get('deletionTimestamp')
+        ]
+        if not app_pods:
+            raise RuntimeError('Kubernetes inventory has no application Pods for tracing checks')
+        sampling_by_pod = {}
+        providers_by_pod = {}
+        for pod in app_pods:
+            metadata = pod.get('metadata', {})
+            name = metadata.get('name')
+            containers = pod.get('spec', {}).get('containers', [])
+            if not any(item.get('name') == 'istio-proxy' for item in containers):
+                raise RuntimeError(f'{name}: application Pod has no Istio proxy')
+            statuses = pod.get('status', {}).get('containerStatuses', [])
+            proxy_ready = any(item.get('name') == 'istio-proxy' and item.get('ready') is True
+                              for item in statuses)
+            if not proxy_ready:
+                raise ProbeUnverified(f'{name}: Istio proxy is not Ready for runtime sampling inspection')
+            config_text = command([
+                'kubectl', '--context', args.kube_context, '--request-timeout=15s',
+                '-n', args.namespace, 'exec', name, '-c', 'istio-proxy', '--',
+                'pilot-agent', 'request', 'GET', 'config_dump',
+            ])
+            config_dump = json.loads(config_text)
+            percentages = envoy_random_sampling_percentages(config_dump)
+            providers = envoy_tracing_provider_names(config_dump)
+            if any(not math.isclose(value, 10.0, rel_tol=0, abs_tol=.01)
+                   for value in percentages):
+                raise RuntimeError(f'{name}: effective Envoy sampling is not 10%: {percentages}')
+            if not any('zipkin' in value.lower() for value in providers):
+                raise RuntimeError(f'{name}: effective Envoy tracing provider is not Zipkin/Jaeger')
+            sampling_by_pod[name] = percentages
+            providers_by_pod[name] = sorted(set(providers))
+        return {
+            'services': services['data'],
+            'frontend_service': frontend_service,
+            'frontend_traces': len(traces['data']),
+            'sampling_by_pod': sampling_by_pod,
+            'providers_by_pod': providers_by_pod,
+        }
+
+    def check_clock():
+        """Check synchronized clock, actual NTP server and conservative SSH bound.
+
+        `timedatectl show -p NTPService` is NOT a portable proof of the NTP
+        source.  For the observed Ubuntu systemd-timesyncd nodes, show-timesync
+        exposes ServerName / ServerAddress.  Chrony is a supported fallback.
+        """
+        maximum = min(args.max_clock_skew_ms / 1000.0, plan['max_clock_error_sec'])
+        measurements = {}
+        sources = {}
+        def host_command(target, command_text):
+            return command(target + [command_text] if target else shlex.split(command_text))
+
+        clock_targets = [
+            ('controller', []), ('loadgen', loadgen),
+            ('observability', observability), ('k3s-control-plane', k3s),
+        ]
+        node_payload = json.loads(command([
+            'kubectl', '--context', args.kube_context, '--request-timeout=15s',
+            'get', 'nodes', '-o', 'json',
+        ]))
+        k3s_user = args.k3s_ssh_target.split('@', 1)[0] if '@' in args.k3s_ssh_target else ''
+        if not k3s_user:
+            raise RuntimeError('K3s SSH target must include a user to inspect worker clocks')
+        for node in node_payload.get('items', []):
+            labels = node.get('metadata', {}).get('labels', {})
+            if labels.get('node-role') == 'control-plane':
+                continue
+            addresses = {item.get('type'): item.get('address')
+                         for item in node.get('status', {}).get('addresses', [])}
+            internal_ip = addresses.get('InternalIP')
+            name = node.get('metadata', {}).get('name')
+            if not internal_ip or not name:
+                raise RuntimeError('Kubernetes worker lacks an identity or InternalIP')
+            worker = ssh + ['-J', args.k3s_ssh_target, f'{k3s_user}@{internal_ip}']
+            clock_targets.append((f'worker-{name}', worker))
+
+        def ntp_error_bound(target):
+            try:
+                status_text = host_command(target, 'timedatectl timesync-status')
+                offset_match = re.search(
+                    r'(?im)^\s*Offset:\s*([+-]?[0-9.]+)\s*(ns|us|ms|s)\s*$', status_text
+                )
+                delay_match = re.search(
+                    r'(?im)^\s*Delay:\s*([+-]?[0-9.]+)\s*(ns|us|ms|s)\s*$', status_text
+                )
+                if offset_match and delay_match:
+                    scales = {'ns': 1e-9, 'us': 1e-6, 'ms': 1e-3, 's': 1.0}
+                    offset = float(offset_match.group(1)) * scales[offset_match.group(2).lower()]
+                    delay = abs(float(delay_match.group(1))) * scales[delay_match.group(2).lower()]
+                    return abs(offset) + delay / 2
+            except (OSError, ValueError, subprocess.CalledProcessError,
+                    subprocess.TimeoutExpired):
+                pass
+            try:
+                tracking = host_command(target, 'chronyc tracking')
+                system_match = re.search(
+                    r'(?im)^System time\s*:\s*([0-9.eE+-]+)\s+seconds\s+(?:fast|slow)',
+                    tracking
+                )
+                dispersion_match = re.search(
+                    r'(?im)^Root dispersion\s*:\s*([0-9.eE+-]+)\s+seconds', tracking
+                )
+                if system_match and dispersion_match:
+                    return abs(float(system_match.group(1))) + float(dispersion_match.group(1))
+            except (OSError, ValueError, subprocess.CalledProcessError,
+                    subprocess.TimeoutExpired):
+                pass
+            raise ProbeUnverified('NTP source error bound is unavailable')
+
+        for label, target in clock_targets:
+            synchronized = host_command(
+                target, 'timedatectl show -p NTPSynchronized --value'
+            ).strip().lower()
+            if synchronized not in ('yes', 'true'):
+                raise RuntimeError(f'{label}: NTP is not synchronized')
+
+            # Prefer source-backed timesync data instead of NTPService property,
+            # which is empty on this deployment even when sync is healthy.
+            source = ''
+            try:
+                timesync_data = host_command(
+                    target, 'timedatectl show-timesync -p ServerName -p ServerAddress'
+                )
+                values = dict(
+                    line.split('=', 1) for line in timesync_data.splitlines()
+                    if '=' in line
+                )
+                source = values.get('ServerAddress') or values.get('ServerName') or ''
+            except (OSError, ValueError, subprocess.CalledProcessError,
+                    subprocess.TimeoutExpired):
+                pass
+            if not source:
+                # Common fallback for active systemd-timesyncd with older versions.
+                try:
+                    status_text = host_command(target, 'timedatectl timesync-status')
+                    match = re.search(r'(?m)^\s*Server:\s*(\S+)', status_text)
+                    if match:
+                        source = match.group(1)
+                except (OSError, ValueError, subprocess.CalledProcessError,
+                        subprocess.TimeoutExpired):
+                    pass
+            if not source:
+                # Chrony-managed nodes can report NTP synchronization without
+                # running systemd-timesyncd. Keep the source test fail-closed.
+                try:
+                    tracking = host_command(target, 'chronyc tracking')
+                    reference = re.search(r'(?m)^Reference ID\s*:\s*(\S+)', tracking)
+                    leap = re.search(r'(?m)^Leap status\s*:\s*Normal\s*$', tracking)
+                    if reference and leap:
+                        source = 'chrony:' + reference.group(1)
+                except (OSError, ValueError, subprocess.CalledProcessError,
+                        subprocess.TimeoutExpired):
+                    pass
+            if not source:
+                raise ProbeUnverified(f'{label}: synchronized NTP source cannot be established')
+
+            ntp_bound = ntp_error_bound(target)
+            if not math.isfinite(ntp_bound) or ntp_bound > maximum:
+                raise RuntimeError(f'{label}: NTP error bound {ntp_bound * 1000:.1f}ms '
+                                   f'exceeds {maximum * 1000:.1f}ms')
+            if label == 'controller':
+                bound, offset, uncertainty = ntp_bound, 0.0, ntp_bound
+            else:
+                bound, offset, uncertainty = remote_clock_error_bound(target, samples=15)
+                bound = max(bound, ntp_bound)
+            measurements[label] = {
+                'bound_sec': bound, 'offset_sec': offset,
+                'uncertainty_sec': uncertainty, 'ntp_bound_sec': ntp_bound,
+            }
+            sources[label] = source
+            if not all(math.isfinite(v) for v in (bound, offset, uncertainty)) or bound > maximum:
+                raise RuntimeError(f'{label}: clock bound {bound * 1000:.1f}ms exceeds '
+                                   f'{maximum * 1000:.1f}ms; synchronize both the '
+                                   'controller clock and the remote node before profiling')
+        return {'measurements': measurements, 'ntp_sources': sources,
+                'max_clock_error_sec': maximum}
+
+    def check_instrumentation():
+        # The collector imports calibration.py at runtime. Checking only
+        # collect_metrics.py missed the previously observed `inspectx` import
+        # fault on an out-of-sync loadgen VM.
+        files = ('locustfile.py', 'arrival_models.py', 'collect_metrics.py',
+                 'calibration.py', 'run-profile-loadgen.sh', 'scenarios/mmpp.py')
+        local = Path(__file__).parent
+        for name in files:
+            expected = hashlib.sha256((local / name).read_bytes()).hexdigest()
+            actual = command(loadgen + [shlex.join([
+                'sha256sum', f'{args.remote_dir}/{name}'
+            ])]).split()[0]
+            if actual != expected:
+                raise RuntimeError(f'instrumentation hash mismatch: {name}')
+        # The same Python environment used by the loadgen must be able to
+        # import calibration.py, otherwise the collector aborts after mutation.
+        python_check = (f'cd {shlex.quote(args.remote_dir)} && '
+                        + shlex.join(['.venv/bin/python', '-c', 'import calibration']))
+        command(loadgen + [python_check])
+
+    for name, callback in (
+            ('locust', check_locust), ('prometheus', check_prometheus),
+            ('jaeger', check_jaeger), ('clock', check_clock),
+            ('instrumentation', check_instrumentation)):
+        run_gate(name, callback)
+    return result
+
+
+def make_new_pilot_runtime(args, plan):
+    """Concrete adapter over the reviewed Kubernetes/SSH acquisition primitives."""
+    if not args.kube_context:
+        raise ValueError('new_pilot live runtime requires --kube-context')
+    if not all((args.ssh_target, args.observability_ssh_target,
+                args.k3s_ssh_target, args.ssh_key)):
+        raise ValueError('new_pilot live runtime requires all SSH targets and --ssh-key')
+    kubectl = ['kubectl', '--context', args.kube_context, '--request-timeout=15s',
+               '-n', args.namespace]
+    ssh_base = ['ssh', '-i', str(Path(args.ssh_key).expanduser()), '-o', 'BatchMode=yes',
+                '-o', 'ConnectTimeout=10', '-o', 'ControlMaster=auto',
+                '-o', 'ControlPersist=120', '-o', 'ControlPath=/tmp/twin-pilot-%C']
+    loadgen_ssh = ssh_base + [args.ssh_target]
+    snapshots = {}
+    ready_history = {}
+
+    def inspect(pair):
+        deployments = json.loads(command(kubectl + ['get', 'deployments', '-o', 'json']))
+        hpas = json.loads(command(kubectl + ['get', 'hpa', '-o', 'json']))
+        replicasets = json.loads(command(kubectl + ['get', 'replicasets', '-o', 'json']))
+        pods = json.loads(command(kubectl + ['get', 'pods', '-o', 'json']))
+        inventory = build_pilot_pod_inventory(
+            pods, replicasets, max_total=plan['max_total_app_pods'], observed_at=time.time()
+        )
+        items = deployments.get('items', [])
+        ownership_ok = not any(
+            item.get('spec', {}).get('scaleTargetRef', {}).get('kind') == 'Deployment'
+            and item.get('spec', {}).get('scaleTargetRef', {}).get('name') in PILOT_COMPONENTS
+            for item in hpas.get('items', [])
+        ) and not detect_pilot_scaling_actors(items)
+        return {
+            'ownership_ok': ownership_ok, 'namespace': args.namespace,
+            'context': args.kube_context, 'deployments': deployments, 'hpas': hpas,
+            'pod_inventory': inventory, 'observed_at': inventory['observed_at'],
+            'authoritative': True,
+            'ready_observations': list(ready_history.get(pair['pair_id'], [])),
+        }
+
+    def snapshot(pair):
+        live = inspect(pair)
+        value = build_pilot_recovery_snapshot(
+            live['deployments'], live['hpas'], live['pod_inventory'], args.namespace,
+            args.kube_context, pair['independent_run_id'],
+            config_hash=pair['configuration_hash'], trace_hash=pair['arrival_trace_hash'],
+            observed_at=live['observed_at'],
+        )
+        snapshots[pair['pair_id']] = value
+        return value
+
+    def registered_targets():
+        base = dict(plan['configurations'][0])
+        return {name: ([1, 2] if name == 'frontend' else [base[name]]) for name in base}
+
+    def scale(target, _guards, pair):
+        snap = snapshots[pair['pair_id']]
+        pilot_budget(plan, target)
+        for service in SERVICES:
+            live = inspect(pair)
+            guards = validate_pilot_restore_guard(snap, live, registered_targets())
+            inventory = live.get('pod_inventory')
+            if not isinstance(inventory, dict) or any(
+                    key not in inventory for key in ('ready', 'pending', 'terminating', 'physical')):
+                raise RuntimeError('new_pilot scale lacks complete Pod inventory')
+            pilot_budget(plan, target, inventory)
+            current = _pilot_deployment_identity(
+                next(item for item in live['deployments']['items']
+                     if item.get('metadata', {}).get('name') == service)
+            )['desired']
+            if current == target[service]:
+                continue
+            subprocess.run(
+                guarded_scale_command(kubectl, service, target[service], guards[service]),
+                check=True, timeout=30,
+            )
+
+    def wait_ready(target, seconds, pair, label):
+        # Every missed poll or ownership drift resets the complete READY clock.
+        observations = []
+        stable_from = None
+        deadline = time.monotonic() + seconds + 300
+        max_gap = 2 * float(plan['capacity_poll_sec'])
+        while time.monotonic() <= deadline:
+            live = inspect(pair)
+            by_name = {item.get('metadata', {}).get('name'): item
+                       for item in live['deployments'].get('items', [])}
+            inventory = live['pod_inventory']
+            expected = dict(target, **{PILOT_REDIS_SERVICE: 1})
+            healthy = (live.get('ownership_ok') is True
+                and all(
+                    name in by_name
+                    and _pilot_deployment_identity(by_name[name])['desired'] == count
+                    and _pilot_deployment_identity(by_name[name])['ready'] == count
+                    and _pilot_deployment_identity(by_name[name])['available'] == count
+                    and inventory['ready'].get(name) == count
+                    and inventory['physical'].get(name) == count
+                    for name, count in expected.items()
+                ) and not sum(inventory['pending'].values())
+                and not sum(inventory['terminating'].values()))
+            observed_at = float(live['observed_at'])
+            observation = {
+                'observed_at': observed_at, 'ready': healthy, 'health_ok': healthy,
+                'state_valid': live['ownership_ok'],
+                'pending': sum(inventory['pending'].values()),
+                'terminating': sum(inventory['terminating'].values()),
+                'unexpected_replicas': not healthy,
+            }
+            gap_ok = (not observations or
+                      0 < observed_at - observations[-1]['observed_at'] <= max_gap)
+            observations.append(observation)
+            if not healthy or not gap_ok:
+                stable_from = observed_at if healthy and gap_ok else None
+            elif stable_from is None:
+                stable_from = observed_at
+            if stable_from is not None and observed_at - stable_from >= seconds:
+                ready_history[pair['pair_id']] = observations
+                return {'stable_from': stable_from, 'stable_to': observed_at,
+                        'observations': observations, 'inventory': inventory,
+                        'node_placement': live['pod_inventory'].get('node_placement', {})}
+            time.sleep(plan['capacity_poll_sec'])
+        raise RuntimeError(f'new_pilot READY stability timeout: {label}')
+
+    def run_period(pair, period, level, target, ready):
+        # Pair registration hashes the canonical full-duration trace. Replaying a
+        # shorter period would silently change both arrivals and trace identity.
+        duration = plan['duration_sec']
+        period_plan = dict(plan, duration_sec=duration)
+        live_before = inspect(pair)
+        profile = {
+            'pilot_id': plan['pilot_id'], 'pair_id': pair['pair_id'],
+            'independent_run_id': pair['independent_run_id'], 'period': period,
+            'level': level, 'protocol': TWIN_PROTOCOL, 'scenario': pair['scenario'],
+            'seed': pair['workload_seed'], 'load_multiplier': pair['load_multiplier'],
+            'duration_sec': duration, 'drain_sec': plan['drain_sec'],
+            'replicas': dict(target), 'schedule': [],
+            'max_action_lateness_sec': plan['max_action_lateness_sec'],
+            'execution_schema_version': plan.get('schema_version', 1),
+            'collection_lock_sha256': collection_lock_sha256(plan.get('_path')),
+        }
+        root = Path(args.output) / pair['pair_id'] / f'period-{period}-{level}'
+        if root.exists():
+            raise RuntimeError(f'pilot raw period already exists: {root}')
+        root.mkdir(parents=True)
+        remote = f'{args.remote_results}/{pair["pair_id"]}/period-{period}-{level}'
+        remote_command = [
+            'env', f'TRACE_SAMPLING_PERCENTAGE={plan["sampling_percentage"]}',
+            f'NAMESPACE={args.namespace}', f'LOAD_MULTIPLIER={pair["load_multiplier"]}',
+            f'DRAIN_SEC={plan["drain_sec"]}',
+            f'COLLECTION_PROTOCOL_VERSION={PROTOCOL_VERSION}',
+            'COLLECTION_LOCK_JSON=' + json.dumps(collection_lock_hashes(plan.get('_path')),
+                                                 separators=(',', ':')),
+            'PROFILE_CELL_JSON=' + json.dumps(profile, separators=(',', ':')),
+            'setsid', 'timeout', '--signal=TERM', '--kill-after=15s',
+            str(duration + plan['drain_sec'] + plan['collection_timeout_sec'] + 120),
+            'bash', f'{args.remote_dir}/run-profile-loadgen.sh', pair['scenario'],
+            str(pair['workload_seed']), str(duration), str(plan['sampling_percentage']),
+            str(args.max_concurrent or plan['max_concurrent']), remote,
+        ]
+        clock_measurement = remote_clock_error_bound(loadgen_ssh)
+        max_clock_error = min(args.max_clock_skew_ms / 1000.0, plan['max_clock_error_sec'])
+        if (not all(math.isfinite(value) for value in clock_measurement)
+                or clock_measurement[0] > max_clock_error):
+            raise RuntimeError('new_pilot period clock drift exceeds permitted bound')
+        failure = None
+        process = None
+        with (root / 'loadgen.log').open('x', encoding='utf-8') as log:
+            try:
+                process = subprocess.Popen(
+                    loadgen_ssh + [shlex.join(remote_command)], stdout=log, stderr=log
+                )
+                returncode = execute_capture(
+                    process, loadgen_ssh, remote, kubectl, period_plan, profile,
+                    root / 'capacity_events.jsonl', clock_measurement,
+                )
+            except BaseException as exc:
+                failure = exc
+                returncode = process.poll() if process is not None else None
+            finally:
+                if process is not None:
+                    confirm_remote_stopped(loadgen_ssh, remote, process, abort=failure is not None)
+        transport = shlex.join(loadgen_ssh[:-1])
+        subprocess.run([
+            'rsync', '-a', '--timeout=120', '-e', transport,
+            f'{args.ssh_target}:{shlex.quote(remote)}/', str(root) + '/',
+        ], check=True, timeout=600)
+        if failure is not None:
+            raise loadgen_failure_with_evidence(failure, root)
+        if returncode:
+            raise RuntimeError(f'pilot loadgen/collector failed ({returncode})')
+        live_after = inspect(pair)
+        return {'root': root, 'profile': profile, 'pair': pair, 'period': period,
+                'level': level, 'target': target, 'ready': ready,
+                'live_before': live_before, 'live_after': live_after}
+
+    def washout(seconds, pair, period):
+        # Observe Pod stability during the registered no-load interval. This
+        # catches state drift; it does NOT establish zero statistical carryover.
+        if seconds <= 0:
+            raise ValueError('new_pilot washout interval must be positive')
+        initial = inspect(pair)
+        expected = {
+            name: _pilot_deployment_identity(item)['desired']
+            for item in initial['deployments']['items']
+            if item.get('metadata', {}).get('name') in PILOT_COMPONENTS
+        }
+        if set(expected) != PILOT_COMPONENTS:
+            raise RuntimeError('washout inventory is incomplete')
+        deadline = time.monotonic() + seconds
+        while True:
+            live = inspect(pair)
+            inventory = live['pod_inventory']
+            current = {
+                name: _pilot_deployment_identity(item)
+                for item in live['deployments']['items']
+                if (name := item.get('metadata', {}).get('name')) in PILOT_COMPONENTS
+            }
+            if (live.get('ownership_ok') is not True or set(current) != PILOT_COMPONENTS
+                    or any(current[name]['desired'] != target
+                           or current[name]['ready'] != target
+                           or current[name]['available'] != target
+                           or inventory['physical'].get(name) != target
+                           or inventory['ready'].get(name) != target
+                           for name, target in expected.items())
+                    or sum(inventory['pending'].values())
+                    or sum(inventory['terminating'].values())):
+                raise RuntimeError(f'new_pilot washout state drift: period={period}')
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            time.sleep(min(float(plan['capacity_poll_sec']), remaining))
+        return {'elapsed_sec_at_least': seconds,
+                'pod_state_stable': True, 'carryover_eliminated': 'NOT_ESTABLISHED'}
+
+    def apply_restore(deployments, guards, pair):
+        target = {name: identity['desired'] for name, identity in deployments.items()
+                  if name in SERVICES}
+        scale(target, guards, pair)
+        wait_ready(target, max(plan['stable_ready_sec'], plan['recovery_sec']),
+                   pair, 'restore')
+
+    def verify_restore(snapshot_value, live, pair):
+        history = ready_history.get(pair['pair_id'], [])
+        history = fresh_restore_ready_observations(snapshot_value, live, history)
+        stable_from = history[0]['observed_at'] if history else time.time()
+        return verify_pilot_restore(
+            snapshot_value, live['deployments'], live['hpas'], live['pod_inventory'],
+            stable_from=stable_from, observed_at=live['observed_at'],
+            minimum_observation_epoch=None, ready_observations=history,
+            stable_ready_sec=plan['stable_ready_sec'], max_total=plan['max_total_app_pods'],
+            poll_interval_sec=plan['capacity_poll_sec'],
+        )
+
+    return {
+        'probe_dependencies': lambda: probe_new_pilot_dependencies(args, plan),
+        'snapshot': snapshot, 'inspect': inspect, 'scale': scale,
+        'wait_ready': wait_ready, 'run_period': run_period,
+        'validate_period': lambda raw, target, pair, period: validate_pilot_raw_period(
+            raw, target, pair, period, plan
+        ),
+        'washout': washout, 'apply_restore': apply_restore,
+        'verify_restore': verify_restore,
+    }
+
+
+def run_new_pilot(args, runtime=None):
     plan = load_plan(args.plan, args.profile)
     plan['_path'] = args.plan
     protocol = new_pilot_plan(plan)
@@ -2301,13 +3618,51 @@ def run_new_pilot(args):
                 'new_pilot execution is fail-closed: pass --approved-pilot-execution '
                 'only after protocol review and explicit user approval'
             )
-        raise RuntimeError(
-            'new_pilot execution is not enabled in this preparation change; '
-            'run the read-only preflight and review the generated pair plan first'
+        preflight = new_pilot_read_only_preflight(args, plan)
+        # The read-only inventory probe reports UNKNOWN solely because its
+        # SSH dependencies have not yet been checked. Only that narrow UNKNOWN
+        # is eligible for the separately gated live execution path.
+        if (preflight.get('status') not in ('UNKNOWN', 'PASS')
+                or preflight.get('reason_codes') != []
+                or preflight.get('baseline_restorable') is not True
+                or preflight.get('hpa_ownership_verified') is not True
+                or preflight.get('budget', {}).get('actual_budget_valid') is not True
+                or preflight.get('budget', {}).get('ready_total') != preflight.get('budget', {}).get('desired_total')
+                or preflight.get('budget', {}).get('physical_total') != preflight.get('budget', {}).get('desired_total')
+                or preflight.get('hpa_count') != 0
+                or preflight.get('node_mapping_mismatch') != []
+                or any(node.get('ready') is not True for node in preflight.get('nodes', []))
+                or not preflight.get('nodes')):
+            raise RuntimeError('new_pilot execution read-only preflight did not satisfy admission')
+        if not args.pilot_pair_id:
+            raise RuntimeError('--pilot-pair-id is required for one-pair execution')
+        if runtime is None:
+            runtime = make_new_pilot_runtime(args, plan)
+        runtime = dict(runtime)
+        runtime['probe_dependencies'] = lambda: probe_new_pilot_dependencies(args, plan)
+        runtime['validate_period'] = lambda raw, target, pair, period: validate_pilot_raw_period(
+            raw, target, pair, period, plan
+        )
+        return execute_new_pilot_guarded(
+            plan, protocol, preflight, runtime, Path(args.output) / '_recovery',
+            args.pilot_pair_id,
         )
     if args.preflight_only:
         result = new_pilot_read_only_preflight(args, plan)
+        dependencies = probe_new_pilot_dependencies(args, plan)
+        result['dependencies'] = dependencies
+        statuses = {value['status'] for value in dependencies.values()}
+        if result['status'] != 'BLOCKED':
+            if 'BLOCKED' in statuses:
+                result['status'] = 'BLOCKED'
+                result.setdefault('reason_codes', []).append('DEPENDENCY_BLOCKED')
+            elif statuses == {'PASS'}:
+                result['status'] = 'PASS'
+            else:
+                result['status'] = 'UNKNOWN'
         print(json.dumps(result, indent=2, sort_keys=True))
+        if result.get('status') != 'PASS':
+            raise SystemExit(2)  # Avoid false-positive success in shell automation.
     else:
         print('new_pilot dry-run PASS: no workload, scaling, HPA mutation, or data collection started.')
 
@@ -2385,6 +3740,8 @@ def remote_clock_error_bound(ssh, samples=15):
     The SSH base enables ControlPersist, so these probes reuse an established
     connection. Including a fresh SSH handshake in a single sample can add
     hundreds of milliseconds of uncertainty and falsely fail a 100 ms gate.
+    GNU date is used instead of starting a Python interpreter for every sample;
+    the latter adds avoidable process-start latency to the uncertainty interval.
     Each sample yields a conservative error bound. Selecting the smallest
     complete bound across repeated probes remains conservative while avoiding
     a false failure caused by one asymmetric SSH round trip.
@@ -2394,7 +3751,7 @@ def remote_clock_error_bound(ssh, samples=15):
     measured = []
     for _ in range(samples):
         before = time.time_ns()
-        remote_ns = int(command(ssh + ["python3 -c 'import time; print(time.time_ns())'"]))
+        remote_ns = int(command(ssh + ['date +%s%N']))
         after = time.time_ns()
         midpoint = (before + after) / 2
         offset = (remote_ns - midpoint) / 1e9
@@ -2833,7 +4190,8 @@ def run_impl(args):
             if bound > max_clock_error:
                 raise RuntimeError(
                     f'{label}: clock error bound exceeds {max_clock_error*1000:g}ms; '
-                    'sync NTP before profiling'
+                    'synchronize both the controller clock and the remote node '
+                    'before profiling'
                 )
         return measurements
 
@@ -3225,6 +4583,8 @@ def parse_args(argv=None):
                         help='request new_pilot execution; always requires explicit approval and is fail-closed')
     parser.add_argument('--approved-pilot-execution', action='store_true',
                         help='explicit reviewed approval gate for new_pilot execution')
+    parser.add_argument('--pilot-pair-id',
+                        help='exact registered treatment pair selected for one-pair execution')
     args = parser.parse_args(argv)
     folder = {'main':'digital-twin-calibration-v2-official-v6-2', 'smoke':'digital-twin-smoke-v2',
               'diagnostic':'digital-twin-diagnostic-v5',

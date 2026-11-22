@@ -24,6 +24,20 @@ arrival = importlib.util.module_from_spec(ARRIVAL_SPEC)
 ARRIVAL_SPEC.loader.exec_module(arrival)
 
 
+
+def _p2_mock_ready_history(observed_at):
+    """Construct a *synthetic test fixture* with continuous 5s READY polls.
+
+    Never substitute this for production evidence.
+    """
+    return [
+        {"observed_at": observed_at - 125 + 5 * i,
+         "ready": True, "health_ok": True, "state_valid": True,
+         "pending": 0, "terminating": 0, "unexpected_replicas": False}
+        for i in range(25)
+    ]
+
+
 class PlanTests(unittest.TestCase):
     def setUp(self):
         self.main = profiling.load_plan(HERE / "profiling-plan.json", "main")
@@ -311,6 +325,23 @@ class PlanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "physical budget exceeded"):
             profiling.build_pilot_pod_inventory(pods, replicasets)
 
+    def test_observe_pilot_includes_redis_physical_and_terminating_counts(self):
+        deployments, _, _ = self._recovery_objects()
+        pods, replicasets = self._pod_objects(terminating=True)
+        payloads = {
+            "deployments": deployments, "pods": pods, "replicasets": replicasets,
+        }
+        def fake_get(argv, **kwargs):
+            return json.dumps(payloads[argv[argv.index("get") + 1]])
+        with patch.object(profiling.subprocess, "check_output", side_effect=fake_get):
+            observed = profiling.observe(
+                ["kubectl"], list(profiling.SERVICES) + ["redis-cart"],
+                include_pod_inventory=True,
+            )
+        self.assertEqual(observed["redis-cart"]["physical"], 1)
+        self.assertEqual(observed["currencyservice"]["terminating"], 1)
+        self.assertEqual(observed["currencyservice"]["pending"], 0)
+
     def test_mmpp_trace_identity_is_reproducible_for_matched_conditions(self):
         pilot = profiling.load_plan(HERE / "profiling-plan.json", "new_pilot")
         first = profiling.new_pilot_pairs(pilot)[0]
@@ -390,6 +421,310 @@ class PlanTests(unittest.TestCase):
             first.begin_mutation(lambda: True)
             self.assertEqual(first.load()["state"], "MUTATING")
             self.assertTrue(first.path.read_text(encoding="utf-8").endswith("\n"))
+
+    def _executor_fixture(self, fail_period=False, dependency_status="PASS"):
+        plan = profiling.load_plan(HERE / "profiling-plan.json", "new_pilot")
+        protocol = profiling.new_pilot_plan(plan)
+        protocol["pairs"] = [next(pair for pair in protocol["pairs"] if not pair["placebo"])]
+        deployments, hpas, inventory = self._recovery_objects()
+        # Original cluster state is 15 stateless + fixed Redis = 16 physical Pods.
+        promoted = 0
+        for deployment in deployments["items"]:
+            name = deployment["metadata"]["name"]
+            replicas = 3 if name == "frontend" else 1
+            if name not in ("redis-cart", "frontend") and promoted < 3:
+                replicas = 2
+                promoted += 1
+            if replicas != 1:
+                deployment["spec"]["replicas"] = 2
+                deployment["status"].update(
+                    readyReplicas=replicas, availableReplicas=replicas, updatedReplicas=replicas
+                )
+                deployment["spec"]["replicas"] = replicas
+        pair = protocol["pairs"][0]
+        snapshot = profiling.build_pilot_recovery_snapshot(
+            deployments, hpas, inventory, "online-boutique", "test-context",
+            pair["independent_run_id"], observed_at=10,
+        )
+        calls = []
+        live = lambda: {
+            "ownership_ok": True, "namespace": "online-boutique", "context": "test-context",
+            "deployments": deployments, "hpas": hpas, "pod_inventory": inventory,
+            "observed_at": (_p2_now := time.time()), "authoritative": True,
+            "ready_observations": _p2_mock_ready_history(_p2_now),
+        }
+        def evidence(pair, period, level, target, ready):
+            calls.append(("period", period, level, target["frontend"]))
+            if fail_period:
+                raise RuntimeError("period failed")
+            record = {field: 1 for field in profiling.PILOT_PROVENANCE_FIELDS}
+            record.update(
+                pilot_id=profiling.PILOT_ID, pair_id=pair["pair_id"],
+                independent_run_id=pair["independent_run_id"], scenario="mmpp",
+                load_multiplier=.5, workload_seed=pair["workload_seed"],
+                arrival_trace_hash=pair["arrival_trace_hash"],
+                configuration_hash=pair["configuration_hash"],
+                randomized_order=pair["randomized_order"], treatment_service="frontend",
+                stable_from=0, stable_to=120, valid_window_count=15, censor_count=0,
+                client_completed_requests=100, HPA_ownership_verified=True,
+                other_replicas_unchanged=True, desired=target, ready=target,
+                pending={}, terminating={}, placebo=False,
+            )
+            return record
+        runtime = {
+            "probe_dependencies": lambda: {
+                name: {"status": dependency_status} for name in
+                ("locust", "prometheus", "jaeger", "clock", "instrumentation")
+            },
+            "snapshot": lambda pair: (calls.append(("snapshot",)), snapshot)[1],
+            "inspect": lambda pair: live(),
+            "scale": lambda target, guards, pair: calls.append(("scale", target["frontend"])),
+            "wait_ready": lambda target, seconds, pair, label:
+                (calls.append(("ready", label, seconds)), {"stable": True})[1],
+            "run_period": evidence,
+            "validate_period": lambda raw, target, pair, period: raw,
+            "washout": lambda seconds, pair, period:
+                calls.append(("washout", seconds, period)),
+            "apply_restore": lambda original, guards, pair: calls.append(("restore",)),
+            "verify_restore": lambda original, current, pair: {
+                "verified": True, "authoritative": True,
+                "observation_at": current["observed_at"],
+            },
+        }
+        preflight = {"status": "UNKNOWN", "namespace": "online-boutique",
+                     "context": "test-context"}
+        return plan, protocol, preflight, runtime, calls
+
+    def test_guarded_executor_snapshots_before_baseline_and_restores(self):
+        plan, protocol, preflight, runtime, calls = self._executor_fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            result = profiling.execute_new_pilot_guarded(
+                plan, protocol, preflight, runtime, tmp, protocol["pairs"][0]["pair_id"]
+            )
+        self.assertEqual(result["status"], "COMPLETE_RESTORED")
+        self.assertLess(calls.index(("snapshot",)), calls.index(("scale", 1)))
+        self.assertEqual([item[2] for item in calls if item[0] == "period"],
+                         protocol["pairs"][0]["randomized_order"])
+        self.assertEqual(calls[-1], ("restore",))
+
+    def test_guarded_executor_blocks_failed_dependencies_without_mutation(self):
+        plan, protocol, preflight, runtime, calls = self._executor_fixture(
+            dependency_status="UNKNOWN"
+        )
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(
+                RuntimeError, "dependencies"):
+            profiling.execute_new_pilot_guarded(
+                plan, protocol, preflight, runtime, tmp, protocol["pairs"][0]["pair_id"]
+            )
+        self.assertEqual(calls, [])
+
+    def test_guarded_executor_restores_after_period_failure(self):
+        plan, protocol, preflight, runtime, calls = self._executor_fixture(fail_period=True)
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(
+                RuntimeError, "period failed"):
+            profiling.execute_new_pilot_guarded(
+                plan, protocol, preflight, runtime, tmp, protocol["pairs"][0]["pair_id"]
+            )
+        self.assertIn(("restore",), calls)
+
+    def test_stateful_original_three_allows_ba_then_restores_after_a_failure(self):
+        plan, protocol, preflight, runtime, calls = self._executor_fixture()
+        pair = protocol["pairs"][0]
+        pair["randomized_order"] = ["B", "A"]
+        deployments, hpas, inventory = self._recovery_objects()
+        frontend = next(item for item in deployments["items"]
+                        if item["metadata"]["name"] == "frontend")
+        frontend["spec"]["replicas"] = 3
+        frontend["status"].update(readyReplicas=3, availableReplicas=3, updatedReplicas=3)
+        snapshot = profiling.build_pilot_recovery_snapshot(
+            deployments, hpas, inventory, "online-boutique", "test-context",
+            pair["independent_run_id"], observed_at=10,
+        )
+        states = [3]
+        def actual_inventory():
+            desired = {item["metadata"]["name"]: item["spec"]["replicas"]
+                       for item in deployments["items"]}
+            result = {key: dict(desired) for key in ("ready", "physical")}
+            result.update(
+                pending={name: 0 for name in desired},
+                terminating={name: 0 for name in desired},
+                physical_total=sum(desired.values()),
+            )
+            return result
+        def inspect(pair):
+            return {
+                "ownership_ok": True, "namespace": "online-boutique",
+                "context": "test-context", "deployments": deployments, "hpas": hpas,
+                "pod_inventory": actual_inventory(), "observed_at": (_p2_now := time.time()),
+                "authoritative": True,
+                "ready_observations": _p2_mock_ready_history(_p2_now),
+            }
+        def scale(target, guards, pair):
+            value = target["frontend"]
+            frontend["spec"]["replicas"] = value
+            frontend["status"].update(readyReplicas=value, availableReplicas=value,
+                                      updatedReplicas=value)
+            frontend["metadata"]["resourceVersion"] = str(
+                int(frontend["metadata"]["resourceVersion"]) + 1
+            )
+            states.append(value)
+        def period(pair, number, level, target, ready):
+            if level == "A":
+                raise RuntimeError("failure at A")
+            return self._executor_fixture()[3]["run_period"](
+                pair, number, level, target, ready
+            )
+        def restore(original, guards, pair):
+            value = original["frontend"]["desired"]
+            frontend["spec"]["replicas"] = value
+            frontend["status"].update(readyReplicas=value, availableReplicas=value,
+                                      updatedReplicas=value)
+            states.append(value)
+        runtime.update(snapshot=lambda pair: snapshot, inspect=inspect, scale=scale,
+                       run_period=period, apply_restore=restore)
+        clock = iter(range(1700000000, 1700100000))
+        with patch.object(time, "time", side_effect=lambda: float(next(clock))), \
+                tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(
+                    RuntimeError, "failure at A"):
+            profiling.execute_new_pilot_guarded(
+                plan, protocol, preflight, runtime, tmp, pair["pair_id"]
+            )
+        self.assertEqual(states, [3, 1, 2, 1, 3])
+
+    def test_live_runtime_uses_guarded_scale_and_builds_raw_period(self):
+        plan = profiling.load_plan(HERE / "profiling-plan.json", "new_pilot")
+        protocol = profiling.new_pilot_plan(plan)
+        pair = next(item for item in protocol["pairs"] if not item["placebo"])
+        deployments, hpas, inventory = self._recovery_objects()
+        pods, replicasets = self._pod_objects()
+        payloads = {"deployments": deployments, "hpa": hpas,
+                    "replicasets": replicasets, "pods": pods}
+        def command(argv):
+            resource = argv[argv.index("get") + 1]
+            return json.dumps(payloads[resource])
+        with tempfile.TemporaryDirectory() as tmp:
+            args = profiling.parse_args([
+                "--profile", "new_pilot", "--kube-context", "test-context",
+                "--ssh-target", "load@test", "--observability-ssh-target", "obs@test",
+                "--k3s-ssh-target", "k3s@test", "--ssh-key", "fixture",
+                "--output", tmp,
+            ])
+            with patch.object(profiling, "command", side_effect=command), \
+                 patch.object(profiling.subprocess, "run") as run:
+                runtime = profiling.make_new_pilot_runtime(args, plan)
+                snap = runtime["snapshot"](pair)
+                runtime["scale"](dict(plan["configurations"][0], frontend=2), {}, pair)
+            self.assertEqual(snap["deployments"]["frontend"]["uid"],
+                             "deployment-frontend")
+            self.assertEqual(run.call_count, 1)
+
+            process = types.SimpleNamespace(poll=lambda: 0)
+            ready = {"stable_from": 0, "stable_to": 120, "node_placement": {}}
+            with patch.object(profiling, "remote_clock_error_bound", return_value=(0, 0, 0)), \
+                 patch.object(profiling, "command", side_effect=command), \
+                 patch.object(profiling.subprocess, "Popen", return_value=process), \
+                 patch.object(profiling, "execute_capture", return_value=0), \
+                 patch.object(profiling, "confirm_remote_stopped"), \
+                 patch.object(profiling.subprocess, "run"):
+                raw = runtime["run_period"](
+                    pair, 1, "A", dict(plan["configurations"][0]), ready
+                )
+            self.assertEqual(raw["profile"]["seed"], pair["workload_seed"])
+            self.assertEqual(raw["profile"]["replicas"], plan["configurations"][0])
+            self.assertEqual(raw["profile"]["duration_sec"], plan["duration_sec"])
+
+    def test_live_period_collector_failure_is_preserved_for_executor_recovery(self):
+        plan, protocol, preflight, runtime, calls = self._executor_fixture()
+        runtime["run_period"] = lambda *args: (_ for _ in ()).throw(
+            RuntimeError("collector failed")
+        )
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(
+                RuntimeError, "collector failed"):
+            profiling.execute_new_pilot_guarded(
+                plan, protocol, preflight, runtime, tmp, protocol["pairs"][0]["pair_id"]
+            )
+        self.assertIn(("restore",), calls)
+
+    def test_raw_period_validation_binds_trace_capacity_and_client_outcomes(self):
+        plan = profiling.load_plan(HERE / "profiling-plan.json", "new_pilot")
+        pair = next(item for item in profiling.new_pilot_pairs(plan) if not item["placebo"])
+        target = dict(plan["configurations"][0])
+        profile = {"replicas": target, "seed": pair["workload_seed"],
+                   "duration_sec": plan["duration_sec"]}
+        origin = 1000.0
+        requests = [
+            {"latency_ms": str(index + 1), "status": "500" if index == 0 else "200",
+             "error": "", "t_start": str(origin + plan["warmup_sec"]
+                 + (index % plan["valid_window_count"]) * plan["window_sec"] + 1)}
+            for index in range(100)
+        ]
+        capacity = [
+            {"service": name, "replicas": str(value), "replicas_desired": str(value)}
+            for name, value in target.items()
+        ]
+        driver = {"planned": 100, "requests_completed": 100, "dropped": 0,
+                  "unfinished": 0, "request_censored": 0, "trace_start_epoch": origin}
+        state = {name: {"desired": value, "ready": value, "available": value,
+                 "total": value, "physical": value,
+                 "pending": 0, "terminating": 0}
+          for name, value in dict(target, **{"redis-cart": 1}).items()}
+        journal = [
+            {"kind": "snapshot",
+             "epoch": origin + plan["warmup_sec"]
+                      + i * plan["window_sec"] + poll,
+             "state": state}
+            for i in range(plan["valid_window_count"])
+            for poll in range(0, plan["window_sec"], plan["capacity_poll_sec"])
+        ]
+        components = list(profiling.SERVICES) + ["redis-cart"]
+        actual = {
+            "ready": {name: target.get(name, 1) for name in components},
+            "pending": {name: 0 for name in components},
+            "terminating": {name: 0 for name in components},
+            "physical": {name: target.get(name, 1) for name in components},
+            "physical_total": sum(target.values()) + 1,
+        }
+        live = {"ownership_ok": True, "hpas": {"items": []}, "pod_inventory": actual}
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "driver_started.json").write_text(json.dumps({
+                "trace_sha256": pair["arrival_trace_hash"]
+            }), encoding="utf-8")
+            Path(tmp, "capacity_events.jsonl").write_text(
+                "\n".join(json.dumps(row) for row in journal), encoding="utf-8"
+            )
+            with patch.object(profiling, "validate_run", return_value=({}, driver)), \
+                 patch.object(profiling, "csv_rows", side_effect=lambda path:
+                              requests if Path(path).name == "client_requests.csv" else capacity):
+                evidence = profiling.validate_pilot_raw_period({
+                    "root": tmp, "profile": profile,
+                    "ready": {"stable_from": 0, "stable_to": 120,
+                              "node_placement": {}},
+                    "live_before": live, "live_after": live,
+                }, target, pair, 1, plan)
+        self.assertEqual(evidence["client_completed_requests"], 100)
+        self.assertEqual(evidence["client_p95_ms"], 95)
+        self.assertEqual(evidence["error_rate"], .01)
+        self.assertEqual(evidence["valid_window_count"], 15)
+        self.assertEqual(
+            evidence["pod_seconds"],
+            (sum(target.values()) + 1) * plan["window_sec"] * plan["valid_window_count"],
+        )
+
+    def test_recovery_verification_appends_exact_fresh_observation(self):
+        deployments, hpas, inventory = self._recovery_objects()
+        snapshot = profiling.build_pilot_recovery_snapshot(
+            deployments, hpas, inventory, "online-boutique", "test-context", "fresh"
+        )
+        history = self._ready_observations(end=120)
+        live = {"ownership_ok": True, "deployments": deployments, "hpas": hpas,
+                "pod_inventory": inventory, "observed_at": 125}
+        observations = profiling.fresh_restore_ready_observations(snapshot, live, history)
+        self.assertEqual(observations[-1]["observed_at"], 125)
+        result = profiling.verify_pilot_restore(
+            snapshot, deployments, hpas, inventory, stable_from=0,
+            observed_at=125, ready_observations=observations,
+        )
+        self.assertTrue(result["verified"])
 
     def test_foreign_owner_in_restoring_state_has_zero_scale_calls(self):
         deployments, hpas, inventory = self._recovery_objects()
@@ -475,12 +810,9 @@ class PlanTests(unittest.TestCase):
             scaled = []
             inspected = lambda payload: {
                 "ownership_ok": True, "deployments": deployments,
-                "hpas": hpas, "pod_inventory": inventory, "observed_at": time.time(),
+                "hpas": hpas, "pod_inventory": inventory, "observed_at": (_p2_now := time.time()),
                 "authoritative": True,
-                "ready_observations": [
-                    {"observed_at": time.time() - 120, "ready": True},
-                    {"observed_at": time.time(), "ready": True},
-                ],
+                "ready_observations": _p2_mock_ready_history(_p2_now),
             }
             dry = profiling.recover_pilot_run(
                 store, inspected, lambda *args: scaled.append(args),
@@ -650,6 +982,39 @@ class PlanTests(unittest.TestCase):
                 observed_at=50, minimum_observation_epoch=100,
                 ready_observations=self._ready_observations(end=50),
             )
+
+    def test_recovery_appends_fresh_inspection_to_ready_history(self):
+        deployments, hpas, inventory = self._recovery_objects()
+        snapshot = profiling.build_pilot_recovery_snapshot(
+            deployments, hpas, inventory, "online-boutique", "test-context", "run-fresh",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            store = profiling.PilotRecoveryStore(tmp, "run-fresh", owner_token="owner")
+            store.create("online-boutique", "test-context")
+            store.snapshot(snapshot)
+            store.preflight_passed("guard")
+            store.begin_mutation(lambda: True)
+            fresh_at = time.time() + 1
+            seen = []
+            live = {
+                "ownership_ok": True, "deployments": deployments, "hpas": hpas,
+                "pod_inventory": inventory, "authoritative": True, "observed_at": fresh_at,
+                "ready_observations": [
+                    {"observed_at": 0, "ready": True},
+                    {"observed_at": fresh_at - 1, "ready": True},
+                ],
+            }
+            result = profiling.recover_pilot_run(
+                store, lambda payload: live, lambda *args: None,
+                lambda snapshot_value, live_value: (
+                    seen.append(live_value["ready_observations"][-1]),
+                    {"verified": True, "authoritative": True,
+                     "observation_at": live_value["observed_at"]},
+                )[1],
+                authorize=True, dry_run=False,
+            )
+        self.assertTrue(result["verified"])
+        self.assertEqual(seen[0]["observed_at"], fresh_at)
 
     def test_restore_verification_rejects_119_second_ready_gap(self):
         deployments, hpas, inventory = self._recovery_objects()
@@ -836,6 +1201,41 @@ class PlanTests(unittest.TestCase):
 
 
 class CliTests(unittest.TestCase):
+    def test_preflight_parsers_match_prometheus_source_and_envoy_sampling(self):
+        config_path = HERE.parent / "monitoring-stack" / "prometheus.yml"
+        self.assertEqual(
+            profiling.prometheus_job_names(config_path.read_text(encoding="utf-8")),
+            {"kubelet-cadvisor", "kube-state-metrics", "istio-envoy-api-proxy"},
+        )
+        envoy = {
+            "configs": [{
+                "dynamic_listeners": [{
+                    "active_state": {
+                        "listener": {
+                            "filter_chains": [{
+                                "filters": [{
+                                    "typed_config": {
+                                        "tracing": {
+                                            "randomSampling": {"value": 10.0},
+                                            "provider": {
+                                                "name": "envoy.tracers.zipkin",
+                                            },
+                                        },
+                                    },
+                                }],
+                            }],
+                        },
+                    },
+                }],
+            }],
+        }
+        self.assertEqual(profiling.envoy_random_sampling_percentages(envoy), [10.0])
+        self.assertIn("envoy.tracers.zipkin", profiling.envoy_tracing_provider_names(envoy))
+        with self.assertRaises(profiling.ProbeUnverified):
+            profiling.envoy_random_sampling_percentages({})
+        with self.assertRaisesRegex(ValueError, "no scrape jobs"):
+            profiling.prometheus_job_names("scrape_configs: []\n")
+
     def test_pod_validation_accepts_legacy_and_native_istio_sidecars(self):
         def pod(native):
             proxy = {"name": "istio-proxy", "ready": True}
@@ -1041,9 +1441,13 @@ class CliTests(unittest.TestCase):
         ), 80)
         with self.assertRaises(ValueError):
             profiling.parse_df_available_kib("malformed")
+        clock_commands = []
         with patch.object(profiling.time, "time_ns", side_effect=(1_000_000_000, 1_020_000_000)), \
-             patch.object(profiling, "command", return_value="1005000000"):
+             patch.object(profiling, "command", side_effect=lambda argv: (
+                 clock_commands.append(argv), "1005000000"
+             )[1]):
             bound, offset, uncertainty = profiling.remote_clock_error_bound(["ssh", "fixture"], samples=1)
+        self.assertEqual(clock_commands, [["ssh", "fixture", "date +%s%N"]])
         self.assertAlmostEqual(offset, -0.005)
         self.assertAlmostEqual(uncertainty, 0.01)
         self.assertAlmostEqual(bound, 0.015)

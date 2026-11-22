@@ -2,6 +2,25 @@
 
 Tài liệu này giải thích **vì sao** dataset canonical trong `dataset/raw/` được thiết kế như hiện tại. Các câu hỏi chính: run là gì, vì sao 8 run, vì sao 30 phút, vì sao bước 10 giây, chia tập thế nào cho đúng. Các bước sinh tải và thu telemetry nằm trong [`../load-testing/README.md`](../load-testing/README.md); cách tạo feature nằm trong [`../notebooks/gatgru/preprocess_gatgru.ipynb`](../notebooks/gatgru/preprocess_gatgru.ipynb).
 
+### Bố cục canonical trong repository
+
+```text
+dataset/
+├── raw/{mmpp,nhpp,onoff,pareto}/run_XX/  # bằng chứng gốc
+├── processed/{gatgru,lstm}/             # cache dẫn xuất, có thể dựng lại
+├── splits.json                          # frozen split dùng chung
+├── DATASET.md                           # schema file của một run
+└── DATASET_GUIDE.md                     # tài liệu canonical này
+```
+
+GAT-GRU, GAT-LSTM, LSTM, GRU và RL đều đọc cùng raw runs và frozen split; `processed/`
+không phải dataset thứ hai. Run ID trong split/artifact có dạng
+`math-load-testing/<scenario>/run_XX`; `math-load-testing` là namespace định danh, không
+phải đường dẫn. Vị trí vật lý luôn là `dataset/raw/<scenario>/run_XX/`.
+
+Raw evidence không được thay bằng cache dẫn xuất. Output model/checkpoint thuộc `artifacts/`,
+không ghi vào `dataset/raw/` hoặc `notebooks/`.
+
 ---
 
 ## 1. Dataset này phục vụ việc gì

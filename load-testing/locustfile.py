@@ -24,6 +24,7 @@ import json
 import os
 import random
 import time
+import traceback
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -59,6 +60,7 @@ CHECKOUT_FORM = {
 STATS = {'planned': 0, 'started': 0, 'dropped': 0, 'completed': 0, 'failed': 0, 'max_in_flight': 0}
 RECORDER = None
 SAMPLER = None
+FINAL_REPORT_WRITTEN = False
 
 
 class ExecutionLog:
@@ -107,6 +109,11 @@ class ExecutionLog:
         self.recent_lags = []
         self.dropped = 0
         self.last_snapshot_mono = None
+        self.snapshot_sequence = 0
+        self.latest_health_status = 'STARTING'
+        self.abort_category = ''
+        self.abort_reason = ''
+        self.recorder_error = None
 
     def start_session(self, session_id, event, origin, dispatch_mono, dropped=False):
         actual = time.time()
@@ -236,6 +243,51 @@ class ExecutionLog:
             process_rss_bytes=rss))
         for stream in self.files.values():
             stream.flush()
+        self.snapshot_sequence += 1
+        self.publish_health()
+
+    def publish_health(self, status=None, error=None, abort_category='', abort_reason=''):
+        import os as os_module
+        if status is not None:
+            self.latest_health_status = status
+        if abort_category:
+            self.abort_category = abort_category
+        if abort_reason:
+            self.abort_reason = abort_reason
+        if error is not None:
+            self.recorder_error = error
+        payload = {
+            'schema': 'continuous-loadgen-health-v1',
+            'sequence': self.snapshot_sequence,
+            'observed_epoch': time.time(),
+            'monotonic_sec': time.monotonic() - self.origin_mono,
+            'status': self.latest_health_status,
+            'abort_category': self.abort_category,
+            'abort_reason': self.abort_reason,
+            'sessions_started': self.counts['sessions_started'],
+            'sessions_completed': self.counts['sessions_completed'],
+            'driver_exceptions': self.counts['driver_exceptions'],
+            'sessions_in_flight': len(self.sessions),
+            'requests_started': self.counts['requests_started'],
+            'requests_completed': self.counts['requests_completed'],
+            'requests_in_flight': len(self.requests),
+            'http_error_responses': self.counts['http_error_responses'],
+            'transport_errors': self.counts['transport_errors'],
+            'dropped': self.dropped,
+            'recorder_closed': self.closed,
+            'recorder_error': self.recorder_error,
+        }
+        target = self.root / 'latest_health.json'
+        temporary = self.root / 'latest_health.json.tmp'
+        temporary.write_text(json.dumps(payload, separators=(',', ':')) + '\n')
+        for attempt in range(5):
+            try:
+                os_module.replace(temporary, target)
+                break
+            except PermissionError:
+                if attempt == 4:
+                    raise
+                time.sleep(0.005)
 
     def close(self):
         if self.closed:
@@ -250,6 +302,7 @@ class ExecutionLog:
         for stream in self.files.values():
             stream.close()
         self.closed = True
+        self.publish_health(status='STOPPED_VERIFIED')
 
     def summary(self):
         values = sorted(self.lags)
@@ -367,17 +420,35 @@ class ArrivalDriver(HttpUser):
         am.write_trace(trace, TRACE_DIR)
         RECORDER = ExecutionLog(TRACE_DIR)
         # A missing /proc source is a collection failure, not fabricated zero usage.
+        RECORDER.latest_health_status = 'RUNNING'
         RECORDER.snapshot()
-        abort_rules = json.loads(os.environ.get('PROFILE_CELL_JSON', '{}')).get('abort_rules', {})
+        profile = json.loads(os.environ.get('PROFILE_CELL_JSON', '{}'))
+        abort_rules = profile.get('abort_rules', {})
         def sample_resources():
             deadline = time.monotonic() + 1
             while True:
                 gevent.sleep(max(0, deadline - time.monotonic()))
                 try:
                     RECORDER.check_abort(abort_rules)
+                    RECORDER.latest_health_status = 'RUNNING'
                     RECORDER.snapshot()
                 except Exception as exc:
+                    failure = {
+                        'type': type(exc).__name__,
+                        'message': str(exc),
+                        'traceback': traceback.format_exc(),
+                    }
                     STATS['execution_logging_error'] = str(exc)
+                    STATS['execution_logging_failure'] = failure
+                    category = 'HTTP_SAFETY_ABORT' if str(exc).startswith('abort: client') else (
+                        'SAFETY_ABORT' if str(exc).startswith('abort:') else 'INSTRUMENTATION_FAILURE'
+                    )
+                    RECORDER.publish_health(
+                        status='FAILED',
+                        error=failure,
+                        abort_category=category,
+                        abort_reason=str(exc),
+                    )
                     print(f'ABORT: {exc}', flush=True)
                     # test_stop kills SAMPLER; do not invoke it from SAMPLER itself.
                     gevent.spawn(self.environment.runner.quit)
@@ -394,6 +465,7 @@ class ArrivalDriver(HttpUser):
         with open(marker + '.tmp', 'w') as stream:
             json.dump(dict(trace_start_epoch=STATS['trace_start_epoch'],
                            scenario=SCENARIO, seed=SEED,
+                           execution_id=profile.get('execution_id'),
                            trace_sha256=am.trace_identity(trace)), stream)
         os.replace(marker + '.tmp', marker)
         for event_id, ev in enumerate(trace['events']):
@@ -415,18 +487,29 @@ class ArrivalDriver(HttpUser):
 
 @events.test_stop.add_listener
 def _report(environment, **_):
+    global FINAL_REPORT_WRITTEN
+    if FINAL_REPORT_WRITTEN:
+        return
+    FINAL_REPORT_WRITTEN = True
     if SAMPLER is not None:
         SAMPLER.kill(block=True)
     if RECORDER is not None:
         try:
-            RECORDER.snapshot()
+            if not RECORDER.closed:
+                RECORDER.snapshot()
         except Exception as exc:
             STATS['execution_logging_error'] = type(exc).__name__
+            STATS['execution_logging_failure'] = {
+                'type': type(exc).__name__,
+                'message': str(exc),
+                'traceback': traceback.format_exc(),
+            }
         RECORDER.close()
         STATS.update(RECORDER.summary())
     STATS['unfinished'] = STATS['started'] - STATS['completed'] - STATS['failed']
     STATS['dropped_ratio'] = STATS['dropped'] / STATS['planned'] if STATS['planned'] else 0.0
     STATS.update(scenario=SCENARIO, seed=SEED, duration=DURATION, max_concurrent=MAX_CONCURRENT)
+    STATS['execution_id'] = json.loads(os.environ.get('PROFILE_CELL_JSON', '{}')).get('execution_id')
     os.makedirs(TRACE_DIR, exist_ok=True)
     with open(os.path.join(TRACE_DIR, 'driver_report.json'), 'w') as f:
         json.dump(STATS, f, indent=1)

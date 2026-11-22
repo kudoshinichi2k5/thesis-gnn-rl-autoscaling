@@ -1,0 +1,45 @@
+{
+  "schema": "instrumentation-smoke-v1",
+  "identity": "frontend-lifecycle-instrumentation-smoke-v1",
+  "scenario": "nhpp",
+  "load_multiplier": 0.75,
+  "seed": 2026111901,
+  "max_concurrent": 400,
+  "baseline_frontend_replicas": 1,
+  "phases": [
+    {"name": "hold-one", "frontend_replicas": 1, "duration_sec": 180},
+    {"name": "hold-two-after-scale-up", "frontend_replicas": 2, "duration_sec": 180},
+    {"name": "hold-one-after-scale-down", "frontend_replicas": 1, "duration_sec": 180}
+  ],
+  "timing": {
+    "baseline_stable_sec": 60,
+    "scale_up_stable_sec": 60,
+    "scale_down_stable_sec": 90,
+    "drain_sec": 60,
+    "recovery_sec": 120,
+    "ready_timeout_sec": 300,
+    "poll_sec": 2
+  },
+  "derived_budget_sec_before_overhead": 1050,
+  "safety": {
+    "max_total_app_pods_including_redis": 17,
+    "redis_replicas": 1,
+    "hpa_must_be_absent": true,
+    "max_clock_error_sec": 0.1,
+    "max_http_error_fraction": 0.3,
+    "max_client_p95_ms": 10000,
+    "max_dropped": 0,
+    "max_unfinished": 0,
+    "abort_rules": {
+      "window_sec": 30,
+      "min_requests": 100,
+      "max_http_error_fraction": 0.3,
+      "max_client_p95_ms": 10000,
+      "max_dropped": 0,
+      "min_lag_samples": 20,
+      "max_scheduling_p99_ms": 1000,
+      "min_loadgen_available_mib": 256,
+      "max_sampler_gap_sec": 5
+    }
+  }
+}

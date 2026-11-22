@@ -1,0 +1,51 @@
+{
+  "schema": "cross-scenario-intervention-plan-v3",
+  "study_id": "cross_scenario_intervention_v1",
+  "allocation_design": "COUNTERBALANCED_FIXED_ORDER_WITH_PLACEBO",
+  "context_of_use": {
+    "platform": "OpenStack K3s Google Online Boutique",
+    "treatment_service": "frontend",
+    "treatment_levels": {"A": 1, "B": 2},
+    "claim_scope": "steady-state frontend replica effect for each registered trace; transient lifecycle evidence is descriptive and does not validate full PPO transition dynamics"
+  },
+  "scenarios": {
+    "nhpp": {"load_multiplier": 0.75, "treatment_seeds": [2026111701, 2026111702], "placebo_seed": 2026111703},
+    "mmpp": {"load_multiplier": 0.5, "treatment_seeds": [2026111711, 2026111712], "placebo_seed": 2026111713},
+    "onoff": {"load_multiplier": 1.25, "treatment_seeds": [2026111721, 2026111722], "placebo_seed": 2026111723},
+    "pareto": {"load_multiplier": 2.4649420542587386, "treatment_seeds": [2026111731, 2026111732], "placebo_seed": 2026111733}
+  },
+  "timing": {
+    "baseline_ready_sec": 120,
+    "treatment_ready_sec": 120,
+    "duration_sec": 2100,
+    "drain_sec": 120,
+    "washout_sec": 180,
+    "recovery_sec": 180,
+    "poll_sec": 5,
+    "window_sec": 30,
+    "valid_window_count": 15
+  },
+  "safety": {
+    "max_total_app_pods_including_redis": 17,
+    "redis_replicas": 1,
+    "max_clock_error_sec": 0.1,
+    "max_http_error_fraction": 0.3,
+    "max_client_p95_ms": 10000,
+    "max_dropped": 0,
+    "max_unfinished": 0,
+    "sequential_pairs_only": true,
+    "hpa_must_be_absent": true
+  },
+  "measurement": {
+    "client_operation": "one top-level HTTP operation including its automatic redirect chain",
+    "request_population": "operations with t_start in [actual trace_start_epoch, trace_start_epoch + duration_sec)",
+    "p95_definition": "nearest-rank latency of all non-censored start-cohort operations, including HTTP errors and timeouts with observed latency",
+    "slo_threshold_ms": 500,
+    "window_definition": "first 15 non-overlapping 30-second start-cohort windows from actual driver trace_start_epoch; mandatory window analysis population and not independent replicates; no-start windows are NO_TRAFFIC with undefined p95 and SLO, not missing telemetry",
+    "denominator_definition": "start-cohort starts = successful completions + HTTP or transport errors + timeouts + unfinished",
+    "primary": ["client_p95_ms", "slo_exceedance_rate", "http_error_rate", "timeout_rate", "achieved_rps", "offered_rps", "unfinished", "censored", "pod_seconds"],
+    "secondary": ["window_p95_ms", "window_slo_exceedance_rate", "frontend_server_span_p95_ms", "cpu", "memory", "ready_transition_sec", "physical_pods", "pending_pods", "terminating_pods"]
+  },
+  "output_dir": "dataset/cross-scenario-intervention-v3",
+  "remote_output_dir": "/home/ubuntu/dataset/cross-scenario-intervention-v3"
+}

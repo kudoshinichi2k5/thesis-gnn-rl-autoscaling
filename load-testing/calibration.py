@@ -5,7 +5,7 @@ No cluster calls. Used by the collector, tests and synthetic recovery study.
 import argparse
 import csv
 import hashlib
-import inspectx
+import inspect
 import json
 import math
 import random

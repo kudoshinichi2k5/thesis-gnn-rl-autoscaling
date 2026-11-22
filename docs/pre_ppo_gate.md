@@ -47,7 +47,8 @@ Nguồn tái lập: `research/p2/p2_train_only_diagnostics.py` và
 
 ### P2B — kiểm tra structural v11.9.1
 
-Kiểm tra cục bộ trên `train_ppo_v11_9_1_P2B_STRUCTURAL_FIX.ipynb` đạt 5/5 unit contract,
+Kiểm tra cục bộ trên `notebooks/rl/train_ppo_v11_9_1_P2B_STRUCTURAL_FIX.ipynb`
+đạt 5/5 unit contract,
 tìm đủ 11/11 TRAIN run và không có initial READY state cần review. Kết quả này chỉ xác nhận
 contract cấu trúc và temporal initialization; không chứng nhận fidelity của Twin và không
 cho phép PPO.
@@ -74,8 +75,9 @@ file tạm:
 - `v11_focus_evidence.zip`;
 - `results (8).zip`.
 
-Notebook structural-fix ở root được giữ riêng cho tới khi thay đổi của nó được review và
-merge có chủ đích vào notebook chính. Không xóa hoặc đổi tên chỉ vì đây là bản thứ hai.
+Notebook structural-fix trong `notebooks/rl/` được giữ riêng cho tới khi thay đổi của nó
+được review và merge có chủ đích vào notebook chính. Không xóa hoặc đổi tên chỉ vì
+đây là bản thứ hai.
 
 ## 4. Điều kiện trước khi mở PPO
 

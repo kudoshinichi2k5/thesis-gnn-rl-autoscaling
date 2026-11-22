@@ -21,15 +21,16 @@ GVHD: TS. Huỳnh Văn Đặng. Sinh viên: Lê Trung Kiên (23520797), Trần T
 
 Repo chứa toàn bộ hạ tầng dưới dạng code: tạo máy ảo, dựng cụm Kubernetes, triển khai ứng dụng benchmark, giám sát/truy vết, sinh tải và thu thập dữ liệu. Đây là nền tảng để huấn luyện và đánh giá cơ chế autoscaling **GAT-GRU + PPO** so với **Kubernetes HPA**.
 
-**Trạng thái hiện tại (14/11/2026):** có dataset forecast kế thừa 32 run và bộ bàn giao GAT-GRU v05. Đường RL hiện tại là [Digital Twin + PPO trên Kaggle](notebooks/rl/train_ppo_kaggle.ipynb), nhưng notebook chỉ ở audit mode; campaign hiệu chỉnh và policy trên cụm thật chưa được phê duyệt/chạy.
+**Trạng thái hiện tại:** GAT-GRU v05 vẫn là artifact handoff đã ghi nhận; checkpoint D1 fine-tuned đang được dùng cho V10 preflight, chưa được promote. [Notebook RL trên Kaggle](notebooks/rl/train_ppo_kaggle.ipynb) hiện chạy diagnostic-only, không train PPO. Kết luận V10 là NO-GO do contract feature chưa tương thích; xem [báo cáo sửa Environment](docs/V10_ENV_REPAIR_REPORT_VI.md).
 
-- Phạm vi hiện tại: **NHPP, MMPP, Pareto, ON/OFF; không curriculum; Jaeger sampling 10%**. Những mục khác trong đề cương/báo cáo tiến độ cũ được giữ như lịch sử.
+- Workload phát triển gồm **NHPP, MMPP, Pareto, ON/OFF**. Không giả định Jaeger sampling rate cho adapter RL nếu chưa xác minh cấu hình và coverage theo đúng dataset.
 - RL theo [Digital Twin bán cơ chế có hiệu chỉnh xác suất](docs/RL_DESIGN_PLAN.md): workload trace, replica lifecycle, queue/backlog, CPU work-conservation và mixture-density latency. PPO vẫn bị chặn tới khi calibration validation đạt gate.
 - Audit collection/P2 hiện kết luận **NO-GO cho campaign chính thức và PPO**: recovery
   chưa nhận dạng được capacity `mu`, support replica2/3 còn thiếu và observation contract
   thực chưa được xác minh; causal intervention evidence vẫn thiếu. Quyết định chuẩn nằm
-  trong [campaign readiness](docs/campaign_readiness.md) và [pre-PPO gate](docs/pre_ppo_gate.md).
-- [Bàn giao DL → RL](README_DL_TO_RL_HANDOFF.md) là nguồn cho contract model; [kế hoạch RL](docs/RL_DESIGN_PLAN.md) mô tả công việc tiếp theo.
+  trong [campaign readiness](docs/campaign_readiness.md), [pre-PPO gate](docs/pre_ppo_gate.md)
+  và [trạng thái nghiên cứu hiện tại](research/THESIS_STATUS.md).
+- [Bàn giao DL → RL](README_DL_TO_RL_HANDOFF.md) mô tả artifact v05 và lineage; [kế hoạch RL](docs/RL_DESIGN_PLAN.md) mô tả công việc tiếp theo.
 - [Notebook RL trên Kaggle](notebooks/rl/train_ppo_kaggle.ipynb) là artifact huấn luyện duy nhất; lịch sử surrogate v5–v16 không còn nằm trên đường chạy hiện tại.
 
 ---
@@ -173,11 +174,18 @@ thesis-gnn-rl-autoscaling/
 ├── notebooks/                   # Chỉ chứa notebook, chia theo model/chức năng
 │   ├── dataset/                 # phân tích workload và chất lượng Jaeger
 │   ├── gatgru/, gatlstm/, lstm/, gru/
-│   ├── rl/train_ppo_kaggle.ipynb # prototype simulator + PPO; output simulation-only
+│   ├── dynamics/                # notebook calibration và action dynamics
+│   ├── rl/                      # notebook Twin/PPO và bản structural-fix để review
 │   └── comparison/
 ├── artifacts/                   # Checkpoint, prediction, metric và tuning output
 │   ├── gatgru/, gatlstm/, lstm/, gru/
-│   └── comparison/
+│   ├── comparison/
+│   └── rl/                      # lịch sử notebook và output review của RL
+├── research/                    # mã phân tích, protocol, bằng chứng và trạng thái luận văn
+│   ├── README.md                # điểm vào và quy ước tổ chức
+│   ├── THESIS_STATUS.md         # trạng thái chuẩn hiện tại
+│   └── p2/, p2b/                # audit TRAIN-only và structural review
+├── tests/                       # regression test cho simulation/modeling core
 ├── configs/gatgru/              # Frozen feature contract và graph contract cho inference
 ├── docs/RL_DESIGN_PLAN.md        # Thiết kế RL và điều kiện trước khi train chính thức
 └── modeling-common/             # Code dùng chung: dữ liệu, mô hình, Optuna, metric
@@ -243,7 +251,7 @@ $$\hat{Y}_{t+1:t+h} = f_\theta\left(\mathcal{G}_{t-w+1}, \dots, \mathcal{G}_t\ri
 
   Feature luôn giữ: `rps_in`, `cpu_cores`, `replicas`.
 - **Tìm siêu tham số:** Optuna 24 trial cho cấu hình v05; kết quả tốt nhất dùng window 18, hai lớp GAT, bốn attention heads, GAT hidden 32 và GRU hidden 128.
-- **Baseline LSTM** ([`notebooks/lstm/`](notebooks/lstm/README.md)): artifact `v01_shared_selected_features` dùng cùng run, split, 10 node features và protocol đánh giá với GAT-GRU v05; khác biệt chính là không có graph input/message passing. Artifact `v02_node_only_selected_features` là baseline bổ sung với feature contract riêng. Code dùng chung nằm trong [`modeling-common/`](modeling-common/README.md).
+- **Baseline LSTM** (`notebooks/lstm/`): artifact `v01_shared_selected_features` dùng cùng run, split, 10 node features và protocol đánh giá với GAT-GRU v05; khác biệt chính là không có graph input/message passing. Artifact `v02_node_only_selected_features` là baseline bổ sung với feature contract riêng. Quy trình và tiêu chí so sánh nằm trong [`modeling-common/`](modeling-common/README.md#baseline-lstm-so-với-gat-gru).
 
 ### 5.3 PPO: quyết định số replica
 

@@ -2,6 +2,8 @@ import importlib.util
 import math
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
     "twin_observation_test", ROOT / "modeling-common" / "twin_observation.py"
@@ -48,9 +50,74 @@ def test_trace_counts_share_root_sample_and_respect_marginals():
     assert counts[3] == 0
 
 
+def test_policy_observation_order_and_exact_dimension():
+    services = ("frontend", "cartservice")
+    edges = (("frontend", "cartservice"),)
+    edge_names = ("call_rate", "call_ratio", "edge_latency_p95_ms")
+    current = np.arange(14, dtype=np.float32).reshape(2, 7)
+    forecasts = np.arange(8, dtype=np.float32).reshape(2, 2, 2) + 20
+    edge_values = np.asarray([[30, 31, 32]], dtype=np.float32)
+
+    observation = MODULE.build_policy_observation(
+        current, forecasts, edge_values, services, edges, edge_names
+    )
+    expected = np.concatenate((current.ravel(), forecasts.ravel(), edge_values.ravel()))
+    contract = MODULE.policy_observation_contract(services, edges, edge_names)
+
+    assert observation.dtype == np.float32
+    assert np.array_equal(observation, expected)
+    assert observation.shape == (25,)
+    assert contract["dimension"] == 25
+    assert contract["fields"][0]["name"] == "current.frontend.rps"
+    assert contract["fields"][14]["name"] == "forecast.30s.frontend.rps_in"
+    assert contract["fields"][22]["name"] == "edge.frontend->cartservice.call_rate"
+    assert contract["schema"] == "ppo-observation-contract-v2"
+    assert all(field["name"] != "reward_filter" for field in contract["fields"])
+
+
+def test_five_service_policy_contract_is_101_dimensions():
+    services = (
+        "frontend",
+        "cartservice",
+        "currencyservice",
+        "productcatalogservice",
+        "recommendationservice",
+    )
+    edges = tuple(("service-%d" % index, "service-%d" % (index + 1))
+                  for index in range(15))
+    edge_names = ("call_rate", "call_ratio", "edge_latency_p95_ms")
+
+    block_dims = MODULE.policy_observation_block_dims(services, edges, edge_names)
+    contract = MODULE.policy_observation_contract(services, edges, edge_names)
+
+    assert block_dims == {"current": 35, "future": 20, "graph": 45}
+    assert contract["dimension"] == 100
+    assert [field["index"] for field in contract["fields"]] == list(range(100))
+    assert "reward_filter" in contract["excluded_features"]
+
+
+def test_policy_observation_rejects_bad_shape_and_nonfinite_values():
+    services = ("frontend",)
+    edges = (("frontend", "cartservice"),)
+    edge_names = ("call_rate",)
+    with np.testing.assert_raises_regex(ValueError, "current shape"):
+        MODULE.build_policy_observation(
+            np.zeros((1, 6)), np.zeros((2, 1, 2)), np.zeros((1, 1)),
+            services, edges, edge_names
+        )
+    with np.testing.assert_raises_regex(ValueError, "forecasts contains"):
+        MODULE.build_policy_observation(
+            np.zeros((1, 7)), np.full((2, 1, 2), np.nan), np.zeros((1, 1)),
+            services, edges, edge_names
+        )
+
+
 if __name__ == "__main__":
     test_empty_nan_window_keeps_finite_previous_ewma()
     test_low_count_uses_continuous_linear_alpha()
     test_count_at_or_above_threshold_uses_raw_p95()
     test_trace_counts_share_root_sample_and_respect_marginals()
-    print("4 twin observation tests: PASS")
+    test_policy_observation_order_and_exact_dimension()
+    test_five_service_policy_contract_is_101_dimensions()
+    test_policy_observation_rejects_bad_shape_and_nonfinite_values()
+    print("7 twin observation tests: PASS")
