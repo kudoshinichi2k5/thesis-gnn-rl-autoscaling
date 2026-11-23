@@ -1,0 +1,464 @@
+{
+  "pairs": [
+    {
+      "allocation_design": "COUNTERBALANCED_FIXED_ORDER_WITH_PLACEBO",
+      "independent_run_id": "cross_scenario_intervention_v1-v2-nhpp-2026111701",
+      "load_multiplier": 0.75,
+      "pair_id": "cross_scenario_intervention_v1-v2-nhpp-01",
+      "pair_identity_sha256": "a13d9364685455bada6fb569487585ec8836cbf02eb1d5e7b62cb9a6f0ba60ca",
+      "period_order": [
+        "A",
+        "B"
+      ],
+      "placebo": false,
+      "scenario": "nhpp",
+      "seed": 2026111701,
+      "trace_identity": {
+        "designed_mean_rps": 32.3454719750986,
+        "duration_sec": 2100,
+        "events_sha256": "d9b119dae2171edafdc0a6392b86082b2922db4e6f7569d642942c6b5804c0cc",
+        "rate_sha256": "c2deab3c5fb1a264a0a2437d24f649ed8ae3edd7828272cd020ff56c97f576f7",
+        "scenario": "nhpp",
+        "seed": 2026111701
+      },
+      "treatment_levels": {
+        "A": 1,
+        "B": 2
+      },
+      "treatment_service": "frontend"
+    },
+    {
+      "allocation_design": "COUNTERBALANCED_FIXED_ORDER_WITH_PLACEBO",
+      "independent_run_id": "cross_scenario_intervention_v1-v2-nhpp-2026111702",
+      "load_multiplier": 0.75,
+      "pair_id": "cross_scenario_intervention_v1-v2-nhpp-02",
+      "pair_identity_sha256": "93424a7a958104f5e349f76ab41a80d0403ec7a53986efaa2181fa58b752393b",
+      "period_order": [
+        "B",
+        "A"
+      ],
+      "placebo": false,
+      "scenario": "nhpp",
+      "seed": 2026111702,
+      "trace_identity": {
+        "designed_mean_rps": 31.981775985336245,
+        "duration_sec": 2100,
+        "events_sha256": "e619fd214cdbf3cefdd9ce5625bf7ec9defb56a8e0efb60370494cf79939a4c8",
+        "rate_sha256": "efbd0f5e1c533081b489935c74792df112445d316fb30e8396e331234c88acbb",
+        "scenario": "nhpp",
+        "seed": 2026111702
+      },
+      "treatment_levels": {
+        "A": 1,
+        "B": 2
+      },
+      "treatment_service": "frontend"
+    },
+    {
+      "allocation_design": "COUNTERBALANCED_FIXED_ORDER_WITH_PLACEBO",
+      "independent_run_id": "cross_scenario_intervention_v1-v2-nhpp-2026111703",
+      "load_multiplier": 0.75,
+      "pair_id": "cross_scenario_intervention_v1-v2-nhpp-03",
+      "pair_identity_sha256": "28ea806de1171435d91485330dffffe76f88e399a309c9cf949dd1b23a2f544d",
+      "period_order": [
+        "A",
+        "A"
+      ],
+      "placebo": true,
+      "scenario": "nhpp",
+      "seed": 2026111703,
+      "trace_identity": {
+        "designed_mean_rps": 29.555156762194468,
+        "duration_sec": 2100,
+        "events_sha256": "377f3031c4a60e3449448415eeb849b19362888f75cccdb6f22b255470a91f48",
+        "rate_sha256": "14065563d15ee9c49e4513f0bd0cccd28dac71c4d4f0b363fbeaf5db98f08be2",
+        "scenario": "nhpp",
+        "seed": 2026111703
+      },
+      "treatment_levels": {
+        "A": 1,
+        "B": 1
+      },
+      "treatment_service": null
+    },
+    {
+      "allocation_design": "COUNTERBALANCED_FIXED_ORDER_WITH_PLACEBO",
+      "independent_run_id": "cross_scenario_intervention_v1-v2-mmpp-2026111711",
+      "load_multiplier": 0.5,
+      "pair_id": "cross_scenario_intervention_v1-v2-mmpp-01",
+      "pair_identity_sha256": "27eeb485ef8c1fe4098429d0619a3eaa43e7db28c52f4d767de391c447eaebbf",
+      "period_order": [
+        "A",
+        "B"
+      ],
+      "placebo": false,
+      "scenario": "mmpp",
+      "seed": 2026111711,
+      "trace_identity": {
+        "designed_mean_rps": 18.23857142857143,
+        "duration_sec": 2100,
+        "events_sha256": "3738d5c97568fc451709fdeb61985f4516d93b5fa6a15facf8a2ddb67ef1ecf1",
+        "rate_sha256": "60ae02f867bf03c416d655337f16b662883e5275a0dda089241492c4cf779c6a",
+        "scenario": "mmpp",
+        "seed": 2026111711
+      },
+      "treatment_levels": {
+        "A": 1,
+        "B": 2
+      },
+      "treatment_service": "frontend"
+    },
+    {
+      "allocation_design": "COUNTERBALANCED_FIXED_ORDER_WITH_PLACEBO",
+      "independent_run_id": "cross_scenario_intervention_v1-v2-mmpp-2026111712",
+      "load_multiplier": 0.5,
+      "pair_id": "cross_scenario_intervention_v1-v2-mmpp-02",
+      "pair_identity_sha256": "778ee5e8ed6d971caba14321e284d8cfa070643cf9fed6f3d4d9bce4778d69ac",
+      "period_order": [
+        "B",
+        "A"
+      ],
+      "placebo": false,
+      "scenario": "mmpp",
+      "seed": 2026111712,
+      "trace_identity": {
+        "designed_mean_rps": 10.172142857142857,
+        "duration_sec": 2100,
+        "events_sha256": "85cfed3bfa3ef40dff3fe73c2ccf7d1721f2503f495e7210f0dd7235e712986c",
+        "rate_sha256": "de802b6122ece74697a37e2f099e4d67bf12e3de33d4ea1b612145e14ba88042",
+        "scenario": "mmpp",
+        "seed": 2026111712
+      },
+      "treatment_levels": {
+        "A": 1,
+        "B": 2
+      },
+      "treatment_service": "frontend"
+    },
+    {
+      "allocation_design": "COUNTERBALANCED_FIXED_ORDER_WITH_PLACEBO",
+      "independent_run_id": "cross_scenario_intervention_v1-v2-mmpp-2026111713",
+      "load_multiplier": 0.5,
+      "pair_id": "cross_scenario_intervention_v1-v2-mmpp-03",
+      "pair_identity_sha256": "b9aa532cc6e431ccf3f3d67ee9b0bfa9dd2644bbb2ba9efe0c241261151a1230",
+      "period_order": [
+        "A",
+        "A"
+      ],
+      "placebo": true,
+      "scenario": "mmpp",
+      "seed": 2026111713,
+      "trace_identity": {
+        "designed_mean_rps": 12.552142857142858,
+        "duration_sec": 2100,
+        "events_sha256": "1705d2c59ec3dacc3acf03917288b0917131c6d1c04938149b006836a0b7d0fc",
+        "rate_sha256": "99003f500c347a18338171a198568f581ca4b8c20e40ed62041e616eb15142dd",
+        "scenario": "mmpp",
+        "seed": 2026111713
+      },
+      "treatment_levels": {
+        "A": 1,
+        "B": 1
+      },
+      "treatment_service": null
+    },
+    {
+      "allocation_design": "COUNTERBALANCED_FIXED_ORDER_WITH_PLACEBO",
+      "independent_run_id": "cross_scenario_intervention_v1-v2-onoff-2026111721",
+      "load_multiplier": 1.25,
+      "pair_id": "cross_scenario_intervention_v1-v2-onoff-01",
+      "pair_identity_sha256": "8e875567bf3658543d6874a44ee4055121bf6767ae903462dd74987e058940a9",
+      "period_order": [
+        "A",
+        "B"
+      ],
+      "placebo": false,
+      "scenario": "onoff",
+      "seed": 2026111721,
+      "trace_identity": {
+        "designed_mean_rps": 32.60178571428571,
+        "duration_sec": 2100,
+        "events_sha256": "08c11b8047fd5396b734af045090c543715c5ce94a88c51d52fae550c06a98d0",
+        "rate_sha256": "84566eb6352008366928172ee3ccfa71d17886e96974c4d12209338c79ae0a3b",
+        "scenario": "onoff",
+        "seed": 2026111721
+      },
+      "treatment_levels": {
+        "A": 1,
+        "B": 2
+      },
+      "treatment_service": "frontend"
+    },
+    {
+      "allocation_design": "COUNTERBALANCED_FIXED_ORDER_WITH_PLACEBO",
+      "independent_run_id": "cross_scenario_intervention_v1-v2-onoff-2026111722",
+      "load_multiplier": 1.25,
+      "pair_id": "cross_scenario_intervention_v1-v2-onoff-02",
+      "pair_identity_sha256": "5c7d153fd215c49f6ee097f56944637fd096ce4206dcb28fc962edcc1fab8ae9",
+      "period_order": [
+        "B",
+        "A"
+      ],
+      "placebo": false,
+      "scenario": "onoff",
+      "seed": 2026111722,
+      "trace_identity": {
+        "designed_mean_rps": 32.526785714285715,
+        "duration_sec": 2100,
+        "events_sha256": "69c09529936ff09a34b96d0d4f8e63789e8786cb238c855d4811d19c2af961d4",
+        "rate_sha256": "3d5efb96766808828c9a188154c94ec8aabedeb034c60ae52a1c0713fdcba20e",
+        "scenario": "onoff",
+        "seed": 2026111722
+      },
+      "treatment_levels": {
+        "A": 1,
+        "B": 2
+      },
+      "treatment_service": "frontend"
+    },
+    {
+      "allocation_design": "COUNTERBALANCED_FIXED_ORDER_WITH_PLACEBO",
+      "independent_run_id": "cross_scenario_intervention_v1-v2-onoff-2026111723",
+      "load_multiplier": 1.25,
+      "pair_id": "cross_scenario_intervention_v1-v2-onoff-03",
+      "pair_identity_sha256": "bf39566ce0c5493137b68f96d3dd1a314b4d969fde3dc2d4d804cf85df9ae954",
+      "period_order": [
+        "A",
+        "A"
+      ],
+      "placebo": true,
+      "scenario": "onoff",
+      "seed": 2026111723,
+      "trace_identity": {
+        "designed_mean_rps": 33.55446428571429,
+        "duration_sec": 2100,
+        "events_sha256": "5cf9f7071333a758ecf4ac7a6a0a9466170c6525c078f897d8f9ca33d6f598c0",
+        "rate_sha256": "23ded7d6b7dbd92a347d28bcb1de13154a6125d8a27ad8307052f90ee98e5626",
+        "scenario": "onoff",
+        "seed": 2026111723
+      },
+      "treatment_levels": {
+        "A": 1,
+        "B": 1
+      },
+      "treatment_service": null
+    },
+    {
+      "allocation_design": "COUNTERBALANCED_FIXED_ORDER_WITH_PLACEBO",
+      "independent_run_id": "cross_scenario_intervention_v1-v2-pareto-2026111731",
+      "load_multiplier": 2.4649420542587386,
+      "pair_id": "cross_scenario_intervention_v1-v2-pareto-01",
+      "pair_identity_sha256": "239ba23b316ca59610ec0c52c89815b8f917c84f7ea929ebe6775484344db191",
+      "period_order": [
+        "A",
+        "B"
+      ],
+      "placebo": false,
+      "scenario": "pareto",
+      "seed": 2026111731,
+      "trace_identity": {
+        "designed_mean_rps": 50.0,
+        "duration_sec": 2100,
+        "events_sha256": "2ad0648b76aee1902aeafec5b447fe41db60ada484629d0ede11c5f58691edf1",
+        "rate_sha256": "e32d91ba1335c0a30a6a0ed27599ed57c45c1503ca5f2623926b8830d3832365",
+        "scenario": "pareto",
+        "seed": 2026111731
+      },
+      "treatment_levels": {
+        "A": 1,
+        "B": 2
+      },
+      "treatment_service": "frontend"
+    },
+    {
+      "allocation_design": "COUNTERBALANCED_FIXED_ORDER_WITH_PLACEBO",
+      "independent_run_id": "cross_scenario_intervention_v1-v2-pareto-2026111732",
+      "load_multiplier": 2.4649420542587386,
+      "pair_id": "cross_scenario_intervention_v1-v2-pareto-02",
+      "pair_identity_sha256": "5e07851d2133a9a75eb7682dfe9d2ab139a662adb0632fd0f9060a39fd25ce48",
+      "period_order": [
+        "B",
+        "A"
+      ],
+      "placebo": false,
+      "scenario": "pareto",
+      "seed": 2026111732,
+      "trace_identity": {
+        "designed_mean_rps": 50.0,
+        "duration_sec": 2100,
+        "events_sha256": "a2fbf442cf3fc192ada57ea4059c40eeaf41b23f2fc543b1cf77e39b02592c9b",
+        "rate_sha256": "e32d91ba1335c0a30a6a0ed27599ed57c45c1503ca5f2623926b8830d3832365",
+        "scenario": "pareto",
+        "seed": 2026111732
+      },
+      "treatment_levels": {
+        "A": 1,
+        "B": 2
+      },
+      "treatment_service": "frontend"
+    },
+    {
+      "allocation_design": "COUNTERBALANCED_FIXED_ORDER_WITH_PLACEBO",
+      "independent_run_id": "cross_scenario_intervention_v1-v2-pareto-2026111733",
+      "load_multiplier": 2.4649420542587386,
+      "pair_id": "cross_scenario_intervention_v1-v2-pareto-03",
+      "pair_identity_sha256": "c12370de4976aeadf0c9a2874b825e499b37508de010d7c7710da50f8b40534d",
+      "period_order": [
+        "A",
+        "A"
+      ],
+      "placebo": true,
+      "scenario": "pareto",
+      "seed": 2026111733,
+      "trace_identity": {
+        "designed_mean_rps": 50.0,
+        "duration_sec": 2100,
+        "events_sha256": "c52f6db989df80822cbf468377ad8c6d5450c81d279ddd057afa99e7a7d37a7d",
+        "rate_sha256": "e32d91ba1335c0a30a6a0ed27599ed57c45c1503ca5f2623926b8830d3832365",
+        "scenario": "pareto",
+        "seed": 2026111733
+      },
+      "treatment_levels": {
+        "A": 1,
+        "B": 1
+      },
+      "treatment_service": null
+    }
+  ],
+  "plan": {
+    "allocation_design": "COUNTERBALANCED_FIXED_ORDER_WITH_PLACEBO",
+    "context_of_use": {
+      "claim_scope": "frontend replica intervention for each registered trace only; no randomized, five-service, joint-action, or scenario-shape-isolated causal claim",
+      "platform": "OpenStack K3s Google Online Boutique",
+      "treatment_levels": {
+        "A": 1,
+        "B": 2
+      },
+      "treatment_service": "frontend"
+    },
+    "measurement": {
+      "client_operation": "one top-level client operation including its automatic redirect chain",
+      "denominator_definition": "starts = completions + errors + timeouts + unfinished",
+      "p95_definition": "nearest-rank client completed-operation latency",
+      "primary": [
+        "client_p95_ms",
+        "slo_exceedance_rate",
+        "http_error_rate",
+        "timeout_rate",
+        "achieved_rps",
+        "offered_rps",
+        "unfinished",
+        "censored",
+        "pod_seconds"
+      ],
+      "request_population": "operations started during the registered workload interval",
+      "secondary": [
+        "server_span_p95_ms",
+        "cpu",
+        "memory",
+        "queue_proxy",
+        "ready_transition_sec",
+        "physical_pods",
+        "pending_pods",
+        "terminating_pods"
+      ],
+      "slo_threshold_ms": 500,
+      "window_definition": "15 non-overlapping 30-second post-readiness windows; starts cohort; drain used only to classify outcomes"
+    },
+    "output_dir": "dataset/cross-scenario-intervention-v2",
+    "remote_output_dir": "/home/ubuntu/dataset/cross-scenario-intervention-v2",
+    "safety": {
+      "hpa_must_be_absent": true,
+      "max_client_p95_ms": 10000,
+      "max_clock_error_sec": 0.1,
+      "max_dropped": 0,
+      "max_http_error_fraction": 0.3,
+      "max_total_app_pods_including_redis": 17,
+      "max_unfinished": 0,
+      "redis_replicas": 1,
+      "sequential_pairs_only": true
+    },
+    "scenarios": {
+      "mmpp": {
+        "load_multiplier": 0.5,
+        "placebo_seed": 2026111713,
+        "treatment_seeds": [
+          2026111711,
+          2026111712
+        ]
+      },
+      "nhpp": {
+        "load_multiplier": 0.75,
+        "placebo_seed": 2026111703,
+        "treatment_seeds": [
+          2026111701,
+          2026111702
+        ]
+      },
+      "onoff": {
+        "load_multiplier": 1.25,
+        "placebo_seed": 2026111723,
+        "treatment_seeds": [
+          2026111721,
+          2026111722
+        ]
+      },
+      "pareto": {
+        "load_multiplier": 2.4649420542587386,
+        "placebo_seed": 2026111733,
+        "treatment_seeds": [
+          2026111731,
+          2026111732
+        ]
+      }
+    },
+    "schema": "cross-scenario-intervention-plan-v2",
+    "study_id": "cross_scenario_intervention_v1",
+    "timing": {
+      "baseline_ready_sec": 120,
+      "drain_sec": 120,
+      "duration_sec": 2100,
+      "poll_sec": 5,
+      "recovery_sec": 180,
+      "treatment_ready_sec": 120,
+      "valid_window_count": 15,
+      "washout_sec": 180,
+      "window_sec": 30
+    }
+  },
+  "plan_sha256": "7f3bc9ebdd17339365374fd936a76f13c1d40fa9f617d9218e91370ba7f7d59a",
+  "protocol_version": 2,
+  "runtime": {
+    "excludes": [
+      "preflight",
+      "SSH overhead",
+      "export",
+      "manual review"
+    ],
+    "pair_count": 12,
+    "per_pair_lower_bound_sec": 5160,
+    "total_lower_bound_sec": 61920
+  },
+  "schema": "cross-scenario-intervention-registry-v2",
+  "source_hashes": {
+    "analyze_cross_scenario.py": "d2caddadf3b2ac0cf1ade8168c68f4a3402038cf74bfbbc509696292315fbc0b",
+    "arrival_models.py": "dd6fe9c916305c6de5dfcabac971cdc8bb62035ae43c332ca6f74ec869c13225",
+    "build_cross_scenario_sync_manifest.py": "74f90d6e8654a29c85921ff470239158fe1fe3bab04b9ed6000b3f597067b96f",
+    "calibration.py": "df197f76fbcbd0d13935f20fc4f792ae18b35e5c9316030dd835a92e05095d02",
+    "collect_metrics.py": "1917b09edfec300d76979c1b2afababce8fa96d9662f361f14d7ef80282e2f86",
+    "cross-scenario-pair-result-v2.schema.json": "25b69b6d277e7f28252f2b1da5b8c483e9b2d3899f5d8e2fa7671ca5762f2620",
+    "cross_scenario_intervention.py": "d450a6758f3291c4e67144b6df24c39375f1d6046171b595bfdb1ac7b1c3130b",
+    "cross_scenario_live_executor.py": "af03e512238cdde6b53babd182b724c11de8abcb7fa3547d10baff7d59a273d7",
+    "locustfile.py": "03c12b8b0d7c27668df293c18021cd1feb10c4fe68ca83263609d9c358a30fd2",
+    "run-profile-loadgen.sh": "13f04654b9ff0c68ae00bd1870fa159af61be7417bb285331881b4865b097da0",
+    "run-profiling.py": "7a6fa520bcfc2522940ca396b082706d597c8270ba17f1b07eff60052c8b7d59",
+    "scenarios/mmpp.py": "b367822bd0e9fef0d0eefbba6a63b07022a2bd0ba4fb69d6778c4cf01724e474",
+    "scenarios/nhpp.py": "9d15668c300543d640b2c49c5acb065296a3f8acb2fe5f1682b07f262c7ea77c",
+    "scenarios/onoff.py": "55b9d636ed8ed8632c00e2645a13f20e1325e1b2ed1b1b71222421247bb0cd92",
+    "scenarios/pareto.py": "8c861ff1827e8505b5dba78787e2652c322dc22e478be779a256814c7f404346",
+    "sync-cross-scenario.sh": "77656600f3271ad6f45f338113a0a8f98c9322f7911f6b266399c6a4578413ac"
+  },
+  "study_id": "cross_scenario_intervention_v1",
+  "supersedes_for_future_execution": "cross-scenario-intervention-registry-v1",
+  "version_reason": "P0 executor, evidence, recovery and sync closure; v1 preserved"
+}

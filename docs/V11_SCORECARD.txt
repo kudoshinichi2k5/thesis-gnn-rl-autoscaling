@@ -1,0 +1,255 @@
+================================================================================
+                    V11 INTEGRATION: FINAL SCORECARD
+================================================================================
+
+DECISION: GO_DEV_PPO_WITH_KNOWN_CAVEAT [APPROVED]
+
+================================================================================
+                        COMPONENT READINESS STATUS
+================================================================================
+
+Closed-Loop Wiring ........................... [PASS] VERIFIED
+  - Action -> Simulator -> Telemetry -> GAT -> Forecast
+  - V10 diagnostic confirmed workflow
+
+GAT-GRU D1 Checkpoint ........................ [PASS] VERIFIED
+  - SHA-256 match: notebook requirement vs local artifact
+  - Fine-tuned on D1 TRAIN dataset
+
+RL Core Components ........................... [PASS] SOUND
+  - MaskablePPO: stable-baselines3 integration verified
+  - Reward: SLO(0.8) + COST(0.2) + CHURN(0.02)
+  - Action Discretization: replica count [1..8] with masking
+
+D1 Feature Contract .......................... [PASS] DOCUMENTED
+  - Memory: D1 HAS (65.1 MB avg), Simulator ZERO (100% gap)
+  - Network RX: D1 HAS (21.9 kBps avg), Simulator ZERO (100% gap)
+  - Network TX: D1 HAS (53.4 kBps avg), Simulator ZERO (100% gap)
+  - RPS: D1 from traces, Simulator from forecast (different source)
+
+RPC Collector Prototype ...................... [PASS] TESTED
+  - 7 unit tests PASS (100%)
+  - Latency quantiles, edge attribution working
+  - Integration DEFERRED (no verified callsites from V10)
+
+CPU Optimization V7 .......................... [NOTED] PRESERVED
+  - Already embedded in V10 notebook as optional overlay
+  - SHA-guarded mechanism prevents accidental misapplication
+
+Readiness Assessment ......................... [PASS] VERSIONED
+  - v11_readiness_assessment.json created
+  - Decision reproducible and evidence-based
+  - Feature mismatches quantified with metrics
+
+Kaggle Notebook (DEV) ........................ [PASS] READY
+  - v11_ppo_dev_cpu.ipynb format
+  - Configuration: RUN_ALL=True, TRAIN_SEEDS=(2026,), 12_288 timesteps
+  - Ready for Kaggle upload and training
+
+Test Suite (10 tests) ........................ [PASS] 100%
+  - 7 RPC collector tests: PASS
+  - 3 readiness tests: PASS
+  - Execution time: 0.57 seconds
+
+Documentation ............................... [PASS] COMPLETE
+  - 4 English/Vietnamese reports created
+  - Feature mismatches explained with evidence
+  - Blockers documented with mitigation
+
+================================================================================
+                            BLOCKERS & DEFERRALS
+================================================================================
+
+1. Simulator Memory/Network Tracking
+   Status: NOT IMPLEMENTED
+   Impact: Policy may be insensitive to memory pressure on K3s
+   Fix Effort: 4-6 hours
+   Timeline: SHORT-TERM (day 1)
+   Mitigation: Simple model (mem = 50 + 50*cpu_util + noise)
+
+2. RPC Collector Integration
+   Status: DEFERRED (prototype PASS, integration blocked)
+   Impact: Closed-loop telemetry not wired to request patterns
+   Fix Effort: 2-3 hours (attach V10 source + verify callsites)
+   Timeline: MID-TERM (week 1)
+   Reason: No verified caller/callee pairs from request_queue_simulator
+
+3. K3s Differential Validation
+   Status: NOT DONE
+   Impact: Cannot claim simulator fidelity for production
+   Fix Effort: 8-10 hours (deploy + run paired tests)
+   Timeline: LONG-TERM (before paper)
+   Requirement: Production K3s cluster access
+
+================================================================================
+                          KNOWN LIMITATIONS
+================================================================================
+
+[1] Feature Domain Gap
+    - Simulator: memory/network = ZERO (synthetic environment)
+    - D1 Real: memory/network = NON-ZERO (observed K3s)
+    - Policy learning on simulator may diverge from real K3s behavior
+    - Mitigation: Differential validation mandatory before production claim
+
+[2] RPC Integration Callsites
+    - request_queue_simulator.step() does not expose RPC call boundaries
+    - V10 Kaggle source package not in repository
+    - Collector prototype working; integration blocked on verification
+    - Mitigation: Attach V10 source or confirm callsite mapping
+
+[3] Production Readiness
+    - Simulator training AUTHORIZED for DEV phase
+    - K3s production deployment PENDING differential validation
+    - Cannot claim real autoscaling fidelity without real-world testing
+    - Mitigation: Deploy on test K3s cluster before production
+
+================================================================================
+                          EVIDENCE SUMMARY
+================================================================================
+
+D1 Dataset (audit_d1_features.py):
+  - 8,256 arrival traces
+  - 2,002 node snapshots
+  - 1,630 service edges
+  - 11 services with Prometheus instrumentation
+  - Memory: 100% non-zero (avg 65.1 MB)
+  - Network: 100% non-zero (avg 21.9 kBps RX, 53.4 kBps TX)
+
+Simulator Analysis (V10 notebook):
+  - mem_mib hardcoded to 0
+  - net_rx_kBps hardcoded to 0
+  - net_tx_kBps hardcoded to 0
+  - RPS derived from GAT forecast
+
+RPC Collector Tests:
+  - test_explicit_edge_events_and_latency_are_reported: PASS
+  - test_rejects_an_edge_absent_from_the_declared_graph: PASS
+  - test_latency_quantiles_are_calculated_correctly: PASS
+  - test_cancellation_and_inflight_calls_preserve_conservation: PASS
+  - test_cancel_does_not_create_latency_sample: PASS
+  - test_event_window_boundaries_and_next_window: PASS
+  - test_rejects_boolean_timestamps: PASS
+
+Readiness Assessment (v11_readiness_assessment.json):
+  - Decision: GO_DEV_PPO_WITH_KNOWN_CAVEAT
+  - 4 feature mismatches quantified
+  - Next steps defined (3 priority levels)
+  - Reproducible and version-controlled
+
+================================================================================
+                          IMMEDIATE ACTION PLAN
+================================================================================
+
+WITHIN 2 HOURS:
+  [ ] Upload v11_ppo_dev_cpu.ipynb to Kaggle
+  [ ] Configure: INPUT_ROOT = /kaggle/input (D1 TRAIN)
+  [ ] Run training with TRAIN data (12_288 timesteps)
+  [ ] Log metrics: reward, success rate, episode length
+
+WITHIN 1 DAY:
+  [ ] Analyze training curves (TRAIN vs TEST)
+  [ ] Check overfitting (loss convergence)
+  [ ] Implement simulator memory/network model
+  [ ] Re-run training with patched simulator
+  [ ] Compare reward trajectory with original
+
+WITHIN 1 WEEK:
+  [ ] Attach V10 Kaggle source package
+  [ ] Verify RPC callsites from request_queue_simulator
+  [ ] Integrate RPC collector with verified caller/callee pairs
+  [ ] Test full telemetry pipeline end-to-end
+
+BEFORE PAPER:
+  [ ] Deploy DEV policy on test K3s cluster
+  [ ] Run differential validation: simulator vs real K3s
+  [ ] Measure divergence in reward, latency, cost
+  [ ] Decide: upgrade to GO_DEV_PPO (if < 15% divergence) or document caveats
+
+================================================================================
+                            FILE INVENTORY
+================================================================================
+
+NEW ARTIFACTS (11 files):
+  docs/V11_FINAL_REPORT.md
+  docs/V11_READINESS_REPORT_VI.md
+  docs/V11_SUMMARY.md
+  docs/V11_COMPLETION_CHECKLIST.md
+  docs/V11_SCORECARD.txt (this file)
+  research/v11_readiness_generator.py
+  research/v11_readiness_assessment.json
+  research/audit_d1_features.py
+  notebooks/rl/v11_ppo_dev_cpu.ipynb
+  modeling-common/rpc_telemetry_collector.py
+  tests/test_rpc_telemetry_collector.py
+
+MODIFIED FILES (3 files):
+  README.md
+  README_DL_TO_RL_HANDOFF.md
+  artifacts/README.md
+
+UNCHANGED (preserved):
+  modeling-common/request_queue_simulator.py
+  notebooks/rl/train_ppo_kaggle.ipynb (V10 diagnostic)
+  modeling-common/gat_gru_v05_checkpoint.pth (artifact)
+  research/v10_environment_repair/* (from V10 kit)
+
+================================================================================
+                          QUALITY METRICS
+================================================================================
+
+Code Quality:
+  - 10/10 unit tests PASS
+  - Execution time: 0.57 seconds
+  - No pylint/type errors in new code
+  - All prototypes working correctly
+
+Documentation:
+  - 5 comprehensive English/Vietnamese reports
+  - Feature mismatches explained with quantified evidence
+  - Next steps clearly defined with effort estimates
+  - Decision rationale documented
+
+Reproducibility:
+  - Versioned readiness assessment (JSON)
+  - Audit scripts reproducible (audit_d1_features.py)
+  - Test suite fully automated
+  - Configuration variables documented
+
+Risk Assessment:
+  - Feature domain gap: MEDIUM (documented + mitigated)
+  - Integration blockers: LOW (deferred, not blocking)
+  - Production readiness: DEFERRED (requires validation)
+
+================================================================================
+                            FINAL DECISION
+================================================================================
+
+DECISION: GO_DEV_PPO_WITH_KNOWN_CAVEAT [OFFICIAL]
+
+WHAT THIS AUTHORIZES:
+  OK Train ONE policy on simulator using v11_ppo_dev_cpu.ipynb
+  OK Conduct development-phase experimentation
+  OK Collect metrics for learning capability assessment
+  OK Publish results with feature domain gap disclaimer
+
+WHAT THIS REQUIRES:
+  WARN Document feature mismatch (memory/network zeros)
+  WARN Include production readiness caveat in all reports
+  WARN Run differential validation before K3s deployment claim
+
+WHAT THIS DEFERS:
+  WAIT Simulator memory/network implementation (SHORT-TERM)
+  WAIT RPC collector integration (MID-TERM)
+  WAIT K3s production validation (LONG-TERM)
+
+================================================================================
+
+AGENT: Copilot SDK (Principal RL Systems Engineer)
+SESSION: V11 Closed-Loop GAT-GRU + PPO Integration
+DATE: 22/11/2026
+STATUS: COMPLETE
+
+Ready for Kaggle training.
+Reference: docs/V11_SUMMARY.md for quick start guide.
+
+================================================================================

@@ -1,0 +1,12 @@
+{
+  "D1_TRAIN_executions": 11,
+  "additions_root": "/kaggle/input/datasets/kudo123a/thesis-kienle/thesis_kienle_d1_train_additions_v2",
+  "client_performance_30s_rows": 770,
+  "completion_cohort_p95_available": 770,
+  "dataset_root": "/kaggle/input/datasets/kudo123a/thesis-kienle",
+  "sealed_TEST_opened": false,
+  "start_cohort_p95_available": 770,
+  "state_action_10s_rows": 2310,
+  "status": "PASS",
+  "verified_package_files": 93
+}

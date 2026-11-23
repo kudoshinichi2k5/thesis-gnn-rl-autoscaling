@@ -1,0 +1,62 @@
+{
+  "schema": "task2_d1_train_offline_v1",
+  "execution_ids": [
+    "294e916740b8975d3498",
+    "8928a94fc5d7b48f95e7",
+    "0be3821898ff1bf27850",
+    "6d7faf50c2a8d157c951",
+    "757704ff4222a6ff69c2",
+    "f44a52f17e188be177d9",
+    "83a33ae482badedbf14d",
+    "1dd565e9b789d6b6cb22",
+    "2f99bf4a758a62afec6e",
+    "36a2426ee8d787dc2ae3",
+    "37bac30acf5e38fa82af"
+  ],
+  "execution_count": 11,
+  "scenarios": [
+    "mmpp",
+    "nhpp",
+    "onoff",
+    "pareto"
+  ],
+  "data_role": "train",
+  "fit_performed": false,
+  "validation_accessed": false,
+  "sealed_test_accessed": false,
+  "legacy_signal_max": 0.0,
+  "new_congestion_max": 0.0,
+  "runs_with_positive_congestion": 0,
+  "runs_with_queue_recovery_exposure": 0,
+  "max_total_backlog_requests": 0.0,
+  "max_mass_balance_residual": 0.0,
+  "autonomous": {
+    "episodes": 11,
+    "predicted_state_only": true,
+    "oracle_ready_reads": 0,
+    "accepted_action_dimensions": 55,
+    "rejected_action_dimensions": 55,
+    "accepted_action_vectors": 11,
+    "rejected_action_vectors": 11,
+    "action_direction_coverage": 0.5,
+    "ready_action_sensitive_episodes": 11,
+    "max_physical_pods": 16,
+    "max_mass_balance_residual": 1.1368683772161603e-13,
+    "software_pass": true,
+    "latency_status": "UNSUPPORTED"
+  },
+  "software_status": "PASS",
+  "queue_latency_scientific_status": "UNSUPPORTED",
+  "error_mapping_scientific_status": "UNSUPPORTED",
+  "reason": "q99 is observed support, not independently identified capacity; no direct queue-depth target",
+  "provenance": {
+    "evaluator_sha256": "0F074AEFFC40AE101287B06182BA4B355C44CAF1A697A8D8D472E6B02A64FABD",
+    "campaign_order_sha256": "DB925E368EE45F504B4B9D483824B4BCEFC799178C4259BE18526A294021C274",
+    "results_zip_sha256": "30A1DDA8F551A15555C9046751E7AF6A892553C54C0E0B60F2B6B7126461CB7A",
+    "digital_twin_params_entry_sha256": "284A4B34D9153695F42F8D015B9CAD33AC2B911FFFB6E00BF0656247B468BEF9",
+    "selected_input_sha256": "8AD68E82BB941DDF78606C83A37C1B9056C4B34DB338B3731A626BCB4015D371",
+    "congestion_csv_sha256": "179A1534D19917948071539AB2BE4E038A160B9E6C9E8B621C60F8FBF32D7CE7",
+    "queue_recovery_csv_sha256": "2FF287D26FA26C3C6C3DCAEEDE3EC354A1C47E1EDDBC8C944F5376FB57580B5B",
+    "autonomous_csv_sha256": "D9BAE8222993D4AFFB6A27F88342A8E00BE19BBFE14D55E408896DD940EFCBDB"
+  }
+}

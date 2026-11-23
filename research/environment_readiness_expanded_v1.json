@@ -1,0 +1,125 @@
+{
+  "schema": "expanded-dynamics-environment-readiness-v1",
+  "PPO_modified": false,
+  "PPO_trained": false,
+  "sealed_TEST_opened": false,
+  "action_contract": {
+    "controlled_services": [
+      "frontend",
+      "cartservice",
+      "currencyservice",
+      "productcatalogservice",
+      "recommendationservice"
+    ],
+    "action_space": "MultiDiscrete([3,3,3,3,3])",
+    "action_meaning": "mỗi service chọn down, hold hoặc up; simulator hiện chặn mọi downscale vì chưa hỗ trợ drain traffic",
+    "contract_changed": false
+  },
+  "observation_contract": {
+    "dimension": 100,
+    "current_state": "5 service x 7 trường = 35",
+    "forecasts": "2 horizon x 5 service x 2 target = 20",
+    "graph": "15 cạnh có hướng x 3 đặc trưng = 45",
+    "existing_current_fields": [
+      "rps",
+      "cpu",
+      "mem_mib",
+      "p95",
+      "ready",
+      "pending",
+      "cooldown"
+    ],
+    "forecast_horizons_sec": [
+      30,
+      60
+    ],
+    "forecast_targets": [
+      "rps_in",
+      "cpu_cores"
+    ],
+    "existing_edge_fields": [
+      "call_rate",
+      "call_ratio",
+      "edge_latency_p95_ms"
+    ]
+  },
+  "simulation_time_available_without_future_measured_telemetry": {
+    "exogenous_inputs": [
+      "Có thể replay workload trace hoặc vector service-rate được cung cấp tường minh như input; không suy diễn chúng thành capacity phụ thuộc action.",
+      "Có thể giữ forecast theo đơn vị gốc làm observation, nhưng structural simulator hiện không dùng chúng để thay đổi chuyển trạng thái lifecycle."
+    ],
+    "structural_lifecycle": [
+      "replica mong muốn",
+      "replica READY",
+      "số Pod đang khởi động/terminating đã biết",
+      "timer khởi động có hỗ trợ",
+      "cooldown"
+    ],
+    "resource_ledger": [
+      "tổng số Pod vật lý",
+      "tổng CPU request và limit",
+      "Pod-seconds",
+      "CPU request-core-seconds",
+      "CPU limit-core-seconds"
+    ],
+    "action_accounting": [
+      "thay đổi replica",
+      "đảo chiều action",
+      "action bị chặn"
+    ],
+    "currently_unavailable_counterfactuals": [
+      "Capacity hoặc completion rate từng service có điều kiện theo action",
+      "CPU tiêu thụ sau action mới",
+      "throughput request từng service sau action mới",
+      "p95 client của frontend",
+      "tỷ lệ lỗi HTTP",
+      "phản hồi edge-rate có sampling đã được xác thực"
+    ]
+  },
+  "reward_readiness": {
+    "structurally_generable": [
+      "replica READY",
+      "chi phí action",
+      "số lần đảo chiều và action bị chặn",
+      "trạng thái ngân sách Pod vật lý"
+    ],
+    "not_validated_for_counterfactual_reward": [
+      "phạt SLO p95 client frontend",
+      "phạt lỗi frontend",
+      "phạt anomaly hoặc bất định online"
+    ],
+    "reward_contract_changed": false
+  },
+  "evidence_use_limits": {
+    "factual_replay": "chỉ replay chuỗi action/state/measurement đã quan sát; không phải kết quả policy phản thực",
+    "conditional_rollout": "chiếu từ response model có điều kiện theo state/action đo được và có hỗ trợ; chưa được xác thực",
+    "autonomous_action_rollout": "chưa được phép; response model, bất định online, parity đo lường runtime và inventory vật lý có hỗ trợ đều chưa đủ",
+    "expanded_candidate_action_features": "delta replica thực thi, số lệnh, cờ joint-action và độ lệch thời gian lệnh chỉ được biết sau timestamp observation; candidate hiện chỉ là bằng chứng thực tế một bước, chưa phải mô hình đầu vào action triển khai được cho PPO",
+    "physical_budget": 17,
+    "historical_budget_violations": "giữ nguyên làm bằng chứng lịch sử và không được xem là action hợp lệ trong simulator có ràng buộc",
+    "D1_snapshot_gap": "inventory nguồn thiếu Redis và Pod terminating; không suy diễn rằng ngân sách vật lý đã được hỗ trợ hợp lệ"
+  },
+  "unsupported_quantities_and_why_existing_data_cannot_supply_them": [
+    {
+      "quantity": "p95 client frontend và lỗi HTTP phản thực sau action mới",
+      "why_it_matters": "Đây là thành phần reward PPO trực tiếp, quyết định action có lợi hay an toàn.",
+      "why_not_recoverable_from_current_data": "Nhóm action D1 không phải can thiệp độc lập được ngẫu nhiên hóa; validation lịch sử đã tham gia phát triển; client starts là operation cấp cao chứ không phải throughput từng service; outcome quan sát không nhận dạng được phản thực chưa quan sát."
+    },
+    {
+      "quantity": "Phản hồi request-rate từng service khi thay đổi replica",
+      "why_it_matters": "Observation 100 chiều có RPS từng service và đặc trưng graph.",
+      "why_not_recoverable_from_current_data": "Counter client D1 là HTTP operation cấp cao; edge/span có sampling không khôi phục được đầy đủ số lượt qua từng hop hay request graph hoàn chỉnh."
+    },
+    {
+      "quantity": "Ngân sách Pod vật lý đầy đủ và request drain trong chuyển trạng thái",
+      "why_it_matters": "Scale-up có thể tạm thời vượt ngân sách vật lý 17 Pod; scale-down có thể làm gián đoạn request đang chạy.",
+      "why_not_recoverable_from_current_data": "D1 ghi snapshot 10 Deployment ứng dụng nhưng thiếu Redis, số Pod terminating, Pod UID và bằng chứng container kết thúc đầy đủ."
+    },
+    {
+      "quantity": "Phân phối Deployment-ready và request-drain phù hợp với mọi action PPO",
+      "why_it_matters": "Environment cần timing lifecycle và hành vi downscale an toàn cho rollout tự chủ.",
+      "why_not_recoverable_from_current_data": "Quan sát timing hiện có thưa và bị kiểm duyệt theo khoảng; D2 chỉ thêm một vài thay đổi pilot frontend/currencyservice; raw outcome Smoke-v1 không có và controller log gắn với hash plan khác."
+    }
+  ],
+  "candidate_status": "Ridge/local-response mở rộng chỉ là candidate phát triển; không tích hợp như response environment PPO đã được xác thực"
+}

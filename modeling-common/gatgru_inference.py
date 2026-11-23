@@ -15,10 +15,19 @@ import torch
 
 import forecast_data as fd
 import forecast_torch as ft
-from gatgru_measurement_adapter import (
-    MeasurementBridgeConfig,
-    TwinMeasurementAdapter,
-)
+# The historical Twin bridge is optional for direct frozen GAT-GRU inference.
+# Fail explicitly only when predict_twin() is requested; never silently
+# fabricate measurement parity. The source handoff does not ship this module.
+try:
+    from gatgru_measurement_adapter import (
+        MeasurementBridgeConfig,
+        TwinMeasurementAdapter,
+    )
+except ModuleNotFoundError as exc:
+    if exc.name != "gatgru_measurement_adapter":
+        raise
+    MeasurementBridgeConfig = None
+    TwinMeasurementAdapter = None
 
 
 EXPECTED_EDGES = [
@@ -210,6 +219,12 @@ class GATGRUPredictor:
         measurement bridge; the checkpoint scaler is then applied exactly once.
         Returned ``rps_in`` is sampled hops/second and ``cpu_cores`` is cores.
         """
+        if TwinMeasurementAdapter is None:
+            raise ContractError(
+                "predict_twin requires the explicit measurement bridge module; "
+                "direct predict(X_raw,E_raw) is available. Never infer "
+                "simulation/Jaeger parity from missing code."
+            )
         adapter = TwinMeasurementAdapter(
             self.meta["services"],
             self.edges_named,

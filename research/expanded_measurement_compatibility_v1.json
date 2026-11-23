@@ -1,0 +1,100 @@
+{
+  "schema": "expanded-dynamics-measurement-compatibility-v1",
+  "protocol_version": "expanded-fixed-step-development-v1",
+  "sealed_TEST_opened": false,
+  "primary_fit_population": {
+    "source": "D1 TRAIN study + D1 VALIDATION lịch sử",
+    "executions": 19,
+    "service_command_events": 169,
+    "action_groups": 65,
+    "unique_arrival_and_design_trace_groups": 12,
+    "train_executions": 11,
+    "historical_validation_executions": 8,
+    "validation_role": "được phép dùng fit phát triển; không phải xác nhận độc lập",
+    "fold_grouping": "SHA-256 chính xác của arrival_trace.csv kết hợp designed_rate.csv"
+  },
+  "separate_reference_populations": {
+    "D1_CONTROL": {
+      "executions": 3,
+      "service_command_events": 9,
+      "action_groups": 9,
+      "role": "chỉ đối chiếu mô tả drift_control; loại khỏi fit"
+    },
+    "D2_system_id_pilot_v2": {
+      "executions": 6,
+      "actual_service_command_events": 8,
+      "action_boundaries": 12,
+      "client_completion_windows_30s": 252,
+      "stable_windows": 156,
+      "failed_requests": 6,
+      "scale_ups": 4,
+      "scale_downs": 4,
+      "startup_interval_comparison": {
+        "status": "kết quả phát triển mô tả đã có; không phải xác nhận độc lập",
+        "currencyservice": {
+          "events_per_mode": 2,
+          "baseline_mean_distance_to_observed_interval_sec": 13.039863348007202,
+          "pilot_upper_mean_distance_to_observed_interval_sec": 5.75930205732584
+        },
+        "frontend": {
+          "events_per_mode": 2,
+          "baseline_mean_distance_to_observed_interval_sec": 3.3418737649917603,
+          "pilot_upper_mean_distance_to_observed_interval_sec": 2.0918737649917603
+        },
+        "interpretation": "chẩn đoán readiness thưa và bị kiểm duyệt theo khoảng; pilot_upper là kịch bản độ nhạy, không phải rollout tự chủ đã đo"
+      },
+      "focus_services": [
+        "frontend",
+        "currencyservice"
+      ],
+      "measurement_contract": "p95 client theo cohort completion 30 giây, tách biệt p95 server-span Jaeger",
+      "role": "chẩn đoán phát triển ghép cặp riêng; không đưa vào folds D1",
+      "source_archives_sha256": {
+        "system_id_pilot_v2_analysis.zip": "14affa6cf9daa1f6da985157c2170aff2e6030ef654cf3b8b1e9c24a9c5f3b68",
+        "pilot_v2_client_raw.zip": "a056ff5cf7883a823052d9f88eaac6fe2e573eb5fb6dbebc455d46bdfa60f1e7",
+        "pilot_v2_tracing_raw.zip": "283259df827cfc5f6be29fb944e9cdfa26927ae899ba71b5f99b5dff9dbdff86",
+        "pilot_v2_restore_evidence.zip": "e72753639a25b4c99e671f02c66a624610b37c570c804861d080e98b7b4910e7",
+        "results (8).zip": "30a1dda8f551a15555c9046751e7af6a892553c54c0e0b60f2b6b7126461cb7a"
+      },
+      "existing_matched_summary_member": "digital_twin_rl/pilot_AB_ready_summary_DEVELOPMENT.csv",
+      "compatibility_limitations": [
+        "Cửa sổ pilot dùng protocol can thiệp ba pha riêng và cửa sổ node 30 giây, không phải panel chuyển tiếp fixed-step D1 10 giây.",
+        "Nhãn p95 có cùng estimand client completion-cohort, nhưng điều kiện cửa sổ và loại trừ phase khác nhau; phải dựng lại từ request thô trước khi gộp bất kỳ metric nào.",
+        "Sáu execution pilot chỉ mang tính mô tả, không tạo xác nhận độc lập hay bằng chứng chuyển giao rộng giữa các service."
+      ]
+    },
+    "smoke_v1": {
+      "prior_summary_reported_executions": 4,
+      "prior_summary_reported_service_command_events": 12,
+      "controller_log_visible_run_ids": [
+        "70d16117011649b9080e",
+        "4efb88c88929fe890fde",
+        "8ef1b704e0221b18c187",
+        "42c8cadb280e4ad4440e"
+      ],
+      "controller_log_visible_intervention_windows": 4,
+      "controller_log_visible_scale_command_invocations": 17,
+      "controller_log_sha256": "c75dfc935e571dc1f58d12c262eee73036ce6e655529929b94d9f24f5b076efc",
+      "current_plan_sha256": "01c11c65ebaa45181a7661d67828a85c7591724574cd18bdb333308ef60850f4",
+      "plan_sha256_recorded_in_controller_log": "3eadf588a44f88b97d7bf3da646e4dca95157f32d6062fa6b4155e3c3dd6cb83",
+      "current_plan_matches_controller_log": false,
+      "raw_execution_artifacts_reverified": false,
+      "current_workspace_artifact": "dataset/digital-twin-smoke-v1/controller-smoke.log",
+      "role": "chỉ làm ngữ cảnh lifecycle/tài nguyên riêng; loại khỏi fit định lượng",
+      "compatibility_limitations": [
+        "Controller log gắn với SHA plan khác plan NHPP một-run đang theo dõi; log có bốn scenario và 17 invocation lệnh scale nên tóm tắt 12 lệnh trước đây chưa được xác nhận.",
+        "Workspace hiện không có bundle raw của bốn lần chạy nên không thể xác minh lại outcome, identity và ngữ nghĩa lệnh.",
+        "Protocol v1 chưa có schema client request/window cohort tương thích được xác minh với p95 D1."
+      ]
+    }
+  },
+  "measurement_units": {
+    "D1_resource": "CPU cores và tỷ lệ throttling as-of tại biên 10 giây kế tiếp",
+    "D1_client": "lượt bắt đầu/hoàn tất HTTP operation cấp cao và p95 client completion-cohort theo cửa sổ 30 giây",
+    "request_starts": "HTTP operation cấp cao; không phải throughput từng service",
+    "p95_minimum_sample_rule": 20,
+    "D1_inventory": "snapshot 10 Deployment ứng dụng; chưa quan sát đầy đủ Redis và Pod đang terminating",
+    "budget": 17,
+    "budget_status": "không xác định khi inventory nguồn thiếu; action lịch sử không tự động hợp lệ theo policy"
+  }
+}

@@ -55,6 +55,9 @@ class SessionWorkload:
         self.next_event = 0
         self.clients = {}
         self.sessions: list[_Session] = []
+        # Active-only index: full sessions history remains available for audits.
+        # This is a performance-only cache, not a behavior change.
+        self._active_sessions: list[_Session] = []
         self.counts = {"scheduled_arrivals": len(self.events), "arrivals_started": 0,
                        "sessions_completed": 0, "sessions_cancelled": 0,
                        "operations_started": 0, "operations_completed": 0}
@@ -96,32 +99,37 @@ class SessionWorkload:
                 if source not in self.clients:
                     self.clients[source] = self._client(source)
                 client, operations = self.clients[source], ["random"]
-            self.sessions.append(_Session(client, operations, next_at=now))
-        for session in self.sessions:
-            if session.status == "active" and session.request_id is None and session.next_at <= now:
+            session = _Session(client, operations, next_at=now)
+            self.sessions.append(session)
+            self._active_sessions.append(session)
+        for session in self._active_sessions:
+            if session.request_id is None and session.next_at <= now:
                 self._start_operation(session, session.operations.pop(0))
 
     def after_tick(self):
         now = self.simulator.time
-        for session in self.sessions:
-            if session.status != "active" or session.request_id is None:
-                continue
-            request = self.simulator.requests[session.request_id]
-            if request.status == "cancelled":
-                session.status = "cancelled"
-                self.counts["sessions_cancelled"] += 1
-            elif request.status == "completed":
-                self.counts["operations_completed"] += 1
-                if session.pending_operation == "add":
-                    session.client.cart.add(session.pending_product)
-                elif session.pending_operation == "checkout":
-                    session.client.cart.clear()
-                session.request_id = None
-                if not session.operations:
-                    session.status = "completed"
-                    self.counts["sessions_completed"] += 1
-                else:
-                    session.next_at = now + session.client.rng.expovariate(1.0 / self.think)
+        retained = []
+        for session in self._active_sessions:
+            if session.request_id is not None:
+                request = self.simulator.requests[session.request_id]
+                if request.status == "cancelled":
+                    session.status = "cancelled"
+                    self.counts["sessions_cancelled"] += 1
+                elif request.status == "completed":
+                    self.counts["operations_completed"] += 1
+                    if session.pending_operation == "add":
+                        session.client.cart.add(session.pending_product)
+                    elif session.pending_operation == "checkout":
+                        session.client.cart.clear()
+                    session.request_id = None
+                    if not session.operations:
+                        session.status = "completed"
+                        self.counts["sessions_completed"] += 1
+                    else:
+                        session.next_at = now + session.client.rng.expovariate(1.0 / self.think)
+            if session.status == "active":
+                retained.append(session)
+        self._active_sessions = retained
 
     def unfinished(self):
-        return sum(session.status == "active" for session in self.sessions)
+        return len(self._active_sessions)

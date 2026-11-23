@@ -1,0 +1,59 @@
+{
+  "schema": "system_id_v2_action_response_development_v1",
+  "split": "pilot_development",
+  "not_for_official_validation_or_sealed_test": true,
+  "not_an_identified_causal_effect": true,
+  "source_sha256": {
+    "system_id_pilot_v2_analysis.zip": "14affa6cf9daa1f6da985157c2170aff2e6030ef654cf3b8b1e9c24a9c5f3b68",
+    "pilot_v2_client_raw.zip": "a056ff5cf7883a823052d9f88eaac6fe2e573eb5fb6dbebc455d46bdfa60f1e7",
+    "pilot_v2_tracing_raw.zip": "283259df827cfc5f6be29fb944e9cdfa26927ae899ba71b5f99b5dff9dbdff86",
+    "pilot_v2_restore_evidence.zip": "e72753639a25b4c99e671f02c66a624610b37c570c804861d080e98b7b4910e7"
+  },
+  "inputs": [
+    "system_id_pilot_v2_analysis.zip",
+    "pilot_v2_client_raw.zip",
+    "pilot_v2_tracing_raw.zip",
+    "pilot_v2_restore_evidence.zip"
+  ],
+  "runs": [
+    "pilot_01_frontend_AAA",
+    "pilot_02_currencyservice_AAA",
+    "pilot_03_currencyservice_BAB",
+    "pilot_04_currencyservice_ABA",
+    "pilot_05_frontend_ABA",
+    "pilot_06_frontend_BAB"
+  ],
+  "statistics": {
+    "runs": 6,
+    "action_boundaries": 12,
+    "actual_changes": 8,
+    "scale_ups": 4,
+    "scale_downs": 4,
+    "client_windows": 252,
+    "stable_windows": 156,
+    "failed_requests": 6,
+    "sampled_server_spans": 137626
+  },
+  "measurement_conventions": {
+    "client_window": "completion cohort; p95 from client, not Jaeger server spans",
+    "window_alignment": "action windows straddling intervention are marked mixed; do not attribute to pre/post treatment",
+    "ready_convergence": "interval censored by snapshot sampling, not exact pod-ready time",
+    "cpu": "observed nullable; do not impute zero; as-of ready snapshot is pre-window only",
+    "error_timing": "request start; cross-machine timestamp association has an uncertainty bound from runner clock sync",
+    "sampling": "Jaeger server p95 from sampled spans counted by END timestamp; n=0 gives NA, not zero. Separate from client p95.",
+    "edge_time": "10-second edge bucket coarse overlap of 30-second client window; can double-count edge buckets and is NOT a causal trace join"
+  },
+  "output_sha256": {
+    "action_events.csv": "ec4a36617db487f219076354ec00f254e597805d2944122cb4b0d2e0a89a78ac",
+    "pilot_windows_enriched.csv": "e00d0569d57aa06061d0aff0ffb9706734177f5d24d58f6a5f5c779f26cc6334",
+    "event_aligned_windows.csv": "b3cb55bedd871be911741477f377171527fd45b46b2c31050014ff5b4c50dba3",
+    "client_failures.csv": "beb4bfc007ff4a5fb7af2c3e1a05ccc9a18ce37fa9bdfcdcf6d67ba4989f112f",
+    "run_audit.csv": "169485f334b270b1ecc42b7dfdd80098ddda846030d201603d7fa278a1332b6c"
+  },
+  "input_verification": {
+    "mode": "unpacked",
+    "original_archive_sha256_verified_in_session": false,
+    "raw_file_sha256_verified_in_session": 84,
+    "original_archive_sha256_reference_only_if_auto_unpacked": true
+  }
+}

@@ -1,0 +1,1044 @@
+{
+  "schema": "continuous-request-analysis-v1",
+  "status": "VALIDATED_ENGINEERING_MEASUREMENT_PILOT",
+  "trace_identity": "d616dc8398b0b33a3db69f7425c372c9ebc9502fedb0eae536f750b0072d6c32",
+  "planned_boundary_sec": 120,
+  "execution_validation": {
+    "manifest_status": "COMPLETE_RESTORED",
+    "restore_verified": true,
+    "lock_released": true,
+    "baseline_equivalent_across_arms": true,
+    "arms": {
+      "HOLD_1": {
+        "initial_replicas": 1,
+        "target_replicas": 1,
+        "actual_action_elapsed_sec": 125.52779173851013,
+        "action_requested_epoch_controller": 1795152105.9757624,
+        "action_accepted_epoch_controller": 1795152105.9813724,
+        "first_observed_target_ready_epoch_controller": 1795152108.2526827,
+        "observed_ready_delay_sec": 2.2769203186035156,
+        "last_observed_not_ready_delay_sec": null,
+        "readiness_delay_interpretation": "first observed target state; polling does not prove first attainment between samples",
+        "lifecycle_observation_count": 154,
+        "target_physically_observed": true
+      },
+      "UP_1_TO_2": {
+        "initial_replicas": 1,
+        "target_replicas": 2,
+        "actual_action_elapsed_sec": 125.08367657661438,
+        "action_requested_epoch_controller": 1795152808.4468338,
+        "action_accepted_epoch_controller": 1795152808.7892451,
+        "first_observed_target_ready_epoch_controller": 1795152827.5545082,
+        "observed_ready_delay_sec": 19.10767436027527,
+        "last_observed_not_ready_delay_sec": 14.997693061828613,
+        "readiness_delay_interpretation": "first observed target state; polling does not prove first attainment between samples",
+        "lifecycle_observation_count": 153,
+        "target_physically_observed": true
+      },
+      "HOLD_2": {
+        "initial_replicas": 2,
+        "target_replicas": 2,
+        "actual_action_elapsed_sec": 124.18290615081787,
+        "action_requested_epoch_controller": 1795153483.9202769,
+        "action_accepted_epoch_controller": 1795153483.926417,
+        "first_observed_target_ready_epoch_controller": 1795153485.9094996,
+        "observed_ready_delay_sec": 1.989222764968872,
+        "last_observed_not_ready_delay_sec": null,
+        "readiness_delay_interpretation": "first observed target state; polling does not prove first attainment between samples",
+        "lifecycle_observation_count": 168,
+        "target_physically_observed": true
+      },
+      "DOWN_2_TO_1": {
+        "initial_replicas": 2,
+        "target_replicas": 1,
+        "actual_action_elapsed_sec": 126.03658437728882,
+        "action_requested_epoch_controller": 1795154137.9132857,
+        "action_accepted_epoch_controller": 1795154138.1970987,
+        "first_observed_target_ready_epoch_controller": 1795154141.0721505,
+        "observed_ready_delay_sec": 3.158864736557007,
+        "last_observed_not_ready_delay_sec": null,
+        "readiness_delay_interpretation": "first observed target state; polling does not prove first attainment between samples",
+        "lifecycle_observation_count": 177,
+        "target_physically_observed": true
+      }
+    },
+    "per_pod_request_drain_attribution": "UNAVAILABLE; EndpointSlice removal is not treated as proof of drain"
+  },
+  "arms": {
+    "HOLD_1": {
+      "driver_dropped": 0,
+      "driver_unfinished_sessions": 0,
+      "session_conservation": {
+        "planned": 592,
+        "started": 592,
+        "dropped": 0,
+        "completed": 592,
+        "failed": 0,
+        "unfinished": 0,
+        "sessions_started": 592,
+        "sessions_completed": 592,
+        "driver_exceptions": 0,
+        "session_censored": 0
+      },
+      "request_conservation": {
+        "requests_started": 3428,
+        "requests_completed": 3428,
+        "request_censored": 0
+      },
+      "physical_pod_seconds": {
+        "left_step_estimate": 5799.578977108002,
+        "covered_sec": 414.2556412220001,
+        "period_sec": 420.0,
+        "sample_count": 100,
+        "method": "left-step interpolation only between observed samples; not exact Pod-seconds"
+      },
+      "frontend_cpu": {
+        "status": "AVAILABLE_SAMPLES",
+        "intervals": {
+          "first_10s": {
+            "cpu_cores": {
+              "sample_count": 2,
+              "sample_mean": 0.16753099999999999
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 2,
+              "sample_mean": 0.007495
+            }
+          },
+          "first_30s": {
+            "cpu_cores": {
+              "sample_count": 6,
+              "sample_mean": 0.17266883333333335
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 6,
+              "sample_mean": 0.006339833333333334
+            }
+          },
+          "first_60s": {
+            "cpu_cores": {
+              "sample_count": 12,
+              "sample_mean": 0.15288966666666667
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 12,
+              "sample_mean": 0.003169916666666667
+            }
+          },
+          "first_120s": {
+            "cpu_cores": {
+              "sample_count": 24,
+              "sample_mean": 0.10969375000000002
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 24,
+              "sample_mean": 0.0015849583333333334
+            }
+          },
+          "pretreatment": {
+            "cpu_cores": {
+              "sample_count": 24,
+              "sample_mean": 0.126578875
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 24,
+              "sample_mean": 0.0036916666666666673
+            }
+          },
+          "recovered_planned": {
+            "cpu_cores": {
+              "sample_count": 24,
+              "sample_mean": 0.14181225
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 24,
+              "sample_mean": 0.003342999999999999
+            }
+          },
+          "full_period": {
+            "cpu_cores": {
+              "sample_count": 84,
+              "sample_mean": 0.12066360714285713
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 84,
+              "sample_mean": 0.0024627500000000005
+            }
+          }
+        },
+        "interpretation": "sample means, not time-weighted or causal estimates"
+      },
+      "intervals": {
+        "first_10s": {
+          "operation_starts": 116,
+          "operation_completions": 114,
+          "start_cohort_observed_latency_n": 116,
+          "start_cohort_p95_ms": 314.93472401052713,
+          "completion_cohort_p95_ms": 314.93472401052713,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 0,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0,
+          "slo_fraction_upper": 0.0
+        },
+        "first_30s": {
+          "operation_starts": 303,
+          "operation_completions": 303,
+          "start_cohort_observed_latency_n": 303,
+          "start_cohort_p95_ms": 302.85693297628313,
+          "completion_cohort_p95_ms": 302.85693297628313,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 0,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0,
+          "slo_fraction_upper": 0.0
+        },
+        "first_60s": {
+          "operation_starts": 448,
+          "operation_completions": 447,
+          "start_cohort_observed_latency_n": 448,
+          "start_cohort_p95_ms": 297.47185099404305,
+          "completion_cohort_p95_ms": 297.47185099404305,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 0,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0,
+          "slo_fraction_upper": 0.0
+        },
+        "first_120s": {
+          "operation_starts": 707,
+          "operation_completions": 705,
+          "start_cohort_observed_latency_n": 707,
+          "start_cohort_p95_ms": 275.8243939606473,
+          "completion_cohort_p95_ms": 275.8243939606473,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 0,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0,
+          "slo_fraction_upper": 0.0
+        },
+        "pretreatment": {
+          "operation_starts": 1184,
+          "operation_completions": 1184,
+          "start_cohort_observed_latency_n": 1184,
+          "start_cohort_p95_ms": 334.65110999532044,
+          "completion_cohort_p95_ms": 334.65110999532044,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 16,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.013513513513513514,
+          "slo_fraction_upper": 0.013513513513513514
+        },
+        "recovered_planned": {
+          "operation_starts": 1171,
+          "operation_completions": 1170,
+          "start_cohort_observed_latency_n": 1171,
+          "start_cohort_p95_ms": 317.5462620565668,
+          "completion_cohort_p95_ms": 317.5462620565668,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 10,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.008539709649871904,
+          "slo_fraction_upper": 0.008539709649871904
+        },
+        "full_period": {
+          "operation_starts": 3316,
+          "operation_completions": 3315,
+          "start_cohort_observed_latency_n": 3316,
+          "start_cohort_p95_ms": 314.93472401052713,
+          "completion_cohort_p95_ms": 314.93472401052713,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 26,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.007840772014475271,
+          "slo_fraction_upper": 0.007840772014475271
+        }
+      }
+    },
+    "UP_1_TO_2": {
+      "driver_dropped": 0,
+      "driver_unfinished_sessions": 0,
+      "session_conservation": {
+        "planned": 592,
+        "started": 592,
+        "dropped": 0,
+        "completed": 592,
+        "failed": 0,
+        "unfinished": 0,
+        "sessions_started": 592,
+        "sessions_completed": 592,
+        "driver_exceptions": 0,
+        "session_censored": 0
+      },
+      "request_conservation": {
+        "requests_started": 3428,
+        "requests_completed": 3428,
+        "request_censored": 0
+      },
+      "physical_pod_seconds": {
+        "left_step_estimate": 6067.6197056770325,
+        "covered_sec": 412.8783278465271,
+        "period_sec": 420.0,
+        "sample_count": 99,
+        "method": "left-step interpolation only between observed samples; not exact Pod-seconds"
+      },
+      "frontend_cpu": {
+        "status": "AVAILABLE_SAMPLES",
+        "intervals": {
+          "first_10s": {
+            "cpu_cores": {
+              "sample_count": 2,
+              "sample_mean": 0.2309295
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 2,
+              "sample_mean": 0.009608499999999999
+            }
+          },
+          "first_30s": {
+            "cpu_cores": {
+              "sample_count": 6,
+              "sample_mean": 0.20669233333333334
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 6,
+              "sample_mean": 0.006743666666666666
+            }
+          },
+          "first_60s": {
+            "cpu_cores": {
+              "sample_count": 12,
+              "sample_mean": 0.17932925
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 12,
+              "sample_mean": 0.0036304166666666668
+            }
+          },
+          "first_120s": {
+            "cpu_cores": {
+              "sample_count": 24,
+              "sample_mean": 0.12973145833333335
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 24,
+              "sample_mean": 0.0018152083333333334
+            }
+          },
+          "pretreatment": {
+            "cpu_cores": {
+              "sample_count": 24,
+              "sample_mean": 0.12536991666666666
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 24,
+              "sample_mean": 0.0033555833333333324
+            }
+          },
+          "recovered_planned": {
+            "cpu_cores": {
+              "sample_count": 24,
+              "sample_mean": 0.15528770833333333
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 24,
+              "sample_mean": 0.0
+            }
+          },
+          "full_period": {
+            "cpu_cores": {
+              "sample_count": 84,
+              "sample_mean": 0.1310879404761905
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 84,
+              "sample_mean": 0.0014773690476190472
+            }
+          }
+        },
+        "interpretation": "sample means, not time-weighted or causal estimates"
+      },
+      "intervals": {
+        "first_10s": {
+          "operation_starts": 115,
+          "operation_completions": 114,
+          "start_cohort_observed_latency_n": 115,
+          "start_cohort_p95_ms": 322.6114810677245,
+          "completion_cohort_p95_ms": 322.6114810677245,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 0,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0,
+          "slo_fraction_upper": 0.0
+        },
+        "first_30s": {
+          "operation_starts": 306,
+          "operation_completions": 304,
+          "start_cohort_observed_latency_n": 306,
+          "start_cohort_p95_ms": 322.6114810677245,
+          "completion_cohort_p95_ms": 322.6114810677245,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 4,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.013071895424836602,
+          "slo_fraction_upper": 0.013071895424836602
+        },
+        "first_60s": {
+          "operation_starts": 447,
+          "operation_completions": 447,
+          "start_cohort_observed_latency_n": 447,
+          "start_cohort_p95_ms": 314.0248430427164,
+          "completion_cohort_p95_ms": 314.0248430427164,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 5,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.011185682326621925,
+          "slo_fraction_upper": 0.011185682326621925
+        },
+        "first_120s": {
+          "operation_starts": 707,
+          "operation_completions": 705,
+          "start_cohort_observed_latency_n": 707,
+          "start_cohort_p95_ms": 281.2244649976492,
+          "completion_cohort_p95_ms": 281.2244649976492,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 5,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.007072135785007072,
+          "slo_fraction_upper": 0.007072135785007072
+        },
+        "pretreatment": {
+          "operation_starts": 1183,
+          "operation_completions": 1183,
+          "start_cohort_observed_latency_n": 1183,
+          "start_cohort_p95_ms": 380.8587839594111,
+          "completion_cohort_p95_ms": 380.8587839594111,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 24,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.02028740490278952,
+          "slo_fraction_upper": 0.02028740490278952
+        },
+        "recovered_planned": {
+          "operation_starts": 1170,
+          "operation_completions": 1170,
+          "start_cohort_observed_latency_n": 1170,
+          "start_cohort_p95_ms": 304.29058091249317,
+          "completion_cohort_p95_ms": 304.29058091249317,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 0,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0,
+          "slo_fraction_upper": 0.0
+        },
+        "full_period": {
+          "operation_starts": 3315,
+          "operation_completions": 3315,
+          "start_cohort_observed_latency_n": 3315,
+          "start_cohort_p95_ms": 320.4131299862638,
+          "completion_cohort_p95_ms": 320.4131299862638,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 29,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.008748114630467572,
+          "slo_fraction_upper": 0.008748114630467572
+        }
+      }
+    },
+    "HOLD_2": {
+      "driver_dropped": 0,
+      "driver_unfinished_sessions": 0,
+      "session_conservation": {
+        "planned": 592,
+        "started": 592,
+        "dropped": 0,
+        "completed": 592,
+        "failed": 0,
+        "unfinished": 0,
+        "sessions_started": 592,
+        "sessions_completed": 592,
+        "driver_exceptions": 0,
+        "session_censored": 0
+      },
+      "request_conservation": {
+        "requests_started": 3428,
+        "requests_completed": 3428,
+        "request_censored": 0
+      },
+      "physical_pod_seconds": {
+        "left_step_estimate": 6243.767012357712,
+        "covered_sec": 416.2511341571808,
+        "period_sec": 420.0,
+        "sample_count": 117,
+        "method": "left-step interpolation only between observed samples; not exact Pod-seconds"
+      },
+      "frontend_cpu": {
+        "status": "AVAILABLE_SAMPLES",
+        "intervals": {
+          "first_10s": {
+            "cpu_cores": {
+              "sample_count": 2,
+              "sample_mean": 0.187412
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 2,
+              "sample_mean": 0.0
+            }
+          },
+          "first_30s": {
+            "cpu_cores": {
+              "sample_count": 6,
+              "sample_mean": 0.16750216666666665
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 6,
+              "sample_mean": 0.0
+            }
+          },
+          "first_60s": {
+            "cpu_cores": {
+              "sample_count": 12,
+              "sample_mean": 0.15134433333333333
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 12,
+              "sample_mean": 0.0
+            }
+          },
+          "first_120s": {
+            "cpu_cores": {
+              "sample_count": 24,
+              "sample_mean": 0.09996975000000002
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 24,
+              "sample_mean": 0.0
+            }
+          },
+          "pretreatment": {
+            "cpu_cores": {
+              "sample_count": 24,
+              "sample_mean": 0.10672491666666668
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 24,
+              "sample_mean": 0.0
+            }
+          },
+          "recovered_planned": {
+            "cpu_cores": {
+              "sample_count": 24,
+              "sample_mean": 0.11574883333333334
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 24,
+              "sample_mean": 0.0
+            }
+          },
+          "full_period": {
+            "cpu_cores": {
+              "sample_count": 84,
+              "sample_mean": 0.10253938095238098
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 84,
+              "sample_mean": 0.0
+            }
+          }
+        },
+        "interpretation": "sample means, not time-weighted or causal estimates"
+      },
+      "intervals": {
+        "first_10s": {
+          "operation_starts": 118,
+          "operation_completions": 117,
+          "start_cohort_observed_latency_n": 118,
+          "start_cohort_p95_ms": 149.24081496428698,
+          "completion_cohort_p95_ms": 149.24081496428698,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 0,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0,
+          "slo_fraction_upper": 0.0
+        },
+        "first_30s": {
+          "operation_starts": 301,
+          "operation_completions": 299,
+          "start_cohort_observed_latency_n": 301,
+          "start_cohort_p95_ms": 252.22424895036966,
+          "completion_cohort_p95_ms": 261.26365293748677,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 1,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0033222591362126247,
+          "slo_fraction_upper": 0.0033222591362126247
+        },
+        "first_60s": {
+          "operation_starts": 442,
+          "operation_completions": 442,
+          "start_cohort_observed_latency_n": 442,
+          "start_cohort_p95_ms": 206.93688408937305,
+          "completion_cohort_p95_ms": 206.93688408937305,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 1,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0022624434389140274,
+          "slo_fraction_upper": 0.0022624434389140274
+        },
+        "first_120s": {
+          "operation_starts": 702,
+          "operation_completions": 702,
+          "start_cohort_observed_latency_n": 702,
+          "start_cohort_p95_ms": 185.76586002018303,
+          "completion_cohort_p95_ms": 185.76586002018303,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 1,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0014245014245014246,
+          "slo_fraction_upper": 0.0014245014245014246
+        },
+        "pretreatment": {
+          "operation_starts": 1190,
+          "operation_completions": 1190,
+          "start_cohort_observed_latency_n": 1190,
+          "start_cohort_p95_ms": 218.93579594325274,
+          "completion_cohort_p95_ms": 218.93579594325274,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 10,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.008403361344537815,
+          "slo_fraction_upper": 0.008403361344537815
+        },
+        "recovered_planned": {
+          "operation_starts": 1171,
+          "operation_completions": 1171,
+          "start_cohort_observed_latency_n": 1171,
+          "start_cohort_p95_ms": 183.6375129641965,
+          "completion_cohort_p95_ms": 183.6375129641965,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 0,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0,
+          "slo_fraction_upper": 0.0
+        },
+        "full_period": {
+          "operation_starts": 3317,
+          "operation_completions": 3317,
+          "start_cohort_observed_latency_n": 3317,
+          "start_cohort_p95_ms": 201.1555969947949,
+          "completion_cohort_p95_ms": 201.1555969947949,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 11,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.003316249623153452,
+          "slo_fraction_upper": 0.003316249623153452
+        }
+      }
+    },
+    "DOWN_2_TO_1": {
+      "driver_dropped": 0,
+      "driver_unfinished_sessions": 0,
+      "session_conservation": {
+        "planned": 592,
+        "started": 592,
+        "dropped": 0,
+        "completed": 592,
+        "failed": 0,
+        "unfinished": 0,
+        "sessions_started": 592,
+        "sessions_completed": 592,
+        "driver_exceptions": 0,
+        "session_censored": 0
+      },
+      "request_conservation": {
+        "requests_started": 3428,
+        "requests_completed": 3428,
+        "request_censored": 0
+      },
+      "physical_pod_seconds": {
+        "left_step_estimate": 5949.552551984787,
+        "covered_sec": 415.9224100112915,
+        "period_sec": 420.0,
+        "sample_count": 127,
+        "method": "left-step interpolation only between observed samples; not exact Pod-seconds"
+      },
+      "frontend_cpu": {
+        "status": "AVAILABLE_SAMPLES",
+        "intervals": {
+          "first_10s": {
+            "cpu_cores": {
+              "sample_count": 2,
+              "sample_mean": 0.15010800000000002
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 2,
+              "sample_mean": 0.0
+            }
+          },
+          "first_30s": {
+            "cpu_cores": {
+              "sample_count": 6,
+              "sample_mean": 0.11990150000000001
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 6,
+              "sample_mean": 0.0
+            }
+          },
+          "first_60s": {
+            "cpu_cores": {
+              "sample_count": 12,
+              "sample_mean": 0.11033549999999999
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 12,
+              "sample_mean": 0.0
+            }
+          },
+          "first_120s": {
+            "cpu_cores": {
+              "sample_count": 24,
+              "sample_mean": 0.08190724999999997
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 24,
+              "sample_mean": 0.0
+            }
+          },
+          "pretreatment": {
+            "cpu_cores": {
+              "sample_count": 24,
+              "sample_mean": 0.10725879166666667
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 24,
+              "sample_mean": 0.0
+            }
+          },
+          "recovered_planned": {
+            "cpu_cores": {
+              "sample_count": 24,
+              "sample_mean": 0.10332725
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 24,
+              "sample_mean": 0.0
+            }
+          },
+          "full_period": {
+            "cpu_cores": {
+              "sample_count": 84,
+              "sample_mean": 0.09205734523809522
+            },
+            "cpu_throttle_ratio": {
+              "sample_count": 84,
+              "sample_mean": 0.0
+            }
+          }
+        },
+        "interpretation": "sample means, not time-weighted or causal estimates"
+      },
+      "intervals": {
+        "first_10s": {
+          "operation_starts": 112,
+          "operation_completions": 111,
+          "start_cohort_observed_latency_n": 112,
+          "start_cohort_p95_ms": 198.1028140289709,
+          "completion_cohort_p95_ms": 201.1723630130291,
+          "http_errors_by_start": 1,
+          "transport_errors_by_start": 5,
+          "observed_error_fraction_of_starts": 0.05357142857142857,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 1,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.008928571428571428,
+          "slo_fraction_upper": 0.008928571428571428
+        },
+        "first_30s": {
+          "operation_starts": 293,
+          "operation_completions": 295,
+          "start_cohort_observed_latency_n": 293,
+          "start_cohort_p95_ms": 185.65331294666976,
+          "completion_cohort_p95_ms": 191.64081697817892,
+          "http_errors_by_start": 1,
+          "transport_errors_by_start": 5,
+          "observed_error_fraction_of_starts": 0.020477815699658702,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 1,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0034129692832764505,
+          "slo_fraction_upper": 0.0034129692832764505
+        },
+        "first_60s": {
+          "operation_starts": 432,
+          "operation_completions": 435,
+          "start_cohort_observed_latency_n": 432,
+          "start_cohort_p95_ms": 176.97632405906916,
+          "completion_cohort_p95_ms": 183.5098440060392,
+          "http_errors_by_start": 1,
+          "transport_errors_by_start": 5,
+          "observed_error_fraction_of_starts": 0.013888888888888888,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 1,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0023148148148148147,
+          "slo_fraction_upper": 0.0023148148148148147
+        },
+        "first_120s": {
+          "operation_starts": 701,
+          "operation_completions": 705,
+          "start_cohort_observed_latency_n": 701,
+          "start_cohort_p95_ms": 165.71577196009457,
+          "completion_cohort_p95_ms": 172.1812520409003,
+          "http_errors_by_start": 1,
+          "transport_errors_by_start": 5,
+          "observed_error_fraction_of_starts": 0.008559201141226819,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 1,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0014265335235378032,
+          "slo_fraction_upper": 0.0014265335235378032
+        },
+        "pretreatment": {
+          "operation_starts": 1191,
+          "operation_completions": 1187,
+          "start_cohort_observed_latency_n": 1191,
+          "start_cohort_p95_ms": 205.29027993325144,
+          "completion_cohort_p95_ms": 204.76675301324576,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 0,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0,
+          "slo_fraction_upper": 0.0
+        },
+        "recovered_planned": {
+          "operation_starts": 1170,
+          "operation_completions": 1169,
+          "start_cohort_observed_latency_n": 1170,
+          "start_cohort_p95_ms": 167.3636210616678,
+          "completion_cohort_p95_ms": 167.3636210616678,
+          "http_errors_by_start": 0,
+          "transport_errors_by_start": 0,
+          "observed_error_fraction_of_starts": 0.0,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 0,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.0,
+          "slo_fraction_upper": 0.0
+        },
+        "full_period": {
+          "operation_starts": 3316,
+          "operation_completions": 3315,
+          "start_cohort_observed_latency_n": 3316,
+          "start_cohort_p95_ms": 179.80042402632535,
+          "completion_cohort_p95_ms": 179.80042402632535,
+          "http_errors_by_start": 1,
+          "transport_errors_by_start": 5,
+          "observed_error_fraction_of_starts": 0.0018094089264173703,
+          "timeouts_by_start": 0,
+          "censored_by_start": 0,
+          "slo_known_violations": 1,
+          "slo_unknown_censored": 0,
+          "slo_fraction_lower": 0.00030156815440289503,
+          "slo_fraction_upper": 0.00030156815440289503
+        }
+      }
+    }
+  },
+  "start_cohort_p95_differences_ms": {
+    "up_vs_hold_1": {
+      "first_10s": 7.676757057197392,
+      "first_30s": 19.754548091441393,
+      "first_60s": 16.55299204867333,
+      "first_120s": 5.400071037001908,
+      "pretreatment": 46.207673964090645,
+      "recovered_planned": -13.255681144073606,
+      "full_period": 5.478405975736678
+    },
+    "down_vs_hold_2": {
+      "first_10s": 48.861999064683914,
+      "first_30s": -66.5709360036999,
+      "first_60s": -29.960560030303895,
+      "first_120s": -20.050088060088456,
+      "pretreatment": -13.645516010001302,
+      "recovered_planned": -16.273891902528703,
+      "full_period": -21.35517296846956
+    }
+  },
+  "matched_hold_rate_differences": {
+    "up_vs_hold_1": {
+      "first_10s": {
+        "observed_error_fraction_of_starts": 0.0,
+        "slo_fraction_lower": 0.0,
+        "slo_fraction_upper": 0.0
+      },
+      "first_30s": {
+        "observed_error_fraction_of_starts": 0.0,
+        "slo_fraction_lower": 0.013071895424836602,
+        "slo_fraction_upper": 0.013071895424836602
+      },
+      "first_60s": {
+        "observed_error_fraction_of_starts": 0.0,
+        "slo_fraction_lower": 0.011185682326621925,
+        "slo_fraction_upper": 0.011185682326621925
+      },
+      "first_120s": {
+        "observed_error_fraction_of_starts": 0.0,
+        "slo_fraction_lower": 0.007072135785007072,
+        "slo_fraction_upper": 0.007072135785007072
+      },
+      "pretreatment": {
+        "observed_error_fraction_of_starts": 0.0,
+        "slo_fraction_lower": 0.006773891389276004,
+        "slo_fraction_upper": 0.006773891389276004
+      },
+      "recovered_planned": {
+        "observed_error_fraction_of_starts": 0.0,
+        "slo_fraction_lower": -0.008539709649871904,
+        "slo_fraction_upper": -0.008539709649871904
+      },
+      "full_period": {
+        "observed_error_fraction_of_starts": 0.0,
+        "slo_fraction_lower": 0.0009073426159923008,
+        "slo_fraction_upper": 0.0009073426159923008
+      }
+    },
+    "down_vs_hold_2": {
+      "first_10s": {
+        "observed_error_fraction_of_starts": 0.05357142857142857,
+        "slo_fraction_lower": 0.008928571428571428,
+        "slo_fraction_upper": 0.008928571428571428
+      },
+      "first_30s": {
+        "observed_error_fraction_of_starts": 0.020477815699658702,
+        "slo_fraction_lower": 9.071014706382588e-05,
+        "slo_fraction_upper": 9.071014706382588e-05
+      },
+      "first_60s": {
+        "observed_error_fraction_of_starts": 0.013888888888888888,
+        "slo_fraction_lower": 5.2371375900787335e-05,
+        "slo_fraction_upper": 5.2371375900787335e-05
+      },
+      "first_120s": {
+        "observed_error_fraction_of_starts": 0.008559201141226819,
+        "slo_fraction_lower": 2.032099036378609e-06,
+        "slo_fraction_upper": 2.032099036378609e-06
+      },
+      "pretreatment": {
+        "observed_error_fraction_of_starts": 0.0,
+        "slo_fraction_lower": -0.008403361344537815,
+        "slo_fraction_upper": -0.008403361344537815
+      },
+      "recovered_planned": {
+        "observed_error_fraction_of_starts": 0.0,
+        "slo_fraction_lower": 0.0,
+        "slo_fraction_upper": 0.0
+      },
+      "full_period": {
+        "observed_error_fraction_of_starts": 0.0018094089264173703,
+        "slo_fraction_lower": -0.003014681468750557,
+        "slo_fraction_upper": -0.003014681468750557
+      }
+    }
+  },
+  "limitations": [
+    "Recovered interval is defined by planned time, not measured readiness.",
+    "A single trace block is engineering evidence and cannot establish statistical power.",
+    "Latency is request-level; no window-p95 average is presented as period p95.",
+    "Per-Pod request-drain attribution is unavailable; EndpointSlice removal is not proof of complete drain.",
+    "Physical Pod-seconds use left-step interpolation over observed samples only."
+  ]
+}

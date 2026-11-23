@@ -1,0 +1,19 @@
+{
+  "schema": "d1_rate_bridge_sha_guard_v1",
+  "status": "PARTIAL_INTEGRATION_NOT_PPO_READY",
+  "checkpoint_verified_sha256": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+  "files": {
+    "modeling-common/gatgru_measurement_adapter.py": {
+      "original_sha256": "4b8c9e418b9781b8afca59f566d7ced1691cc2373964bf8171486bc09b7f5ed3",
+      "patched_sha256": "4ed90a680d456c621c0a280ee6359011c9d8065af20777f8ba303c19aeb40c94"
+    },
+    "tests/test_gatgru_measurement_adapter.py": {
+      "original_sha256": "354577aad2a88deed745dd4053b15c0cddcb5f4f80425b83b8a2f3664ab14216",
+      "patched_sha256": "8e353a0a67f306f8bb2b7d577f2ea4ab888ce7262c733de90cdda6df5b15ac35"
+    },
+    "tests/test_d1_rate_bridge.py": {
+      "original_sha256": null,
+      "patched_sha256": "423872d2ced76f7be6ec86fcaa02bc256815e1744daec7582307724e599a4dde"
+    }
+  }
+}

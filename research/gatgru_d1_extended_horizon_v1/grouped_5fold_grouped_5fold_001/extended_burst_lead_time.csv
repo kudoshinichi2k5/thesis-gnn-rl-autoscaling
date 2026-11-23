@@ -1,0 +1,6 @@
+model,burst_event_count,detected_event_count,event_recall,median_lead_sec,mean_lead_sec,max_horizon_sec,lead_definition
+ewma,873,277,0.3172966781214204,80.0,77.47292418772564,120,largest 10-second horizon through 120s crossing fold-training q95 at event onset
+persistence,873,758,0.868270332187858,100.0,91.2137203166227,120,largest 10-second horizon through 120s crossing fold-training q95 at event onset
+transfer_extended_projected,873,195,0.22336769759450173,80.0,77.74358974358974,120,largest 10-second horizon through 120s crossing fold-training q95 at event onset
+transfer_extended_raw,873,195,0.22336769759450173,80.0,77.74358974358974,120,largest 10-second horizon through 120s crossing fold-training q95 at event onset
+trend,873,826,0.9461626575028637,110.0,100.49636803874093,120,largest 10-second horizon through 120s crossing fold-training q95 at event onset

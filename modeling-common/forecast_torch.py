@@ -185,6 +185,90 @@ class GATRecurrentForecaster(nn.Module):
         return y.view(B, N, self.H, self.K).permute(0, 2, 1, 3)
 
 
+class SharedTwoHeadGATGRU(nn.Module):
+    """Two-head GAT-GRU for the shared 3-feature contract.
+
+    The demand head is graph-level and emits ``[B,H,1]`` exactly once.  The
+    CPU head is node-level and emits ``[B,H,N,1]``.  Static graph edges are
+    retained in the GAT mask; dynamic edge features are intentionally absent.
+    This class defines the adaptation architecture only and does not train or
+    load the historical 10+3 checkpoint.
+    """
+
+    def __init__(self, n_nodes, n_feat, horizon, edges, gat_hidden=32, heads=2,
+                 gat_layers=1, gru_hidden=64, dropout=0.1, edge_direction='forward',
+                 emb_dim=4, services=None, **_):
+        super().__init__()
+        self.N, self.H = n_nodes, horizon
+        self.emb = nn.Embedding(n_nodes, emb_dim)
+        if any(isinstance(a, str) or isinstance(b, str) for a, b in edges):
+            names = tuple(services or fd.SERVICES)
+            index = {name: i for i, name in enumerate(names)}
+            edges = [(index[a], index[b]) for a, b in edges]
+        mask = torch.eye(n_nodes, dtype=torch.bool)
+        for a, b in edges:
+            if not (0 <= a < n_nodes and 0 <= b < n_nodes):
+                raise ValueError("graph edge index outside node axis")
+            pairs = {'forward': [(b, a)], 'reverse': [(a, b)],
+                     'both': [(b, a), (a, b)]}[edge_direction]
+            for dst, src in pairs:
+                mask[dst, src] = True
+        self.register_buffer('mask', mask)
+        in_dim = n_feat + emb_dim
+        dims = [in_dim] + [heads * gat_hidden] * gat_layers
+        self.gat = nn.ModuleList(
+            EdgeGATLayer(dims[i], gat_hidden, heads, edge_dim=0, dropout=dropout)
+            for i in range(gat_layers)
+        )
+        self.skip = nn.Linear(in_dim, heads * gat_hidden)
+        self.drop = nn.Dropout(dropout)
+        self.gru = nn.GRU(heads * gat_hidden, gru_hidden, batch_first=True)
+        self.global_head = nn.Linear(gru_hidden, horizon)
+        self.cpu_head = nn.Linear(gru_hidden, horizon)
+        self.last_attention = None
+
+    def forward(self, X, E=None):
+        if X.ndim != 4 or X.shape[2] != self.N:
+            raise ValueError("shared GAT-GRU input must be [B,W,N,F]")
+        if E is not None and E.numel():
+            raise ValueError("shared contract has no dynamic edge features")
+        B, W, N, _ = X.shape
+        emb = self.emb.weight[None, None].expand(B, W, N, -1)
+        x = torch.cat([X, emb], dim=-1).reshape(B * W, N, -1)
+        h = x
+        for layer in self.gat:
+            h, alpha = layer(h, self.mask, None)
+            h = self.drop(F.elu(h))
+        self.last_attention = alpha.detach().view(B, W, N, N, -1)
+        h = h + self.skip(x)
+        h = h.view(B, W, N, -1).permute(0, 2, 1, 3).reshape(B * N, W, -1)
+        out, _ = self.gru(h)
+        node_state = self.drop(out[:, -1]).view(B, N, -1)
+        cpu = self.cpu_head(node_state).view(B, N, self.H, 1).permute(0, 2, 1, 3)
+        demand = self.global_head(node_state.mean(dim=1)).view(B, self.H, 1)
+        return demand, cpu
+
+
+def shared_two_head_loss(pred_demand, pred_cpu, true_demand, true_cpu,
+                         demand_weight=0.5, cpu_weight=0.5):
+    """Two-head Huber loss with one global demand series.
+
+    The demand tensors must have no node axis, so a global demand error cannot
+    be counted eleven times. CPU remains a per-service node loss.
+    """
+    if pred_demand.ndim != 3 or true_demand.shape != pred_demand.shape:
+        raise ValueError("global demand tensors must be [B,H,1] with matching shape")
+    if pred_cpu.ndim != 4 or true_cpu.shape != pred_cpu.shape:
+        raise ValueError("CPU tensors must be [B,H,N,1] with matching shape")
+    if not (math.isfinite(float(demand_weight)) and math.isfinite(float(cpu_weight))
+            and demand_weight >= 0 and cpu_weight >= 0 and demand_weight + cpu_weight > 0):
+        raise ValueError("invalid two-head loss weights")
+    demand_loss = F.smooth_l1_loss(pred_demand, true_demand)
+    cpu_loss = F.smooth_l1_loss(pred_cpu, true_cpu)
+    total = (demand_weight * demand_loss + cpu_weight * cpu_loss) / (demand_weight + cpu_weight)
+    return total, {"demand": demand_loss, "cpu": cpu_loss}
+
+
 # Backward-compatible public name used by existing notebooks and checkpoints.
 GATGRUForecaster = GATRecurrentForecaster
 

@@ -1,0 +1,591 @@
+{
+  "schema": "thesis-action-evidence-v1",
+  "transitions": [
+    {
+      "service": "cartservice",
+      "from": 1,
+      "to": 2,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 10,
+          "isolated_single_service_events": 0,
+          "execution_count": 8,
+          "verified_trace_group_count": 8
+        },
+        "D1:train": {
+          "events": 1,
+          "isolated_single_service_events": 1,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "cartservice",
+      "from": 2,
+      "to": 1,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 9,
+          "isolated_single_service_events": 0,
+          "execution_count": 7,
+          "verified_trace_group_count": 7
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "cartservice",
+      "from": 2,
+      "to": 3,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 5,
+          "isolated_single_service_events": 0,
+          "execution_count": 5,
+          "verified_trace_group_count": 5
+        },
+        "D1:train": {
+          "events": 1,
+          "isolated_single_service_events": 1,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "cartservice",
+      "from": 3,
+      "to": 1,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 1,
+          "isolated_single_service_events": 0,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        },
+        "D1:train": {
+          "events": 1,
+          "isolated_single_service_events": 1,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "cartservice",
+      "from": 3,
+      "to": 2,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 4,
+          "isolated_single_service_events": 0,
+          "execution_count": 4,
+          "verified_trace_group_count": 4
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "currencyservice",
+      "from": 1,
+      "to": 2,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 11,
+          "isolated_single_service_events": 0,
+          "execution_count": 8,
+          "verified_trace_group_count": 8
+        },
+        "D1:train": {
+          "events": 4,
+          "isolated_single_service_events": 4,
+          "execution_count": 4,
+          "verified_trace_group_count": 4
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "currencyservice",
+      "from": 1,
+      "to": 2,
+      "state_basis": "ready",
+      "populations": {
+        "D2:diagnostic": {
+          "events": 2,
+          "isolated_single_service_events": 2,
+          "execution_count": 2,
+          "verified_trace_group_count": 0
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "currencyservice",
+      "from": 2,
+      "to": 1,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 9,
+          "isolated_single_service_events": 0,
+          "execution_count": 6,
+          "verified_trace_group_count": 6
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "currencyservice",
+      "from": 2,
+      "to": 1,
+      "state_basis": "ready",
+      "populations": {
+        "D2:diagnostic": {
+          "events": 2,
+          "isolated_single_service_events": 2,
+          "execution_count": 2,
+          "verified_trace_group_count": 0
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "currencyservice",
+      "from": 2,
+      "to": 3,
+      "state_basis": "desired",
+      "populations": {
+        "D1:train": {
+          "events": 4,
+          "isolated_single_service_events": 4,
+          "execution_count": 4,
+          "verified_trace_group_count": 4
+        },
+        "D1:validation": {
+          "events": 3,
+          "isolated_single_service_events": 0,
+          "execution_count": 3,
+          "verified_trace_group_count": 3
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "currencyservice",
+      "from": 3,
+      "to": 1,
+      "state_basis": "desired",
+      "populations": {
+        "D1:train": {
+          "events": 4,
+          "isolated_single_service_events": 4,
+          "execution_count": 4,
+          "verified_trace_group_count": 4
+        },
+        "D1:validation": {
+          "events": 2,
+          "isolated_single_service_events": 0,
+          "execution_count": 2,
+          "verified_trace_group_count": 2
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "currencyservice",
+      "from": 3,
+      "to": 2,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 1,
+          "isolated_single_service_events": 0,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "frontend",
+      "from": 1,
+      "to": 2,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 12,
+          "isolated_single_service_events": 0,
+          "execution_count": 8,
+          "verified_trace_group_count": 8
+        },
+        "D1:train": {
+          "events": 4,
+          "isolated_single_service_events": 4,
+          "execution_count": 4,
+          "verified_trace_group_count": 4
+        },
+        "v5:diagnostic": {
+          "events": 1,
+          "isolated_single_service_events": 1,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "frontend",
+      "from": 1,
+      "to": 2,
+      "state_basis": "ready",
+      "populations": {
+        "D2:diagnostic": {
+          "events": 2,
+          "isolated_single_service_events": 2,
+          "execution_count": 2,
+          "verified_trace_group_count": 0
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "frontend",
+      "from": 2,
+      "to": 1,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 11,
+          "isolated_single_service_events": 0,
+          "execution_count": 7,
+          "verified_trace_group_count": 7
+        },
+        "v5:diagnostic": {
+          "events": 1,
+          "isolated_single_service_events": 1,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "frontend",
+      "from": 2,
+      "to": 1,
+      "state_basis": "ready",
+      "populations": {
+        "D2:diagnostic": {
+          "events": 2,
+          "isolated_single_service_events": 2,
+          "execution_count": 2,
+          "verified_trace_group_count": 0
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "frontend",
+      "from": 2,
+      "to": 3,
+      "state_basis": "desired",
+      "populations": {
+        "D1:train": {
+          "events": 4,
+          "isolated_single_service_events": 4,
+          "execution_count": 4,
+          "verified_trace_group_count": 4
+        },
+        "D1:validation": {
+          "events": 2,
+          "isolated_single_service_events": 0,
+          "execution_count": 2,
+          "verified_trace_group_count": 2
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "frontend",
+      "from": 3,
+      "to": 1,
+      "state_basis": "desired",
+      "populations": {
+        "D1:train": {
+          "events": 4,
+          "isolated_single_service_events": 4,
+          "execution_count": 4,
+          "verified_trace_group_count": 4
+        },
+        "D1:validation": {
+          "events": 1,
+          "isolated_single_service_events": 0,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "frontend",
+      "from": 3,
+      "to": 2,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 1,
+          "isolated_single_service_events": 0,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "productcatalogservice",
+      "from": 1,
+      "to": 2,
+      "state_basis": "desired",
+      "populations": {
+        "D1:train": {
+          "events": 1,
+          "isolated_single_service_events": 1,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        },
+        "D1:validation": {
+          "events": 10,
+          "isolated_single_service_events": 0,
+          "execution_count": 8,
+          "verified_trace_group_count": 8
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "productcatalogservice",
+      "from": 2,
+      "to": 1,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 7,
+          "isolated_single_service_events": 0,
+          "execution_count": 5,
+          "verified_trace_group_count": 5
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "productcatalogservice",
+      "from": 2,
+      "to": 3,
+      "state_basis": "desired",
+      "populations": {
+        "D1:train": {
+          "events": 1,
+          "isolated_single_service_events": 1,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        },
+        "D1:validation": {
+          "events": 4,
+          "isolated_single_service_events": 0,
+          "execution_count": 4,
+          "verified_trace_group_count": 4
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "productcatalogservice",
+      "from": 3,
+      "to": 1,
+      "state_basis": "desired",
+      "populations": {
+        "D1:train": {
+          "events": 1,
+          "isolated_single_service_events": 1,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        },
+        "D1:validation": {
+          "events": 3,
+          "isolated_single_service_events": 0,
+          "execution_count": 3,
+          "verified_trace_group_count": 3
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "productcatalogservice",
+      "from": 3,
+      "to": 2,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 1,
+          "isolated_single_service_events": 0,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "recommendationservice",
+      "from": 1,
+      "to": 2,
+      "state_basis": "desired",
+      "populations": {
+        "D1:control": {
+          "events": 3,
+          "isolated_single_service_events": 3,
+          "execution_count": 3,
+          "verified_trace_group_count": 1
+        },
+        "D1:validation": {
+          "events": 10,
+          "isolated_single_service_events": 0,
+          "execution_count": 8,
+          "verified_trace_group_count": 8
+        },
+        "D1:train": {
+          "events": 1,
+          "isolated_single_service_events": 1,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "recommendationservice",
+      "from": 2,
+      "to": 1,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 9,
+          "isolated_single_service_events": 0,
+          "execution_count": 7,
+          "verified_trace_group_count": 7
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "recommendationservice",
+      "from": 2,
+      "to": 3,
+      "state_basis": "desired",
+      "populations": {
+        "D1:control": {
+          "events": 3,
+          "isolated_single_service_events": 3,
+          "execution_count": 3,
+          "verified_trace_group_count": 1
+        },
+        "D1:validation": {
+          "events": 5,
+          "isolated_single_service_events": 0,
+          "execution_count": 5,
+          "verified_trace_group_count": 5
+        },
+        "D1:train": {
+          "events": 1,
+          "isolated_single_service_events": 1,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "recommendationservice",
+      "from": 3,
+      "to": 1,
+      "state_basis": "desired",
+      "populations": {
+        "D1:control": {
+          "events": 3,
+          "isolated_single_service_events": 3,
+          "execution_count": 3,
+          "verified_trace_group_count": 1
+        },
+        "D1:train": {
+          "events": 1,
+          "isolated_single_service_events": 1,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        },
+        "D1:validation": {
+          "events": 1,
+          "isolated_single_service_events": 0,
+          "execution_count": 1,
+          "verified_trace_group_count": 1
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    },
+    {
+      "service": "recommendationservice",
+      "from": 3,
+      "to": 2,
+      "state_basis": "desired",
+      "populations": {
+        "D1:validation": {
+          "events": 4,
+          "isolated_single_service_events": 0,
+          "execution_count": 4,
+          "verified_trace_group_count": 4
+        }
+      },
+      "autonomous_action_supported": false,
+      "reason": "observed commands alone do not identify counterfactual QoS, drain, or physical budget"
+    }
+  ],
+  "d2_trace_identity": "unverified, not counted as independent trace",
+  "eligibility": "evidence inventory only; no action is authorized for autonomous training"
+}

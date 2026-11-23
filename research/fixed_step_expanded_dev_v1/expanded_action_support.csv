@@ -1,0 +1,26 @@
+service,from_replicas,to_replicas,direction,service_command_events,action_group_count,execution_count,workload_trace_group_count,joint_action_group_count,split_counts,definitive_budget_violation_observable,budget_validity
+cartservice,1,2,up,11,11,9,9,10,"{'train': 1, 'validation': 8, 'control': 0}",False,unknown_incomplete_inventory
+cartservice,2,1,down,9,9,7,7,9,"{'train': 0, 'validation': 7, 'control': 0}",False,unknown_incomplete_inventory
+cartservice,2,3,up,6,6,6,6,5,"{'train': 1, 'validation': 5, 'control': 0}",False,unknown_incomplete_inventory
+cartservice,3,1,down,2,2,2,2,1,"{'train': 1, 'validation': 1, 'control': 0}",False,unknown_incomplete_inventory
+cartservice,3,2,down,4,4,4,4,4,"{'train': 0, 'validation': 4, 'control': 0}",False,unknown_incomplete_inventory
+currencyservice,1,2,up,15,15,12,12,11,"{'train': 4, 'validation': 8, 'control': 0}",False,unknown_incomplete_inventory
+currencyservice,2,1,down,9,9,6,6,9,"{'train': 0, 'validation': 6, 'control': 0}",False,unknown_incomplete_inventory
+currencyservice,2,3,up,7,7,7,7,3,"{'train': 4, 'validation': 3, 'control': 0}",False,unknown_incomplete_inventory
+currencyservice,3,1,down,6,6,6,6,2,"{'train': 4, 'validation': 2, 'control': 0}",False,unknown_incomplete_inventory
+currencyservice,3,2,down,1,1,1,1,1,"{'train': 0, 'validation': 1, 'control': 0}",False,unknown_incomplete_inventory
+frontend,1,2,up,16,16,12,12,12,"{'train': 4, 'validation': 8, 'control': 0}",False,unknown_incomplete_inventory
+frontend,2,1,down,11,11,7,7,11,"{'train': 0, 'validation': 7, 'control': 0}",False,unknown_incomplete_inventory
+frontend,2,3,up,6,6,6,6,2,"{'train': 4, 'validation': 2, 'control': 0}",False,unknown_incomplete_inventory
+frontend,3,1,down,5,5,5,5,1,"{'train': 4, 'validation': 1, 'control': 0}",False,unknown_incomplete_inventory
+frontend,3,2,down,1,1,1,1,1,"{'train': 0, 'validation': 1, 'control': 0}",False,unknown_incomplete_inventory
+productcatalogservice,1,2,up,11,11,9,9,10,"{'train': 1, 'validation': 8, 'control': 0}",False,unknown_incomplete_inventory
+productcatalogservice,2,1,down,7,7,5,5,7,"{'train': 0, 'validation': 5, 'control': 0}",False,unknown_incomplete_inventory
+productcatalogservice,2,3,up,5,5,5,5,4,"{'train': 1, 'validation': 4, 'control': 0}",False,unknown_incomplete_inventory
+productcatalogservice,3,1,down,4,4,4,4,3,"{'train': 1, 'validation': 3, 'control': 0}",False,unknown_incomplete_inventory
+productcatalogservice,3,2,down,1,1,1,1,1,"{'train': 0, 'validation': 1, 'control': 0}",False,unknown_incomplete_inventory
+recommendationservice,1,2,up,14,14,12,10,10,"{'train': 1, 'validation': 8, 'control': 3}",False,unknown_incomplete_inventory
+recommendationservice,2,1,down,9,9,7,7,9,"{'train': 0, 'validation': 7, 'control': 0}",False,unknown_incomplete_inventory
+recommendationservice,2,3,up,9,9,9,7,5,"{'train': 1, 'validation': 5, 'control': 3}",False,unknown_incomplete_inventory
+recommendationservice,3,1,down,5,5,5,3,1,"{'train': 1, 'validation': 1, 'control': 3}",False,unknown_incomplete_inventory
+recommendationservice,3,2,down,4,4,4,4,4,"{'train': 0, 'validation': 4, 'control': 0}",False,unknown_incomplete_inventory

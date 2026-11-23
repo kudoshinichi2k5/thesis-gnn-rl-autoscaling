@@ -1,0 +1,11 @@
+{
+  "schema": "d1-scheduled-hold-opportunities-v1",
+  "study_execution_count": 19,
+  "study_trace_group_count": 12,
+  "planned_candidate_count": 0,
+  "candidates": [],
+  "status": "DESCRIPTIVE_NOT_CAUSAL",
+  "sealed_TEST_opened": false,
+  "scope": "Full planned schedules, exact workload group and entire pretreatment desired vector.",
+  "limitations": "Zero candidates applies only to this strict design; observed effects and causal absence are not proven."
+}

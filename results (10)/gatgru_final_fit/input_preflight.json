@@ -1,0 +1,50 @@
+{
+  "D1_TRAIN_executions": 11,
+  "additions_root": "/kaggle/input/datasets/kudo123a/thesis-kienle/thesis_kienle_d1_train_additions_v2",
+  "checkpoint_sha256": "b2265b2a1343cf4a544fbfdc583cead692a14d54f745c1d3846240b1b13dbf11",
+  "dataset_root": "/kaggle/input/datasets/kudo123a/thesis-kienle",
+  "external_checkpoint": "/kaggle/input/models/kudo123a/gatgru/tensorflow2/default/1/gatgru_selected_model_seed_4.pt",
+  "fold_count": 5,
+  "frozen_final_epochs": 14,
+  "inference_shapes": {
+    "edge": [
+      2002,
+      18,
+      15,
+      3
+    ],
+    "node": [
+      2002,
+      18,
+      11,
+      10
+    ],
+    "sample_prediction": [
+      1,
+      6,
+      11,
+      2
+    ],
+    "target": [
+      2002,
+      6,
+      11,
+      2
+    ]
+  },
+  "inner_best_epoch_counts": [
+    15,
+    14,
+    13,
+    15,
+    14
+  ],
+  "panel_rows": {
+    "10s": 2310,
+    "30s": 770
+  },
+  "sealed_TEST_opened": false,
+  "status": "PASS",
+  "verified_candidate_source_files": 6,
+  "verified_package_files": 93
+}

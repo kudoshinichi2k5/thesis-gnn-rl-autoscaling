@@ -1,0 +1,6 @@
+service,d1_train_focus_runs,d1_plus_one,d1_minus_one,d1_minus_two,d1_joint,d2_plus_one,d2_minus_one,d2_hold,independently_randomized_holdout,action_extrapolation_warning
+frontend,4,8,0,4,0,2,2,2,0,D1 single focus only; unknown joint policy effects
+cartservice,1,2,0,1,0,0,0,0,0,D1 single focus only; unknown joint policy effects
+currencyservice,4,8,0,4,0,2,2,2,0,D1 single focus only; unknown joint policy effects
+productcatalogservice,1,2,0,1,0,0,0,0,0,D1 single focus only; unknown joint policy effects
+recommendationservice,1,2,0,1,0,0,0,0,0,D1 single focus only; unknown joint policy effects

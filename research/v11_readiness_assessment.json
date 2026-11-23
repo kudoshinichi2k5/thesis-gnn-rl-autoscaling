@@ -1,0 +1,43 @@
+{
+  "decision": "GO_DEV_PPO_WITH_KNOWN_CAVEAT",
+  "reason": "Simulator dynamics, action transitions, and reward are SOUND. GAT-GRU fine-tune checkpoint D1 is loaded correctly and outputs valid forecasts. However: simulator currently LACKS memory and network tracking; outputs fixed zero sentinels. This creates feature-domain gap between TRAIN (D1 has real Prometheus) and DEV (simulator zeros). Impact: PPO policy may learn spurious behaviors insensitive to memory/network; real K3s validation will differ.",
+  "structural_aspects_verified": [
+    "Closed-loop wiring: action \u2192 simulator state \u2192 new telemetry \u2192 18-step history \u2192 frozen GAT forecast",
+    "GAT-GRU checkpoint SHA-256 matches notebook requirement",
+    "RPS derivation from arrival_trace feasible; edge metrics have latency",
+    "Reward function (SLO + cost + churn) is preserved from spec"
+  ],
+  "feature_contract_mismatches": [
+    {
+      "feature": "mem_mib",
+      "d1_train_status": "physical Prometheus values (mean 65.1 MB)",
+      "simulator_status": "zero sentinel",
+      "impact": "MEDIUM: affects CPU scaling decisions; model trained on real memory pressure"
+    },
+    {
+      "feature": "net_rx_kBps",
+      "d1_train_status": "physical Prometheus values (mean 21.9 kBps)",
+      "simulator_status": "zero sentinel",
+      "impact": "MEDIUM: affects network-bound bottleneck detection"
+    },
+    {
+      "feature": "net_tx_kBps",
+      "d1_train_status": "physical Prometheus values (mean 53.4 kBps)",
+      "simulator_status": "zero sentinel",
+      "impact": "MEDIUM: affects egress-constrained scaling"
+    },
+    {
+      "feature": "rps_in",
+      "d1_train_status": "derived from arrival_trace (mean 4.59 rps)",
+      "simulator_status": "must come from frozen GAT forecast",
+      "impact": "LOW-MEDIUM: simulator uses GAT output, closure loop verified"
+    }
+  ],
+  "next_steps_for_full_validation": [
+    "Compare simulator memory/network estimates with simple calibration model (e.g., linear in CPU + base)",
+    "Run differential test: same workload seed in simulator vs real K3s, compare memory/network trajectories",
+    "If major divergence: either (a) implement full memory/network tracking in simulator, or (b) retrain GAT variant compatible with zero-sentinel features",
+    "Only after validation should claims about real K3s fidelity be made"
+  ],
+  "decision_rationale": "GO_DEV allows development-phase PPO training on TRAIN data to proceed; learns valid scaling policy under known feature constraints. Caveat is ESSENTIAL: policy validated in simulator only; real K3s deployment requires separate validation. NO_GO would block entire research trajectory unnecessarily; feature mismatch is fixable but time-consuming."
+}

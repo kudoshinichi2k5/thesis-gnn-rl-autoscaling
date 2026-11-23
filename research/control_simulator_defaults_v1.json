@@ -1,0 +1,93 @@
+{
+  "schema": "control-oriented-simulator-config-v1",
+  "provenance": {
+    "purpose": "Resource and lifecycle accounting only; no physical-capacity or latency calibration.",
+    "d1_split": "TRAIN",
+    "d1_train_execution_count": 11,
+    "d1_campaign_order_sha256": "db925e368ee45f504b4b9d483824b4bcefc799178c4259be18526a294021c274",
+    "twin_archive_sha256": "30a1dda8f551a15555c9046751e7af6a892553c54c0e0b60f2b6b7126461cb7a",
+    "twin_params_entry_sha256": "284a4b34d9153695f42f8d015b9cad33ac2b911fffb6e00bf0656247b468bef9",
+    "kubernetes_values_sha256": "9b9393405792980f84128a167cb116fcd983f193b838aa7b0f4a2afd75b5b0b8",
+    "cpu_specs": "Kubernetes requests/limits; Redis CPU request/limit cross-checked against D1 TRAIN telemetry.",
+    "startup_support": "First observed Available snapshots after successful scale-up commands in D1 TRAIN; interval-censored upper bounds, grouped by execution."
+  },
+  "pod_budget": 17,
+  "max_controlled_replicas": 3,
+  "min_startup_execution_count": 3,
+  "controlled_services": [
+    "frontend",
+    "cartservice",
+    "currencyservice",
+    "productcatalogservice",
+    "recommendationservice"
+  ],
+  "graph_edges": [
+    ["frontend", "productcatalogservice"],
+    ["frontend", "currencyservice"],
+    ["frontend", "cartservice"],
+    ["frontend", "recommendationservice"],
+    ["frontend", "shippingservice"],
+    ["frontend", "checkoutservice"],
+    ["frontend", "adservice"],
+    ["recommendationservice", "productcatalogservice"],
+    ["checkoutservice", "paymentservice"],
+    ["checkoutservice", "productcatalogservice"],
+    ["checkoutservice", "shippingservice"],
+    ["checkoutservice", "emailservice"],
+    ["checkoutservice", "currencyservice"],
+    ["checkoutservice", "cartservice"],
+    ["cartservice", "redis-cart"]
+  ],
+  "service_specs": {
+    "frontend": {"cpu_request_cores": 0.15, "cpu_limit_cores": 0.5},
+    "adservice": {"cpu_request_cores": 0.15, "cpu_limit_cores": 0.5},
+    "cartservice": {"cpu_request_cores": 0.15, "cpu_limit_cores": 0.5},
+    "checkoutservice": {"cpu_request_cores": 0.15, "cpu_limit_cores": 0.5},
+    "currencyservice": {"cpu_request_cores": 0.15, "cpu_limit_cores": 0.5},
+    "emailservice": {"cpu_request_cores": 0.1, "cpu_limit_cores": 1.0},
+    "paymentservice": {"cpu_request_cores": 0.15, "cpu_limit_cores": 0.5},
+    "productcatalogservice": {"cpu_request_cores": 0.15, "cpu_limit_cores": 0.5},
+    "recommendationservice": {"cpu_request_cores": 0.15, "cpu_limit_cores": 1.0},
+    "redis-cart": {"cpu_request_cores": 0.07, "cpu_limit_cores": 0.125},
+    "shippingservice": {"cpu_request_cores": 0.15, "cpu_limit_cores": 0.5}
+  },
+  "startup_support": {
+    "frontend": {
+      "observed_upper_bound_sec": 25.094527006149292,
+      "observation_count": 8,
+      "execution_count": 4,
+      "evidence_role": "D1_TRAIN"
+    },
+    "cartservice": {
+      "observed_upper_bound_sec": 29.758296728134155,
+      "observation_count": 2,
+      "execution_count": 1,
+      "evidence_role": "D1_TRAIN"
+    },
+    "currencyservice": {
+      "observed_upper_bound_sec": 25.619626998901367,
+      "observation_count": 8,
+      "execution_count": 4,
+      "evidence_role": "D1_TRAIN"
+    },
+    "productcatalogservice": {
+      "observed_upper_bound_sec": 12.625608444213867,
+      "observation_count": 2,
+      "execution_count": 1,
+      "evidence_role": "D1_TRAIN"
+    },
+    "recommendationservice": {
+      "observed_upper_bound_sec": 75.63485956192017,
+      "observation_count": 2,
+      "execution_count": 1,
+      "evidence_role": "D1_TRAIN"
+    }
+  },
+  "unsupported": {
+    "scale_down": "All controlled services; no verified traffic-drain completion evidence.",
+    "cpu_consumption_after_counterfactual_action": "No identified action-conditioned CPU response.",
+    "latency": "No action-conditioned client-operation or sampled-server-span response.",
+    "errors": "No identified action-conditioned HTTP/transport error response.",
+    "physical_capacity": "q99 throughput is observed support, not a measured saturation ceiling."
+  }
+}

@@ -1,0 +1,679 @@
+{
+  "schema": "d1-train-feature-contract-audit-v2",
+  "status": "CONTRACT_MISMATCH_REMAINS",
+  "pipeline_contract": {
+    "candidate_node_features": [
+      "rps_in",
+      "rps_in_delta",
+      "rps_per_replica",
+      "latency_p50_ms",
+      "latency_p95_ms",
+      "error_rate",
+      "cpu_cores",
+      "cpu_util_request",
+      "cpu_throttle_ratio",
+      "cpu_sidecar_cores",
+      "mem_mib",
+      "net_rx_kBps",
+      "net_tx_kBps",
+      "replicas",
+      "restarts_delta"
+    ],
+    "candidate_edge_features": [
+      "call_rate",
+      "call_ratio",
+      "edge_error_rate",
+      "edge_latency_p95_ms"
+    ],
+    "frozen_selected_node_features": [
+      "rps_in",
+      "rps_in_delta",
+      "rps_per_replica",
+      "latency_p50_ms",
+      "latency_p95_ms",
+      "cpu_cores",
+      "mem_mib",
+      "net_rx_kBps",
+      "net_tx_kBps",
+      "replicas"
+    ],
+    "frozen_selected_edge_features": [
+      "call_rate",
+      "call_ratio",
+      "edge_latency_p95_ms"
+    ],
+    "step_sec": 10,
+    "rps_formula": "service_metrics.request_count / STEP_SEC / coverage when explicitly enabled",
+    "default_coverage_correction_in_forecast_data": false
+  },
+  "evidence_rules": [
+    "No sampling probability is inferred from presence of Jaeger/Locust files.",
+    "No prediction is used as observed RPS.",
+    "Response-dependent SessionWorkload operations are not exogenous arrivals.",
+    "Zero or absent memory/network/edge values are not relabelled as measured absence."
+  ],
+  "recommended_smallest_defensible_set": {
+    "engineering_diagnostic": [
+      "cpu_cores",
+      "replicas"
+    ],
+    "conditional_measured_additions": [
+      "service_latency_p95_ms",
+      "mem_bytes",
+      "net_rx_bps",
+      "net_tx_bps",
+      "edge_call_count",
+      "edge_latency_p95_ms"
+    ],
+    "blocked_until_evidence": [
+      "rps_in",
+      "rps_in_delta",
+      "rps_per_replica",
+      "edge_call_rate",
+      "edge_call_ratio"
+    ],
+    "frozen_model_note": "The existing frozen GAT-GRU cannot consume a reduced set without a new explicitly authorized retraining cycle."
+  },
+  "runs": [
+    {
+      "path": "dataset/raw/nhpp/run_01",
+      "scenario": "nhpp",
+      "run_id": "run_01",
+      "meta_seed": 1002,
+      "meta_run_id": "run_02",
+      "duration_sec": 1800,
+      "raw_sha256": {
+        "meta.json": "bbf8e8075efa13cc73204b9c286115a821f8b7d4984306a18daf625afc765094",
+        "arrival_trace.csv": "48bfc0e8db4a853b08e7a9035ba048163ca5648e9f54c9933ba4e8127fa25d83",
+        "node_metrics.csv": "7d9eba300fdf2d782d5ecad2c22469a157c137d583c23992c1552ad1a4201e51",
+        "service_metrics.csv": "38cb637fc7a0b886157f2bf5abdf0673ff29715e34bd264bde09d404bc089472",
+        "edge_metrics.csv": "0f858ed28126e3d6f87ba1a595bcaa6aec534c675ed51cb502ea69ce8fe4fe77"
+      },
+      "rows": {
+        "arrival": 12641,
+        "node": 2002,
+        "service": 1439,
+        "edge": 1794
+      },
+      "columns": {
+        "node": [
+          "cpu_cores",
+          "cpu_limit_cores",
+          "cpu_request_cores",
+          "cpu_sidecar_cores",
+          "cpu_throttle_ratio",
+          "mem_bytes",
+          "net_rx_bps",
+          "net_tx_bps",
+          "replicas",
+          "replicas_desired",
+          "restarts_total",
+          "service",
+          "timestamp"
+        ],
+        "service": [
+          "error_count",
+          "latency_p50_ms",
+          "latency_p95_ms",
+          "request_count",
+          "service",
+          "timestamp"
+        ],
+        "edge": [
+          "call_count",
+          "error_count",
+          "latency_p50_ms",
+          "latency_p95_ms",
+          "source",
+          "target",
+          "timestamp"
+        ]
+      },
+      "rps_in_contract": {
+        "source": "service_metrics.request_count / 10 seconds",
+        "sampled_or_full": "unknown",
+        "sampling_probability_assumed": null,
+        "explicit_sampling_evidence_keys": [],
+        "frontend_request_count": 8570.0,
+        "arrival_event_count": 12641,
+        "locust_coverage_proxy": 0.011486934112437012
+      },
+      "cpu": {
+        "present": true,
+        "nonzero_rows": 2002
+      },
+      "replicas": {
+        "present": true,
+        "desired_present": true,
+        "nonzero_rows": 2002
+      },
+      "memory_network": {
+        "mem_bytes": {
+          "present": true,
+          "nonzero_rows": 2002
+        },
+        "net_rx_bps": {
+          "present": true,
+          "nonzero_rows": 2002
+        },
+        "net_tx_bps": {
+          "present": true,
+          "nonzero_rows": 2002
+        }
+      },
+      "edge_events": {
+        "call_count_present": true,
+        "latency_p95_present": true,
+        "positive_call_rows": 1794,
+        "distinct_edges": [
+          [
+            "checkoutservice",
+            "cartservice"
+          ],
+          [
+            "checkoutservice",
+            "currencyservice"
+          ],
+          [
+            "checkoutservice",
+            "emailservice"
+          ],
+          [
+            "checkoutservice",
+            "paymentservice"
+          ],
+          [
+            "checkoutservice",
+            "productcatalogservice"
+          ],
+          [
+            "checkoutservice",
+            "shippingservice"
+          ],
+          [
+            "frontend",
+            "adservice"
+          ],
+          [
+            "frontend",
+            "cartservice"
+          ],
+          [
+            "frontend",
+            "checkoutservice"
+          ],
+          [
+            "frontend",
+            "currencyservice"
+          ],
+          [
+            "frontend",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "recommendationservice"
+          ],
+          [
+            "frontend",
+            "shippingservice"
+          ],
+          [
+            "recommendationservice",
+            "productcatalogservice"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "dataset/raw/mmpp/run_01",
+      "scenario": "mmpp",
+      "run_id": "run_01",
+      "meta_seed": 1001,
+      "meta_run_id": "run_01",
+      "duration_sec": 1800,
+      "raw_sha256": {
+        "meta.json": "cb68aae50bdb4d8047a4efff3330169b1cb2cd8c7fb8cc9e7c4302f07df094b4",
+        "arrival_trace.csv": "995cc003b4798a9572f6cd4722568af1b64e6b60bb5ba341a02c8943e4193b47",
+        "node_metrics.csv": "cd7a4e09be54fda04e1a62cc1349dcc88d34da56485449beb99cabba5ea04b6b",
+        "service_metrics.csv": "75efb212a72951c38b44c340ab96183dc0b7aceb0fb7acfc191a97db946ea437",
+        "edge_metrics.csv": "a2c83312ed03963ac4f01ed14e426d287da593ad3436ea9b6ab07d88554c4e76"
+      },
+      "rows": {
+        "arrival": 8256,
+        "node": 2002,
+        "service": 1380,
+        "edge": 1630
+      },
+      "columns": {
+        "node": [
+          "cpu_cores",
+          "cpu_limit_cores",
+          "cpu_request_cores",
+          "cpu_sidecar_cores",
+          "cpu_throttle_ratio",
+          "mem_bytes",
+          "net_rx_bps",
+          "net_tx_bps",
+          "replicas",
+          "replicas_desired",
+          "restarts_total",
+          "service",
+          "timestamp"
+        ],
+        "service": [
+          "error_count",
+          "latency_p50_ms",
+          "latency_p95_ms",
+          "request_count",
+          "service",
+          "timestamp"
+        ],
+        "edge": [
+          "call_count",
+          "error_count",
+          "latency_p50_ms",
+          "latency_p95_ms",
+          "source",
+          "target",
+          "timestamp"
+        ]
+      },
+      "rps_in_contract": {
+        "source": "service_metrics.request_count / 10 seconds",
+        "sampled_or_full": "unknown",
+        "sampling_probability_assumed": null,
+        "explicit_sampling_evidence_keys": [],
+        "frontend_request_count": 5525.0,
+        "arrival_event_count": 8256,
+        "locust_coverage_proxy": 0.011676641516301144
+      },
+      "cpu": {
+        "present": true,
+        "nonzero_rows": 2002
+      },
+      "replicas": {
+        "present": true,
+        "desired_present": true,
+        "nonzero_rows": 2002
+      },
+      "memory_network": {
+        "mem_bytes": {
+          "present": true,
+          "nonzero_rows": 2002
+        },
+        "net_rx_bps": {
+          "present": true,
+          "nonzero_rows": 2002
+        },
+        "net_tx_bps": {
+          "present": true,
+          "nonzero_rows": 2002
+        }
+      },
+      "edge_events": {
+        "call_count_present": true,
+        "latency_p95_present": true,
+        "positive_call_rows": 1630,
+        "distinct_edges": [
+          [
+            "checkoutservice",
+            "cartservice"
+          ],
+          [
+            "checkoutservice",
+            "currencyservice"
+          ],
+          [
+            "checkoutservice",
+            "emailservice"
+          ],
+          [
+            "checkoutservice",
+            "paymentservice"
+          ],
+          [
+            "checkoutservice",
+            "productcatalogservice"
+          ],
+          [
+            "checkoutservice",
+            "shippingservice"
+          ],
+          [
+            "frontend",
+            "adservice"
+          ],
+          [
+            "frontend",
+            "cartservice"
+          ],
+          [
+            "frontend",
+            "checkoutservice"
+          ],
+          [
+            "frontend",
+            "currencyservice"
+          ],
+          [
+            "frontend",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "recommendationservice"
+          ],
+          [
+            "frontend",
+            "shippingservice"
+          ],
+          [
+            "recommendationservice",
+            "productcatalogservice"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "dataset/raw/onoff/run_01",
+      "scenario": "onoff",
+      "run_id": "run_01",
+      "meta_seed": 1001,
+      "meta_run_id": "run_01",
+      "duration_sec": 1800,
+      "raw_sha256": {
+        "meta.json": "10f0deb2ef62dac7988a8757634f340a7ce9f95ed21ffe94371acd0280f2d6c5",
+        "arrival_trace.csv": "3e10ef546b29fb57bdf190c34e41c17c621a7b996d242961cde6a09cb9889e44",
+        "node_metrics.csv": "3880ad0734f5c19934128b9ad6ef92541c62773ee291d37c5433addf333a7afc",
+        "service_metrics.csv": "99cd7e429af566678675caa344f63445040ee677165f0368c4c0f537a810dc79",
+        "edge_metrics.csv": "c58bb7b4240014e3e98531685b03a8fd84504c60c19dd16271127ce4243bc434"
+      },
+      "rows": {
+        "arrival": 47978,
+        "node": 2002,
+        "service": 1568,
+        "edge": 2179
+      },
+      "columns": {
+        "node": [
+          "cpu_cores",
+          "cpu_limit_cores",
+          "cpu_request_cores",
+          "cpu_sidecar_cores",
+          "cpu_throttle_ratio",
+          "mem_bytes",
+          "net_rx_bps",
+          "net_tx_bps",
+          "replicas",
+          "replicas_desired",
+          "restarts_total",
+          "service",
+          "timestamp"
+        ],
+        "service": [
+          "error_count",
+          "latency_p50_ms",
+          "latency_p95_ms",
+          "request_count",
+          "service",
+          "timestamp"
+        ],
+        "edge": [
+          "call_count",
+          "error_count",
+          "latency_p50_ms",
+          "latency_p95_ms",
+          "source",
+          "target",
+          "timestamp"
+        ]
+      },
+      "rps_in_contract": {
+        "source": "service_metrics.request_count / 10 seconds",
+        "sampled_or_full": "unknown",
+        "sampling_probability_assumed": null,
+        "explicit_sampling_evidence_keys": [],
+        "frontend_request_count": 5610.0,
+        "arrival_event_count": 47978,
+        "locust_coverage_proxy": 0.011780066135268908
+      },
+      "cpu": {
+        "present": true,
+        "nonzero_rows": 2002
+      },
+      "replicas": {
+        "present": true,
+        "desired_present": true,
+        "nonzero_rows": 2002
+      },
+      "memory_network": {
+        "mem_bytes": {
+          "present": true,
+          "nonzero_rows": 2002
+        },
+        "net_rx_bps": {
+          "present": true,
+          "nonzero_rows": 2002
+        },
+        "net_tx_bps": {
+          "present": true,
+          "nonzero_rows": 2002
+        }
+      },
+      "edge_events": {
+        "call_count_present": true,
+        "latency_p95_present": true,
+        "positive_call_rows": 2179,
+        "distinct_edges": [
+          [
+            "checkoutservice",
+            "cartservice"
+          ],
+          [
+            "checkoutservice",
+            "currencyservice"
+          ],
+          [
+            "checkoutservice",
+            "emailservice"
+          ],
+          [
+            "checkoutservice",
+            "paymentservice"
+          ],
+          [
+            "checkoutservice",
+            "productcatalogservice"
+          ],
+          [
+            "checkoutservice",
+            "shippingservice"
+          ],
+          [
+            "frontend",
+            "adservice"
+          ],
+          [
+            "frontend",
+            "cartservice"
+          ],
+          [
+            "frontend",
+            "checkoutservice"
+          ],
+          [
+            "frontend",
+            "currencyservice"
+          ],
+          [
+            "frontend",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "recommendationservice"
+          ],
+          [
+            "frontend",
+            "shippingservice"
+          ],
+          [
+            "recommendationservice",
+            "productcatalogservice"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "dataset/raw/pareto/run_01",
+      "scenario": "pareto",
+      "run_id": "run_01",
+      "meta_seed": 1001,
+      "meta_run_id": "run_01",
+      "duration_sec": 1800,
+      "raw_sha256": {
+        "meta.json": "8104f3ce97a269299c871da92a9e07acf1a6e99b17967c997cd774fa0749a3e6",
+        "arrival_trace.csv": "6d794748113adaf6e8ea76416f8e640608abe0e401643a92a4899c039728ff51",
+        "node_metrics.csv": "6d8ccb8a30b2f2e4c4c0c4cbfc83bc7a1058bf1acfbb7258968b963850423b2f",
+        "service_metrics.csv": "9525e8bbe31136fa4006273fd7cb97ac57e6c4f642f892fc55c26b1bf1401308",
+        "edge_metrics.csv": "7bf9349fc3ab013fb7b7398bb3891f2d67b7cec0c01fc557c6d8597c35582068"
+      },
+      "rows": {
+        "arrival": 5472,
+        "node": 2002,
+        "service": 1782,
+        "edge": 2505
+      },
+      "columns": {
+        "node": [
+          "cpu_cores",
+          "cpu_limit_cores",
+          "cpu_request_cores",
+          "cpu_sidecar_cores",
+          "cpu_throttle_ratio",
+          "mem_bytes",
+          "net_rx_bps",
+          "net_tx_bps",
+          "replicas",
+          "replicas_desired",
+          "restarts_total",
+          "service",
+          "timestamp"
+        ],
+        "service": [
+          "error_count",
+          "latency_p50_ms",
+          "latency_p95_ms",
+          "request_count",
+          "service",
+          "timestamp"
+        ],
+        "edge": [
+          "call_count",
+          "error_count",
+          "latency_p50_ms",
+          "latency_p95_ms",
+          "source",
+          "target",
+          "timestamp"
+        ]
+      },
+      "rps_in_contract": {
+        "source": "service_metrics.request_count / 10 seconds",
+        "sampled_or_full": "unknown",
+        "sampling_probability_assumed": null,
+        "explicit_sampling_evidence_keys": [],
+        "frontend_request_count": 5664.0,
+        "arrival_event_count": 5472,
+        "locust_coverage_proxy": 0.015707079379477375
+      },
+      "cpu": {
+        "present": true,
+        "nonzero_rows": 2002
+      },
+      "replicas": {
+        "present": true,
+        "desired_present": true,
+        "nonzero_rows": 2002
+      },
+      "memory_network": {
+        "mem_bytes": {
+          "present": true,
+          "nonzero_rows": 2002
+        },
+        "net_rx_bps": {
+          "present": true,
+          "nonzero_rows": 2002
+        },
+        "net_tx_bps": {
+          "present": true,
+          "nonzero_rows": 2002
+        }
+      },
+      "edge_events": {
+        "call_count_present": true,
+        "latency_p95_present": true,
+        "positive_call_rows": 2505,
+        "distinct_edges": [
+          [
+            "checkoutservice",
+            "cartservice"
+          ],
+          [
+            "checkoutservice",
+            "currencyservice"
+          ],
+          [
+            "checkoutservice",
+            "emailservice"
+          ],
+          [
+            "checkoutservice",
+            "paymentservice"
+          ],
+          [
+            "checkoutservice",
+            "productcatalogservice"
+          ],
+          [
+            "checkoutservice",
+            "shippingservice"
+          ],
+          [
+            "frontend",
+            "adservice"
+          ],
+          [
+            "frontend",
+            "cartservice"
+          ],
+          [
+            "frontend",
+            "checkoutservice"
+          ],
+          [
+            "frontend",
+            "currencyservice"
+          ],
+          [
+            "frontend",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "recommendationservice"
+          ],
+          [
+            "frontend",
+            "shippingservice"
+          ],
+          [
+            "recommendationservice",
+            "productcatalogservice"
+          ]
+        ]
+      }
+    }
+  ]
+}

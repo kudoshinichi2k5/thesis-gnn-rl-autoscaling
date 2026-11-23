@@ -1,0 +1,120 @@
+{
+  "schema": "task2_twin_dynamics_local_v1",
+  "created_date": "2026-11-17",
+  "base_seed": 42,
+  "data_policy": {
+    "d1_train_fit_or_evaluation": "11 row-level D1 TRAIN study executions evaluated offline",
+    "validation_used_for_fit": false,
+    "fixed_validation_evaluation": "8 registered validation study executions; no selection or refit",
+    "sealed_test_accessed": false,
+    "ppo_training": false,
+    "kubernetes_mutation": false,
+    "legacy_gate_definitions_modified": false
+  },
+  "software_regression": {
+    "case": "offered=120 rps, support-capacity=80 rps, previous backlog=0, tick=10s",
+    "legacy_completed_overflow": 0.0,
+    "completed_rps": 80.0,
+    "backlog_next_requests": 400.0,
+    "new_congestion_ratio": 0.5,
+    "new_queue_pressure": 0.5,
+    "mass_balance_residual": 0.0,
+    "http_error_mapping": "UNSUPPORTED",
+    "queue_latency_mapping": "UNSUPPORTED"
+  },
+  "pod_lifecycle": {
+    "downscale_without_drain_evidence": "REJECT_ATOMICALLY",
+    "startup_without_measured_delay": "REJECT_ATOMICALLY",
+    "terminating_pod_accounting": "READY and physical until measured drain completion",
+    "transient_physical_budget": 17,
+    "full_budget_scaleup_plus_downscale": "REJECT_TRANSIENT_18"
+  },
+  "autonomous_rollout": {
+    "implementation": "D1 TRAIN designed-rate input followed by predicted-only READY, pending and queue state; latency remains unsupported",
+    "common_random_numbers": "independent lifecycle and surrogate RNG streams",
+    "local_execution_status": "EXECUTED_DYNAMICS_ONLY",
+    "train_episodes_completed": 11,
+    "ticks_completed": 2310,
+    "oracle_ready_reads": 0,
+    "accepted_action_dimensions": 55,
+    "rejected_action_dimensions": 55,
+    "accepted_action_vectors": 11,
+    "rejected_action_vectors": 11,
+    "action_direction_coverage": 0.5,
+    "max_physical_pods": 16,
+    "max_mass_balance_residual": 1.1368683772161603e-13,
+    "latency_status": "UNSUPPORTED",
+    "not_a_scientific_pass": true
+  },
+  "d1_train_result": {
+    "execution_count": 11,
+    "workloads": ["mmpp", "nhpp", "onoff", "pareto"],
+    "legacy_signal_max": 0.0,
+    "new_congestion_max": 0.0,
+    "runs_with_positive_congestion": 0,
+    "runs_with_queue_recovery_exposure": 0,
+    "max_total_backlog_requests": 0.0,
+    "max_mass_balance_residual": 0.0,
+    "software_status": "PASS",
+    "queue_latency_scientific_status": "UNSUPPORTED",
+    "interpretation": "D1 TRAIN never excites the q99-support queue; it cannot identify a backlog-to-latency coefficient"
+  },
+  "fixed_validation_result": {
+    "fit_performed": false,
+    "execution_count": 8,
+    "runs_with_positive_congestion": 1,
+    "affected_region": "cartservice x NHPP, run 7bfa2e184fc1406cb3d2",
+    "positive_congestion_ticks": 6,
+    "congestion_max": 0.004049015807901972,
+    "max_total_backlog_requests": 4.918402498451826,
+    "runs_with_queue_recovery_exposure": 0,
+    "queue_latency_scientific_status": "UNSUPPORTED",
+    "interpretation": "fixed VAL has only a tiny isolated support exceedance and no low-load backlog recovery exposure; no coefficient was selected or changed"
+  },
+  "historical_baseline": {
+    "source": "results (8).zip/digital_twin_rl/digital_twin_gates.csv",
+    "legacy_gates_passed": 14,
+    "legacy_gates_total": 17,
+    "autonomous_finite": true,
+    "replica_action_sensitivity": true,
+    "randomized_intervention_evidence": false,
+    "conditional_rollout_skill": false,
+    "conditional_rollout_slo_calibration": false
+  },
+  "local_tests": {
+    "runtime": "WSL Ubuntu-20.04 Python 3.8.10; NumPy 1.24.4; Pandas 2.0.3; Torch 2.2.2+cpu",
+    "software_passed": 36,
+    "software_failed": 0,
+    "blocked_collections": [],
+    "torch_cpu_smoke": "PASS",
+    "scientific_pass": false
+  },
+  "required_existing_artifacts_for_identification": {
+    "queue_latency": [
+      "time-aligned per-service admitted and completed counts",
+      "waiting-queue depth distinct from service/client in-flight concurrency",
+      "an independently identified service rate rather than fitted q99 observed support"
+    ],
+    "draining": [
+      "D2 scale-down EndpointSlice ready/terminating transition timestamps",
+      "Pod deletion timestamps",
+      "in-flight request completion and connection-error timestamps"
+    ]
+  },
+  "provenance": {
+    "task2_offline_evaluator_sha256": "0F074AEFFC40AE101287B06182BA4B355C44CAF1A697A8D8D472E6B02A64FABD",
+    "canonical_notebook_sha256": "993C4199CB3EC634E0BA86D2142EC9F9011C868F7EFCA3A31F646249DAF529F6",
+    "twin_dynamics_contract_py_sha256": "BF44CFEDD5C76D353BE2F427231CB27DF4961C8683502479EACB9E6E8FAB086A",
+    "results_zip_sha256": "30A1DDA8F551A15555C9046751E7AF6A892553C54C0E0B60F2B6B7126461CB7A",
+    "historical_gates_entry_sha256": "0F4689D97687C2CD698239700DB6A72F4BCB7BC0140AA44B06813ED600F280B9",
+    "historical_train_rps_semantics_entry_sha256": "ADF85CB596AC0A4A4E3A9FE0D579E71B98263352B262D9FE33FDB67E64B0AE1F"
+    ,"task2_train_selected_input_sha256": "8AD68E82BB941DDF78606C83A37C1B9056C4B34DB338B3731A626BCB4015D371"
+    ,"task2_train_congestion_csv_sha256": "179A1534D19917948071539AB2BE4E038A160B9E6C9E8B621C60F8FBF32D7CE7"
+    ,"task2_train_queue_csv_sha256": "2FF287D26FA26C3C6C3DCAEEDE3EC354A1C47E1EDDBC8C944F5376FB57580B5B"
+    ,"task2_validation_selected_input_sha256": "5225F4E43AFA4618830C3ECCD7D074B49CA958EFE899A90F2FA3F57476831345"
+    ,"task2_validation_congestion_csv_sha256": "4E46F762A3CF72CE1293E8E70E2E04587B09B72AFE243E6BD996CD959BE7C77A"
+    ,"task2_validation_queue_csv_sha256": "641FD9D964367778F7B853417D6E1E1FB3259AA1AD8AE739B349E509CC7A92B6"
+    ,"task2_autonomous_train_csv_sha256": "D9BAE8222993D4AFFB6A27F88342A8E00BE19BBFE14D55E408896DD940EFCBDB"
+    ,"task2_autonomous_validation_csv_sha256": "7B748CB90B951FB38D70BB5127AE5B133512E23A56D74518AC2B860017B785F0"
+  }
+}

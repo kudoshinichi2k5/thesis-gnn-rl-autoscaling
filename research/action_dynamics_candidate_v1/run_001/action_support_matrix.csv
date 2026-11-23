@@ -1,0 +1,26 @@
+service,from_replicas,to_replicas,delta,train_execution_count,scenarios,evidence_type,model_support,drain_or_termination_support
+frontend,1,2,1,4,"mmpp,nhpp,onoff,pareto",isolated factual D1 TRAIN transition,SUPPORTED_FOR_FACTUAL_DESCRIPTION,NOT_APPLICABLE
+frontend,2,3,1,4,"mmpp,nhpp,onoff,pareto",isolated factual D1 TRAIN transition,SUPPORTED_FOR_FACTUAL_DESCRIPTION,NOT_APPLICABLE
+frontend,2,1,-1,0,,isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED
+frontend,3,2,-1,0,,isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED
+frontend,3,1,-2,4,"mmpp,nhpp,onoff,pareto",isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED
+cartservice,1,2,1,1,onoff,isolated factual D1 TRAIN transition,SUPPORTED_FOR_FACTUAL_DESCRIPTION,NOT_APPLICABLE
+cartservice,2,3,1,1,onoff,isolated factual D1 TRAIN transition,SUPPORTED_FOR_FACTUAL_DESCRIPTION,NOT_APPLICABLE
+cartservice,2,1,-1,0,,isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED
+cartservice,3,2,-1,0,,isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED
+cartservice,3,1,-2,1,onoff,isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED
+currencyservice,1,2,1,4,"mmpp,nhpp,onoff,pareto",isolated factual D1 TRAIN transition,SUPPORTED_FOR_FACTUAL_DESCRIPTION,NOT_APPLICABLE
+currencyservice,2,3,1,4,"mmpp,nhpp,onoff,pareto",isolated factual D1 TRAIN transition,SUPPORTED_FOR_FACTUAL_DESCRIPTION,NOT_APPLICABLE
+currencyservice,2,1,-1,0,,isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED
+currencyservice,3,2,-1,0,,isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED
+currencyservice,3,1,-2,4,"mmpp,nhpp,onoff,pareto",isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED
+productcatalogservice,1,2,1,1,pareto,isolated factual D1 TRAIN transition,SUPPORTED_FOR_FACTUAL_DESCRIPTION,NOT_APPLICABLE
+productcatalogservice,2,3,1,1,pareto,isolated factual D1 TRAIN transition,SUPPORTED_FOR_FACTUAL_DESCRIPTION,NOT_APPLICABLE
+productcatalogservice,2,1,-1,0,,isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED
+productcatalogservice,3,2,-1,0,,isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED
+productcatalogservice,3,1,-2,1,pareto,isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED
+recommendationservice,1,2,1,1,nhpp,isolated factual D1 TRAIN transition,SUPPORTED_FOR_FACTUAL_DESCRIPTION,NOT_APPLICABLE
+recommendationservice,2,3,1,1,nhpp,isolated factual D1 TRAIN transition,SUPPORTED_FOR_FACTUAL_DESCRIPTION,NOT_APPLICABLE
+recommendationservice,2,1,-1,0,,isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED
+recommendationservice,3,2,-1,0,,isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED
+recommendationservice,3,1,-2,1,nhpp,isolated factual D1 TRAIN transition,UNSUPPORTED_COUNTERFACTUAL_OR_UNOBSERVED,UNSUPPORTED

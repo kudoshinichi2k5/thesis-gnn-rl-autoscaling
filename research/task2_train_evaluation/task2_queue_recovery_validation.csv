@@ -1,0 +1,9 @@
+run,scenario,seed,ticks,positive_congestion_ticks,max_total_backlog_requests,low_load_ticks_with_backlog,max_mass_balance_residual,queue_latency_status
+2d98c92cf406e07a4533,pareto,7601,210,0,0.0,0,0.0,UNSUPPORTED
+7bfa2e184fc1406cb3d2,nhpp,7601,210,6,4.918402498451826,0,1.1368683772161603e-13,UNSUPPORTED
+018bab0ad9ee59461c78,pareto,7601,210,0,0.0,0,0.0,UNSUPPORTED
+38f4b6c084f1fd91baad,mmpp,7601,210,0,0.0,0,0.0,UNSUPPORTED
+036158ee7a06d7842c86,onoff,7601,210,0,0.0,0,0.0,UNSUPPORTED
+30e6810df142dd5efc2a,onoff,7601,210,0,0.0,0,0.0,UNSUPPORTED
+1e6be7d18e1ca892b159,mmpp,7601,210,0,0.0,0,0.0,UNSUPPORTED
+44a64f877559add0fc7b,nhpp,7601,210,0,0.0,0,0.0,UNSUPPORTED

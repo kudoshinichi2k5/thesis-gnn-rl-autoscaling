@@ -1,0 +1,117 @@
+{
+  "schema": "targeted-multiservice-calibration-v1",
+  "status": "DESIGN_ONLY_NOT_AUTHORIZED",
+  "independent_confirmation_included": false,
+  "p2_v3_modified": false,
+  "evidence_basis": {
+    "d1_action_support": "1->2 and 2->3 exist; observed 3->1 resets are not one-step downscale support",
+    "d2_role": "development-only diagnostics",
+    "frontend_smoke_role": "instrumentation and lifecycle measurement check, not calibration replication",
+    "priority_gap": "2->1 one-step downscale with overlapping workload and lifecycle evidence"
+  },
+  "measurement_check": {
+    "service": "frontend",
+    "protocol": "load-testing/instrumentation-smoke-v1.json",
+    "scenario": "nhpp",
+    "load_multiplier": 0.75,
+    "seed": 2026111901,
+    "max_concurrent": 400,
+    "runtime_sec_before_overhead": 1050,
+    "expected_minimum_minutes_before_transfer": 18.5,
+    "decision": "continue only if Pod UID/owner, lifecycle, EndpointSlice, client conservation, in-flight, CPU/throttle and sampled Jaeger query gates pass; collect Istio request counters and histogram buckets only when read-only preflight verifies both metric families",
+    "transitions": "1->2 and 2->1 are observed before the subsequent matched-load hold; this smoke does not estimate an in-traffic transition effect",
+    "matched_trace": "same scenario, seed, duration and multiplier for all three phases; compare actual canonical trace identities before accepting the smoke"
+  },
+  "calibration_blocks": [
+    {
+      "order": 1,
+      "service": "currencyservice",
+      "scenario": "mmpp",
+      "load_multiplier": 0.5,
+      "load_multiplier_source": "registered main-profile MMPP safe multiplier",
+      "seed": 7600,
+      "levels": [1, 2, 1],
+      "reason": "broadest existing scenario support; first non-frontend 2->1 lifecycle check"
+    },
+    {
+      "order": 2,
+      "service": "cartservice",
+      "scenario": "onoff",
+      "load_multiplier": 1.25,
+      "load_multiplier_source": "registered main-profile ON/OFF safe multiplier",
+      "seed": 7600,
+      "levels": [1, 2, 1],
+      "reason": "match the existing service/scenario overlap while adding missing 2->1"
+    },
+    {
+      "order": 3,
+      "service": "productcatalogservice",
+      "scenario": "pareto",
+      "load_multiplier": 2.4649420542587386,
+      "load_multiplier_source": "registered main-profile Pareto safe multiplier",
+      "seed": 7600,
+      "levels": [1, 2, 1],
+      "reason": "match existing support and require a measurable client or service response"
+    },
+    {
+      "order": 4,
+      "service": "recommendationservice",
+      "scenario": "nhpp",
+      "load_multiplier": 0.75,
+      "load_multiplier_source": "registered main-profile NHPP safe multiplier",
+      "seed": 7600,
+      "levels": [1, 2, 1],
+      "reason": "match existing support and add the missing one-step downscale"
+    }
+  ],
+  "per_block_timing_sec": {
+    "baseline_stability": 60,
+    "baseline_hold_workload": 180,
+    "baseline_drain": 60,
+    "scale_up_stability": 60,
+    "scale_up_hold_workload": 180,
+    "scale_up_drain": 60,
+    "scale_down_recovery": 90,
+    "post_downscale_hold_workload": 180,
+    "post_downscale_drain": 60,
+    "restore_verification": 120,
+    "total_before_overhead": 1050,
+    "collector_scrape_wait_after_each_phase": 20,
+    "collector_scrape_wait_total": 60
+  },
+  "runtime": {
+    "frontend_measurement_check_minimum_minutes": 18.5,
+    "four_calibration_blocks_minimum_minutes": 74,
+    "review_gates_minutes_up_to": 20,
+    "planned_total_minutes_before_command_transfer_overhead": 112.5,
+    "additional_variable_time": "SSH/rsync, scale startup, telemetry collection and API polling; timeouts can extend the estimate and must not be shortened"
+  },
+  "ordering": {
+    "initial_pass": "fixed safety order above; every block restores and verifies baseline before the next",
+    "future_replication": "counterbalance 1-2-1 with 2-1-2 only after a separate reviewed design and only when baseline 2 is safely admissible",
+    "matched_controls": "same generated trace identity, seed, duration and load multiplier for all 1-2-1 phases; flanking one-replica holds expose gross temporal drift but do not establish randomized causal inference",
+    "carryover": "no pooling across blocks; require stable UID inventory, zero Pending/Terminating, and fresh recovery evidence"
+  },
+  "stopping_rules": [
+    "stop immediately on physical Pod total >17, counting starting, terminating and redis-cart",
+    "stop on unverified restoration, external replica drift, competing scaler, clock bound >100 ms, sampler gap, remote stop uncertainty or safety threshold breach",
+    "stop the staged program if lifecycle timestamps, EndpointSlice conditions, client conservation, in-flight, CPU/throttle, successful sampled Jaeger queries or any preflight-verified Istio collection fail the measurement-quality gate",
+    "do not add repetitions merely to reach an invented sample size; reassess remaining support gaps after each block",
+    "keep any later independent confirmation in a new sealed protocol and dataset"
+  ],
+  "historical_budget_mismatch_finding": {
+    "evidence_report": "research/simulator_replay_diagnostic_v2/diagnostic_report.json",
+    "actual_physical_budget_exceedance_count": 7,
+    "final_state_divergent_execution_count": 8,
+    "historical_replay_faithful": false,
+    "cause_class": "recorded physical Pod budget exceedances and simulator-state divergence are distinct; a divergent simulator can create simulated budget blocks that do not describe the live state",
+    "resolution": "preserve all historical records; fail closed on live Pod-object counts including Pending, Terminating, Redis and every namespace Pod; never raise the 17-Pod budget",
+    "live_baseline_still_required": true
+  },
+  "execution_handoff": {
+    "read_only_preflight": "python3 load-testing/instrumentation_smoke.py --preflight-only --kube-context \"$KUBE_CONTEXT\" --namespace online-boutique --loadgen-target \"$LOADGEN_TARGET\" --observability-target \"$OBSERVABILITY_TARGET\" --k3s-target \"$K3S_TARGET\" --ssh-key \"$SSH_KEY\"",
+    "smoke_requires_explicit_approval": "python3 load-testing/instrumentation_smoke.py --execute --approve-live --kube-context \"$KUBE_CONTEXT\" --namespace online-boutique --loadgen-target \"$LOADGEN_TARGET\" --observability-target \"$OBSERVABILITY_TARGET\" --k3s-target \"$K3S_TARGET\" --ssh-key \"$SSH_KEY\"",
+    "executed_by_this_preparation": false,
+    "manual_recovery": "if the executor lock remains, verify the recorded remote process identity is stopped, inspect run_status.json and restore_evidence.json, verify the original Deployment vector and fresh READY inventory, then remove the lock only after explicit operator review"
+  }
+}

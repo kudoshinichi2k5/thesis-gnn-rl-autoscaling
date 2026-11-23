@@ -1,0 +1,27 @@
+{
+  "actual_physical_budget_exceedance_count": 7,
+  "classification_counts": {
+    "ACTION_REPLAY_STATE_DIVERGENCE": 3,
+    "ACTUAL_PHYSICAL_BUDGET_EXCEEDANCE_OBSERVED": 7,
+    "ALIGNED_ACTION_APPLIED": 12,
+    "ALIGNED_SIMULATOR_BLOCK_AND_ACTUAL_BUDGET_WOULD_BE_EXCEEDED": 4,
+    "OUT_OF_SUPPORT_ACTION": 3,
+    "UNSUPPORTED_MULTI_STEP_RESET": 4,
+    "UNSUPPORTED_MULTI_STEP_RESET_WITH_STATE_DIVERGENCE": 7
+  },
+  "data_policy": {
+    "commands": 33,
+    "executions": 11,
+    "model_fitting_performed": false,
+    "pod_budget_bypassed": false,
+    "simulator_executed_or_modified": false,
+    "source": "D1 TRAIN capacity_events.jsonl, node_metrics.csv, transition_commands.csv, saved run_007 simulator_actions.csv"
+  },
+  "historical_replay_faithful": false,
+  "initial_replica_mismatches": [],
+  "initial_replica_vector_mismatch_execution_count": 0,
+  "interpretation": "Historical output is not a faithful replay: simulator state diverges after unsupported actions; multi-step resets remain unmodeled. Actual inventory above the configured budget is reported as recorded evidence and is not repaired or simulated away.",
+  "pod_budget": 17,
+  "schema": "d1-train-simulator-replay-diagnostic-v1",
+  "state_aligned_replay": false
+}

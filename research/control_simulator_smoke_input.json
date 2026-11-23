@@ -1,0 +1,173 @@
+{
+  "schema": "control-oriented-input-v1",
+  "fixture_type": "ENGINEERING_FIXTURE_NOT_EMPIRICAL",
+  "initial_state": {
+    "frontend": {"desired": 1, "ready": 1, "starting_remaining_sec": [], "terminating": 0},
+    "adservice": {"desired": 1, "ready": 1, "starting_remaining_sec": [], "terminating": 0},
+    "cartservice": {"desired": 1, "ready": 1, "starting_remaining_sec": [], "terminating": 0},
+    "checkoutservice": {"desired": 1, "ready": 1, "starting_remaining_sec": [], "terminating": 0},
+    "currencyservice": {"desired": 1, "ready": 1, "starting_remaining_sec": [], "terminating": 0},
+    "emailservice": {"desired": 1, "ready": 1, "starting_remaining_sec": [], "terminating": 0},
+    "paymentservice": {"desired": 1, "ready": 1, "starting_remaining_sec": [], "terminating": 0},
+    "productcatalogservice": {"desired": 1, "ready": 1, "starting_remaining_sec": [], "terminating": 0},
+    "recommendationservice": {"desired": 1, "ready": 1, "starting_remaining_sec": [], "terminating": 0},
+    "redis-cart": {"desired": 1, "ready": 1, "starting_remaining_sec": [], "terminating": 0},
+    "shippingservice": {"desired": 1, "ready": 1, "starting_remaining_sec": [], "terminating": 0}
+  },
+  "steps": [
+    {
+      "elapsed_sec": 10,
+      "workload": {
+        "population_id": "engineering-fixture-01",
+        "rate_unit": "service_hop_request_starts_per_second",
+        "source": "synthetic values for interface testing only",
+        "service_rates_rps": {
+          "frontend": 20.0,
+          "adservice": 10.0,
+          "cartservice": 12.0,
+          "checkoutservice": 1.0,
+          "currencyservice": 18.0,
+          "emailservice": 1.0,
+          "paymentservice": 1.0,
+          "productcatalogservice": 16.0,
+          "recommendationservice": 6.0,
+          "redis-cart": 0.0,
+          "shippingservice": 2.0
+        }
+      },
+      "action": {}
+    },
+    {
+      "elapsed_sec": 10,
+      "workload": {
+        "population_id": "engineering-fixture-01",
+        "rate_unit": "service_hop_request_starts_per_second",
+        "source": "synthetic values for interface testing only",
+        "service_rates_rps": {
+          "frontend": 20.0,
+          "adservice": 10.0,
+          "cartservice": 12.0,
+          "checkoutservice": 1.0,
+          "currencyservice": 18.0,
+          "emailservice": 1.0,
+          "paymentservice": 1.0,
+          "productcatalogservice": 16.0,
+          "recommendationservice": 6.0,
+          "redis-cart": 0.0,
+          "shippingservice": 2.0
+        }
+      },
+      "action": {"frontend": 1}
+    },
+    {
+      "elapsed_sec": 10,
+      "workload": {
+        "population_id": "engineering-fixture-01",
+        "rate_unit": "service_hop_request_starts_per_second",
+        "source": "synthetic values for interface testing only",
+        "service_rates_rps": {
+          "frontend": 20.0,
+          "adservice": 10.0,
+          "cartservice": 12.0,
+          "checkoutservice": 1.0,
+          "currencyservice": 18.0,
+          "emailservice": 1.0,
+          "paymentservice": 1.0,
+          "productcatalogservice": 16.0,
+          "recommendationservice": 6.0,
+          "redis-cart": 0.0,
+          "shippingservice": 2.0
+        }
+      },
+      "action": {}
+    },
+    {
+      "elapsed_sec": 10,
+      "workload": {
+        "population_id": "engineering-fixture-01",
+        "rate_unit": "service_hop_request_starts_per_second",
+        "source": "synthetic values for interface testing only",
+        "service_rates_rps": {
+          "frontend": 20.0,
+          "adservice": 10.0,
+          "cartservice": 12.0,
+          "checkoutservice": 1.0,
+          "currencyservice": 18.0,
+          "emailservice": 1.0,
+          "paymentservice": 1.0,
+          "productcatalogservice": 16.0,
+          "recommendationservice": 6.0,
+          "redis-cart": 0.0,
+          "shippingservice": 2.0
+        }
+      },
+      "action": {}
+    },
+    {
+      "elapsed_sec": 10,
+      "workload": {
+        "population_id": "engineering-fixture-01",
+        "rate_unit": "service_hop_request_starts_per_second",
+        "source": "synthetic values for interface testing only",
+        "service_rates_rps": {
+          "frontend": 20.0,
+          "adservice": 10.0,
+          "cartservice": 12.0,
+          "checkoutservice": 1.0,
+          "currencyservice": 18.0,
+          "emailservice": 1.0,
+          "paymentservice": 1.0,
+          "productcatalogservice": 16.0,
+          "recommendationservice": 6.0,
+          "redis-cart": 0.0,
+          "shippingservice": 2.0
+        }
+      },
+      "action": {"frontend": 1, "currencyservice": 1}
+    },
+    {
+      "elapsed_sec": 30,
+      "workload": {
+        "population_id": "engineering-fixture-01",
+        "rate_unit": "service_hop_request_starts_per_second",
+        "source": "synthetic values for interface testing only",
+        "service_rates_rps": {
+          "frontend": 20.0,
+          "adservice": 10.0,
+          "cartservice": 12.0,
+          "checkoutservice": 1.0,
+          "currencyservice": 18.0,
+          "emailservice": 1.0,
+          "paymentservice": 1.0,
+          "productcatalogservice": 16.0,
+          "recommendationservice": 6.0,
+          "redis-cart": 0.0,
+          "shippingservice": 2.0
+        }
+      },
+      "action": {}
+    },
+    {
+      "elapsed_sec": 10,
+      "workload": {
+        "population_id": "engineering-fixture-01",
+        "rate_unit": "service_hop_request_starts_per_second",
+        "source": "synthetic values for interface testing only",
+        "service_rates_rps": {
+          "frontend": 20.0,
+          "adservice": 10.0,
+          "cartservice": 12.0,
+          "checkoutservice": 1.0,
+          "currencyservice": 18.0,
+          "emailservice": 1.0,
+          "paymentservice": 1.0,
+          "productcatalogservice": 16.0,
+          "recommendationservice": 6.0,
+          "redis-cart": 0.0,
+          "shippingservice": 2.0
+        }
+      },
+      "action": {"currencyservice": -1}
+    }
+  ]
+}

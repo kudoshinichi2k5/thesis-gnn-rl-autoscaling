@@ -112,6 +112,11 @@ class RequestQueueSimulator:
         self.replicas = {s: [_Replica("ready") for _ in range(initial_replicas[s])] for s in SERVICES}
         self.queues = {s: deque() for s in SERVICES}
         self.requests: dict[int, _Request] = {}
+        # Performance-only: update request state counts on transitions instead
+        # of rescanning all historical requests at every tick/snapshot.
+        self.request_counts = dict.fromkeys(
+            ("waiting", "active", "completed", "cancelled", "rejected"), 0
+        )
         self.arrivals: list[tuple[float, int]] = []
         self.next_id = 0
         self.cpu_core_seconds = dict.fromkeys(SERVICES, 0.0)
@@ -135,6 +140,7 @@ class RequestQueueSimulator:
         identifier = self.next_id
         self.next_id += 1
         self.requests[identifier] = _Request(identifier, float(arrival), tuple(tuple(x) for x in groups))
+        self.request_counts["waiting"] += 1
         heapq.heappush(self.arrivals, (float(arrival), identifier))
         return identifier
 
@@ -164,6 +170,14 @@ class RequestQueueSimulator:
                 applied[service] = -1
         return applied
 
+    def _change_request_status(self, request: _Request, status: str) -> None:
+        previous = request.status
+        if previous == status:
+            return
+        self.request_counts[previous] -= 1
+        self.request_counts[status] += 1
+        request.status = status
+
     def _enqueue_group(self, request: _Request, enqueued_at: float | None = None) -> None:
         group = request.groups[request.group_index]
         for service in group:
@@ -173,7 +187,7 @@ class RequestQueueSimulator:
         if not request.admitted:
             request.admitted = True
             self.admitted_requests += 1
-        request.status = "active"
+        self._change_request_status(request, "active")
         request.outstanding = len(group)
         stage_time = self.time if enqueued_at is None else enqueued_at
         for service in group:
@@ -183,7 +197,7 @@ class RequestQueueSimulator:
     def _cancel(self, request: _Request) -> None:
         if request.status in ("completed", "cancelled", "rejected"):
             return
-        request.status = "cancelled"
+        self._change_request_status(request, "cancelled")
         for service, queue in self.queues.items():
             remaining = deque()
             for job in queue:
@@ -201,7 +215,7 @@ class RequestQueueSimulator:
     def _reject(self, request: _Request, overloaded_service: str) -> None:
         if request.status in ("completed", "cancelled", "rejected"):
             return
-        request.status = "rejected"
+        self._change_request_status(request, "rejected")
         self.rejected_requests += 1
         for service, queue in self.queues.items():
             remaining = deque()
@@ -228,7 +242,7 @@ class RequestQueueSimulator:
         if request.outstanding == 0:
             request.group_index += 1
             if request.group_index == len(request.groups):
-                request.status = "completed"
+                self._change_request_status(request, "completed")
                 request.completed_at = completed_at
             else:
                 self._enqueue_group(request, completed_at)
@@ -241,7 +255,7 @@ class RequestQueueSimulator:
             while self.arrivals and self.arrivals[0][0] <= self.time:
                 _, identifier = heapq.heappop(self.arrivals)
                 self._enqueue_group(self.requests[identifier])
-            self.active_request_seconds += sum(r.status == "active" for r in self.requests.values()) * dt
+            self.active_request_seconds += self.request_counts["active"] * dt
             self.allocated_pod_seconds += sum(len(x) for x in self.replicas.values()) * dt
             tick_end = self.time + dt
             busy_until = {
@@ -319,7 +333,7 @@ class RequestQueueSimulator:
                 "active_invocations": sum(r.job is not None for r in reps),
                 "cpu_core_seconds": self.cpu_core_seconds[service],
             }
-        counts = {status: sum(r.status == status for r in self.requests.values())
+        counts = {status: self.request_counts[status]
                   for status in ("waiting", "active", "completed", "cancelled")}
         unfinished = counts["waiting"] + counts["active"]
         return {

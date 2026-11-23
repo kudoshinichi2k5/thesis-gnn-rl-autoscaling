@@ -1,0 +1,249 @@
+{
+  "HOLD_1": {
+    "execution_id": "c247aec077ed4ac78e501100465c96fa",
+    "planned_10s": {
+      "operation_starts": 116,
+      "http_errors": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "censored": 0,
+      "observed_latency_n": 116,
+      "p95_nearest_rank_ms": 314.93472401052713,
+      "p95_linear_min20_ms": 303.83836149121635,
+      "slo_known_violations": 0,
+      "slo_unknown_censored": 0,
+      "slo_lower": 0.0,
+      "slo_upper": 0.0
+    },
+    "actual_action_10s": {
+      "operation_starts": 101,
+      "http_errors": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "censored": 0,
+      "observed_latency_n": 101,
+      "p95_nearest_rank_ms": 262.4632070073858,
+      "p95_linear_min20_ms": 262.4632070073858,
+      "slo_known_violations": 0,
+      "slo_unknown_censored": 0,
+      "slo_lower": 0.0,
+      "slo_upper": 0.0
+    },
+    "first_observed_ready_10s": {
+      "operation_starts": 102,
+      "http_errors": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "censored": 0,
+      "observed_latency_n": 102,
+      "p95_nearest_rank_ms": 251.00517505779862,
+      "p95_linear_min20_ms": 250.76217400492163,
+      "slo_known_violations": 0,
+      "slo_unknown_censored": 0,
+      "slo_lower": 0.0,
+      "slo_upper": 0.0
+    },
+    "action_epoch_controller": 1795152105.9757624,
+    "action_epoch_loadgen": 1795152105.9546444,
+    "clock_offset_sec": -0.021117952,
+    "clock_uncertainty_sec": 0.0105944105,
+    "first_observed_ready_epoch_loadgen": 1795152108.2315648,
+    "actual_action_10s_failures": []
+  },
+  "UP_1_TO_2": {
+    "execution_id": "80788aedc3144586ae185e9ec41514c5",
+    "planned_10s": {
+      "operation_starts": 115,
+      "http_errors": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "censored": 0,
+      "observed_latency_n": 115,
+      "p95_nearest_rank_ms": 322.6114810677245,
+      "p95_linear_min20_ms": 313.3048424031585,
+      "slo_known_violations": 0,
+      "slo_unknown_censored": 0,
+      "slo_lower": 0.0,
+      "slo_upper": 0.0
+    },
+    "actual_action_10s": {
+      "operation_starts": 100,
+      "http_errors": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "censored": 0,
+      "observed_latency_n": 100,
+      "p95_nearest_rank_ms": 322.6114810677245,
+      "p95_linear_min20_ms": 322.91171486722305,
+      "slo_known_violations": 0,
+      "slo_unknown_censored": 0,
+      "slo_lower": 0.0,
+      "slo_upper": 0.0
+    },
+    "first_observed_ready_10s": {
+      "operation_starts": 75,
+      "http_errors": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "censored": 0,
+      "observed_latency_n": 75,
+      "p95_nearest_rank_ms": 228.4957020310685,
+      "p95_linear_min20_ms": 227.60919890133664,
+      "slo_known_violations": 0,
+      "slo_unknown_censored": 0,
+      "slo_lower": 0.0,
+      "slo_upper": 0.0
+    },
+    "action_epoch_controller": 1795152808.4468338,
+    "action_epoch_loadgen": 1795152808.4830182,
+    "clock_offset_sec": 0.03618432,
+    "clock_uncertainty_sec": 0.009071441,
+    "first_observed_ready_epoch_loadgen": 1795152827.5906925,
+    "actual_action_10s_failures": []
+  },
+  "HOLD_2": {
+    "execution_id": "6ade9ae44cc342a6939f4633ddb3509e",
+    "planned_10s": {
+      "operation_starts": 118,
+      "http_errors": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "censored": 0,
+      "observed_latency_n": 118,
+      "p95_nearest_rank_ms": 149.24081496428698,
+      "p95_linear_min20_ms": 147.6136047276668,
+      "slo_known_violations": 0,
+      "slo_unknown_censored": 0,
+      "slo_lower": 0.0,
+      "slo_upper": 0.0
+    },
+    "actual_action_10s": {
+      "operation_starts": 100,
+      "http_errors": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "censored": 0,
+      "observed_latency_n": 100,
+      "p95_nearest_rank_ms": 147.32644998002797,
+      "p95_linear_min20_ms": 147.4719979276415,
+      "slo_known_violations": 0,
+      "slo_unknown_censored": 0,
+      "slo_lower": 0.0,
+      "slo_upper": 0.0
+    },
+    "first_observed_ready_10s": {
+      "operation_starts": 104,
+      "http_errors": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "censored": 0,
+      "observed_latency_n": 104,
+      "p95_nearest_rank_ms": 150.25293710641563,
+      "p95_linear_min20_ms": 150.25060788029805,
+      "slo_known_violations": 0,
+      "slo_unknown_censored": 0,
+      "slo_lower": 0.0,
+      "slo_upper": 0.0
+    },
+    "action_epoch_controller": 1795153483.9202769,
+    "action_epoch_loadgen": 1795153483.9711497,
+    "clock_offset_sec": 0.050872832,
+    "clock_uncertainty_sec": 0.0093113785,
+    "first_observed_ready_epoch_loadgen": 1795153485.9603724,
+    "actual_action_10s_failures": []
+  },
+  "DOWN_2_TO_1": {
+    "execution_id": "04681773f0584f6ba384c2a2853249bf",
+    "planned_10s": {
+      "operation_starts": 112,
+      "http_errors": 1,
+      "transport_errors": 5,
+      "timeouts": 0,
+      "censored": 0,
+      "observed_latency_n": 112,
+      "p95_nearest_rank_ms": 198.1028140289709,
+      "p95_linear_min20_ms": 197.51551302615553,
+      "slo_known_violations": 1,
+      "slo_unknown_censored": 0,
+      "slo_lower": 0.008928571428571428,
+      "slo_upper": 0.008928571428571428
+    },
+    "actual_action_10s": {
+      "operation_starts": 95,
+      "http_errors": 1,
+      "transport_errors": 5,
+      "timeouts": 0,
+      "censored": 0,
+      "observed_latency_n": 95,
+      "p95_nearest_rank_ms": 190.48549002036452,
+      "p95_linear_min20_ms": 187.1029660687782,
+      "slo_known_violations": 1,
+      "slo_unknown_censored": 0,
+      "slo_lower": 0.010526315789473684,
+      "slo_upper": 0.010526315789473684
+    },
+    "first_observed_ready_10s": {
+      "operation_starts": 95,
+      "http_errors": 0,
+      "transport_errors": 0,
+      "timeouts": 0,
+      "censored": 0,
+      "observed_latency_n": 95,
+      "p95_nearest_rank_ms": 149.84048693440855,
+      "p95_linear_min20_ms": 147.45884201256558,
+      "slo_known_violations": 0,
+      "slo_unknown_censored": 0,
+      "slo_lower": 0.0,
+      "slo_upper": 0.0
+    },
+    "action_epoch_controller": 1795154137.9132857,
+    "action_epoch_loadgen": 1795154137.9645288,
+    "clock_offset_sec": 0.051243008,
+    "clock_uncertainty_sec": 0.007276187,
+    "first_observed_ready_epoch_loadgen": 1795154141.1233935,
+    "actual_action_10s_failures": [
+      {
+        "request_id": "1260",
+        "start_delta_sec": 0.3334615230560303,
+        "error": "HTTP_503",
+        "status": 503.0,
+        "latency_ms": 40.50919890869409
+      },
+      {
+        "request_id": "1261",
+        "start_delta_sec": 0.4906783103942871,
+        "error": "ConnectionError",
+        "status": 0.0,
+        "latency_ms": 62.65516299754381
+      },
+      {
+        "request_id": "1262",
+        "start_delta_sec": 0.5458805561065674,
+        "error": "ConnectionError",
+        "status": 0.0,
+        "latency_ms": 8.440579986199737
+      },
+      {
+        "request_id": "1265",
+        "start_delta_sec": 0.5777547359466553,
+        "error": "ConnectionError",
+        "status": 0.0,
+        "latency_ms": 5.949625978246331
+      },
+      {
+        "request_id": "1267",
+        "start_delta_sec": 0.748394250869751,
+        "error": "ConnectionError",
+        "status": 0.0,
+        "latency_ms": 18.85241107083857
+      },
+      {
+        "request_id": "1269",
+        "start_delta_sec": 0.9415550231933594,
+        "error": "ConnectionError",
+        "status": 0.0,
+        "latency_ms": 67258.83310090285
+      }
+    ]
+  }
+}
