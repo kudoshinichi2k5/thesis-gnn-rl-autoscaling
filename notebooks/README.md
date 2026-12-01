@@ -7,7 +7,8 @@ notebooks/
 ├── gatlstm/       # baseline graph recurrent
 ├── lstm/          # baseline temporal
 ├── gru/           # baseline temporal
-├── comparison/    # so sánh forecast trên frozen split
+├── comparison/    # so sánh dự báo trên frozen split
+├── dynamics/      # hiệu chỉnh Digital Twin và phân tích action dynamics
 ├── deployment_evaluation/  # so sánh HPA và autoscaler trên cùng trace
 └── rl/            # Digital Twin + PPO trên Kaggle
 ```
@@ -30,10 +31,10 @@ Notebook RL lịch sử `train_ppo_kaggle.ipynb` từng:
 6. giữ PPO ở audit-only cho tới khi đủ 17/17 gate và review thủ công; chưa có policy
    được phép train/đánh giá trên cụm thật.
 
-Kaggle cần attach repository/dataset calibration và checkpoint
+Để tái lập notebook RL lịch sử trên Kaggle, cần attach repo, dataset calibration và checkpoint
 `gatgru_selected_model_seed_4.pt`. Có thể override bằng:
 
-```python
+```dotenv
 KAGGLE_REPO_ROOT=/kaggle/input/<repo-dataset>
 KAGGLE_TWIN_MANIFEST=/kaggle/input/<calibration>/digital_twin_manifest.json
 KAGGLE_GATGRU_CHECKPOINT=/kaggle/input/<model>/gatgru_selected_model_seed_4.pt

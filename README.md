@@ -189,6 +189,7 @@ thesis-gnn-rl-autoscaling/
 │   ├── gatgru/, gatlstm/, lstm/, gru/
 │   ├── dynamics/                # notebook calibration và action dynamics
 │   ├── rl/                      # notebook Twin/PPO và bản structural-fix để review
+│   ├── deployment_evaluation/   # so sánh HPA và autoscaler trên dữ liệu raw-eval
 │   └── comparison/
 ├── artifacts/                   # Checkpoint, prediction, metric và tuning output
 │   ├── gatgru/, gatlstm/, lstm/, gru/
