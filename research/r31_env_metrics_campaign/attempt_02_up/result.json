@@ -1,0 +1,7 @@
+{
+  "attempt_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa",
+  "arm_id": "R31-DEV-00-frontend-UP-low-02-UP",
+  "status": "FAILED",
+  "primary_error": "GateError('remote_safety_lag')",
+  "cleanup_errors": []
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "level": 0.5,
+    "remote": {
+      "trace_identity": "dab3d694d8e62fd98b692627183f64bc4255a5e0573154e250bd8d39a71dff46",
+      "event_hash": "120498a88c8ae48bc778bbcb3c470406df75a9772e4e490cc10107e0a807e1dc",
+      "event_count": 3072,
+      "rate_first": {
+        "t": 0,
+        "state": "nhpp",
+        "lambda_sessions": 6.341105526660815,
+        "expected_rps": 38.04663315996489
+      },
+      "rate_last": {
+        "t": 899,
+        "state": "nhpp",
+        "lambda_sessions": 6.341240003376245,
+        "expected_rps": 38.04744002025747
+      },
+      "meta": {
+        "phase": 1.1626072913582115
+      },
+      "rate_hash": "9ce5c4d4f4d91302e4919e0c7a4ac358fd8c2900852931112c2c5b2e61704867"
+    },
+    "frozen_rate_first": {
+      "expected_rps": 38.04663315996489,
+      "lambda_sessions": 6.341105526660815,
+      "state": "nhpp",
+      "t": 0
+    },
+    "frozen_rate_last": {
+      "expected_rps": 38.04744002025747,
+      "lambda_sessions": 6.341240003376245,
+      "state": "nhpp",
+      "t": 899
+    },
+    "frozen_meta": {
+      "phase": 1.1626072913582115
+    },
+    "frozen_rate_hash": "f66136245cda5d7ab3ecdbb2b80a5e29b67bee57ba341942ae47d2c03d26ad9a"
+  },
+  {
+    "level": 1.0,
+    "remote": {
+      "trace_identity": "35375a6b94ce6e0c62637fa5500b5a599c524bc595673e8c62ad3d98862968aa",
+      "event_hash": "76e94b236e8280ff4f8177cd09130bcee2b0d1147534af25dd18d916144d65ae",
+      "event_count": 6227,
+      "rate_first": {
+        "t": 0,
+        "state": "nhpp",
+        "lambda_sessions": 12.68221105332163,
+        "expected_rps": 76.09326631992978
+      },
+      "rate_last": {
+        "t": 899,
+        "state": "nhpp",
+        "lambda_sessions": 12.68248000675249,
+        "expected_rps": 76.09488004051494
+      },
+      "meta": {
+        "phase": 1.1626072913582115
+      },
+      "rate_hash": "fdf459b9f63311b2f25b8cd7087ba867283d633ed051cae2fa194119baabd02b"
+    },
+    "frozen_rate_first": {
+      "expected_rps": 76.09326631992978,
+      "lambda_sessions": 12.68221105332163,
+      "state": "nhpp",
+      "t": 0
+    },
+    "frozen_rate_last": {
+      "expected_rps": 76.09488004051494,
+      "lambda_sessions": 12.68248000675249,
+      "state": "nhpp",
+      "t": 899
+    },
+    "frozen_meta": {
+      "phase": 1.1626072913582115
+    },
+    "frozen_rate_hash": "5d05212140b2e3c0bf6293397b821c9c2e7256e1b17977888340cae99ca297a1"
+  }
+]

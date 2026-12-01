@@ -1,0 +1,199 @@
+{
+  "status": "READ_ONLY_PARTIAL_NO_GO_FOR_Q",
+  "cluster_ssh_host": "node-app",
+  "cluster_context": "default",
+  "namespace": "online-boutique",
+  "namespace_uid": "61d42d55-68d5-4c9b-9aaa-6ff803dd18f4",
+  "nodes": [
+    {
+      "name": "node-app",
+      "allocatable": {
+        "cpu": "2",
+        "ephemeral-storage": "19586931083",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "2010692Ki",
+        "pods": "110"
+      },
+      "ready": true
+    },
+    {
+      "name": "node-app-worker-1",
+      "allocatable": {
+        "cpu": "4",
+        "ephemeral-storage": "39358207765",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "4005176Ki",
+        "pods": "110"
+      },
+      "ready": true
+    },
+    {
+      "name": "node-app-worker-2",
+      "allocatable": {
+        "cpu": "4",
+        "ephemeral-storage": "39358207765",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "4005180Ki",
+        "pods": "110"
+      },
+      "ready": true
+    }
+  ],
+  "deployments": [
+    {
+      "name": "adservice",
+      "desired": 1,
+      "ready": 1,
+      "available": 1
+    },
+    {
+      "name": "cartservice",
+      "desired": 2,
+      "ready": 2,
+      "available": 2
+    },
+    {
+      "name": "checkoutservice",
+      "desired": 1,
+      "ready": 1,
+      "available": 1
+    },
+    {
+      "name": "currencyservice",
+      "desired": 1,
+      "ready": 1,
+      "available": 1
+    },
+    {
+      "name": "emailservice",
+      "desired": 1,
+      "ready": 1,
+      "available": 1
+    },
+    {
+      "name": "frontend",
+      "desired": 1,
+      "ready": 1,
+      "available": 1
+    },
+    {
+      "name": "paymentservice",
+      "desired": 1,
+      "ready": 1,
+      "available": 1
+    },
+    {
+      "name": "productcatalogservice",
+      "desired": 2,
+      "ready": 2,
+      "available": 2
+    },
+    {
+      "name": "recommendationservice",
+      "desired": 1,
+      "ready": 1,
+      "available": 1
+    },
+    {
+      "name": "redis-cart",
+      "desired": 1,
+      "ready": 1,
+      "available": 1
+    },
+    {
+      "name": "shippingservice",
+      "desired": 1,
+      "ready": 1,
+      "available": 1
+    }
+  ],
+  "hpa_count": 0,
+  "quotas_count": 0,
+  "limitranges_count": 0,
+  "pod_phases": {
+    "Running": 19
+  },
+  "unknown_resource_requests": [
+    {
+      "namespace": "kube-system",
+      "pod": "local-path-provisioner-5db9d5cbbb-7f4rd",
+      "node": "node-app",
+      "reason": "missing_request_cpu"
+    },
+    {
+      "namespace": "kube-system",
+      "pod": "svclb-frontend-external-07f60e5a-lrbnp",
+      "node": "node-app-worker-2",
+      "reason": "missing_request_cpu"
+    },
+    {
+      "namespace": "kube-system",
+      "pod": "svclb-frontend-external-07f60e5a-vsbpg",
+      "node": "node-app-worker-1",
+      "reason": "missing_request_cpu"
+    }
+  ],
+  "node_occupancy_lower_bounds": {
+    "node-app": {
+      "allocatable": {
+        "cpu": "2",
+        "ephemeral-storage": "19586931083",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "2010692Ki",
+        "pods": "110"
+      },
+      "known_cpu_requests_cores": 0.4,
+      "known_memory_requests_bytes": 415236096.0,
+      "active_pod_count": 4,
+      "complete": false
+    },
+    "node-app-worker-1": {
+      "allocatable": {
+        "cpu": "4",
+        "ephemeral-storage": "39358207765",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "4005176Ki",
+        "pods": "110"
+      },
+      "known_cpu_requests_cores": 1.25,
+      "known_memory_requests_bytes": 1610612736.0,
+      "active_pod_count": 6,
+      "complete": false
+    },
+    "node-app-worker-2": {
+      "allocatable": {
+        "cpu": "4",
+        "ephemeral-storage": "39358207765",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "4005180Ki",
+        "pods": "110"
+      },
+      "known_cpu_requests_cores": 1.8699999999999999,
+      "known_memory_requests_bytes": 2625634304.0,
+      "active_pod_count": 9,
+      "complete": false
+    }
+  },
+  "prometheus_metric_types_present": 21,
+  "prometheus_metric_types_missing": [
+    "http_counter",
+    "latency_bucket",
+    "node_cpu",
+    "node_memory"
+  ],
+  "loadgen_source_match": {
+    "d3_remote_runner.py": true,
+    "d3_locust_adapter.py": true,
+    "arrival_models.py": true,
+    "locustfile.py": false
+  },
+  "workload_launches": 0,
+  "scaling_mutations": 0,
+  "scientific_physical_validity": "NOT_ESTABLISHED"
+}

@@ -1,0 +1,121 @@
+[
+  {
+    "job": "kube-state-metrics",
+    "health": "up",
+    "scrapeUrl": "http://kube-state-metrics:8080/metrics",
+    "lastError": "",
+    "lastScrape": "2026-11-30T15:05:36.73929287Z"
+  },
+  {
+    "job": "kubelet-cadvisor",
+    "health": "up",
+    "scrapeUrl": "https://10.42.0.29:10250/metrics/cadvisor",
+    "lastError": "",
+    "lastScrape": "2026-11-30T15:05:40.776843934Z"
+  },
+  {
+    "job": "kubelet-cadvisor",
+    "health": "up",
+    "scrapeUrl": "https://10.42.0.208:10250/metrics/cadvisor",
+    "lastError": "",
+    "lastScrape": "2026-11-30T15:05:37.947664038Z"
+  },
+  {
+    "job": "kubelet-cadvisor",
+    "health": "up",
+    "scrapeUrl": "https://10.42.0.67:10250/metrics/cadvisor",
+    "lastError": "",
+    "lastScrape": "2026-11-30T15:05:41.976177611Z"
+  },
+  {
+    "job": "p2-istio-envoy",
+    "health": "down",
+    "scrapeUrl": "https://10.42.0.208:6443/api/v1/namespaces/online-boutique/pods/emailservice-6b65b6d8cb-4d8q9:15020/proxy/stats/prometheus",
+    "lastError": "server returned HTTP status 401 Unauthorized",
+    "lastScrape": "2026-11-30T15:05:43.394311761Z"
+  },
+  {
+    "job": "p2-istio-envoy",
+    "health": "down",
+    "scrapeUrl": "https://10.42.0.208:6443/api/v1/namespaces/online-boutique/pods/productcatalogservice-5997888965-l7jrd:15020/proxy/stats/prometheus",
+    "lastError": "server returned HTTP status 401 Unauthorized",
+    "lastScrape": "2026-11-30T15:05:36.227433043Z"
+  },
+  {
+    "job": "p2-istio-envoy",
+    "health": "down",
+    "scrapeUrl": "https://10.42.0.208:6443/api/v1/namespaces/online-boutique/pods/paymentservice-ff8f666cf-jn2bc:15020/proxy/stats/prometheus",
+    "lastError": "server returned HTTP status 401 Unauthorized",
+    "lastScrape": "2026-11-30T15:05:44.044886444Z"
+  },
+  {
+    "job": "p2-istio-envoy",
+    "health": "down",
+    "scrapeUrl": "https://10.42.0.208:6443/api/v1/namespaces/online-boutique/pods/cartservice-79bcc74f8d-fvhxk:15020/proxy/stats/prometheus",
+    "lastError": "server returned HTTP status 401 Unauthorized",
+    "lastScrape": "2026-11-30T15:05:36.990676907Z"
+  },
+  {
+    "job": "p2-istio-envoy",
+    "health": "down",
+    "scrapeUrl": "https://10.42.0.208:6443/api/v1/namespaces/online-boutique/pods/currencyservice-99cd5984c-gq8bz:15020/proxy/stats/prometheus",
+    "lastError": "server returned HTTP status 401 Unauthorized",
+    "lastScrape": "2026-11-30T15:05:43.393621011Z"
+  },
+  {
+    "job": "p2-istio-envoy",
+    "health": "down",
+    "scrapeUrl": "https://10.42.0.208:6443/api/v1/namespaces/online-boutique/pods/checkoutservice-649dcd97d6-qx2pb:15020/proxy/stats/prometheus",
+    "lastError": "server returned HTTP status 401 Unauthorized",
+    "lastScrape": "2026-11-30T15:05:38.868404906Z"
+  },
+  {
+    "job": "p2-istio-envoy",
+    "health": "down",
+    "scrapeUrl": "https://10.42.0.208:6443/api/v1/namespaces/online-boutique/pods/recommendationservice-85778f9fb8-q5grv:15020/proxy/stats/prometheus",
+    "lastError": "server returned HTTP status 401 Unauthorized",
+    "lastScrape": "2026-11-30T15:05:41.348464653Z"
+  },
+  {
+    "job": "p2-istio-envoy",
+    "health": "down",
+    "scrapeUrl": "https://10.42.0.208:6443/api/v1/namespaces/online-boutique/pods/redis-cart-674889c7f7-46lh7:15020/proxy/stats/prometheus",
+    "lastError": "server returned HTTP status 401 Unauthorized",
+    "lastScrape": "2026-11-30T15:05:41.6984188Z"
+  },
+  {
+    "job": "p2-istio-envoy",
+    "health": "down",
+    "scrapeUrl": "https://10.42.0.208:6443/api/v1/namespaces/online-boutique/pods/shippingservice-748dd7b448-7vmff:15020/proxy/stats/prometheus",
+    "lastError": "server returned HTTP status 401 Unauthorized",
+    "lastScrape": "2026-11-30T15:05:36.295554943Z"
+  },
+  {
+    "job": "p2-istio-envoy",
+    "health": "down",
+    "scrapeUrl": "https://10.42.0.208:6443/api/v1/namespaces/online-boutique/pods/adservice-5dd65d64d8-b8n8j:15020/proxy/stats/prometheus",
+    "lastError": "server returned HTTP status 401 Unauthorized",
+    "lastScrape": "2026-11-30T15:05:40.560146067Z"
+  },
+  {
+    "job": "p2-istio-envoy",
+    "health": "down",
+    "scrapeUrl": "https://10.42.0.208:6443/api/v1/namespaces/online-boutique/pods/productcatalogservice-5997888965-x72j7:15020/proxy/stats/prometheus",
+    "lastError": "server returned HTTP status 401 Unauthorized",
+    "lastScrape": "2026-11-30T15:05:43.841173303Z"
+  },
+  {
+    "job": "p2-istio-envoy",
+    "health": "down",
+    "scrapeUrl": "https://10.42.0.208:6443/api/v1/namespaces/online-boutique/pods/cartservice-79bcc74f8d-7cmjq:15020/proxy/stats/prometheus",
+    "lastError": "server returned HTTP status 401 Unauthorized",
+    "lastScrape": "2026-11-30T15:05:41.351911642Z"
+  },
+  {
+    "job": "p2-istio-envoy",
+    "health": "down",
+    "scrapeUrl": "https://10.42.0.208:6443/api/v1/namespaces/online-boutique/pods/frontend-86ccb7f976-x4bll:15020/proxy/stats/prometheus",
+    "lastError": "server returned HTTP status 401 Unauthorized",
+    "lastScrape": "2026-11-30T15:05:43.131729861Z"
+  }
+]

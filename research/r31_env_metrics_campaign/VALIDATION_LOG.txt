@@ -1,0 +1,26 @@
+R31 postrun validation 2026-12-01T02:20:10.803271+00:00
+COMMAND: C:\Users\pc\miniconda3\python.exe -m unittest discover -s research/r30_physical_qualification -p test_integrated_pipeline.py -q
+EXIT_CODE: 0
+----------------------------------------------------------------------
+Ran 20 tests in 2.034s
+
+OK
+
+COMMAND: C:\Users\pc\miniconda3\python.exe -m unittest discover -s research/r30_physical_qualification -p test_workload_measurement_contract.py -q
+EXIT_CODE: 0
+----------------------------------------------------------------------
+Ran 6 tests in 0.069s
+
+OK
+
+COMMAND: C:\Users\pc\miniconda3\python.exe research/r31_env_metrics_campaign/test_dispatch_ingest.py -q
+EXIT_CODE: 0
+----------------------------------------------------------------------
+Ran 1 test in 0.080s
+
+OK
+
+COMMAND: C:\Users\pc\miniconda3\python.exe -m py_compile research/r30_physical_qualification/integrated_pipeline.py research/r30_physical_qualification/r30_remote_backend.py E24_PHYSICAL_PREFLIGHT_RESULTS/SOURCE/measurement.py E24_PHYSICAL_PREFLIGHT_RESULTS/SOURCE/campaign_executor.py
+EXIT_CODE: 0
+
+R31 final frontend UP validation 2026-12-01: 21 integrated tests PASS; 6 measurement contract PASS; 2 UP safety PASS; 1 dispatch ingest PASS. Original HOLD and UP runtime statuses remain FAILED; these unit tests do not promote either attempt.

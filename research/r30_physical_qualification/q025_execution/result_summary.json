@@ -1,0 +1,52 @@
+{
+  "status": "SAFETY_CENSORED",
+  "clean_qualification": false,
+  "attempt_id": "95c4b222-9b0a-4eb3-a0b7-ecd1f407931b",
+  "approved_manifest_file_sha256": "7925391bd49635fa051af9217aa98abfa8797ed0871eb940daf4049201b5122b",
+  "approved_canonical_digest": "25b7ba334edf0e45eb3ac288e10e1970dcf3e22767adc91183bbb5e55a5d0d3f",
+  "trigger": {
+    "controller_error": "GateError('remote_safety_lag')",
+    "observed_utc": "2026-12-01T00:53:18.973799+00:00",
+    "last_polled_max_scheduler_lag_ms": 135.81165478689172,
+    "registered_controller_ceiling_ms": 100,
+    "last_polled_client_p95_ms": 207.93012506328523,
+    "last_polled_error_fraction": 0.0
+  },
+  "exposure": {
+    "driver_trace_start_epoch": 1796086108.138871,
+    "stop_checked_epoch": 1796086404.9693947,
+    "seconds": 296.83052372932434,
+    "planned_arrival_seconds": 900,
+    "planned_drain_seconds": 120,
+    "sessions_started": 698,
+    "sessions_completed": 683,
+    "sessions_censored": 15,
+    "operations_recorded": 4408,
+    "operations_censored": 0,
+    "http_error_responses": 0,
+    "transport_errors": 0,
+    "dropped": 0
+  },
+  "raw_evidence": {
+    "journal_events": 96,
+    "pod_state_samples": 21,
+    "node_metric_samples": 23,
+    "raw_node_prechecks": 23,
+    "remote_status_samples": 21,
+    "native_trace_identity": "5f8294c9b776867c3badaf3a76064484571fc281d477f232edc156d4e8be9a6d",
+    "planned_event_hash": "cfd5d22ff50f5ef370f798a561136b03b3043cf762e2ed3e4ff8feaf53287f33",
+    "final_operation_hash": "70deba923f69ae7be32a7af514f4b1016d5a0342453384bbfc6a34a05afa0ebd"
+  },
+  "termination": {
+    "owned_process_stopped": true,
+    "stop_confirmed_utc": "2026-12-01T00:53:26.061690+00:00",
+    "baseline_verified_utc": "2026-12-01T00:53:32.068218+00:00",
+    "retry_count": 0,
+    "scaling_mutations": 0
+  },
+  "limitations": [
+    "The 900-second arrival horizon was not completed.",
+    "This run cannot qualify the environment or authorize Q0.5/Q1.0.",
+    "The aligned panels describe observed exposure only."
+  ]
+}

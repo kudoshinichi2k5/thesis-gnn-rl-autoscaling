@@ -1,0 +1,14 @@
+[
+  {
+    "level": 0.5,
+    "exit_code": 0,
+    "stdout": "{\"status\": \"TRACE_PASS\", \"trace_identity\": \"dab3d694d8e62fd98b692627183f64bc4255a5e0573154e250bd8d39a71dff46\", \"event_hash\": \"120498a88c8ae48bc778bbcb3c470406df75a9772e4e490cc10107e0a807e1dc\", \"event_count\": 3072}\n",
+    "stderr": ""
+  },
+  {
+    "level": 1.0,
+    "exit_code": 0,
+    "stdout": "{\"status\": \"TRACE_PASS\", \"trace_identity\": \"35375a6b94ce6e0c62637fa5500b5a599c524bc595673e8c62ad3d98862968aa\", \"event_hash\": \"76e94b236e8280ff4f8177cd09130bcee2b0d1147534af25dd18d916144d65ae\", \"event_count\": 6227}\n",
+    "stderr": ""
+  }
+]

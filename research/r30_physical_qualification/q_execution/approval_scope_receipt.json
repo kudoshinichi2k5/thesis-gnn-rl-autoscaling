@@ -1,0 +1,19 @@
+{
+  "approved": true,
+  "approved_by": "owner_in_chat_2026-11-30",
+  "approval_scope": "Q0.5 workload only; no scaling; Q1 separately authorized",
+  "approved_manifest_file_sha256": "cfad034bfa373a029303e4fca3fa3c027dd6834f72d658c032c35db0fe7e5292",
+  "expires_utc": "2026-11-30T17:25:25.050373+00:00",
+  "manifest_sha256": "55e470643cdb78c4f6ed1456c587187d9c9cb8f7f74f0bdd5e7c8a51e32ec8e6",
+  "permitted_arm_ids": [
+    "Q-NHPP-220100-0.5-HOLD"
+  ],
+  "allow_workload": true,
+  "allow_rollback": false,
+  "permitted_mutations": [],
+  "context": "default",
+  "server": "https://127.0.0.1:6443",
+  "namespace": "online-boutique",
+  "namespace_uid": "61d42d55-68d5-4c9b-9aaa-6ff803dd18f4",
+  "nonce_sha256": "576ff94bfeceaf741460d930effcf9b48afd284015651fe94e52129044d2c10e"
+}

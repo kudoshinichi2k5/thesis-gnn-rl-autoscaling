@@ -1,0 +1,224 @@
+{
+  "schema": "r30-integrated-v1",
+  "status": "REGISTERED",
+  "cluster_ssh_host": "node-app",
+  "cluster_ssh_ip": "192.168.120.242",
+  "node_app_ip": "192.168.120.242",
+  "loadgen_ip": "192.168.120.235",
+  "remote_bundle_dir": "/home/ubuntu/load-testing/r30-q-v1",
+  "remote_out_base": "/home/ubuntu/r30-q-runs",
+  "remote_source_manifest_sha256": "e8512882a5efdfb760d41c3919d9aa11ef509314d8a0a407d686f579901ebf98",
+  "campaign_id": "R30-Q-20261130-220100-v1",
+  "max_budget_runs": 1,
+  "context": "default",
+  "server": "https://127.0.0.1:6443",
+  "namespace": "online-boutique",
+  "namespace_uid": "61d42d55-68d5-4c9b-9aaa-6ff803dd18f4",
+  "services": [
+    "frontend",
+    "adservice",
+    "cartservice",
+    "checkoutservice",
+    "currencyservice",
+    "emailservice",
+    "paymentservice",
+    "productcatalogservice",
+    "recommendationservice",
+    "shippingservice"
+  ],
+  "baseline": {
+    "frontend": 1,
+    "adservice": 1,
+    "cartservice": 2,
+    "checkoutservice": 1,
+    "currencyservice": 1,
+    "emailservice": 1,
+    "paymentservice": 1,
+    "productcatalogservice": 2,
+    "recommendationservice": 1,
+    "shippingservice": 1
+  },
+  "fixed_replicas": {
+    "redis-cart": 1
+  },
+  "deployment_uids": {
+    "frontend": "4a1b67f7-23e3-40ad-b84c-4781157e59d1",
+    "adservice": "2a96f439-f9b7-4ff9-ae43-f2602de288c3",
+    "cartservice": "a580ba93-2410-46d7-a032-f406adb38698",
+    "checkoutservice": "d5dc13d7-3f02-48eb-9935-8febac4414b0",
+    "currencyservice": "983f3f37-c894-4723-9fd6-73c2c0f69b6a",
+    "emailservice": "91105b91-f86e-48fd-a622-b4cb0bc92765",
+    "paymentservice": "d79de385-f5c5-499f-9f77-c0d5ed34abbe",
+    "productcatalogservice": "0b5a5a9f-5c1a-44f0-97cd-4512540e520c",
+    "recommendationservice": "eb3d783d-b008-4ea1-8ce9-59e0b5dcb888",
+    "shippingservice": "6b5c4303-e49d-48e1-9690-bbcf1c57e9a5",
+    "redis-cart": "25b224e8-181e-42d5-ab14-87b81bd5cd1e"
+  },
+  "deployment_resource_versions": {
+    "frontend": "5083201",
+    "adservice": "3799527",
+    "cartservice": "4031823",
+    "checkoutservice": "3799035",
+    "currencyservice": "4337323",
+    "emailservice": "3799554",
+    "paymentservice": "3799455",
+    "productcatalogservice": "4031775",
+    "recommendationservice": "5494132",
+    "shippingservice": "3799023"
+  },
+  "template_fingerprint": "4fef94462f71a4fde58e4633775274e99ce8382a05e4e60fe0699e344d7736f1",
+  "node_occupancy": {
+    "node-app": {
+      "allocatable": {
+        "cpu": "2",
+        "ephemeral-storage": "19586931083",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "2010692Ki",
+        "pods": "110"
+      },
+      "known_cpu_requests_cores": 0.4,
+      "known_memory_requests_bytes": 415236096.0,
+      "active_pod_count": 4,
+      "complete": false
+    },
+    "node-app-worker-1": {
+      "allocatable": {
+        "cpu": "4",
+        "ephemeral-storage": "39358207765",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "4005176Ki",
+        "pods": "110"
+      },
+      "known_cpu_requests_cores": 1.25,
+      "known_memory_requests_bytes": 1610612736.0,
+      "active_pod_count": 6,
+      "complete": false
+    },
+    "node-app-worker-2": {
+      "allocatable": {
+        "cpu": "4",
+        "ephemeral-storage": "39358207765",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "4005180Ki",
+        "pods": "110"
+      },
+      "known_cpu_requests_cores": 1.8699999999999999,
+      "known_memory_requests_bytes": 2625634304.0,
+      "active_pod_count": 9,
+      "complete": false
+    }
+  },
+  "unknown_resource_requests": [
+    {
+      "namespace": "kube-system",
+      "pod": "local-path-provisioner-5db9d5cbbb-7f4rd",
+      "node": "node-app",
+      "reason": "missing_request_cpu"
+    },
+    {
+      "namespace": "kube-system",
+      "pod": "svclb-frontend-external-07f60e5a-lrbnp",
+      "node": "node-app-worker-2",
+      "reason": "missing_request_cpu"
+    },
+    {
+      "namespace": "kube-system",
+      "pod": "svclb-frontend-external-07f60e5a-vsbpg",
+      "node": "node-app-worker-1",
+      "reason": "missing_request_cpu"
+    }
+  ],
+  "resource_admission": "BLOCKED",
+  "readiness_timeout_seconds": 300,
+  "completion_grace_seconds": 180,
+  "origin_receipt_timeout_seconds": 60,
+  "poll_seconds": 5,
+  "safety": {
+    "max_error_fraction": 0.05,
+    "max_p95_ms": 5000,
+    "max_scheduler_lag_ms": 100,
+    "max_concurrency": 400,
+    "max_progress_age_seconds": 15,
+    "max_metric_age_seconds": 30,
+    "progress_start_grace_seconds": 60
+  },
+  "workload_argv": [
+    "python3",
+    "/home/ubuntu/load-testing/r30-q-v1/r30_remote_runner.py"
+  ],
+  "workload_host": "http://192.168.120.242:32058",
+  "workload_source_sha256": {
+    "remote_source_manifest_sha256": "e8512882a5efdfb760d41c3919d9aa11ef509314d8a0a407d686f579901ebf98"
+  },
+  "native_abort_rules": {
+    "window_sec": 30,
+    "min_requests": 100,
+    "max_http_error_fraction": 0.05,
+    "max_client_p95_ms": 5000,
+    "min_lag_samples": 20,
+    "max_scheduling_p99_ms": 100,
+    "max_dropped": 0,
+    "min_loadgen_available_mib": 512,
+    "max_sampler_gap_sec": 15
+  },
+  "required_metrics": [
+    "cpu_seconds_raw",
+    "throttled_periods_raw",
+    "total_periods_raw",
+    "requests",
+    "pod_ready",
+    "desired",
+    "ready",
+    "available",
+    "http_counter",
+    "latency_bucket"
+  ],
+  "deferred_traffic_metrics": [
+    "http_counter",
+    "latency_bucket"
+  ],
+  "metric_warmup_seconds": 60,
+  "lock_path": "/tmp/r30-q-execution.lock",
+  "prometheus": "http://192.168.120.137:9090",
+  "freshness_poll_seconds": 10,
+  "q_node_safety": {
+    "max_cpu_usage_fraction": 0.7,
+    "max_memory_usage_fraction": 0.8,
+    "max_node_metric_age_seconds": 30
+  },
+  "pod_budget": null,
+  "max_replicas": null,
+  "clock_error_bound_seconds": 2,
+  "washout_seconds": null,
+  "arms": [
+    {
+      "arm_id": "Q-NHPP-220100-0.5-HOLD",
+      "stage": "Q",
+      "order": 0,
+      "action": "HOLD",
+      "service": "frontend",
+      "target_replicas": 1,
+      "trace_path": "E24_PHYSICAL_PREFLIGHT_RESULTS/QUALIFICATION/CAMPAIGN/REGISTRATION/traces/nhpp-220100-0.5.json",
+      "trace_hash": "4b3737829de42b9d19c1ce0bf76af9673bba62ef640d2f3712b90bdf3aeef80c",
+      "event_hash": "120498a88c8ae48bc778bbcb3c470406df75a9772e4e490cc10107e0a807e1dc",
+      "trace_identity": "dab3d694d8e62fd98b692627183f64bc4255a5e0573154e250bd8d39a71dff46",
+      "frozen_trace_identity": "70849ab55c1125ab86bf41bb830ba2d051dc1cb7b4fec828b09a858794cd9f28",
+      "family": "nhpp",
+      "seed": 220100,
+      "load_level": 0.5,
+      "duration_seconds": 900,
+      "steady_start_seconds": 300,
+      "drain_seconds": 120,
+      "anchor_seconds": 300,
+      "action_tolerance_seconds": 15,
+      "planned_session_events": 3072,
+      "expected_operation_starts": null,
+      "regime_label": "candidate_only_not_physically_qualified"
+    }
+  ],
+  "progression": "Q only; no automatic I or V",
+  "owner_approval": null
+}

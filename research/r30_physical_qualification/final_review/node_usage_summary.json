@@ -1,0 +1,66 @@
+{
+  "first": {
+    "node-app": {
+      "accepted_node_samples": 53,
+      "max_accepted_cpu_cores": 0.984559119,
+      "max_accepted_cpu_fraction": 0.4922795595,
+      "max_accepted_memory_bytes": 1454845952.0,
+      "max_accepted_memory_fraction": 0.7065965349242948,
+      "max_cpu_ceiling_fraction": 0.7,
+      "max_memory_ceiling_fraction": 0.8,
+      "exact_abort_sample_included": false
+    },
+    "node-app-worker-1": {
+      "accepted_node_samples": 53,
+      "max_accepted_cpu_cores": 1.104305952,
+      "max_accepted_cpu_fraction": 0.276076488,
+      "max_accepted_memory_bytes": 1832841216.0,
+      "max_accepted_memory_fraction": 0.4468927208192599,
+      "max_cpu_ceiling_fraction": 0.7,
+      "max_memory_ceiling_fraction": 0.8,
+      "exact_abort_sample_included": false
+    },
+    "node-app-worker-2": {
+      "accepted_node_samples": 53,
+      "max_accepted_cpu_cores": 2.6971782990000004,
+      "max_accepted_cpu_fraction": 0.6742945747500001,
+      "max_accepted_memory_bytes": 2412773376.0,
+      "max_accepted_memory_fraction": 0.5882941590640121,
+      "max_cpu_ceiling_fraction": 0.7,
+      "max_memory_ceiling_fraction": 0.8,
+      "exact_abort_sample_included": false
+    }
+  },
+  "retry": {
+    "node-app": {
+      "accepted_node_samples": 5,
+      "max_accepted_cpu_cores": 0.694947783,
+      "max_accepted_cpu_fraction": 0.3474738915,
+      "max_accepted_memory_bytes": 1440833536.0,
+      "max_accepted_memory_fraction": 0.6997909177536887,
+      "max_cpu_ceiling_fraction": 0.7,
+      "max_memory_ceiling_fraction": 0.8,
+      "exact_abort_sample_included": false
+    },
+    "node-app-worker-1": {
+      "accepted_node_samples": 5,
+      "max_accepted_cpu_cores": 1.004969169,
+      "max_accepted_cpu_fraction": 0.25124229225,
+      "max_accepted_memory_bytes": 1832009728.0,
+      "max_accepted_memory_fraction": 0.44668998316178865,
+      "max_cpu_ceiling_fraction": 0.7,
+      "max_memory_ceiling_fraction": 0.8,
+      "exact_abort_sample_included": false
+    },
+    "node-app-worker-2": {
+      "accepted_node_samples": 5,
+      "max_accepted_cpu_cores": 2.269424709,
+      "max_accepted_cpu_fraction": 0.56735617725,
+      "max_accepted_memory_bytes": 2410508288.0,
+      "max_accepted_memory_fraction": 0.5877418742728167,
+      "max_cpu_ceiling_fraction": 0.7,
+      "max_memory_ceiling_fraction": 0.8,
+      "exact_abort_sample_included": false
+    }
+  }
+}

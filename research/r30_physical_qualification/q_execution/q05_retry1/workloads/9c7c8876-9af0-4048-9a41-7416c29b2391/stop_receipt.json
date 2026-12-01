@@ -1,0 +1,1 @@
+{"status": "STOPPED", "owner": {"pid": 73249, "pgid": 73249, "uid": 1000, "start_ticks": 193726022, "nonce": "e0a3a19aaafcc5ca90c52700f83b5b245ab4a09222b41653", "argv_sha256": "43e1e374e7967a7be1ea1f27ec9d404fb2e374107c959e5ad30d0b65bb222ffa", "started_epoch": 1796053396.1242456}, "checked_epoch": 1796053453.6692913}

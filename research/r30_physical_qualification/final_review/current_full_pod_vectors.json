@@ -1,0 +1,139 @@
+{
+  "source": "current_preflight/pods_all.json; current configuration only",
+  "pod_count": 13,
+  "baseline": {
+    "adservice": 1,
+    "cartservice": 2,
+    "checkoutservice": 1,
+    "currencyservice": 1,
+    "emailservice": 1,
+    "frontend": 1,
+    "paymentservice": 1,
+    "productcatalogservice": 2,
+    "recommendationservice": 1,
+    "redis-cart": 1,
+    "shippingservice": 1
+  },
+  "vectors": {
+    "adservice": {
+      "app_cpu_cores": 0.15,
+      "full_cpu_cores": 0.25,
+      "app_memory_bytes": 268435456.0,
+      "full_memory_bytes": 402653184.0,
+      "pod_uids": [
+        "18c0b483-07fa-4789-8807-f69ec96c78d6"
+      ]
+    },
+    "cartservice": {
+      "app_cpu_cores": 0.15,
+      "full_cpu_cores": 0.25,
+      "app_memory_bytes": 268435456.0,
+      "full_memory_bytes": 402653184.0,
+      "pod_uids": [
+        "549bf6f2-a1cf-45c5-bc7d-712f4446ca0a",
+        "d96358dc-e2ae-409b-8bc3-44417c98f13d"
+      ]
+    },
+    "checkoutservice": {
+      "app_cpu_cores": 0.15,
+      "full_cpu_cores": 0.25,
+      "app_memory_bytes": 134217728.0,
+      "full_memory_bytes": 268435456.0,
+      "pod_uids": [
+        "5011c4e7-224b-4712-a245-462400f1558c"
+      ]
+    },
+    "currencyservice": {
+      "app_cpu_cores": 0.15,
+      "full_cpu_cores": 0.25,
+      "app_memory_bytes": 134217728.0,
+      "full_memory_bytes": 268435456.0,
+      "pod_uids": [
+        "79270471-cf5e-47d5-a6b6-90909d92b52a"
+      ]
+    },
+    "emailservice": {
+      "app_cpu_cores": 0.1,
+      "full_cpu_cores": 0.2,
+      "app_memory_bytes": 134217728.0,
+      "full_memory_bytes": 268435456.0,
+      "pod_uids": [
+        "44aafba7-d7d0-4dd2-a7ec-a4f888ca12df"
+      ]
+    },
+    "frontend": {
+      "app_cpu_cores": 0.15,
+      "full_cpu_cores": 0.25,
+      "app_memory_bytes": 134217728.0,
+      "full_memory_bytes": 268435456.0,
+      "pod_uids": [
+        "5774ce87-c089-4f11-81aa-cb58ddce8f3f"
+      ]
+    },
+    "paymentservice": {
+      "app_cpu_cores": 0.15,
+      "full_cpu_cores": 0.25,
+      "app_memory_bytes": 268435456.0,
+      "full_memory_bytes": 402653184.0,
+      "pod_uids": [
+        "1613c158-b59f-4197-bbfe-4cc45394f4fd"
+      ]
+    },
+    "productcatalogservice": {
+      "app_cpu_cores": 0.15,
+      "full_cpu_cores": 0.25,
+      "app_memory_bytes": 134217728.0,
+      "full_memory_bytes": 268435456.0,
+      "pod_uids": [
+        "75e73c8e-ab93-4ba5-9442-f47f51d064a1",
+        "4dd0b879-e208-40ab-b761-e5bdba982377"
+      ]
+    },
+    "recommendationservice": {
+      "app_cpu_cores": 0.15,
+      "full_cpu_cores": 0.25,
+      "app_memory_bytes": 268435456.0,
+      "full_memory_bytes": 402653184.0,
+      "pod_uids": [
+        "db3c60df-94ea-4e69-b53f-fec6a1ee0fca"
+      ]
+    },
+    "redis-cart": {
+      "app_cpu_cores": 0.07,
+      "full_cpu_cores": 0.17,
+      "app_memory_bytes": 209715200.0,
+      "full_memory_bytes": 343932928.0,
+      "pod_uids": [
+        "fe6e40f7-d966-4dc0-904a-949a712ac401"
+      ]
+    },
+    "shippingservice": {
+      "app_cpu_cores": 0.15,
+      "full_cpu_cores": 0.25,
+      "app_memory_bytes": 134217728.0,
+      "full_memory_bytes": 268435456.0,
+      "pod_uids": [
+        "edb15a66-4729-4758-bc6c-5f9b3ead0e15"
+      ]
+    }
+  },
+  "current_one_second_cost": {
+    "app_cpu_core_seconds": 1.8199999999999998,
+    "full_pod_cpu_core_seconds": 3.12,
+    "app_memory_byte_seconds": 2491416576.0,
+    "full_pod_memory_byte_seconds": 4236247040.0,
+    "physical_replica_seconds": 13.0,
+    "additional_full_pod_cpu_core_seconds": 1.3000000000000003,
+    "additional_full_pod_memory_byte_seconds": 1744830464.0
+  },
+  "one_each_one_second_cost": {
+    "app_cpu_core_seconds": 1.5199999999999998,
+    "full_pod_cpu_core_seconds": 2.62,
+    "app_memory_byte_seconds": 2088763392.0,
+    "full_pod_memory_byte_seconds": 3565158400.0,
+    "physical_replica_seconds": 11.0,
+    "additional_full_pod_cpu_core_seconds": 1.1000000000000003,
+    "additional_full_pod_memory_byte_seconds": 1476395008.0
+  },
+  "historical_sidecar_parity": "not established for E74; E74 rescore assumes current 100m sidecar"
+}

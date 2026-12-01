@@ -1,0 +1,127 @@
+{
+  "schema": "r31-postflight-comparison-v1",
+  "all_baseline_replicas_ready": true,
+  "all_deployment_uids_and_templates_same": true,
+  "hpa_count": 0,
+  "deployments": [
+    {
+      "service": "frontend",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "before_ready": 1,
+      "after_ready": 1,
+      "same_deployment_uid": true,
+      "same_pod_template": true
+    },
+    {
+      "service": "adservice",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "before_ready": 1,
+      "after_ready": 1,
+      "same_deployment_uid": true,
+      "same_pod_template": true
+    },
+    {
+      "service": "cartservice",
+      "before_replicas": 2,
+      "after_replicas": 2,
+      "before_ready": 2,
+      "after_ready": 2,
+      "same_deployment_uid": true,
+      "same_pod_template": true
+    },
+    {
+      "service": "checkoutservice",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "before_ready": 1,
+      "after_ready": 1,
+      "same_deployment_uid": true,
+      "same_pod_template": true
+    },
+    {
+      "service": "currencyservice",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "before_ready": 1,
+      "after_ready": 1,
+      "same_deployment_uid": true,
+      "same_pod_template": true
+    },
+    {
+      "service": "emailservice",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "before_ready": 1,
+      "after_ready": 1,
+      "same_deployment_uid": true,
+      "same_pod_template": true
+    },
+    {
+      "service": "paymentservice",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "before_ready": 1,
+      "after_ready": 1,
+      "same_deployment_uid": true,
+      "same_pod_template": true
+    },
+    {
+      "service": "productcatalogservice",
+      "before_replicas": 2,
+      "after_replicas": 2,
+      "before_ready": 2,
+      "after_ready": 2,
+      "same_deployment_uid": true,
+      "same_pod_template": true
+    },
+    {
+      "service": "recommendationservice",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "before_ready": 1,
+      "after_ready": 1,
+      "same_deployment_uid": true,
+      "same_pod_template": true
+    },
+    {
+      "service": "shippingservice",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "before_ready": 1,
+      "after_ready": 1,
+      "same_deployment_uid": true,
+      "same_pod_template": true
+    },
+    {
+      "service": "redis-cart",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "before_ready": 1,
+      "after_ready": 1,
+      "same_deployment_uid": true,
+      "same_pod_template": true
+    }
+  ],
+  "attempt_result": {
+    "attempt_id": "42ce1bc9-825d-4a46-8f14-a69a3eb1d3e9",
+    "arm_id": "R31-DEV-00-frontend-UP-low-01-HOLD",
+    "status": "FAILED",
+    "primary_error": "GateError('remote_health_abort')",
+    "cleanup_errors": []
+  },
+  "stop_receipt": {
+    "status": "ALREADY_EXITED",
+    "owner": {
+      "pid": 79428,
+      "pgid": 79428,
+      "uid": 1000,
+      "start_ticks": 197397233,
+      "nonce": "aEKHxrHmoatPoQq79U88Flj2SRBQieOL",
+      "argv_sha256": "891880d72fc4ac74c281ffefb356df2ae1a4a57e15f50d1c5aec762db80a92ba",
+      "started_epoch": 1796090108.2324314
+    },
+    "checked_epoch": 1796091135.0855043
+  }
+}

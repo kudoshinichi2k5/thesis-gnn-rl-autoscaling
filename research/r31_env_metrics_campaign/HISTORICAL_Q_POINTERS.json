@@ -1,0 +1,129 @@
+{
+  "schema": "r31-historical-q-pointers-v1",
+  "datasets": [
+    {
+      "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\first_partial_aligned",
+      "status": "EXISTING_PARTIAL_Q_REUSED_BY_REFERENCE",
+      "files": [
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\first_partial_aligned\\aligned_operation_bins.csv",
+          "bytes": 24929,
+          "sha256": "4e5d811d61b1f110335ef0aed9f09d8f33427ab6f8db19c63d7474a119f75984"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\first_partial_aligned\\aligned_service_cpu_bins.csv",
+          "bytes": 55809,
+          "sha256": "3c4b9ede3672644711760015915058501770ceb301cbf83871de1345a125391b"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\first_partial_aligned\\export_manifest.json",
+          "bytes": 1805,
+          "sha256": "0c47ca801c9d3fc123540e6d6627f683f5be39c1a378b53486cf96796c7738db"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\first_partial_aligned\\in_flight_raw.csv",
+          "bytes": 46820,
+          "sha256": "de964aea891254dd5e28ee8d1e506e29f1317cb6a038618529bb338c3c8562d5"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\first_partial_aligned\\operations_raw.csv",
+          "bytes": 2102145,
+          "sha256": "a4027a139a6803d3cea5736f4e255ffb053e2ba65fe137f4d46352e196b5e527"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\first_partial_aligned\\partial_export_status.json",
+          "bytes": 197,
+          "sha256": "38a3d65c320a05f2b017a59433c14292455736e69f541efa17ff8931ce5297fd"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\first_partial_aligned\\sessions_raw.csv",
+          "bytes": 269238,
+          "sha256": "dcfa51e2a8c4fc5c9d7102773d6ebd4245c7f93be2432d8f41e9a5a33607c098"
+        }
+      ]
+    },
+    {
+      "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\retry_partial_aligned",
+      "status": "EXISTING_PARTIAL_Q_REUSED_BY_REFERENCE",
+      "files": [
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\retry_partial_aligned\\aligned_operation_bins.csv",
+          "bytes": 2695,
+          "sha256": "7e339523037548977c06c96aa02484454758dfd2073d89793b27e22e4a8d8b52"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\retry_partial_aligned\\aligned_service_cpu_bins.csv",
+          "bytes": 4869,
+          "sha256": "7b46d8df0db2e08485d9677d82e4875b75a389b81e805db5bf4f4266700810a6"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\retry_partial_aligned\\export_manifest.json",
+          "bytes": 1787,
+          "sha256": "688ac55740e3b3818dfb24bccd8bdbae14f4fa5b4b3bf417b890c68e3266cdd6"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\retry_partial_aligned\\in_flight_raw.csv",
+          "bytes": 3711,
+          "sha256": "6153bb54b01750abf5fd29eafb3ccf8e6e4d8c8c634ef9dc424e3fbc88a64e1c"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\retry_partial_aligned\\operations_raw.csv",
+          "bytes": 289334,
+          "sha256": "c40b6fecb75fc67e4537c71d992bc6d767a164187dc33a9ba2a181a3c60a22ee"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\retry_partial_aligned\\partial_export_status.json",
+          "bytes": 194,
+          "sha256": "8ae3566b6bf7fbce1d7ca8d10d4a2a7fe49b9a6ab93a3b2bab12e6a8f25e8275"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\retry_partial_aligned\\sessions_raw.csv",
+          "bytes": 43812,
+          "sha256": "18721a8f8a7bd72ad655b4dd344c302de18fe239c79f681ae04a3bd60f169f1b"
+        }
+      ]
+    },
+    {
+      "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q025_execution\\partial_aligned",
+      "status": "EXISTING_PARTIAL_Q_REUSED_BY_REFERENCE",
+      "files": [
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q025_execution\\partial_aligned\\aligned_operation_bins.csv",
+          "bytes": 10584,
+          "sha256": "51a02624128f6162debce77e056f2d293580003870cc64c9e011c3d34325d56e"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q025_execution\\partial_aligned\\aligned_service_cpu_bins.csv",
+          "bytes": 23253,
+          "sha256": "bb2995f5c91304cf6881be50fbc5bcf860579445bcbfc2a2586d846baa0267b2"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q025_execution\\partial_aligned\\export_manifest.json",
+          "bytes": 1756,
+          "sha256": "5cfa6cd185fee69883158148ae2bdfe8622042eb85343142c444699ffdaae209"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q025_execution\\partial_aligned\\in_flight_raw.csv",
+          "bytes": 18759,
+          "sha256": "ab0bb4d6dac6e6d887851954a70a1194f6e2ff08419cf115a01b99de6207a87d"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q025_execution\\partial_aligned\\operations_raw.csv",
+          "bytes": 740021,
+          "sha256": "70deba923f69ae7be32a7af514f4b1016d5a0342453384bbfc6a34a05afa0ebd"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q025_execution\\partial_aligned\\partial_export_status.json",
+          "bytes": 187,
+          "sha256": "0aa95cdd69c55621e3cd8f2cd1540a6656cd3b0a86d91b2c323271ee72e24cea"
+        },
+        {
+          "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q025_execution\\partial_aligned\\sessions_raw.csv",
+          "bytes": 86929,
+          "sha256": "626687024ef360902cf853793e20cd54f9f8b767ad27f635ef1298805ab53535"
+        }
+      ]
+    }
+  ],
+  "note": "Existing extraction and audit outputs are referenced without re-extraction or retrospective reclassification."
+}

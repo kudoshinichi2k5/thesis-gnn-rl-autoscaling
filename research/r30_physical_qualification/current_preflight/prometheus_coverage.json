@@ -1,0 +1,158 @@
+{
+  "queried_epoch": 1796051451.2899592,
+  "prometheus": "http://192.168.120.137:9090",
+  "namespace": "online-boutique",
+  "metrics": {
+    "cpu_seconds_raw": {
+      "range_series": 26,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051427.342,
+      "source_age_seconds": 26.999483346939087
+    },
+    "cpu_seconds_rate": {
+      "range_series": 26,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051427.342,
+      "source_age_seconds": 27.098970890045166
+    },
+    "throttled_periods_raw": {
+      "range_series": 26,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051427.342,
+      "source_age_seconds": 27.210840225219727
+    },
+    "throttled_periods_rate": {
+      "range_series": 26,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051427.342,
+      "source_age_seconds": 27.2747700214386
+    },
+    "total_periods_raw": {
+      "range_series": 26,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051427.342,
+      "source_age_seconds": 27.33202838897705
+    },
+    "total_periods_rate": {
+      "range_series": 26,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051437.042,
+      "source_age_seconds": 17.743581533432007
+    },
+    "throttled_seconds_raw": {
+      "range_series": 26,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051437.042,
+      "source_age_seconds": 17.84812831878662
+    },
+    "throttled_seconds_rate": {
+      "range_series": 26,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051437.042,
+      "source_age_seconds": 17.948304176330566
+    },
+    "memory_working_set": {
+      "range_series": 52,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051437.042,
+      "source_age_seconds": 18.04132843017578
+    },
+    "restarts": {
+      "range_series": 13,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051455.39,
+      "source_age_seconds": -0.28754329681396484
+    },
+    "requests": {
+      "range_series": 26,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051455.39,
+      "source_age_seconds": -0.24454951286315918
+    },
+    "limits": {
+      "range_series": 26,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051455.39,
+      "source_age_seconds": -0.21102523803710938
+    },
+    "pod_info": {
+      "range_series": 13,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051455.39,
+      "source_age_seconds": -0.18935370445251465
+    },
+    "pod_ready": {
+      "range_series": 39,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051455.39,
+      "source_age_seconds": -0.17218708992004395
+    },
+    "pod_phase": {
+      "range_series": 65,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051455.39,
+      "source_age_seconds": -0.12271428108215332
+    },
+    "oom": {
+      "range_series": 9,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051455.39,
+      "source_age_seconds": -0.10155391693115234
+    },
+    "desired": {
+      "range_series": 11,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051455.39,
+      "source_age_seconds": -0.057953596115112305
+    },
+    "ready": {
+      "range_series": 11,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051455.39,
+      "source_age_seconds": -0.03962349891662598
+    },
+    "available": {
+      "range_series": 11,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051455.39,
+      "source_age_seconds": -0.01726531982421875
+    },
+    "http_counter": {
+      "range_series": 75,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051446.817,
+      "source_age_seconds": 8.63690447807312
+    },
+    "latency_bucket": {
+      "range_series": 1500,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051446.817,
+      "source_age_seconds": 9.13858699798584
+    },
+    "node_cpu": {
+      "range_series": 0,
+      "range_missing_reason": "no series",
+      "last_source_sample_epoch": null,
+      "source_age_seconds": null
+    },
+    "node_memory": {
+      "range_series": 0,
+      "range_missing_reason": "no series",
+      "last_source_sample_epoch": null,
+      "source_age_seconds": null
+    },
+    "node_allocatable": {
+      "range_series": 18,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051455.39,
+      "source_age_seconds": 0.6217670440673828
+    },
+    "node_pressure": {
+      "range_series": 36,
+      "range_missing_reason": null,
+      "last_source_sample_epoch": 1796051455.39,
+      "source_age_seconds": 0.6803736686706543
+    }
+  },
+  "server_time": 1796051454.589
+}

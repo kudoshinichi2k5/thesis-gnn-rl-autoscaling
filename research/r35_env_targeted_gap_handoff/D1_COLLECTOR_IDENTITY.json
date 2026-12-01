@@ -1,0 +1,28 @@
+{
+  "archive": "artifacts/handoffs/r32-control/R32_D1_VALID_CONTROL_EXISTING.zip",
+  "archive_sha256": "b546b93cf6840ca665d88cc47d299c2edcbd209c3e21bf7eb063b34cd6447825",
+  "collector_sha256": "0fbf2e7bf823a50d253659e05458b1a3f2e5a70f1fd8bfcdc6f4202e505439cf",
+  "configured_sleep_sec": 5,
+  "snapshot_gap_count": 4056,
+  "snapshot_gap_min_sec": 5.239419937133789,
+  "snapshot_gap_median_sec": 5.529394030570984,
+  "snapshot_gap_p95_sec": 6.553039312362671,
+  "snapshot_gap_max_sec": 9.019449710845947,
+  "archived_nodes": [
+    {
+      "name": "node-app",
+      "kubelet_version": "v1.34.9+k3s1",
+      "runtime_version": "containerd://2.2.5-k3s2"
+    },
+    {
+      "name": "node-app-worker-1",
+      "kubelet_version": "v1.34.9+k3s1",
+      "runtime_version": "containerd://2.2.5-k3s2"
+    },
+    {
+      "name": "node-app-worker-2",
+      "kubelet_version": "v1.34.9+k3s1",
+      "runtime_version": "containerd://2.2.5-k3s2"
+    }
+  ]
+}

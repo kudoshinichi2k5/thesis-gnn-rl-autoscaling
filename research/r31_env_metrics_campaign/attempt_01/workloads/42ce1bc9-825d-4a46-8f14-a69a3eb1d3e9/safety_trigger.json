@@ -1,0 +1,121 @@
+{
+  "schema": "r30-safety-trigger-v1",
+  "attempt_id": "42ce1bc9-825d-4a46-8f14-a69a3eb1d3e9",
+  "observed_epoch": 1796091134.4349747,
+  "guard": "remote_health",
+  "observed": {
+    "schema": "continuous-loadgen-health-v1",
+    "sequence": 1026,
+    "observed_epoch": 1796091133.6505258,
+    "monotonic_sec": 1024.5334239287768,
+    "status": "STOPPED_VERIFIED",
+    "abort_category": "",
+    "abort_reason": "",
+    "abort_sample": null,
+    "sessions_started": 1614,
+    "sessions_completed": 1614,
+    "driver_exceptions": 0,
+    "sessions_in_flight": 0,
+    "requests_started": 9968,
+    "requests_completed": 9968,
+    "requests_in_flight": 0,
+    "http_error_responses": 0,
+    "transport_errors": 0,
+    "dropped": 0,
+    "recorder_closed": true,
+    "recorder_error": null
+  },
+  "ceiling": {
+    "max_error_fraction": 0.05,
+    "max_p95_ms": 5000,
+    "max_scheduler_lag_ms": 100,
+    "max_concurrency": 400,
+    "max_progress_age_seconds": 15,
+    "max_metric_age_seconds": 30,
+    "progress_start_grace_seconds": 60
+  },
+  "guard_class": "infrastructure_safety",
+  "raw_status": {
+    "owner_alive": false,
+    "owner": {
+      "pid": 79428,
+      "pgid": 79428,
+      "uid": 1000,
+      "start_ticks": 197397233,
+      "nonce": "aEKHxrHmoatPoQq79U88Flj2SRBQieOL",
+      "argv_sha256": "891880d72fc4ac74c281ffefb356df2ae1a4a57e15f50d1c5aec762db80a92ba",
+      "started_epoch": 1796090108.2324314
+    },
+    "driver_marker": {
+      "trace_start_epoch": 1796090109.1183286,
+      "scenario": "nhpp",
+      "seed": 310000,
+      "execution_id": "42ce1bc9-825d-4a46-8f14-a69a3eb1d3e9",
+      "trace_sha256": "7baad05fb65e38993820e6eb5785853c53927f7e7fd910960b99547718be7bc2"
+    },
+    "health": {
+      "schema": "continuous-loadgen-health-v1",
+      "sequence": 1026,
+      "observed_epoch": 1796091133.6505258,
+      "monotonic_sec": 1024.5334239287768,
+      "status": "STOPPED_VERIFIED",
+      "abort_category": "",
+      "abort_reason": "",
+      "abort_sample": null,
+      "sessions_started": 1614,
+      "sessions_completed": 1614,
+      "driver_exceptions": 0,
+      "sessions_in_flight": 0,
+      "requests_started": 9968,
+      "requests_completed": 9968,
+      "requests_in_flight": 0,
+      "http_error_responses": 0,
+      "transport_errors": 0,
+      "dropped": 0,
+      "recorder_closed": true,
+      "recorder_error": null
+    },
+    "final_exists": true,
+    "checked_epoch": 1796091134.4349747,
+    "recent_p95_ms": null,
+    "recent_error_fraction": null,
+    "max_scheduler_lag_ms": 77.55682598951807,
+    "lag_contract": {
+      "lag_semantics": "dispatch_monotonic_minus_scheduled_monotonic_ms",
+      "percentile_method": "sorted_floor_q_times_n_minus_1",
+      "rolling_window_seconds": 30,
+      "rolling_min_samples": 20,
+      "cumulative_count": 1614,
+      "cumulative_max_ms": 77.55682598951807,
+      "cumulative_max_row": {
+        "session_id": "nhpp-310000-1166",
+        "scheduled_ts": "1796090801.6361983",
+        "dispatch_ts": "1796090801.7137558",
+        "actual_start_ts": null,
+        "lag_ms": "77.55682598951807",
+        "worker_start_lag_ms": null
+      },
+      "rolling_count": 0,
+      "rolling_p99_ms": null
+    }
+  },
+  "lag_contract": {
+    "lag_semantics": "dispatch_monotonic_minus_scheduled_monotonic_ms",
+    "percentile_method": "sorted_floor_q_times_n_minus_1",
+    "rolling_window_seconds": 30,
+    "rolling_min_samples": 20,
+    "cumulative_count": 1614,
+    "cumulative_max_ms": 77.55682598951807,
+    "cumulative_max_row": {
+      "session_id": "nhpp-310000-1166",
+      "scheduled_ts": "1796090801.6361983",
+      "dispatch_ts": "1796090801.7137558",
+      "actual_start_ts": null,
+      "lag_ms": "77.55682598951807",
+      "worker_start_lag_ms": null
+    },
+    "rolling_count": 0,
+    "rolling_p99_ms": null
+  },
+  "remote_status_sequence": 74
+}

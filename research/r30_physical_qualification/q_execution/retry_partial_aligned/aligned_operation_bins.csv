@@ -1,0 +1,15 @@
+bin_index,window_start_epoch,window_end_epoch,endpoint,offered_session_events,actual_session_starts,operation_starts,operation_completions_in_window,errors,unresolved,known_late_or_error,observed_p95_ms,modeled_p95_ms,cpu_request_core_seconds_lower,cpu_request_core_seconds_upper,legacy_app_only_core_seconds_lower,legacy_app_only_core_seconds_upper,memory_request_byte_seconds_lower,memory_request_byte_seconds_upper,legacy_app_only_memory_byte_seconds_lower,legacy_app_only_memory_byte_seconds_upper,cpu_request_missing_reason,client_in_flight,client_in_flight_missing_reason
+0,1796053397.0276554,1796053427.0276554,ALL,200,200,851,845,0,0,0,277.4303504265845,,76.00841417312623,93.60000000000001,44.3382416009903,54.60000000000001,103202057550.0,127087411200.0,60695071470.0,74742497280.0,boundary_pod_lifetime_unobserved,0.0,
+0,1796053397.0276554,1796053427.0276554,GET /,,,480,477,0,0,0,279.82274194946507,,,,,,,,,,global_only,,boundary_sample_missing
+0,1796053397.0276554,1796053427.0276554,GET /cart,,,72,72,0,0,0,219.38272375846284,,,,,,,,,,global_only,,boundary_sample_missing
+0,1796053397.0276554,1796053427.0276554,GET /product/[id],,,176,176,0,0,0,224.63452571537346,,,,,,,,,,global_only,,boundary_sample_missing
+0,1796053397.0276554,1796053427.0276554,POST /cart,,,91,89,0,0,0,287.1612885501236,,,,,,,,,,global_only,,boundary_sample_missing
+0,1796053397.0276554,1796053427.0276554,POST /cart/checkout,,,6,5,0,0,0,297.78917477233335,,,,,,,,,,global_only,,boundary_sample_missing
+0,1796053397.0276554,1796053427.0276554,POST /setCurrency,,,26,26,0,0,0,307.5682525523007,,,,,,,,,,global_only,,boundary_sample_missing
+1,1796053427.0276554,1796053453.6692913,ALL,150,150,883,887,2,2,188,981.9212148431689,,57.83054071426392,83.12190399169923,33.73448208332061,48.48777732849117,78520659270.0,112860551200.0,46179476838.0,66375413280.0,boundary_pod_lifetime_unobserved,3.0,
+1,1796053427.0276554,1796053453.6692913,GET /,,,479,481,1,1,137,1052.0775271346793,,,,,,,,,,global_only,,boundary_sample_missing
+1,1796053427.0276554,1796053453.6692913,GET /cart,,,77,77,0,0,6,531.5775786992165,,,,,,,,,,global_only,,boundary_sample_missing
+1,1796053427.0276554,1796053453.6692913,GET /product/[id],,,198,197,1,1,22,586.3310179207468,,,,,,,,,,global_only,,boundary_sample_missing
+1,1796053427.0276554,1796053453.6692913,POST /cart,,,91,93,0,0,11,733.6912935134023,,,,,,,,,,global_only,,boundary_sample_missing
+1,1796053427.0276554,1796053453.6692913,POST /cart/checkout,,,5,6,0,0,1,629.3411552440375,,,,,,,,,,global_only,,boundary_sample_missing
+1,1796053427.0276554,1796053453.6692913,POST /setCurrency,,,33,33,0,0,11,1133.715979941189,,,,,,,,,,global_only,,boundary_sample_missing

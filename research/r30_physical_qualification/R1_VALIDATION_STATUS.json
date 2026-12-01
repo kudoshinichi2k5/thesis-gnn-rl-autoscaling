@@ -1,0 +1,15 @@
+{
+  "command": [
+    "C:\\Users\\pc\\miniconda3\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "scope": "offline software checks only"
+}

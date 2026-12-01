@@ -1,0 +1,46 @@
+﻿[
+    {
+        "path":  "C:/Users/pc/Downloads/KLTN_MASTER_R30.md",
+        "sha256":  "0f6a3396105c81d2ab5d74e62f4e08f2e75a0e46ee1383a6d78cf38d0d05b320"
+    },
+    {
+        "path":  "C:/Users/pc/Downloads/DECISION_AND_PROTOCOL.md",
+        "sha256":  "6309a54afaa149e9979c30e251f48b7fe47db091589b79ff25ea5a1d6055e8fe"
+    },
+    {
+        "path":  "C:/Users/pc/Downloads/R30_ENV_SELECTION.zip",
+        "sha256":  "14ba40cefffccc29e7de1d97771b4f2b8df7a6089b79e3aeae1f3221b5f8e2ed"
+    },
+    {
+        "path":  "research/r30_physical_qualification/timed_runner.py",
+        "sha256":  "706600cc7ffa5cda7087776e52e2cb3b15fceb7f41ceba8e0b2b3b7a6ff2a343"
+    },
+    {
+        "path":  "research/r30_physical_qualification/test_timed_runner.py",
+        "sha256":  "bba6f9bd5ecef13ce22d09b9659b930822d427247d709455c35418f0879afde4"
+    },
+    {
+        "path":  "research/e46_r1_final_package/e46_r1_executor.py",
+        "sha256":  "4abf43f1cbde41ac8016bbe17e28282fcae1f83abd24c549f4080989379119df"
+    },
+    {
+        "path":  "research/e46_r1_final_package/pilot_accounting.py",
+        "sha256":  "17f9d329c19aa8683339ae9553db8eb0371c8463bd756793b54a0f6dfc0e9ab9"
+    },
+    {
+        "path":  "research/e46_r1_final_package/slo_accounting.py",
+        "sha256":  "ca029c1aeb6d4e04a8d4398d5333aaf24c6e19dfea9518e66c0dc75021b5ce82"
+    },
+    {
+        "path":  "research/e46_r1_final_package/source/campaign_executor.py",
+        "sha256":  "09e4c9567843362a01e4151795b0057d80ea10bb692402ec9e31dfa521f389e9"
+    },
+    {
+        "path":  "research/e46_r1_final_package/source/measurement.py",
+        "sha256":  "8986bd8bb28bc1e34e444b3060cf95616ad5331356f0da070d360e324f2fc4df"
+    },
+    {
+        "path":  "configs/gatgru/authoritative_gatgru_interface.json",
+        "sha256":  "4f51a7404af0e6c8a1461b1945f2e2bd3c3abc7e10bea35e437b54b21b979466"
+    }
+]

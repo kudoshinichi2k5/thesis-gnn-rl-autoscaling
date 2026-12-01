@@ -1,0 +1,11 @@
+﻿{
+    "prometheus":  null,
+    "workload_launches":  0,
+    "scaling_mutations":  0,
+    "read_only_cluster_calls":  0,
+    "historical_candidate_ip":  "192.168.120.242",
+    "reason":  "current_cluster_ip_unconfirmed_and_wsl_ssh_agent_unavailable",
+    "namespace":  null,
+    "cluster":  null,
+    "status":  "NOT_RUN"
+}

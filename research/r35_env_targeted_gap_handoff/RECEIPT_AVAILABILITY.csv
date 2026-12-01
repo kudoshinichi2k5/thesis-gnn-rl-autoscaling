@@ -1,0 +1,12 @@
+split,run_id,driver_started_exists,start_receipt_exists,stop_receipt_exists
+D1_CONTROL,8a8586d310d5159184dd,True,False,False
+D1_CONTROL,9e640bc0c8d1566eefa1,True,False,False
+D1_CONTROL,dabc8dea927e4cf3afe1,True,False,False
+D1_VALID,018bab0ad9ee59461c78,True,False,False
+D1_VALID,036158ee7a06d7842c86,True,False,False
+D1_VALID,1e6be7d18e1ca892b159,True,False,False
+D1_VALID,2d98c92cf406e07a4533,True,False,False
+D1_VALID,30e6810df142dd5efc2a,True,False,False
+D1_VALID,38f4b6c084f1fd91baad,True,False,False
+D1_VALID,44a64f877559add0fc7b,True,False,False
+D1_VALID,7bfa2e184fc1406cb3d2,True,False,False

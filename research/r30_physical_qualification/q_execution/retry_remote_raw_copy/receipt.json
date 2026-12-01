@@ -1,0 +1,9 @@
+{
+  "status": "SAFETY_CENSORED",
+  "start_epoch": 1796053397.0276554,
+  "end_epoch": 1796053453.6692913,
+  "drain_seconds": 0,
+  "planned_duration_seconds": 900,
+  "source": "driver_started.json and stop_receipt.json",
+  "not_a_clean_Q_result": true
+}

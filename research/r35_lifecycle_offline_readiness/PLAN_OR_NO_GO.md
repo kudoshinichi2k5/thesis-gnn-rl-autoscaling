@@ -1,0 +1,9 @@
+# Prospective minimal pair — registration proposal only
+
+**Current decision: NO-GO.** If blockers are independently cleared, register exactly one matched cartservice HOLD and one DOWN-1 (candidate baseline 2→1) with the same approved native trace bytes/seed, initial allocation and measurement windows. Record arm order and immutable source/manifest hashes before execution. No extra arms or automatic retry.
+
+Before any run, obtain owner approval of the exact admission/qualification and each exact manifest/digest. Revalidate unchanged dispatch maximum 100 ms, client, node, memory, source-age and progress guards; verify full-Pod scheduler feasibility and actual operational headroom independently. Verify passive collector coverage/freshness for Pod, EndpointSlice, app and native sidecar, CPU counter and client cohort, including watch resync and clock uncertainty. Register expected observation cadence and censoring rules. Existing collectors, native trace and loadgen must remain the data path.
+
+For DOWN: capture command ACK/resourceVersion, desired/Ready/available, affected Pod UID/owner/node, endpoint ready/serving/terminating, deletionTimestamp, app and sidecar current terminal times, API disappearance interval, full-Pod request occupancy and measured CPU, plus matched start-cohort completions/errors/censoring. Prespecify separate endpoint withdrawal, app end, sidecar end and API disappearance intervals; do not equate any with drain or release. Maintain independent rollback to baseline, bounded convergence and stop receipt, with abort evidence preserved.
+
+Acceptance would require complete matched trace/cohort/accounting, independently fresh lifecycle coverage, stable baseline restoration and no safety abort. A missing terminal sample remains censored; unit-test PASS alone never establishes live feasibility. Abort or unresolved coverage yields NO-GO and no retry.

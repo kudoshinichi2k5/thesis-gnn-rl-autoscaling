@@ -1,0 +1,9 @@
+{
+  "d3_run_id": "D3-B7_11001-INTERVENTION-0119f58b0435",
+  "remote_to_local_wall_offset_ns": -130647540,
+  "roundtrip_ns": 259874806,
+  "sampled_local_wall_ns": 1795491735937356919,
+  "schema": "d3_ssh_midpoint_bound_v1",
+  "transport": "verified_ssh_host_key",
+  "uncertainty_bound_ns": 131937403
+}

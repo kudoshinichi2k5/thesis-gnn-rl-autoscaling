@@ -1,0 +1,56 @@
+[
+  {
+    "host": "node-app",
+    "rtt_seconds": 0.40654945373535156,
+    "offset_lower_seconds": 0.47888684272766113,
+    "offset_upper_seconds": 0.8854362964630127
+  },
+  {
+    "host": "node-app",
+    "rtt_seconds": 1.1279106140136719,
+    "offset_lower_seconds": 0.47500038146972656,
+    "offset_upper_seconds": 1.6029109954833984
+  },
+  {
+    "host": "node-app",
+    "rtt_seconds": 0.34952831268310547,
+    "offset_lower_seconds": 0.47768712043762207,
+    "offset_upper_seconds": 0.8272154331207275
+  },
+  {
+    "host": "node-loadgen",
+    "rtt_seconds": 1.1806566715240479,
+    "offset_lower_seconds": 0.44620466232299805,
+    "offset_upper_seconds": 1.626861333847046
+  },
+  {
+    "host": "node-loadgen",
+    "rtt_seconds": 0.33415865898132324,
+    "offset_lower_seconds": 0.44704556465148926,
+    "offset_upper_seconds": 0.7812042236328125
+  },
+  {
+    "host": "node-loadgen",
+    "rtt_seconds": 0.3448679447174072,
+    "offset_lower_seconds": 0.4430696964263916,
+    "offset_upper_seconds": 0.7879376411437988
+  },
+  {
+    "host": "node-observability",
+    "rtt_seconds": 1.2114894390106201,
+    "offset_lower_seconds": 0.4703559875488281,
+    "offset_upper_seconds": 1.6818454265594482
+  },
+  {
+    "host": "node-observability",
+    "rtt_seconds": 0.39368414878845215,
+    "offset_lower_seconds": 0.4693129062652588,
+    "offset_upper_seconds": 0.8629970550537109
+  },
+  {
+    "host": "node-observability",
+    "rtt_seconds": 0.4669227600097656,
+    "offset_lower_seconds": 0.46964502334594727,
+    "offset_upper_seconds": 0.9365677833557129
+  }
+]

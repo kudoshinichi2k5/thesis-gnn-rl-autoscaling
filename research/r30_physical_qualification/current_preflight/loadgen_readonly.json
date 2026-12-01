@@ -1,0 +1,30 @@
+{
+  "host": "node-loadgen",
+  "ip": "192.168.120.235",
+  "ssh_hostname_verified": true,
+  "load_testing_dir_exists": true,
+  "venv_locust_exists": true,
+  "source_files": {
+    "d3_remote_runner.py": {
+      "remote_sha256": "9919c2c5bf68f7034342d55d3c155a6dbca409cfa47084f15474b2b6386bf73b",
+      "local_sha256": "9919c2c5bf68f7034342d55d3c155a6dbca409cfa47084f15474b2b6386bf73b",
+      "match": true
+    },
+    "d3_locust_adapter.py": {
+      "remote_sha256": "59b771eaf3542531dcb6d376256a3bc60fae0d4b666d811790e81397218abb0e",
+      "local_sha256": "59b771eaf3542531dcb6d376256a3bc60fae0d4b666d811790e81397218abb0e",
+      "match": true
+    },
+    "arrival_models.py": {
+      "remote_sha256": "dd6fe9c916305c6de5dfcabac971cdc8bb62035ae43c332ca6f74ec869c13225",
+      "local_sha256": "dd6fe9c916305c6de5dfcabac971cdc8bb62035ae43c332ca6f74ec869c13225",
+      "match": true
+    },
+    "locustfile.py": {
+      "remote_sha256": "b10b4c30fa5494506283e9cd9162f639c620e5ccbad367b76841e01c8ce8a138",
+      "local_sha256": "3a92f6d126b567008ee172dd3001273de139bd9e974ac09cc2093de75060d0c4",
+      "match": false
+    }
+  },
+  "workload_launched": false
+}

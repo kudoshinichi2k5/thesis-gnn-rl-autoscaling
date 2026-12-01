@@ -1,0 +1,15 @@
+attempt,node,category,observed_container_series,complete_query_grid_points,min_observed_cgroup_working_set_bytes,max_observed_cgroup_working_set_bytes,host_process_memory_included,source_age_ceiling_seconds
+first,node-app,other_pod_cgroup,4,72,119472128.0,120594432.0,False,30
+first,node-app-worker-1,application,5,72,124801024.0,131321856.0,False,30
+first,node-app-worker-1,istio_proxy,5,72,255569920.0,258715648.0,False,30
+first,node-app-worker-1,other_pod_cgroup,1,72,1937408.0,1937408.0,False,30
+first,node-app-worker-2,application,8,72,439164928.0,444559360.0,False,30
+first,node-app-worker-2,istio_proxy,8,72,462880768.0,468553728.0,False,30
+first,node-app-worker-2,other_pod_cgroup,1,72,1933312.0,1933312.0,False,30
+retry,node-app,other_pod_cgroup,4,6,119029760.0,119898112.0,False,30
+retry,node-app-worker-1,application,5,6,125399040.0,129011712.0,False,30
+retry,node-app-worker-1,istio_proxy,5,6,259317760.0,259833856.0,False,30
+retry,node-app-worker-1,other_pod_cgroup,1,6,1937408.0,1937408.0,False,30
+retry,node-app-worker-2,application,8,6,441303040.0,444727296.0,False,30
+retry,node-app-worker-2,istio_proxy,8,6,465911808.0,467656704.0,False,30
+retry,node-app-worker-2,other_pod_cgroup,1,6,1933312.0,1933312.0,False,30

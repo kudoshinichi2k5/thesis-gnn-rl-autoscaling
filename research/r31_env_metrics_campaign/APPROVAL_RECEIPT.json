@@ -1,0 +1,19 @@
+﻿{
+  "schema": "r31-owner-authorization-receipt-v1",
+  "approved_arm": "R31-DEV-00-frontend-UP-low-01-HOLD",
+  "manifest_file_sha256": "678fc3a86b970b754ce1c97eb84e473e0c83126c46e98ac46a4052a512ff8e33",
+  "canonical_digest": "32ac2a210eebe4117839a51d02ed87f797af2375b3a8e1bd1b10a69625ab30ed",
+  "admission_protocol_sha256": "7e98a95d33b624bd9635be3db019e29f6688b723e72c44f3dd6830bc27cd11d9",
+  "scope": "One HOLD workload, no replica mutations, no automatic retry, no subsequent intervention",
+  "authorization_provenance": "Owner reply in this conversation; the nonce-bearing runtime authorization file is excluded from the ZIP",
+  "subsequent_authorized_arm": {
+    "arm_id": "R31-DEV-00-frontend-UP-low-02-UP",
+    "manifest_file_sha256": "49a3a4a622e85a2b0ac122685cb50ed67739c504db59157f0f6a634b2dcdce1b",
+    "canonical_digest": "0068b6e35b11d08a7294e59739e68fdc1a4d3323089ec66474cfb2d22bdf4adc",
+    "reference_review_sha256": "59661060d4dacd9a48cc37bb8ef49306f48f44a2957fb944045ed5fb7610a331",
+    "matched_reference_protocol_sha256": "93e7a8c0cadd04455a4dc97c23bf5f7da68b2a920ab92e04557cc550a1be97c9",
+    "admission_protocol_sha256": "7e98a95d33b624bd9635be3db019e29f6688b723e72c44f3dd6830bc27cd11d9",
+    "scope": "Exactly one frontend UP 1 to 2 at second 300 and rollback, no automatic retry or other arms",
+    "authorization_provenance": "Owner reply 'Phê duyệt đúng một UP' to the exact manifest question; nonce-bearing runtime authorization excluded"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "arrival_trace_hash": "7baad05fb65e38993820e6eb5785853c53927f7e7fd910960b99547718be7bc2",
+  "d3_run_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa",
+  "pair_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa",
+  "planned_event_count": 1614,
+  "planned_event_hash": "024c7524de10d15d15420bf52818fd87f05a1fba984899b2ca931272d68bb739",
+  "producer": "locust-d3-adapter",
+  "run_duration_simulated_seconds": 900,
+  "scenario": "nhpp",
+  "schema": "d3_workload_start_receipt_v1",
+  "seed": 310000,
+  "trace_identity": "7baad05fb65e38993820e6eb5785853c53927f7e7fd910960b99547718be7bc2",
+  "verified_start_utc": "2026-12-01T02:36:21.791728+00:00",
+  "workload_multiplier": 0.25,
+  "written_utc": "2026-12-01T02:36:22.008692+00:00"
+}

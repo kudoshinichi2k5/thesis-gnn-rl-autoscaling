@@ -1,0 +1,19 @@
+{
+  "approved": true,
+  "approved_by": "thesis_cluster_owner_explicit_chat_approval_2026-12-01",
+  "expires_utc": "2026-12-01T02:48:17.700568+00:00",
+  "manifest_sha256": "25b7ba334edf0e45eb3ac288e10e1970dcf3e22767adc91183bbb5e55a5d0d3f",
+  "permitted_arm_ids": [
+    "Q-NHPP-220100-0.25-HOLD-ONE"
+  ],
+  "allow_workload": true,
+  "context": "default",
+  "server": "https://127.0.0.1:6443",
+  "namespace": "online-boutique",
+  "namespace_uid": "61d42d55-68d5-4c9b-9aaa-6ff803dd18f4",
+  "permitted_mutations": [],
+  "allow_rollback": false,
+  "nonce_sha256": "c5b2e9f1cd14fa4e5dbe6e166bee6d953d6c3c33646c2c6d29338122e9563ed1",
+  "manifest_file_sha256": "7925391bd49635fa051af9217aa98abfa8797ed0871eb940daf4049201b5122b",
+  "approval_scope": "one exact Q0.25 HOLD attempt; no retry or scaling"
+}

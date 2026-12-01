@@ -1,0 +1,17 @@
+{
+ "model": "nhpp",
+ "seed": 220100,
+ "duration": 900,
+ "meta": {
+  "phase": 1.1626072913582115
+ },
+ "expected_mean_rps": 10.5,
+ "designed_mean_rps": 10.499999999999998,
+ "n_events": 1565,
+ "trace_sha256": "5f8294c9b776867c3badaf3a76064484571fc281d477f232edc156d4e8be9a6d",
+ "rate_units": {
+  "expected_rps": "expected top-level HTTP operations/second; excludes redirect hops; not realized RPS",
+  "lambda_sessions": "sessions/second"
+ },
+ "arrival_unit": "session"
+}

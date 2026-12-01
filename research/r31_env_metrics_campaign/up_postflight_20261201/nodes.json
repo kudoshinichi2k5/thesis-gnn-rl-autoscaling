@@ -1,0 +1,750 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+                "annotations": {
+                    "alpha.kubernetes.io/provided-node-ip": "10.42.0.208",
+                    "flannel.alpha.coreos.com/backend-data": "{\"VNI\":1,\"VtepMAC\":\"ae:97:85:8a:b8:fd\"}",
+                    "flannel.alpha.coreos.com/backend-type": "vxlan",
+                    "flannel.alpha.coreos.com/kube-subnet-manager": "true",
+                    "flannel.alpha.coreos.com/public-ip": "10.42.0.208",
+                    "k3s.io/external-ip": "192.168.120.242",
+                    "k3s.io/hostname": "node-app",
+                    "k3s.io/internal-ip": "10.42.0.208",
+                    "k3s.io/node-args": "[\"server\",\"--write-kubeconfig-mode\",\"644\",\"--node-name\",\"node-app\",\"--disable\",\"traefik\",\"--tls-san\",\"192.168.120.242\",\"--node-external-ip\",\"192.168.120.242\",\"--cluster-cidr\",\"10.244.0.0/16\",\"--service-cidr\",\"10.96.0.0/16\"]",
+                    "k3s.io/node-config-hash": "KFBE2YIGAR65AI63WZPTI3Q2KXV7JDW27FEE2XF5UENPMHDITTEQ====",
+                    "k3s.io/node-env": "{}",
+                    "node.alpha.kubernetes.io/ttl": "0",
+                    "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+                },
+                "creationTimestamp": "2026-10-01T02:30:36Z",
+                "finalizers": [
+                    "wrangler.cattle.io/node"
+                ],
+                "labels": {
+                    "beta.kubernetes.io/arch": "amd64",
+                    "beta.kubernetes.io/instance-type": "k3s",
+                    "beta.kubernetes.io/os": "linux",
+                    "kubernetes.io/arch": "amd64",
+                    "kubernetes.io/hostname": "node-app",
+                    "kubernetes.io/os": "linux",
+                    "node-role": "control-plane",
+                    "node-role.kubernetes.io/control-plane": "true",
+                    "node.kubernetes.io/instance-type": "k3s"
+                },
+                "name": "node-app",
+                "resourceVersion": "6223933",
+                "uid": "7cae3a45-55cf-455c-9704-04f1bd170279"
+            },
+            "spec": {
+                "podCIDR": "10.244.0.0/24",
+                "podCIDRs": [
+                    "10.244.0.0/24"
+                ],
+                "providerID": "k3s://node-app",
+                "taints": [
+                    {
+                        "effect": "NoSchedule",
+                        "key": "dedicated",
+                        "value": "control-plane"
+                    }
+                ]
+            },
+            "status": {
+                "addresses": [
+                    {
+                        "address": "10.42.0.208",
+                        "type": "InternalIP"
+                    },
+                    {
+                        "address": "192.168.120.242",
+                        "type": "ExternalIP"
+                    },
+                    {
+                        "address": "node-app",
+                        "type": "Hostname"
+                    }
+                ],
+                "allocatable": {
+                    "cpu": "2",
+                    "ephemeral-storage": "19586931083",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "memory": "2010692Ki",
+                    "pods": "110"
+                },
+                "capacity": {
+                    "cpu": "2",
+                    "ephemeral-storage": "20134592Ki",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "memory": "2010692Ki",
+                    "pods": "110"
+                },
+                "conditions": [
+                    {
+                        "lastHeartbeatTime": "2026-12-01T02:45:00Z",
+                        "lastTransitionTime": "2026-10-01T02:30:36Z",
+                        "message": "kubelet has sufficient memory available",
+                        "reason": "KubeletHasSufficientMemory",
+                        "status": "False",
+                        "type": "MemoryPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-01T02:45:00Z",
+                        "lastTransitionTime": "2026-10-01T02:30:36Z",
+                        "message": "kubelet has no disk pressure",
+                        "reason": "KubeletHasNoDiskPressure",
+                        "status": "False",
+                        "type": "DiskPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-01T02:45:00Z",
+                        "lastTransitionTime": "2026-10-01T02:30:36Z",
+                        "message": "kubelet has sufficient PID available",
+                        "reason": "KubeletHasSufficientPID",
+                        "status": "False",
+                        "type": "PIDPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-01T02:45:00Z",
+                        "lastTransitionTime": "2026-10-12T17:33:47Z",
+                        "message": "kubelet is posting ready status",
+                        "reason": "KubeletReady",
+                        "status": "True",
+                        "type": "Ready"
+                    }
+                ],
+                "daemonEndpoints": {
+                    "kubeletEndpoint": {
+                        "Port": 10250
+                    }
+                },
+                "features": {
+                    "supplementalGroupsPolicy": true
+                },
+                "images": [
+                    {
+                        "names": null,
+                        "sizeBytes": 352795587
+                    },
+                    {
+                        "names": [
+                            "docker.io/rancher/local-path-provisioner@sha256:1eba82e9c386038b4af6d69cca7519fac738c28c42735ed48ce70c882ad0d80f",
+                            "docker.io/rancher/local-path-provisioner:v0.0.36"
+                        ],
+                        "sizeBytes": 89390500
+                    },
+                    {
+                        "names": [
+                            "docker.io/istio/pilot@sha256:1192eb50869b4024d7fbebded9c58daf351d3f9bf675bb89f7e9016598653716",
+                            "docker.io/istio/pilot:1.31.0"
+                        ],
+                        "sizeBytes": 75916773
+                    },
+                    {
+                        "names": [
+                            "docker.io/rancher/mirrored-coredns-coredns@sha256:3e98f280fd601b37411c5fb7075fd9f337833c480f1644970b727ae0af067782",
+                            "docker.io/rancher/mirrored-coredns-coredns:1.14.4"
+                        ],
+                        "sizeBytes": 23721773
+                    },
+                    {
+                        "names": [
+                            "docker.io/rancher/mirrored-metrics-server@sha256:b2d2efaf5ac3b366ed0f839d2412a2c4279d4fc2a2a733f12c52133faed36c41",
+                            "docker.io/rancher/mirrored-metrics-server:v0.8.1"
+                        ],
+                        "sizeBytes": 22550016
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/busybox@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4",
+                            "docker.io/library/busybox:latest"
+                        ],
+                        "sizeBytes": 2236767
+                    },
+                    {
+                        "names": [
+                            "docker.io/rancher/mirrored-library-busybox@sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5",
+                            "docker.io/rancher/mirrored-library-busybox:1.37.0"
+                        ],
+                        "sizeBytes": 2151353
+                    },
+                    {
+                        "names": [
+                            "docker.io/rancher/mirrored-pause@sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893",
+                            "docker.io/rancher/mirrored-pause:3.6"
+                        ],
+                        "sizeBytes": 301463
+                    }
+                ],
+                "nodeInfo": {
+                    "architecture": "amd64",
+                    "bootID": "3beb7799-a1c0-450d-abb8-477c920e7abc",
+                    "containerRuntimeVersion": "containerd://2.2.5-k3s2",
+                    "kernelVersion": "5.15.0-202-generic",
+                    "kubeProxyVersion": "",
+                    "kubeletVersion": "v1.34.9+k3s1",
+                    "machineID": "fc45ddc382b74eebbae9dab678a7e253",
+                    "operatingSystem": "linux",
+                    "osImage": "Ubuntu 22.04.5 LTS",
+                    "systemUUID": "fc45ddc3-82b7-4eeb-bae9-dab678a7e253"
+                },
+                "runtimeHandlers": [
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": ""
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": "runc"
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": false,
+                            "userNamespaces": false
+                        },
+                        "name": "runhcs-wcow-process"
+                    }
+                ]
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+                "annotations": {
+                    "alpha.kubernetes.io/provided-node-ip": "10.42.0.67",
+                    "flannel.alpha.coreos.com/backend-data": "{\"VNI\":1,\"VtepMAC\":\"46:bf:e9:5d:80:9c\"}",
+                    "flannel.alpha.coreos.com/backend-type": "vxlan",
+                    "flannel.alpha.coreos.com/kube-subnet-manager": "true",
+                    "flannel.alpha.coreos.com/public-ip": "10.42.0.67",
+                    "k3s.io/hostname": "node-app-worker-1",
+                    "k3s.io/internal-ip": "10.42.0.67",
+                    "k3s.io/node-args": "[\"agent\"]",
+                    "k3s.io/node-config-hash": "RU2U3SKLII4SBNF7OJDPFOZLLSL5TWFH3F3WLI4OYAT2FG75SRBQ====",
+                    "k3s.io/node-env": "{\"K3S_NODE_NAME\":\"node-app-worker-1\",\"K3S_TOKEN\":\"********\",\"K3S_URL\":\"https://10.42.0.208:6443\"}",
+                    "node.alpha.kubernetes.io/ttl": "0",
+                    "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+                },
+                "creationTimestamp": "2026-10-01T02:48:05Z",
+                "finalizers": [
+                    "wrangler.cattle.io/node"
+                ],
+                "labels": {
+                    "beta.kubernetes.io/arch": "amd64",
+                    "beta.kubernetes.io/instance-type": "k3s",
+                    "beta.kubernetes.io/os": "linux",
+                    "kubernetes.io/arch": "amd64",
+                    "kubernetes.io/hostname": "node-app-worker-1",
+                    "kubernetes.io/os": "linux",
+                    "node-role": "app-worker",
+                    "node.kubernetes.io/instance-type": "k3s"
+                },
+                "name": "node-app-worker-1",
+                "resourceVersion": "6223941",
+                "uid": "8b050580-7083-4c6b-8e83-8cfd1dc2b68b"
+            },
+            "spec": {
+                "podCIDR": "10.244.2.0/24",
+                "podCIDRs": [
+                    "10.244.2.0/24"
+                ],
+                "providerID": "k3s://node-app-worker-1"
+            },
+            "status": {
+                "addresses": [
+                    {
+                        "address": "10.42.0.67",
+                        "type": "InternalIP"
+                    },
+                    {
+                        "address": "node-app-worker-1",
+                        "type": "Hostname"
+                    }
+                ],
+                "allocatable": {
+                    "cpu": "4",
+                    "ephemeral-storage": "39358207765",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "memory": "4005176Ki",
+                    "pods": "110"
+                },
+                "capacity": {
+                    "cpu": "4",
+                    "ephemeral-storage": "40458684Ki",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "memory": "4005176Ki",
+                    "pods": "110"
+                },
+                "conditions": [
+                    {
+                        "lastHeartbeatTime": "2026-12-01T02:45:05Z",
+                        "lastTransitionTime": "2026-10-06T15:45:43Z",
+                        "message": "kubelet has sufficient memory available",
+                        "reason": "KubeletHasSufficientMemory",
+                        "status": "False",
+                        "type": "MemoryPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-01T02:45:05Z",
+                        "lastTransitionTime": "2026-10-06T15:45:43Z",
+                        "message": "kubelet has no disk pressure",
+                        "reason": "KubeletHasNoDiskPressure",
+                        "status": "False",
+                        "type": "DiskPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-01T02:45:05Z",
+                        "lastTransitionTime": "2026-10-06T15:45:43Z",
+                        "message": "kubelet has sufficient PID available",
+                        "reason": "KubeletHasSufficientPID",
+                        "status": "False",
+                        "type": "PIDPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-01T02:45:05Z",
+                        "lastTransitionTime": "2026-10-06T15:45:43Z",
+                        "message": "kubelet is posting ready status",
+                        "reason": "KubeletReady",
+                        "status": "True",
+                        "type": "Ready"
+                    }
+                ],
+                "daemonEndpoints": {
+                    "kubeletEndpoint": {
+                        "Port": 10250
+                    }
+                },
+                "features": {
+                    "supplementalGroupsPolicy": true
+                },
+                "images": [
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice@sha256:7b26b5ea1a6472ca62b3c20c6f6ac12dd1fbcf18ba596a2c174982bcccdfc0c8",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7"
+                        ],
+                        "sizeBytes": 109886572
+                    },
+                    {
+                        "names": [
+                            "docker.io/istio/proxyv2@sha256:e3b973cce2442c2883188d8cf839dff8a21075fab0e00e5079df6ef28c9caf17",
+                            "docker.io/istio/proxyv2:1.31.0"
+                        ],
+                        "sizeBytes": 92674950
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice@sha256:c581681bbf9abec8563e520aac3f3dbe3e7498853b6eb263193bc80c87e42f74",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7"
+                        ],
+                        "sizeBytes": 50756989
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice@sha256:e1ff27c553f7e0c31f4a10f1950ec0ee34cd41d77dd819b1fcfa139273891602",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7"
+                        ],
+                        "sizeBytes": 49012100
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice@sha256:1142813191b50f7e74bd1d8957d3b272496e9648b745d2c9914752b94356eade",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7"
+                        ],
+                        "sizeBytes": 40748054
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice@sha256:69291992f5511e9199d08c24a3ceb6470b39461933304fbdad1c7ddfc7358fd9",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7"
+                        ],
+                        "sizeBytes": 40089154
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/redis@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb"
+                        ],
+                        "sizeBytes": 37645543
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice@sha256:e5310c2aa45732e351c55c88051700d958dc7ed2693e66405fc6c70cf080109e",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7"
+                        ],
+                        "sizeBytes": 17877810
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend@sha256:e1cbd4561d3c9d27497dc0e8b1c12da194c4bf2ea82648f58bf38f073698f483",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7"
+                        ],
+                        "sizeBytes": 12733339
+                    },
+                    {
+                        "names": [
+                            "docker.io/curlimages/curl@sha256:94e9e444bcba979c2ea12e27ae39bee4cd10bc7041a472c4727a558e213744e6",
+                            "docker.io/curlimages/curl:8.12.1"
+                        ],
+                        "sizeBytes": 12434447
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice@sha256:ba573405e9b03ea29970185eeaf0a9de9db7400b9104695e39d4dfc0fb651cb5",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7"
+                        ],
+                        "sizeBytes": 10028947
+                    },
+                    {
+                        "names": [
+                            "docker.io/curlimages/curl@sha256:c1fe1679c34d9784c1b0d1e5f62ac0a79fca01fb6377cdd33e90473c6f9f9a69",
+                            "docker.io/curlimages/curl:8.11.1"
+                        ],
+                        "sizeBytes": 9560620
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice@sha256:f0e72ff7b438dd2e8776fb142d5132cfa5ba02c523466f1491270c576412d33f",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7"
+                        ],
+                        "sizeBytes": 7844068
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice@sha256:3984397422ef1b45bd8a7c6736f935f4b6a41a1724ea39f9563b26733ed633e4",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7"
+                        ],
+                        "sizeBytes": 7631042
+                    },
+                    {
+                        "names": [
+                            "docker.io/rancher/klipper-lb@sha256:910944bb0bd94f060a82a56ca1ea1c577d3e49b3473a093a47a985f32e92d94a",
+                            "docker.io/rancher/klipper-lb:v0.4.17"
+                        ],
+                        "sizeBytes": 5280144
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+                            "docker.io/library/busybox:1.36"
+                        ],
+                        "sizeBytes": 2217006
+                    },
+                    {
+                        "names": [
+                            "docker.io/rancher/mirrored-pause@sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893",
+                            "docker.io/rancher/mirrored-pause:3.6"
+                        ],
+                        "sizeBytes": 301463
+                    }
+                ],
+                "nodeInfo": {
+                    "architecture": "amd64",
+                    "bootID": "faf469a3-1dc2-4f32-9fe6-5948fff65599",
+                    "containerRuntimeVersion": "containerd://2.2.5-k3s2",
+                    "kernelVersion": "5.15.0-202-generic",
+                    "kubeProxyVersion": "",
+                    "kubeletVersion": "v1.34.9+k3s1",
+                    "machineID": "18911d39ca1a4ee1abe1ee0112071543",
+                    "operatingSystem": "linux",
+                    "osImage": "Ubuntu 22.04.5 LTS",
+                    "systemUUID": "18911d39-ca1a-4ee1-abe1-ee0112071543"
+                },
+                "runtimeHandlers": [
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": ""
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": "runc"
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": false,
+                            "userNamespaces": false
+                        },
+                        "name": "runhcs-wcow-process"
+                    }
+                ]
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+                "annotations": {
+                    "alpha.kubernetes.io/provided-node-ip": "10.42.0.29",
+                    "flannel.alpha.coreos.com/backend-data": "{\"VNI\":1,\"VtepMAC\":\"8e:53:e8:64:e1:45\"}",
+                    "flannel.alpha.coreos.com/backend-type": "vxlan",
+                    "flannel.alpha.coreos.com/kube-subnet-manager": "true",
+                    "flannel.alpha.coreos.com/public-ip": "10.42.0.29",
+                    "k3s.io/hostname": "node-app-worker-2",
+                    "k3s.io/internal-ip": "10.42.0.29",
+                    "k3s.io/node-args": "[\"agent\"]",
+                    "k3s.io/node-config-hash": "ED4U5KLVY77QZZEW7OC2JQGMDU76MQXITGFEARG46FHU6TAC4SYA====",
+                    "k3s.io/node-env": "{\"K3S_NODE_NAME\":\"node-app-worker-2\",\"K3S_TOKEN\":\"********\",\"K3S_URL\":\"https://10.42.0.208:6443\"}",
+                    "node.alpha.kubernetes.io/ttl": "0",
+                    "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+                },
+                "creationTimestamp": "2026-10-01T02:55:16Z",
+                "finalizers": [
+                    "wrangler.cattle.io/node"
+                ],
+                "labels": {
+                    "beta.kubernetes.io/arch": "amd64",
+                    "beta.kubernetes.io/instance-type": "k3s",
+                    "beta.kubernetes.io/os": "linux",
+                    "kubernetes.io/arch": "amd64",
+                    "kubernetes.io/hostname": "node-app-worker-2",
+                    "kubernetes.io/os": "linux",
+                    "node-role": "app-worker",
+                    "node.kubernetes.io/instance-type": "k3s"
+                },
+                "name": "node-app-worker-2",
+                "resourceVersion": "6223963",
+                "uid": "6c685d2a-a680-462b-88b2-0d1b98638474"
+            },
+            "spec": {
+                "podCIDR": "10.244.3.0/24",
+                "podCIDRs": [
+                    "10.244.3.0/24"
+                ],
+                "providerID": "k3s://node-app-worker-2"
+            },
+            "status": {
+                "addresses": [
+                    {
+                        "address": "10.42.0.29",
+                        "type": "InternalIP"
+                    },
+                    {
+                        "address": "node-app-worker-2",
+                        "type": "Hostname"
+                    }
+                ],
+                "allocatable": {
+                    "cpu": "4",
+                    "ephemeral-storage": "39358207765",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "memory": "4005180Ki",
+                    "pods": "110"
+                },
+                "capacity": {
+                    "cpu": "4",
+                    "ephemeral-storage": "40458684Ki",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "memory": "4005180Ki",
+                    "pods": "110"
+                },
+                "conditions": [
+                    {
+                        "lastHeartbeatTime": "2026-12-01T02:45:24Z",
+                        "lastTransitionTime": "2026-11-08T05:36:50Z",
+                        "message": "kubelet has sufficient memory available",
+                        "reason": "KubeletHasSufficientMemory",
+                        "status": "False",
+                        "type": "MemoryPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-01T02:45:24Z",
+                        "lastTransitionTime": "2026-11-08T05:36:50Z",
+                        "message": "kubelet has no disk pressure",
+                        "reason": "KubeletHasNoDiskPressure",
+                        "status": "False",
+                        "type": "DiskPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-01T02:45:24Z",
+                        "lastTransitionTime": "2026-11-08T05:36:50Z",
+                        "message": "kubelet has sufficient PID available",
+                        "reason": "KubeletHasSufficientPID",
+                        "status": "False",
+                        "type": "PIDPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-01T02:45:24Z",
+                        "lastTransitionTime": "2026-11-08T05:36:50Z",
+                        "message": "kubelet is posting ready status",
+                        "reason": "KubeletReady",
+                        "status": "True",
+                        "type": "Ready"
+                    }
+                ],
+                "daemonEndpoints": {
+                    "kubeletEndpoint": {
+                        "Port": 10250
+                    }
+                },
+                "features": {
+                    "supplementalGroupsPolicy": true
+                },
+                "images": [
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice@sha256:7b26b5ea1a6472ca62b3c20c6f6ac12dd1fbcf18ba596a2c174982bcccdfc0c8",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7"
+                        ],
+                        "sizeBytes": 109886572
+                    },
+                    {
+                        "names": [
+                            "docker.io/istio/proxyv2@sha256:e3b973cce2442c2883188d8cf839dff8a21075fab0e00e5079df6ef28c9caf17",
+                            "docker.io/istio/proxyv2:1.31.0"
+                        ],
+                        "sizeBytes": 92674950
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice@sha256:c581681bbf9abec8563e520aac3f3dbe3e7498853b6eb263193bc80c87e42f74",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7"
+                        ],
+                        "sizeBytes": 50756989
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice@sha256:e1ff27c553f7e0c31f4a10f1950ec0ee34cd41d77dd819b1fcfa139273891602",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7"
+                        ],
+                        "sizeBytes": 49012100
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice@sha256:1142813191b50f7e74bd1d8957d3b272496e9648b745d2c9914752b94356eade",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7"
+                        ],
+                        "sizeBytes": 40748054
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice@sha256:69291992f5511e9199d08c24a3ceb6470b39461933304fbdad1c7ddfc7358fd9",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7"
+                        ],
+                        "sizeBytes": 40089154
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/redis@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb"
+                        ],
+                        "sizeBytes": 37645543
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice@sha256:e5310c2aa45732e351c55c88051700d958dc7ed2693e66405fc6c70cf080109e",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7"
+                        ],
+                        "sizeBytes": 17877810
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend@sha256:e1cbd4561d3c9d27497dc0e8b1c12da194c4bf2ea82648f58bf38f073698f483",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7"
+                        ],
+                        "sizeBytes": 12733339
+                    },
+                    {
+                        "names": [
+                            "docker.io/curlimages/curl@sha256:94e9e444bcba979c2ea12e27ae39bee4cd10bc7041a472c4727a558e213744e6",
+                            "docker.io/curlimages/curl:8.12.1"
+                        ],
+                        "sizeBytes": 12434447
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice@sha256:ba573405e9b03ea29970185eeaf0a9de9db7400b9104695e39d4dfc0fb651cb5",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7"
+                        ],
+                        "sizeBytes": 10028947
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice@sha256:f0e72ff7b438dd2e8776fb142d5132cfa5ba02c523466f1491270c576412d33f",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7"
+                        ],
+                        "sizeBytes": 7844068
+                    },
+                    {
+                        "names": [
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice@sha256:3984397422ef1b45bd8a7c6736f935f4b6a41a1724ea39f9563b26733ed633e4",
+                            "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7"
+                        ],
+                        "sizeBytes": 7631042
+                    },
+                    {
+                        "names": [
+                            "docker.io/rancher/klipper-lb@sha256:910944bb0bd94f060a82a56ca1ea1c577d3e49b3473a093a47a985f32e92d94a",
+                            "docker.io/rancher/klipper-lb:v0.4.17"
+                        ],
+                        "sizeBytes": 5280144
+                    },
+                    {
+                        "names": [
+                            "docker.io/rancher/mirrored-pause@sha256:74c4244427b7312c5b901fe0f67cbc53683d06f4f24c6faee65d4182bf0fa893",
+                            "docker.io/rancher/mirrored-pause:3.6"
+                        ],
+                        "sizeBytes": 301463
+                    }
+                ],
+                "nodeInfo": {
+                    "architecture": "amd64",
+                    "bootID": "aa660cd9-88a7-4e14-b8d9-f6b697220b9e",
+                    "containerRuntimeVersion": "containerd://2.2.5-k3s2",
+                    "kernelVersion": "5.15.0-202-generic",
+                    "kubeProxyVersion": "",
+                    "kubeletVersion": "v1.34.9+k3s1",
+                    "machineID": "eb6c3106d6f4485aab316bff0b4220d2",
+                    "operatingSystem": "linux",
+                    "osImage": "Ubuntu 22.04.5 LTS",
+                    "systemUUID": "eb6c3106-d6f4-485a-ab31-6bff0b4220d2"
+                },
+                "runtimeHandlers": [
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": ""
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": "runc"
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": false,
+                            "userNamespaces": false
+                        },
+                        "name": "runhcs-wcow-process"
+                    }
+                ]
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

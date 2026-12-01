@@ -1,0 +1,43 @@
+{
+  "schema": "r30-future-registration-v1",
+  "status": "NOT_REGISTERED",
+  "I": {
+    "prerequisite": "Q evidence and separate owner approval",
+    "arm_fields": [
+      "full_baseline",
+      "trace_hash",
+      "event_hash",
+      "block_id",
+      "service",
+      "action:HOLD|UP|DOWN",
+      "target_replicas",
+      "order",
+      "washout",
+      "admission",
+      "clock",
+      "safety"
+    ],
+    "coverage": [
+      "frontend",
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "shippingservice"
+    ],
+    "factorial": "only if Q/I evidence supports complementarity"
+  },
+  "V": {
+    "prerequisite": "frozen fitted candidate and separate owner approval",
+    "held_out_by": [
+      "trace_hash",
+      "realization",
+      "run_block"
+    ],
+    "no_model_selection_on_V": true
+  }
+}

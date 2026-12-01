@@ -1,0 +1,12 @@
+{
+  "attempt_status": "FAILED_TERMINAL_HEALTH_GUARD",
+  "not_reclassified": true,
+  "raw_source_path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r31_env_metrics_campaign\\attempt_01\\workloads\\42ce1bc9-825d-4a46-8f14-a69a3eb1d3e9",
+  "telemetry_source": "telemetry_raw_posthoc.json",
+  "meaning": "Descriptive aligned panel; excluded from accepted action-conditioned fit until protocol review.",
+  "rows": {
+    "bins": 30,
+    "operation_rows": 9968,
+    "session_rows": 1614
+  }
+}

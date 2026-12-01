@@ -1,0 +1,1 @@
+timestamp,bucket_timestamp,service,latency_ms,error,operation,trace_id,span_id,end_timestamp,endpoint,effective_service_latency_ms

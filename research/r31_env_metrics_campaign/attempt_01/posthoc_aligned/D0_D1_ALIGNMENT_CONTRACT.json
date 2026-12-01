@@ -1,0 +1,9 @@
+{
+  "source": "collect_metrics.py node_metrics.csv and edge_metrics.csv",
+  "node_10s_to_30s": "complete window only; rates and gauges mean, replicas and restart counters last",
+  "edge_10s_to_30s": "observed call/error counts summed; p95 left missing because quantiles are nonadditive",
+  "raw_timestamps_preserved_in_source_csv": true,
+  "attempt_status": "FAILED_DO_NOT_RECLASSIFY",
+  "node_rows": 330,
+  "edge_rows": 420
+}

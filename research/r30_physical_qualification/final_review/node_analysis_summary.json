@@ -1,0 +1,76 @@
+{
+  "first": {
+    "start": 1796052362.3476639,
+    "end": 1796053078.0166323,
+    "placement_pods": 13,
+    "node_metric_source_intervals": {
+      "node-app": {
+        "samples": 53,
+        "source_gap_min_s": 10.0,
+        "unique_source_timestamps": 49,
+        "repeated_source_timestamps": 4,
+        "source_gap_median_s": 20.0,
+        "source_gap_max_s": 30.0
+      },
+      "node-app-worker-1": {
+        "samples": 53,
+        "source_gap_min_s": 10.0,
+        "unique_source_timestamps": 49,
+        "repeated_source_timestamps": 4,
+        "source_gap_median_s": 20.0,
+        "source_gap_max_s": 30.0
+      },
+      "node-app-worker-2": {
+        "samples": 53,
+        "source_gap_min_s": 10.0,
+        "unique_source_timestamps": 49,
+        "repeated_source_timestamps": 4,
+        "source_gap_median_s": 15.5,
+        "source_gap_max_s": 30.0
+      }
+    },
+    "cadvisor_cpu_series": 32,
+    "cadvisor_cpu_complete_bounds": 32,
+    "cadvisor_memory_series": 32,
+    "system_pod_cpu_series": 6,
+    "host_process_cpu_measured": false,
+    "node_memory_attribution": "node total and pod cgroups have different source windows; no residual attribution"
+  },
+  "retry": {
+    "start": 1796053397.0276554,
+    "end": 1796053453.6692913,
+    "placement_pods": 13,
+    "node_metric_source_intervals": {
+      "node-app": {
+        "samples": 5,
+        "source_gap_min_s": 10.0,
+        "unique_source_timestamps": 5,
+        "repeated_source_timestamps": 0,
+        "source_gap_median_s": 15.0,
+        "source_gap_max_s": 30.0
+      },
+      "node-app-worker-1": {
+        "samples": 5,
+        "source_gap_min_s": 10.0,
+        "unique_source_timestamps": 5,
+        "repeated_source_timestamps": 0,
+        "source_gap_median_s": 20.5,
+        "source_gap_max_s": 30.0
+      },
+      "node-app-worker-2": {
+        "samples": 5,
+        "source_gap_min_s": 10.0,
+        "unique_source_timestamps": 5,
+        "repeated_source_timestamps": 0,
+        "source_gap_median_s": 20.0,
+        "source_gap_max_s": 30.0
+      }
+    },
+    "cadvisor_cpu_series": 32,
+    "cadvisor_cpu_complete_bounds": 32,
+    "cadvisor_memory_series": 32,
+    "system_pod_cpu_series": 6,
+    "host_process_cpu_measured": false,
+    "node_memory_attribution": "node total and pod cgroups have different source windows; no residual attribution"
+  }
+}

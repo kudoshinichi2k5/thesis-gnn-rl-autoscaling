@@ -1,0 +1,7 @@
+{
+    "py_compile_exit_code":  0,
+    "live_calls":  "read-only Prometheus and remote verify-trace only",
+    "workload_launches":  0,
+    "replica_writes":  0,
+    "pytest_exit_code":  0
+}

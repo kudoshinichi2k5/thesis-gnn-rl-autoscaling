@@ -1,0 +1,54 @@
+{
+  "schema": "r31-posthoc-descriptive-v1",
+  "attempt_status": "FAILED_TERMINAL_HEALTH_GUARD",
+  "not_reclassified": true,
+  "computed_epoch": 1796091302.9494019,
+  "ingest": {
+    "quality_pass": true,
+    "violations": [],
+    "metrics": {
+      "throughput": 14.04,
+      "p95_ms": 235.1960400119424,
+      "error_fraction": 0.0
+    },
+    "http_starts": 8426,
+    "window_completions": 8424,
+    "window_successful_completions": 8424,
+    "completions": 8426,
+    "successful_completions": 8426,
+    "http_error_count": 0,
+    "timeout_count": 0,
+    "censored_count": 0,
+    "planned_sessions": 1614,
+    "actual_session_starts": 1614,
+    "missed_arrivals": 0,
+    "unfinished_sessions": 0,
+    "max_scheduler_lag_ms": 77.55682598951807,
+    "scheduler_lag_semantics": "dispatch_monotonic_minus_scheduled_monotonic_ms",
+    "max_concurrent_sessions": 52.0,
+    "endpoint_composition": {
+      "GET /": 4527,
+      "GET /cart": 752,
+      "GET /product/[id]": 1853,
+      "POST /cart": 929,
+      "POST /setCurrency": 264,
+      "POST /cart/checkout": 101
+    },
+    "window": {
+      "warmup_end": 1796090409.1183286,
+      "measurement_start": 1796090409.1183286,
+      "measurement_end": 1796091009.1183286,
+      "arrival_stop": 1796091009.1183286,
+      "drain_end": 1796091129.1183286,
+      "completion_population": "throughput: completion window only; latency/error: start cohort observed through drain"
+    },
+    "unit": "HTTP operations/s"
+  },
+  "source_sha256": {
+    "client_requests.csv": "11625e63bdbb93af9aed7b6823cdf764ec91f1f3efd37460a3cef1ba3a934650",
+    "sessions.csv": "5eae2092786160df95e8711a3f41304e370c87a48122f25b626ed241b9960ea6",
+    "dispatch_events.csv": "424335ab7fb6fc9aaf2f3f007b3d57b353560a51ff08b3b754046ef30924d377",
+    "in_flight.csv": "74a9704e65794977ec8ea65b39b6ee11d65fe0a2428b27bbb4e598fb70501cf0",
+    "final_receipt.json": "159a5e063f7d4a739e93d8f66cc98e62b01f38537fc66db0765f115f62a6762c"
+  }
+}

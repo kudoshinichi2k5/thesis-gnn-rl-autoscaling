@@ -1,0 +1,16 @@
+{
+  "arrival_trace_hash": "816110a99f944704184298986971e53133f180cb24ccc717e60605947d2e465a",
+  "d3_run_id": "D3-B7_11001-MATCHED_HOLD-993f769e2117",
+  "pair_id": "B7_11001",
+  "planned_event_count": 1800,
+  "planned_event_hash": "04d42263fb47b14123d00ab7bf928501fbade331303407f7cd82da0f01410573",
+  "producer": "locust-d3-adapter",
+  "run_duration_simulated_seconds": 600,
+  "scenario": "pareto",
+  "schema": "d3_workload_start_receipt_v1",
+  "seed": 11001,
+  "trace_identity": "816110a99f944704184298986971e53133f180cb24ccc717e60605947d2e465a",
+  "verified_start_utc": "2026-11-24T03:53:14.617490+00:00",
+  "workload_multiplier": 1.0,
+  "written_utc": "2026-11-24T03:53:14.841368+00:00"
+}

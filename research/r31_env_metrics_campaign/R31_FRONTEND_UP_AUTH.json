@@ -1,0 +1,26 @@
+{
+  "approved": true,
+  "approved_by": "thesis_owner_2026-12-01_exact_frontend_up_reply",
+  "nonce": "SPlrEVIGguzpZWKJywb12WKBazRYMW38",
+  "expires_utc": "2026-12-01T04:35:59.245557+00:00",
+  "manifest_sha256": "0068b6e35b11d08a7294e59739e68fdc1a4d3323089ec66474cfb2d22bdf4adc",
+  "permitted_arm_ids": [
+    "R31-DEV-00-frontend-UP-low-02-UP"
+  ],
+  "allow_workload": true,
+  "permitted_mutations": [
+    {
+      "service": "frontend",
+      "from": 1,
+      "to": 2
+    }
+  ],
+  "allow_rollback": true,
+  "approved_admission_protocol_sha256": "7e98a95d33b624bd9635be3db019e29f6688b723e72c44f3dd6830bc27cd11d9",
+  "approved_reference_sha256": "59661060d4dacd9a48cc37bb8ef49306f48f44a2957fb944045ed5fb7610a331",
+  "approved_reference_protocol_sha256": "93e7a8c0cadd04455a4dc97c23bf5f7da68b2a920ab92e04557cc550a1be97c9",
+  "context": "default",
+  "server": "https://127.0.0.1:6443",
+  "namespace": "online-boutique",
+  "namespace_uid": "61d42d55-68d5-4c9b-9aaa-6ff803dd18f4"
+}

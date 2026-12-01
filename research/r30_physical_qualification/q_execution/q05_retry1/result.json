@@ -1,0 +1,7 @@
+{
+  "attempt_id": "9c7c8876-9af0-4048-9a41-7416c29b2391",
+  "arm_id": "Q-NHPP-220100-0.5-HOLD-RETRY1",
+  "status": "FAILED",
+  "primary_error": "GateError('Q_node_usage_ceiling_node-app-worker-2')",
+  "cleanup_errors": []
+}

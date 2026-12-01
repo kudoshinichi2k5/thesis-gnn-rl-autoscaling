@@ -1,0 +1,122 @@
+{
+  "artifacts": [
+    {
+      "bytes": 378546,
+      "packaged": true,
+      "path": "C:\\Users\\pc\\Downloads\\E74_OVERNIGHT_GAE_MATCHED_MULTISEED_COMPACT.ipynb",
+      "provenance": "Downloads original",
+      "sha256": "3de69cd570688634b7dd8fdf81059a83b8608dce52fd2e7ce92c09a13a4f8139",
+      "status": "FOUND"
+    },
+    {
+      "bytes": 375411,
+      "packaged": true,
+      "path": "C:\\Users\\pc\\Downloads\\E75_SERVICE_AWARE_RELATIONAL_PRESSURE_COMPACT.ipynb",
+      "provenance": "Downloads original",
+      "sha256": "1bea43d341346652f4515fac42ab94b7567613a52ad6daa51418a1819f40001c",
+      "status": "FOUND"
+    },
+    {
+      "bytes": 893839,
+      "packaged": false,
+      "path": "C:\\Users\\pc\\Downloads\\E75_D1_STOCHASTIC_EVAL_COMPACT.ipynb",
+      "provenance": "Downloads original",
+      "sha256": "4e6d36de9eb07fef908ba3b1f8a10306f85fe47ed21dba37e82b21b29f4fabf0",
+      "status": "FOUND"
+    },
+    {
+      "bytes": 1241618,
+      "packaged": false,
+      "path": "C:\\Users\\pc\\Downloads\\E75_D1_STOCHASTIC_EVAL_ONLY.ipynb",
+      "provenance": "Downloads original",
+      "sha256": "82100977356670e7e27049817213e584f74a852399d1b3379fb102685d18a319",
+      "status": "FOUND"
+    },
+    {
+      "bytes": 366587,
+      "packaged": true,
+      "path": "C:\\Users\\pc\\Downloads\\E76_LATE_MINIBATCH_FRESH_PPO_COMPACT.ipynb",
+      "provenance": "Downloads original",
+      "sha256": "8ed1298892a1fe66c45d362656a1a09704daafacca005f14f6071ac70f372d2d",
+      "status": "FOUND"
+    },
+    {
+      "bytes": 414984,
+      "packaged": true,
+      "path": "C:\\Users\\pc\\Downloads\\E77_MATCHED_UPDATE_FRESH_PPO_COMPACT.ipynb",
+      "provenance": "Downloads original",
+      "sha256": "01a4e9ef92867ab754effc0e86ff6d35f041dc84d1374bf89b07a4dd27cd9bdf",
+      "status": "FOUND"
+    },
+    {
+      "bytes": 422720478,
+      "packaged": false,
+      "path": "C:\\Users\\pc\\Downloads\\results (65).zip",
+      "provenance": "Downloads original",
+      "sha256": "ec5b962b9f6cd79330a5c2f974b49d22e9debb2c776b91533712c9a1094cd1e4",
+      "status": "FOUND"
+    },
+    {
+      "bytes": 173121673,
+      "packaged": false,
+      "path": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "provenance": "Downloads original",
+      "sha256": "fd2cdec8bcecb7284f3bdbc751dc209a9392c1caa4d25de67558bb117b6237a1",
+      "status": "FOUND"
+    },
+    {
+      "bytes": 23999885,
+      "packaged": false,
+      "path": "C:\\Users\\pc\\Downloads\\results (67).zip",
+      "provenance": "Downloads original",
+      "sha256": "534f1d0808e8d85875b054a10e1580be28624ad152c11c2965d4bf4ef22e45bc",
+      "status": "FOUND"
+    },
+    {
+      "bytes": 147045477,
+      "packaged": false,
+      "path": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "provenance": "Downloads original",
+      "sha256": "cfe032fac1c828eee91f2078b125bb2fe355f0163d2a641f7c1a43a25f883410",
+      "status": "FOUND"
+    },
+    {
+      "bytes": 1047582,
+      "packaged": false,
+      "path": "C:\\Users\\pc\\Downloads\\KLTN_MASTER_R30.md",
+      "provenance": "Downloads original",
+      "sha256": "0f6a3396105c81d2ab5d74e62f4e08f2e75a0e46ee1383a6d78cf38d0d05b320",
+      "status": "FOUND"
+    },
+    {
+      "bytes": 964335,
+      "packaged": false,
+      "path": "C:\\Users\\pc\\Downloads\\R30_Q025_EXECUTION_EVIDENCE.zip",
+      "provenance": "Downloads original",
+      "sha256": "2013bfb663d757581348f3088f1a3b3580e90b482043b5b79ec14547cee2fff3",
+      "status": "FOUND"
+    },
+    {
+      "bytes": 422720478,
+      "packaged": false,
+      "path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\results (65).zip",
+      "provenance": "repository historical copy",
+      "sha256": "ec5b962b9f6cd79330a5c2f974b49d22e9debb2c776b91533712c9a1094cd1e4",
+      "status": "FOUND"
+    },
+    {
+      "artifact": "E77 result ZIP",
+      "basis": "Downloads and repository root filename inventory; no result archive claimed",
+      "checked_locations": [
+        "C:\\Users\\pc\\Downloads\\results (69).zip",
+        "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\results (69).zip",
+        "C:\\Users\\pc\\Downloads\\E77*RESULT*.zip",
+        "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\E77*RESULT*.zip"
+      ],
+      "status": "NOT_FOUND"
+    }
+  ],
+  "provenance_rule": "Archive SHA-256 hashes raw ZIP bytes; selected source members retain their own member SHA-256. No nested results/checkpoint/raw ledger payload was opened.",
+  "schema": "r31-two-source-artifact-inventory-v1",
+  "scope": "E74-E77 notebooks and corresponding result archives, R30 evidence and Master; all packaged repository files have individual hashes in FILE_SHA256.json"
+}

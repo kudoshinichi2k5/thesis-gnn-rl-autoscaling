@@ -1,0 +1,11 @@
+﻿python : ----------------------------------------------------------------------
+At line:2 char:84
++ ... d-testing"; python -m unittest research.r35_lifecycle_offline_readine ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (---------------...---------------:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Ran 38 tests in 1.056s
+
+OK
+Prior post-change run: 36 tests, 1 failure in duplicate-watch fixture because snapshot resourceVersion was not seeded into watch dedup state. Corrected and reran. Attached audit_watch.py was adapted to the tuple-key coverage API; it was not run verbatim because it writes /mnt/data.

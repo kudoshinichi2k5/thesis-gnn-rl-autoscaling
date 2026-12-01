@@ -1,0 +1,7 @@
+{
+  "attempt_id": "42ce1bc9-825d-4a46-8f14-a69a3eb1d3e9",
+  "arm_id": "R31-DEV-00-frontend-UP-low-01-HOLD",
+  "status": "FAILED",
+  "primary_error": "GateError('remote_health_abort')",
+  "cleanup_errors": []
+}

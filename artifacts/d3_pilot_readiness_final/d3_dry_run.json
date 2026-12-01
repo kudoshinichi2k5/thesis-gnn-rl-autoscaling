@@ -1,0 +1,524 @@
+{
+  "created_utc": "2026-11-23T14:12:52.520173+00:00",
+  "d1_test_accessed": false,
+  "known_deployments_from_repository_chart": [
+    "adservice",
+    "cartservice",
+    "checkoutservice",
+    "currencyservice",
+    "emailservice",
+    "frontend",
+    "paymentservice",
+    "productcatalogservice",
+    "recommendationservice",
+    "shippingservice",
+    "redis-cart"
+  ],
+  "manifest_path": "research\\d3\\m73_b7_targeted_experiment_manifest.csv",
+  "manifest_sha256": "dcedaa96133ef79d0457c0bf5ae4767c8c167729854f43c00e7cdc91addf3d98",
+  "mutation": false,
+  "namespace_required_for_live_execution": "online-boutique",
+  "planned_rows": [
+    {
+      "action_kind": "UP_PLUS_ONE",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11001",
+      "rebuilt_trace": {
+        "designed_mean_rps": 20.284452493970058,
+        "event_count": 1800,
+        "event_hash": "b2298533996bcf97594abd65f0c137df57c5de13ac5a16fc3594634e09dacf22",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "2be1a57c464d00ad7ff577b95099adf44999c57f533219fc0c6325e2a00c6b71"
+      },
+      "registered_trace_id": "FIXED_pareto_11001",
+      "target_services": [
+        "recommendationservice"
+      ],
+      "transition": "1->2",
+      "variant": "INTERVENTION",
+      "workload": "pareto",
+      "workload_seed": 11001
+    },
+    {
+      "action_kind": "HOLD",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11001",
+      "rebuilt_trace": {
+        "designed_mean_rps": 20.284452493970058,
+        "event_count": 1800,
+        "event_hash": "b2298533996bcf97594abd65f0c137df57c5de13ac5a16fc3594634e09dacf22",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "2be1a57c464d00ad7ff577b95099adf44999c57f533219fc0c6325e2a00c6b71"
+      },
+      "registered_trace_id": "FIXED_pareto_11001",
+      "target_services": [
+        "recommendationservice"
+      ],
+      "transition": "NO_CHANGE",
+      "variant": "MATCHED_HOLD",
+      "workload": "pareto",
+      "workload_seed": 11001
+    },
+    {
+      "action_kind": "UP_PLUS_ONE",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11002",
+      "rebuilt_trace": {
+        "designed_mean_rps": 28.085,
+        "event_count": 16948,
+        "event_hash": "bc76234f319140ac69025fe427ba8076343efaa639dbde9cda11c66d0d32bd9d",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "efe59b6ea8362df0747fd2131d0bced8b8afb9a48fdcecd7051312b021cc3c00"
+      },
+      "registered_trace_id": "FIXED_onoff_11002",
+      "target_services": [
+        "cartservice"
+      ],
+      "transition": "1->2",
+      "variant": "INTERVENTION",
+      "workload": "onoff",
+      "workload_seed": 11002
+    },
+    {
+      "action_kind": "HOLD",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11002",
+      "rebuilt_trace": {
+        "designed_mean_rps": 28.085,
+        "event_count": 16948,
+        "event_hash": "bc76234f319140ac69025fe427ba8076343efaa639dbde9cda11c66d0d32bd9d",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "efe59b6ea8362df0747fd2131d0bced8b8afb9a48fdcecd7051312b021cc3c00"
+      },
+      "registered_trace_id": "FIXED_onoff_11002",
+      "target_services": [
+        "cartservice"
+      ],
+      "transition": "NO_CHANGE",
+      "variant": "MATCHED_HOLD",
+      "workload": "onoff",
+      "workload_seed": 11002
+    },
+    {
+      "action_kind": "UP_PLUS_ONE",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11003",
+      "rebuilt_trace": {
+        "designed_mean_rps": 54.53479338125483,
+        "event_count": 5530,
+        "event_hash": "0df7215c4ea068bf48d568ab7bf1276ed15a4fce931dfde472ae457072076cc1",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "85c9f5f8f12774e0ac821eff81908c225f6bf8e99e1e0e2627a0df116462aeff"
+      },
+      "registered_trace_id": "FIXED_nhpp_11003",
+      "target_services": [
+        "adservice"
+      ],
+      "transition": "1->2",
+      "variant": "INTERVENTION",
+      "workload": "nhpp",
+      "workload_seed": 11003
+    },
+    {
+      "action_kind": "HOLD",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11003",
+      "rebuilt_trace": {
+        "designed_mean_rps": 54.53479338125483,
+        "event_count": 5530,
+        "event_hash": "0df7215c4ea068bf48d568ab7bf1276ed15a4fce931dfde472ae457072076cc1",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "85c9f5f8f12774e0ac821eff81908c225f6bf8e99e1e0e2627a0df116462aeff"
+      },
+      "registered_trace_id": "FIXED_nhpp_11003",
+      "target_services": [
+        "adservice"
+      ],
+      "transition": "NO_CHANGE",
+      "variant": "MATCHED_HOLD",
+      "workload": "nhpp",
+      "workload_seed": 11003
+    },
+    {
+      "action_kind": "UP_PLUS_ONE",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11004",
+      "rebuilt_trace": {
+        "designed_mean_rps": 20.284452493970058,
+        "event_count": 1849,
+        "event_hash": "967ed3e4bfa30ec54d465e0801405d21a8196bbd3f382444c0204d228bff70c3",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "f42d3b98d25519c27bab88c43db615accc6c5d920db6a0f6f164a603106d4acc"
+      },
+      "registered_trace_id": "FIXED_pareto_11004",
+      "target_services": [
+        "checkoutservice"
+      ],
+      "transition": "1->2",
+      "variant": "INTERVENTION",
+      "workload": "pareto",
+      "workload_seed": 11004
+    },
+    {
+      "action_kind": "HOLD",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11004",
+      "rebuilt_trace": {
+        "designed_mean_rps": 20.284452493970058,
+        "event_count": 1849,
+        "event_hash": "967ed3e4bfa30ec54d465e0801405d21a8196bbd3f382444c0204d228bff70c3",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "f42d3b98d25519c27bab88c43db615accc6c5d920db6a0f6f164a603106d4acc"
+      },
+      "registered_trace_id": "FIXED_pareto_11004",
+      "target_services": [
+        "checkoutservice"
+      ],
+      "transition": "NO_CHANGE",
+      "variant": "MATCHED_HOLD",
+      "workload": "pareto",
+      "workload_seed": 11004
+    },
+    {
+      "action_kind": "UP_PLUS_ONE",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11005",
+      "rebuilt_trace": {
+        "designed_mean_rps": 35.551641362238655,
+        "event_count": 3635,
+        "event_hash": "fe09a6cc0a2ec470a77659075f925bbceeec7435d79ec5029621fafe909b13fc",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "90baa0c34c34a39f48d692c04fa5ace3713581273253eea54070183f40376f16"
+      },
+      "registered_trace_id": "FIXED_nhpp_11005",
+      "target_services": [
+        "emailservice"
+      ],
+      "transition": "1->2",
+      "variant": "INTERVENTION",
+      "workload": "nhpp",
+      "workload_seed": 11005
+    },
+    {
+      "action_kind": "HOLD",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11005",
+      "rebuilt_trace": {
+        "designed_mean_rps": 35.551641362238655,
+        "event_count": 3635,
+        "event_hash": "fe09a6cc0a2ec470a77659075f925bbceeec7435d79ec5029621fafe909b13fc",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "90baa0c34c34a39f48d692c04fa5ace3713581273253eea54070183f40376f16"
+      },
+      "registered_trace_id": "FIXED_nhpp_11005",
+      "target_services": [
+        "emailservice"
+      ],
+      "transition": "NO_CHANGE",
+      "variant": "MATCHED_HOLD",
+      "workload": "nhpp",
+      "workload_seed": 11005
+    },
+    {
+      "action_kind": "UP_PLUS_ONE",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11006",
+      "rebuilt_trace": {
+        "designed_mean_rps": 20.8,
+        "event_count": 2080,
+        "event_hash": "e17e59a3a9fbd18626ae92b40e9ca668cab09d698095481e1719d2031bdd3a10",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "e52ad8c0a3beaa719133cfc0762fa378f433edc69135233131f39f39d5aab1e3"
+      },
+      "registered_trace_id": "FIXED_mmpp_11006",
+      "target_services": [
+        "paymentservice"
+      ],
+      "transition": "1->2",
+      "variant": "INTERVENTION",
+      "workload": "mmpp",
+      "workload_seed": 11006
+    },
+    {
+      "action_kind": "HOLD",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11006",
+      "rebuilt_trace": {
+        "designed_mean_rps": 20.8,
+        "event_count": 2080,
+        "event_hash": "e17e59a3a9fbd18626ae92b40e9ca668cab09d698095481e1719d2031bdd3a10",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "e52ad8c0a3beaa719133cfc0762fa378f433edc69135233131f39f39d5aab1e3"
+      },
+      "registered_trace_id": "FIXED_mmpp_11006",
+      "target_services": [
+        "paymentservice"
+      ],
+      "transition": "NO_CHANGE",
+      "variant": "MATCHED_HOLD",
+      "workload": "mmpp",
+      "workload_seed": 11006
+    },
+    {
+      "action_kind": "UP_PLUS_ONE",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11007",
+      "rebuilt_trace": {
+        "designed_mean_rps": 23.8925,
+        "event_count": 14221,
+        "event_hash": "e8e3c16cbb506d28baddef3061829e8d3deb925cb92f51f4ca0c8d5faea3520a",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "a6d2c8da21cc7f3e793ff744c8294cb22dafd06c916e1f412c70f627a7e1fd91"
+      },
+      "registered_trace_id": "FIXED_onoff_11007",
+      "target_services": [
+        "shippingservice"
+      ],
+      "transition": "1->2",
+      "variant": "INTERVENTION",
+      "workload": "onoff",
+      "workload_seed": 11007
+    },
+    {
+      "action_kind": "HOLD",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11007",
+      "rebuilt_trace": {
+        "designed_mean_rps": 23.8925,
+        "event_count": 14221,
+        "event_hash": "e8e3c16cbb506d28baddef3061829e8d3deb925cb92f51f4ca0c8d5faea3520a",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "a6d2c8da21cc7f3e793ff744c8294cb22dafd06c916e1f412c70f627a7e1fd91"
+      },
+      "registered_trace_id": "FIXED_onoff_11007",
+      "target_services": [
+        "shippingservice"
+      ],
+      "transition": "NO_CHANGE",
+      "variant": "MATCHED_HOLD",
+      "workload": "onoff",
+      "workload_seed": 11007
+    },
+    {
+      "action_kind": "DOWN_MINUS_ONE",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11008",
+      "rebuilt_trace": {
+        "designed_mean_rps": 20.284452493970058,
+        "event_count": 1804,
+        "event_hash": "2040786ea2eb9095595de0ec6d5ca0a60e7cf1c32a1ad05303001408df9536fe",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "2e4cc3510de2b518412a84158e888471cfe5b3c01cc49c7eaad2b17abd39cffe"
+      },
+      "registered_trace_id": "FIXED_pareto_11008",
+      "target_services": [
+        "frontend"
+      ],
+      "transition": "2->1",
+      "variant": "INTERVENTION",
+      "workload": "pareto",
+      "workload_seed": 11008
+    },
+    {
+      "action_kind": "HOLD",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11008",
+      "rebuilt_trace": {
+        "designed_mean_rps": 20.284452493970058,
+        "event_count": 1804,
+        "event_hash": "2040786ea2eb9095595de0ec6d5ca0a60e7cf1c32a1ad05303001408df9536fe",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "2e4cc3510de2b518412a84158e888471cfe5b3c01cc49c7eaad2b17abd39cffe"
+      },
+      "registered_trace_id": "FIXED_pareto_11008",
+      "target_services": [
+        "frontend"
+      ],
+      "transition": "NO_CHANGE",
+      "variant": "MATCHED_HOLD",
+      "workload": "pareto",
+      "workload_seed": 11008
+    },
+    {
+      "action_kind": "DOWN_MINUS_ONE",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11009",
+      "rebuilt_trace": {
+        "designed_mean_rps": 17.84,
+        "event_count": 1748,
+        "event_hash": "ea098cf931a19e6ec9d3a45af221d2274e18ed8d170a1b596eb139ad466679b6",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "c1cd2419bd9f8d1738b1ca48215a9a7f7391b48ce5d5aeefd4b5c5be39b768aa"
+      },
+      "registered_trace_id": "FIXED_mmpp_11009",
+      "target_services": [
+        "currencyservice"
+      ],
+      "transition": "2->1",
+      "variant": "INTERVENTION",
+      "workload": "mmpp",
+      "workload_seed": 11009
+    },
+    {
+      "action_kind": "HOLD",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11009",
+      "rebuilt_trace": {
+        "designed_mean_rps": 17.84,
+        "event_count": 1748,
+        "event_hash": "ea098cf931a19e6ec9d3a45af221d2274e18ed8d170a1b596eb139ad466679b6",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "c1cd2419bd9f8d1738b1ca48215a9a7f7391b48ce5d5aeefd4b5c5be39b768aa"
+      },
+      "registered_trace_id": "FIXED_mmpp_11009",
+      "target_services": [
+        "currencyservice"
+      ],
+      "transition": "NO_CHANGE",
+      "variant": "MATCHED_HOLD",
+      "workload": "mmpp",
+      "workload_seed": 11009
+    },
+    {
+      "action_kind": "CONCURRENT_UP_PLUS_ONE",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11010",
+      "rebuilt_trace": {
+        "designed_mean_rps": 20.284452493970058,
+        "event_count": 1836,
+        "event_hash": "9680171f0438039e200023e23341a6a46da3478c4c5a77e0dfebf8125aa6772a",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "c916c2c15a755196a7b8026d4bf365d3605eb6d8e5e4fba70b23046c76d39e90"
+      },
+      "registered_trace_id": "FIXED_pareto_11010",
+      "target_services": [
+        "frontend",
+        "recommendationservice"
+      ],
+      "transition": "1->2 EACH",
+      "variant": "INTERVENTION",
+      "workload": "pareto",
+      "workload_seed": 11010
+    },
+    {
+      "action_kind": "HOLD",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "B7_11010",
+      "rebuilt_trace": {
+        "designed_mean_rps": 20.284452493970058,
+        "event_count": 1836,
+        "event_hash": "9680171f0438039e200023e23341a6a46da3478c4c5a77e0dfebf8125aa6772a",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "c916c2c15a755196a7b8026d4bf365d3605eb6d8e5e4fba70b23046c76d39e90"
+      },
+      "registered_trace_id": "FIXED_pareto_11010",
+      "target_services": [
+        "frontend",
+        "recommendationservice"
+      ],
+      "transition": "NO_CHANGE",
+      "variant": "MATCHED_HOLD",
+      "workload": "pareto",
+      "workload_seed": 11010
+    }
+  ],
+  "ppo_105d_training_authorized": false,
+  "scalable_services": [
+    "adservice",
+    "cartservice",
+    "checkoutservice",
+    "currencyservice",
+    "emailservice",
+    "frontend",
+    "paymentservice",
+    "productcatalogservice",
+    "recommendationservice",
+    "shippingservice"
+  ],
+  "schema": "d3_prospective_dry_run_v1",
+  "scientific_notes": [
+    "The same seed identifies the same open-loop arrival trace, not identical HTTP operations.",
+    "Client operation timestamps remain response-dependent and must be captured per run.",
+    "Redis is in the graph but is not a scalable target and may lack Jaeger server spans."
+  ]
+}

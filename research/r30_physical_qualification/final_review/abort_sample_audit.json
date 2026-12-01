@@ -1,0 +1,51 @@
+{
+  "failure_utc": "2026-11-30T15:44:06.298415+00:00",
+  "failure_error": "GateError('Q_node_usage_ceiling_node-app-worker-2')",
+  "exact_failing_node_metric": null,
+  "failing_dimension": null,
+  "reason": "q_validate_snapshot raised before NODE_METRICS_SAMPLE write; no raw precheck event existed in the executed version",
+  "last_accepted_before_failure": {
+    "journal_event": "NODE_METRICS_SAMPLE",
+    "journal_time_utc": "2026-11-30T15:43:50.801130+00:00",
+    "source_timestamp": "2026-11-30T15:43:46Z",
+    "window": "20.162s",
+    "cpu_raw": "2269424709n",
+    "memory_raw": "2352968Ki"
+  },
+  "first_sample_after_failure": {
+    "journal_event": "NODE_METRICS_SAMPLE",
+    "journal_time_utc": "2026-11-30T15:44:22.355605+00:00",
+    "source_timestamp": "2026-11-30T15:44:16Z",
+    "window": "20.185s",
+    "cpu_raw": "2246488432n",
+    "memory_raw": "2354012Ki"
+  },
+  "remote_workload_file_names": [
+    "arrival_trace.csv",
+    "client_requests.csv",
+    "designed_rate.csv",
+    "driver_report.json",
+    "driver_started.json",
+    "in_flight.csv",
+    "latest_health.json",
+    "loadgen_resources.csv",
+    "locust.log",
+    "owner.json",
+    "r30_start_receipt.json",
+    "receipt.json",
+    "registration.json",
+    "sessions.csv",
+    "start_receipt.json",
+    "stop_receipt.json",
+    "telemetry_raw.json",
+    "trace_meta.json"
+  ],
+  "remote_workload_node_metric_present": false,
+  "preflight_snapshot_worker_source_timestamp": "2026-11-30T15:00:41Z",
+  "preflight_snapshot_is_failing_sample": false,
+  "search_scope": [
+    "retry journal",
+    "copied remote workload files",
+    "current preflight node metrics"
+  ]
+}

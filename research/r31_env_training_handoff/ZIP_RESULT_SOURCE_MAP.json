@@ -1,0 +1,368 @@
+{
+  "note": "Only listed source and contract members were read. Nested results ZIPs, checkpoints and raw ledgers were not opened.",
+  "source_extraction": [
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (65).zip",
+      "bytes": 293733,
+      "member": "E74_OVERNIGHT/worker.py",
+      "packaged_path": "downloads_result_source/results_65/worker.py",
+      "sha256": "52ccafa4fae756eb46c6548ce3876df59de2cbcd22a03a07e0a6c3a0456b435a",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (65).zip",
+      "bytes": 4137,
+      "member": "E74_OVERNIGHT/overnight_status.json",
+      "packaged_path": "downloads_result_source/results_65/overnight_status.json",
+      "sha256": "8c6cc33cb3553b21976f80cf8b4e20b78300d40c1442915a5e69213da00270e9",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (65).zip",
+      "bytes": 970,
+      "member": "E74_OVERNIGHT/per_seed_gates.csv",
+      "packaged_path": "downloads_result_source/results_65/per_seed_gates.csv",
+      "sha256": "475a87b96e6f1c089da7b8e0af62008087b9419e5d2647f40a3ddea98a705482",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 355295,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/executed_notebook_cells.py",
+      "packaged_path": "downloads_result_source/results_66/executed_notebook_cells.py",
+      "sha256": "376137e1ebeca947e8a1ec6a4bfea9d3b01f5d8fe9eb89c227c49baf7caff5a0",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 5863,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/core_open_balanced.py",
+      "packaged_path": "downloads_result_source/results_66/core_open_balanced.py",
+      "sha256": "07bbce2386afe18dd18c4acdba62b8b98ebc931b9f0eb892412c6264da426308",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 5642,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/corrected_core_exact.py",
+      "packaged_path": "downloads_result_source/results_66/corrected_core_exact.py",
+      "sha256": "cdb75a8c655cec0c30b74f2045dfb4454fddfefaff882bd1088c720d59879a7f",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 2081,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/relational_pressure_features.py",
+      "packaged_path": "downloads_result_source/results_66/relational_pressure_features.py",
+      "sha256": "d8361ac9dfae5cd53b5cd163a04d9dce7cb4b19d75e8b9f42ac68a69fd1b597b",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 3765,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/shared_observation_functions.py",
+      "packaged_path": "downloads_result_source/results_66/shared_observation_functions.py",
+      "sha256": "1f8a094d66cd75fb46900bc97ff73078ede88f3f83ea3e0c118c48fc68c31e7c",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 1241,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/history_observation_functions.py",
+      "packaged_path": "downloads_result_source/results_66/history_observation_functions.py",
+      "sha256": "4f3c4d98fc2ab0f92e6f90f762392e1edc78c80d7b2e8ea1b84f4a2f1b163d73",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 524,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/client_qos_observation_functions.py",
+      "packaged_path": "downloads_result_source/results_66/client_qos_observation_functions.py",
+      "sha256": "f583c1e97d03e87ef34f55a42eaeb577d1ef112f12544d1b69cfbddac7450a72",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 4889,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/operational_gate.py",
+      "packaged_path": "downloads_result_source/results_66/operational_gate.py",
+      "sha256": "f8dd9df9a1547c3d4adb1ad9ce40cb2068bd1a73a8ff378ad85c2768c8dd67aa",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 1866,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/shadow_gae_stats.py",
+      "packaged_path": "downloads_result_source/results_66/shadow_gae_stats.py",
+      "sha256": "edb81d2a6fb04c698b3a41ed0d32f68af4812dbfca45b8902ea7f7ff3883758a",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 589,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/bounded_latency_shortfall.py",
+      "packaged_path": "downloads_result_source/results_66/bounded_latency_shortfall.py",
+      "sha256": "ccbe5f4597c8dcf1dd6dcbaa6517f03b72979bb4ea82ebbe824f1097d9ea7f37",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 19349,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/reduced_calibration.json",
+      "packaged_path": "downloads_result_source/results_66/reduced_calibration.json",
+      "sha256": "dce5a6217a45d266e50491609b24728fdc38922252cb81bdde72c89477045249",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 8239,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/capacity_ensemble_contract.json",
+      "packaged_path": "downloads_result_source/results_66/capacity_ensemble_contract.json",
+      "sha256": "4825a6d17f1419ef2cb1feccb80c75723587d52444ed27c1d8bb42d62289deaa",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 407,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/e48_environment_contract.json",
+      "packaged_path": "downloads_result_source/results_66/e48_environment_contract.json",
+      "sha256": "02b88f705531511c20f0d44414168292fceea48ca919390745c1b9e423775bc9",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 1472,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/e75_observation_contract.json",
+      "packaged_path": "downloads_result_source/results_66/e75_observation_contract.json",
+      "sha256": "5afca8396ad6613665c11f31e782f80f99e54997b7bfc279551477ecbf390ecf",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 27661,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/e75_observation_schema.csv",
+      "packaged_path": "downloads_result_source/results_66/e75_observation_schema.csv",
+      "sha256": "3169869f5bbf1af4fa416d399df86e85f405bc10115a86545c37dbe5820aac25",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 707,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/e75_research_protocol.json",
+      "packaged_path": "downloads_result_source/results_66/e75_research_protocol.json",
+      "sha256": "dfb55d142941aab80d25c93bc846b71caeffbfd98b10f75f771c2842bbcaa7f2",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 1245,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/e75_decision_screen.json",
+      "packaged_path": "downloads_result_source/results_66/e75_decision_screen.json",
+      "sha256": "2db18fc022d138e847df8727383af8b0e07dc055b68437e675c498b7c48b5aad",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 32550,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/run_manifest.json",
+      "packaged_path": "downloads_result_source/results_66/run_manifest.json",
+      "sha256": "bef121451c2ab5d15b7c0faddeb49accc2b6800fb7e9a5692444d57751e6cf71",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (66).zip",
+      "bytes": 3207,
+      "member": "E75_ATTEMPTS/20261130T063019_304405Z/artifacts/E75_RESEARCH_REPORT_VI.md",
+      "packaged_path": "downloads_result_source/results_66/E75_RESEARCH_REPORT_VI.md",
+      "sha256": "3603701042414ca9499f25ee956ce4ca1778cecf621fbab6f13baf1b84e4eeac",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (67).zip",
+      "bytes": 2224,
+      "member": "E75_DIAGNOSTIC_ATTEMPTS/20261130T081840_330214Z/artifacts/diagnostic_manifest.json",
+      "packaged_path": "downloads_result_source/results_67/diagnostic_manifest.json",
+      "sha256": "22fbab1a0fa29b72cbd438565af30c565e4b99357d3fe55833baabf260505749",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (67).zip",
+      "bytes": 1159,
+      "member": "E75_DIAGNOSTIC_ATTEMPTS/20261130T081840_330214Z/artifacts/diagnostic_source_checks.csv",
+      "packaged_path": "downloads_result_source/results_67/diagnostic_source_checks.csv",
+      "sha256": "ab3077ebf89d181dd8b2a1d320574c133ff3d50859c4827fd5450115e853304f",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (67).zip",
+      "bytes": 1472,
+      "member": "E75_DIAGNOSTIC_ATTEMPTS/20261130T081840_330214Z/artifacts/e75_observation_contract.json",
+      "packaged_path": "downloads_result_source/results_67/e75_observation_contract.json",
+      "sha256": "5afca8396ad6613665c11f31e782f80f99e54997b7bfc279551477ecbf390ecf",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (67).zip",
+      "bytes": 27661,
+      "member": "E75_DIAGNOSTIC_ATTEMPTS/20261130T081840_330214Z/artifacts/e75_observation_schema.csv",
+      "packaged_path": "downloads_result_source/results_67/e75_observation_schema.csv",
+      "sha256": "3169869f5bbf1af4fa416d399df86e85f405bc10115a86545c37dbe5820aac25",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 354198,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/executed_notebook_cells.py",
+      "packaged_path": "downloads_result_source/results_68/executed_notebook_cells.py",
+      "sha256": "79efdaeae9fa4063b0ad63df4a644dccf36cfafee62e2410bf66700f61e9c468",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 5863,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/core_open_balanced.py",
+      "packaged_path": "downloads_result_source/results_68/core_open_balanced.py",
+      "sha256": "07bbce2386afe18dd18c4acdba62b8b98ebc931b9f0eb892412c6264da426308",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 5642,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/corrected_core_exact.py",
+      "packaged_path": "downloads_result_source/results_68/corrected_core_exact.py",
+      "sha256": "cdb75a8c655cec0c30b74f2045dfb4454fddfefaff882bd1088c720d59879a7f",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 3765,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/shared_observation_functions.py",
+      "packaged_path": "downloads_result_source/results_68/shared_observation_functions.py",
+      "sha256": "1f8a094d66cd75fb46900bc97ff73078ede88f3f83ea3e0c118c48fc68c31e7c",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 1241,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/history_observation_functions.py",
+      "packaged_path": "downloads_result_source/results_68/history_observation_functions.py",
+      "sha256": "4f3c4d98fc2ab0f92e6f90f762392e1edc78c80d7b2e8ea1b84f4a2f1b163d73",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 524,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/client_qos_observation_functions.py",
+      "packaged_path": "downloads_result_source/results_68/client_qos_observation_functions.py",
+      "sha256": "f583c1e97d03e87ef34f55a42eaeb577d1ef112f12544d1b69cfbddac7450a72",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 4889,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/operational_gate.py",
+      "packaged_path": "downloads_result_source/results_68/operational_gate.py",
+      "sha256": "f8dd9df9a1547c3d4adb1ad9ce40cb2068bd1a73a8ff378ad85c2768c8dd67aa",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 1866,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/shadow_gae_stats.py",
+      "packaged_path": "downloads_result_source/results_68/shadow_gae_stats.py",
+      "sha256": "edb81d2a6fb04c698b3a41ed0d32f68af4812dbfca45b8902ea7f7ff3883758a",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 589,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/bounded_latency_shortfall.py",
+      "packaged_path": "downloads_result_source/results_68/bounded_latency_shortfall.py",
+      "sha256": "ccbe5f4597c8dcf1dd6dcbaa6517f03b72979bb4ea82ebbe824f1097d9ea7f37",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 19349,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/reduced_calibration.json",
+      "packaged_path": "downloads_result_source/results_68/reduced_calibration.json",
+      "sha256": "dce5a6217a45d266e50491609b24728fdc38922252cb81bdde72c89477045249",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 8239,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/capacity_ensemble_contract.json",
+      "packaged_path": "downloads_result_source/results_68/capacity_ensemble_contract.json",
+      "sha256": "4825a6d17f1419ef2cb1feccb80c75723587d52444ed27c1d8bb42d62289deaa",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 407,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/e48_environment_contract.json",
+      "packaged_path": "downloads_result_source/results_68/e48_environment_contract.json",
+      "sha256": "02b88f705531511c20f0d44414168292fceea48ca919390745c1b9e423775bc9",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 20985,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/e76_observation_schema.csv",
+      "packaged_path": "downloads_result_source/results_68/e76_observation_schema.csv",
+      "sha256": "6e5e18c00c62a38cf99bd954fbbfc07da2697c66feddba06c54b9182756fa344",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 730,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/e76_research_protocol.json",
+      "packaged_path": "downloads_result_source/results_68/e76_research_protocol.json",
+      "sha256": "14de86f5a52575c7f4e85d92ff8c6da32ead64c0d46bdb9462326d7820f8f276",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 1245,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/e76_decision_screen.json",
+      "packaged_path": "downloads_result_source/results_68/e76_decision_screen.json",
+      "sha256": "65088d544ea34e91321e17b2172e7a74c6a1ca572755cdf44d4b3cbfee9e494d",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 33432,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/run_manifest.json",
+      "packaged_path": "downloads_result_source/results_68/run_manifest.json",
+      "sha256": "f0a262e8cd5aef104aaaebfe44e7f5d708c3c16b266c88a8d1a8e0112d14c669",
+      "status": "FOUND"
+    },
+    {
+      "archive": "C:\\Users\\pc\\Downloads\\results (68).zip",
+      "bytes": 3304,
+      "member": "E76_ATTEMPTS/20261130T084217_663247Z/artifacts/E76_RESEARCH_REPORT_VI.md",
+      "packaged_path": "downloads_result_source/results_68/E76_RESEARCH_REPORT_VI.md",
+      "sha256": "713a0ad5bea7cf8f762776333b2c0f2fa7220fb04ac076706183d60cc476048b",
+      "status": "FOUND"
+    },
+    {
+      "bytes": 381149,
+      "not_executed": true,
+      "packaged_path": "downloads_result_source/E77_extracted_notebook_code_cells.py.txt",
+      "sha256": "95af4c6d63f46c33cad9d335a9d99f65fc2ed0840a3b9fc2497aeac245cf60ee",
+      "source": "C:\\Users\\pc\\Downloads\\E77_MATCHED_UPDATE_FRESH_PPO_COMPACT.ipynb",
+      "status": "EXTRACTED_FROM_NOTEBOOK"
+    },
+    {
+      "artifact": "E77 result ZIP",
+      "basis": "Downloads and repository root filename inventory; no result archive claimed",
+      "checked_locations": [
+        "C:\\Users\\pc\\Downloads\\results (69).zip",
+        "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\results (69).zip",
+        "C:\\Users\\pc\\Downloads\\E77*RESULT*.zip",
+        "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\E77*RESULT*.zip"
+      ],
+      "status": "NOT_FOUND"
+    }
+  ]
+}
