@@ -112,6 +112,18 @@ Thực hiện tuần tự; mỗi bước cần được xác nhận trước khi
 - Istio/Envoy gửi Zipkin spans tới Jaeger trên node-observability cổng `9411`; Jaeger UI ở `16686`, Prometheus ở `9090`, Grafana ở `3000`.
 - Locust chạy trên node-loadgen riêng; không dùng loadgenerator template upstream vì script vendor xóa template đó.
 
+## Kiểm toán chỉ đọc từ một nơi
+
+Từ WSL tại repository root, chạy một entrypoint để kiểm tra K3s, monitoring và OpenStack mà không cần SSH thủ công vào từng VM:
+
+```bash
+bash cluster-setup/read-only-audit.sh
+```
+
+Script đọc IP hiện tại từ file runtime `cluster-setup/node-ips.env`, SSH tới `node-app` và `node-observability`, rồi kiểm tra cả worker qua Kubernetes API. OpenStack CLI được chạy ngay trên WSL để lấy VM/security-group inventory; cần CLI đã đăng nhập vào đúng project. Mặc định SSH dùng `~/.ssh/kltn_autoscaling`; nếu key ở nơi khác, chạy `SSH_KEY="$HOME/.ssh/<key>" bash cluster-setup/read-only-audit.sh`. Nạp key vào SSH agent trước nếu key được bảo vệ bằng passphrase; script dùng `BatchMode` và không hỏi/ghi passphrase.
+
+Entry point này chỉ gọi lệnh đọc, không lấy nội dung Secret, thay đổi tài nguyên, chạy workload hay scale replica. Mỗi mục lỗi được in rõ; script vẫn chạy tiếp các nguồn còn lại và trả exit code khác `0` nếu có kiểm tra không hoàn tất. Nếu một IP trong file runtime đã cũ, cập nhật file bằng quy trình Terraform hiện có rồi chạy lại.
+
 ## Bảo mật
 
 - Không commit hoặc chia sẻ `k3s-node-token.txt`, kubeconfig, Prometheus token, `ksm-kubeconfig`, OpenRC credentials, SSH private key hoặc Terraform state.
