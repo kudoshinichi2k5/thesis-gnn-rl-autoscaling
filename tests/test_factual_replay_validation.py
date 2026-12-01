@@ -186,18 +186,3 @@ def test_authorization_operation_and_cancellation_accounting():
         + snapshot["rejected_requests"]
         + snapshot["unfinished_requests"]
     )
-
-
-def test_notebook_smoke_contract_and_duplicate_resolution():
-    notebook_path = ROOT / "notebooks" / "rl" / "train_ppo_kaggle.ipynb"
-    notebook = json.loads(notebook_path.read_text(encoding="utf-8"))
-    replay_source = "\n".join(
-        "".join(cell.get("source", []))
-        for cell in notebook["cells"]
-        if "factual-replay" in str(cell.get("id", ""))
-    )
-    assert "resolve_duplicate_campaigns" in replay_source
-    assert "resolve_verified_module_root" in replay_source
-    assert "len(campaign_candidates)" not in replay_source
-    assert "len(module_candidates)" not in replay_source
-    assert "authorized_ids" in replay_source

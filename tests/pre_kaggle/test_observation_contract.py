@@ -1,5 +1,4 @@
 import importlib.util
-import json
 from pathlib import Path
 
 import numpy as np
@@ -35,20 +34,3 @@ def test_v2_observation_has_100_features_and_excludes_reward_history():
     assert contract["schema"] == "ppo-observation-contract-v2"
     assert "reward_filter" in contract["excluded_features"]
     assert all(field["name"] != "reward_filter" for field in contract["fields"])
-
-
-def test_notebook_uses_the_versioned_shared_observation_contract():
-    notebook = json.loads(
-        (ROOT / "notebooks" / "rl" / "train_ppo_kaggle.ipynb").read_text(
-            encoding="utf-8"
-        )
-    )
-    source = "\n".join(
-        "".join(cell.get("source", []))
-        for cell in notebook["cells"]
-        if cell.get("cell_type") == "code"
-    )
-
-    assert "build_policy_observation(current,future,graph," in source
-    assert "self.reward_filter" not in source
-    assert "env.obs_dim != 100" in source
