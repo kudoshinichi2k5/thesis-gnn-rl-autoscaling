@@ -1,0 +1,21 @@
+{
+  "E11C-B01_raw_train_node_completion.csv": "4dbf0d93cacab48135a365e13cb795d87dc8e6bb414d30c730d521c4869103e1",
+  "E11C-B02_cpu_fits.csv": "4a795b62a7d39cccd557dff3a3bb2b6632a833c6cb2101faa01d2177fd1ad5d4",
+  "E11C-B03_residuals.csv": "d7050c6c8593e6954d2859cfd95f270707a7afa5e2a27b11c03a781892ca1ade",
+  "E11C-B04_SEMANTICS_VI.md": "45204ea3db25887429589dc8814ab3910023102facd54c7bb420cbd89328e24c",
+  "E11C-E01_transaction_tests.csv": "6c7dbf3f0a7452686dd46a5edf8f717c39cfae2aed34a874b78f471ee0936ea9",
+  "E11C-E02_runtime.json": "f5d618fea6b209adde5b3edfa5a676efed7fc9fc0a0f881f3e73fdb8bae99b98",
+  "E11C-I01_INTERVENTION_raw.csv": "f549ba992be5ce95d60e8e99dc6c9b120d1e2b1dcafac2ca0d1120229783f283",
+  "E11C-I01_MATCHED_HOLD_raw.csv": "be1b6d66d61f4bb3d771cb8e452f86eaf0a4c7c38d225e3a6d21857f0028cafc",
+  "E11C-I02_cohorts.csv": "dcb284e252e42b85253582b03acee2d5874520c5e33dfead182f1632ee5bf28a",
+  "E11C-I03_lifecycle.csv": "77fa57298b90e770af60e409ad58c3595dad31f04f210cd3e67a8a2ca2c55148",
+  "E11C-I04_DiD.csv": "c8a70775413bcd3f1981616a81d632183f8264b64b33d8ba623f5203b6e341f8",
+  "E11C-I05_d2_action_events.csv": "ec4a36617db487f219076354ec00f254e597805d2944122cb4b0d2e0a89a78ac",
+  "E11C-I05_d2_pilot_windows_enriched.csv": "e00d0569d57aa06061d0aff0ffb9706734177f5d24d58f6a5f5c779f26cc6334",
+  "E11C-K01_PREFLIGHT_VI.md": "490e0b671f2054a755ecdf597c0a341d533cd2bbd7115fb5468a249fa04f8bc5",
+  "E11C-K02_historical_deployments.json": "0c4c0387fc87b5589e74ad42a98e785269d1238b58ed26371a995d2c91a6ead1",
+  "E11C-X01_supervisor.json": "25e22d69095f7da7facc021d722efc38748023c9fb17a2828efe79b37f43763e",
+  "e11_completion.py": "fc00df351c0de0ba814bcb90b3547a94703feb59810c84f59248c0178d9baccc",
+  "focused_535556_runtime.py": "4549a9e72965e95d61eda3a92a6892d46375e8bcfdf112fd4c7c9960682ce63c",
+  "README_VI.md": "6cc6f61947634961e5588658a02dcb0cbe29b7d50cbc5d63a92a14f76141b89c"
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "e46-r1-read-only-preflight-v1",
+  "path": "thesis OpenStack/K3s node-app 192.168.120.242 via sudo k3s kubectl",
+  "forbidden_paths_not_used": ["WSL localhost kubeconfig", "AKS/EKS contexts"],
+  "offline_reused_identity": {"namespace":"online-boutique","server_version":"v1.34.9+k3s1","deployments":11,"namespace_pods":13,"cluster_pods":19,"ready_nodes":3,"hpas":0},
+  "gates": {"prometheus_identity":"BLOCKED_NOT_VERIFIED","freshness":"BLOCKED_NOT_VERIFIED","coverage":"BLOCKED_NOT_VERIFIED","clock_alignment":"BLOCKED_NOT_VERIFIED","endpoint_identity":"BLOCKED_NOT_VERIFIED","resource_admission":"BLOCKED_INCOMPLETE","workload_launch":false,"mutation":false,"sealed_test":false},
+  "ssh_attempt": {"windows_result":"Permission denied: identity file/connect to 192.168.120.242","wsl_result":"WSL/Service/CreateInstance E_ACCESSDENIED","no_credentials_archived":true},
+  "decision":"NOT_READY_FOR_LIVE_PILOT",
+  "reason":"Live thesis path is unavailable in this environment; no gate is inferred from stale/offline snapshots."
+}

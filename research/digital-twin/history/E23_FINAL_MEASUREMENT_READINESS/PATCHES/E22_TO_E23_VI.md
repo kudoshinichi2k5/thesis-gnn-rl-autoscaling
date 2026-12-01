@@ -1,0 +1,7 @@
+# E23-PATCH — thay đổi từ E22
+
+1. `campaign_executor.py`: không còn khóa `resourceVersion` theo snapshot đăng ký. Executor giữ `baseline_resource_versions` trong state, kiểm tra phiên bản hiện tại trước mỗi arm, dùng optimistic JSON patch UID/RV/replica, rồi cập nhật phiên bản mới sau restore. Thay đổi resourceVersion hợp lệ do chính arm/rollback tạo ra; UID, template fingerprint, ownership, controller và resource admission vẫn bắt buộc. External mutation hoặc replacement dừng fail-closed.
+2. Stage custody: `QUALIFICATION -> BRACKET_QUALIFICATION -> REPLICATION` được lưu trong state. Arm replication cần hai stage trước đã hoàn tất; arm ID có thể bị giới hạn bởi `permitted_arm_ids`; duplicate/retry vẫn yêu cầu retry authorization và exclusion reason.
+3. `measurement.py`: request phải gắn session khi trường có mặt; orphan, driver exception, duplicate IDs, terminal start/completion counter mismatch, invalid times/latency, dropped arrival, lag, concurrency cap và unfinished/censored population làm quality fail. HTTP error được giữ là `http_error_count`/`error_fraction`, không bị coi là acquisition failure.
+4. Window contract: warmup, measurement, arrival-stop và drain-end được truyền riêng. Request-start cohort và completion throughput tách nhau; delayed completion hợp lệ trong drain không bị censor. Right censor chỉ áp dụng khi request thuộc cohort và chưa kết thúc đến drain-end.
+5. `test_executor.py`, `test_measurement.py`, `test_pipeline.py` và supervisor regression được chạy lại. Không sửa simulator, reward, action space, observation hay PPO.

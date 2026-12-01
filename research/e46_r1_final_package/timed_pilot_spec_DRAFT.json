@@ -1,0 +1,76 @@
+{
+  "schema": "e46-r1-timed-pilot-spec-not-executable",
+  "authorization": false,
+  "status": "BLOCKED",
+  "family": "pareto",
+  "seed": 220100,
+  "load_level": 0.5,
+  "event_hash": "f150101786fae5cc59faf9d5b9600d72130b2009a072e7bbefbdcedc957a2350",
+  "trace_file_sha256": "e6bc778544a258608c0ca0de9a27389cf41f48b5e3dbcf2c325db5ef38088fbf",
+  "arms": [
+    {
+      "block_id": "A",
+      "order": 0,
+      "arm_id": "E46-A-HOLD-1",
+      "action": "HOLD",
+      "from_replicas": 1,
+      "to_replicas": 1
+    },
+    {
+      "block_id": "A",
+      "order": 1,
+      "arm_id": "E46-A-UP-1-2",
+      "action": "SCALE_UP",
+      "from_replicas": 1,
+      "to_replicas": 2
+    },
+    {
+      "block_id": "B",
+      "order": 2,
+      "arm_id": "E46-B-UP-1-2",
+      "action": "SCALE_UP",
+      "from_replicas": 1,
+      "to_replicas": 2
+    },
+    {
+      "block_id": "B",
+      "order": 3,
+      "arm_id": "E46-B-HOLD-1",
+      "action": "HOLD",
+      "from_replicas": 1,
+      "to_replicas": 1
+    }
+  ],
+  "duration_seconds": 900,
+  "drain_seconds": 120,
+  "anchor_seconds": 300,
+  "windows": {
+    "pre": [
+      240,
+      300
+    ],
+    "transition": [
+      300,
+      420
+    ],
+    "post_fixed": [
+      420,
+      900
+    ],
+    "post_all": [
+      300,
+      900
+    ]
+  },
+  "service": "frontend",
+  "initial_frontend": 1,
+  "initial_currencyservice": 1,
+  "notes": [
+    "Anchor and windows are proposed offline; freeze before any new outcome.",
+    "Do not run this specification with E24 executor.",
+    "All arms begin workload at same frozen full replica vector. UP only at anchor after fresh admission. HOLD no mutation.",
+    "Late readiness is recorded, not used to move primary windows.",
+    "Trace suitability must be verified from existing evidence before freeze; no adaptive trace selection from new pilot outcomes.",
+    "No live actions authorized."
+  ]
+}

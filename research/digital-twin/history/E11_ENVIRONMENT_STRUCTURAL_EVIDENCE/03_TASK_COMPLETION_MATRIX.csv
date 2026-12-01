@@ -1,0 +1,13 @@
+﻿workstream,status,evidence_id,note
+A,PARTIAL,E11-A01,Đã xuất 2310 hàng D1 thuộc allowlist; chưa tái dựng toàn bộ D0/D2/D3 từ raw.
+B,PARTIAL,E11-B01,"Xuất tham số cả 11 service; chưa refit CPU từ raw, chưa có chứng minh saturation."
+C,PARTIAL,E11-C01,Đã xếp hạng 11 service tại minimum; chưa xác nhận bottleneck migration thực.
+D,PARTIAL,E11-D01,Đã trích timing cũ và semantics; chưa tái dựng API/Pod events độc lập.
+E,PARTIAL,E11-E01,"Đã duyệt 413343 tổ hợp trạng thái/action; runtime atomic, placement và hồi quy chưa hoàn tất."
+F,PARTIAL,E11-F01,Đã trích phương trình nguồn; chưa thực thi trajectory invariants.
+G,PARTIAL,E11-G01,Trích reward; decomposition và finite-horizon search chưa chạy.
+H,PARTIAL,E11-H01,Đã ghi hợp đồng tối thiểu; chưa kiểm toán từng feature.
+I,PARTIAL,E11-I01,Đã xác minh nguồn frontend là mô phỏng; raw DiD chưa tái tính.
+J,PARTIAL,E11-J01,Đã xác minh ba nguồn; tổng quan yêu cầu còn thiếu.
+K,BLOCKED,E11-K01,Chưa exhaust toàn bộ dữ liệu; chưa chạy preflight live.
+L,PARTIAL,E11-L01,Quyết định thận trọng đã ghi; chưa hoàn tất scoring 8 tiêu chí.

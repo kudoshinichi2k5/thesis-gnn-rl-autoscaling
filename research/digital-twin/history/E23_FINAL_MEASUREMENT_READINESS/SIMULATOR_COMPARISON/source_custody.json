@@ -1,0 +1,17 @@
+{
+  "legacy_sha256": "533bd527548ddf50059a96b1a9578e19772a19b6e91b106973c29c3caeab325d",
+  "corrected_sha256": "cdb75a8c655cec0c30b74f2045dfb4454fddfefaff882bd1088c720d59879a7f",
+  "registry_sha256": "4825a6d17f1419ef2cb1feccb80c75723587d52444ed27c1d8bb42d62289deaa",
+  "calibration_sha256": "dce5a6217a45d266e50491609b24728fdc38922252cb81bdde72c89477045249",
+  "source_manifest_verified": true,
+  "matched_static_predictions": 36,
+  "physical_comparisons_executed": 0,
+  "reference_columns": [
+    "scenario",
+    "c11",
+    "c21",
+    "c12",
+    "c22",
+    "interaction"
+  ]
+}

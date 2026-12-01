@@ -1,0 +1,9 @@
+{
+  "rows": 4800,
+  "max_residual": {
+    "reward": 1.7763568394002505e-15,
+    "completed": 2.7284841053187847e-12,
+    "terminal_backlog": 2.3874235921539366e-12
+  },
+  "passed": true
+}

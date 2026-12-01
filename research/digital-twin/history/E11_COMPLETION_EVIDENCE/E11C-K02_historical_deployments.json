@@ -1,0 +1,464 @@
+{
+  "adservice": {
+    "available_replicas": 1,
+    "generation": 53,
+    "min_ready_seconds": 0,
+    "observed_generation": 53,
+    "ready_replicas": 1,
+    "resource_version": "3799527",
+    "spec_replicas": 1,
+    "template_affinity": {
+      "podAntiAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "podAffinityTerm": {
+              "labelSelector": {
+                "matchLabels": {
+                  "app": "adservice"
+                }
+              },
+              "topologyKey": "kubernetes.io/hostname"
+            },
+            "weight": 100
+          }
+        ]
+      }
+    },
+    "template_init_resources": [],
+    "template_node_selector": {},
+    "template_resources": [
+      {
+        "limits": {
+          "cpu": "500m",
+          "memory": "512Mi"
+        },
+        "requests": {
+          "cpu": "150m",
+          "memory": "256Mi"
+        }
+      }
+    ],
+    "template_tolerations": [],
+    "uid": "2a96f439-f9b7-4ff9-ae43-f2602de288c3"
+  },
+  "cartservice": {
+    "available_replicas": 2,
+    "generation": 265,
+    "min_ready_seconds": 0,
+    "observed_generation": 265,
+    "ready_replicas": 2,
+    "resource_version": "4031823",
+    "spec_replicas": 2,
+    "template_affinity": {
+      "podAntiAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "podAffinityTerm": {
+              "labelSelector": {
+                "matchLabels": {
+                  "app": "cartservice"
+                }
+              },
+              "topologyKey": "kubernetes.io/hostname"
+            },
+            "weight": 100
+          }
+        ]
+      }
+    },
+    "template_init_resources": [],
+    "template_node_selector": {},
+    "template_resources": [
+      {
+        "limits": {
+          "cpu": "500m",
+          "memory": "512Mi"
+        },
+        "requests": {
+          "cpu": "150m",
+          "memory": "256Mi"
+        }
+      }
+    ],
+    "template_tolerations": [],
+    "uid": "a580ba93-2410-46d7-a032-f406adb38698"
+  },
+  "checkoutservice": {
+    "available_replicas": 1,
+    "generation": 6,
+    "min_ready_seconds": 0,
+    "observed_generation": 6,
+    "ready_replicas": 1,
+    "resource_version": "3799035",
+    "spec_replicas": 1,
+    "template_affinity": {
+      "podAntiAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "podAffinityTerm": {
+              "labelSelector": {
+                "matchLabels": {
+                  "app": "checkoutservice"
+                }
+              },
+              "topologyKey": "kubernetes.io/hostname"
+            },
+            "weight": 100
+          }
+        ]
+      }
+    },
+    "template_init_resources": [],
+    "template_node_selector": {},
+    "template_resources": [
+      {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "150m",
+          "memory": "128Mi"
+        }
+      }
+    ],
+    "template_tolerations": [],
+    "uid": "d5dc13d7-3f02-48eb-9935-8febac4414b0"
+  },
+  "currencyservice": {
+    "available_replicas": 1,
+    "generation": 995,
+    "min_ready_seconds": 0,
+    "observed_generation": 995,
+    "ready_replicas": 1,
+    "resource_version": "4337323",
+    "spec_replicas": 1,
+    "template_affinity": {
+      "podAntiAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "podAffinityTerm": {
+              "labelSelector": {
+                "matchLabels": {
+                  "app": "currencyservice"
+                }
+              },
+              "topologyKey": "kubernetes.io/hostname"
+            },
+            "weight": 100
+          }
+        ]
+      }
+    },
+    "template_init_resources": [],
+    "template_node_selector": {},
+    "template_resources": [
+      {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "150m",
+          "memory": "128Mi"
+        }
+      }
+    ],
+    "template_tolerations": [],
+    "uid": "983f3f37-c894-4723-9fd6-73c2c0f69b6a"
+  },
+  "emailservice": {
+    "available_replicas": 1,
+    "generation": 38,
+    "min_ready_seconds": 0,
+    "observed_generation": 38,
+    "ready_replicas": 1,
+    "resource_version": "3799554",
+    "spec_replicas": 1,
+    "template_affinity": {
+      "podAntiAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "podAffinityTerm": {
+              "labelSelector": {
+                "matchLabels": {
+                  "app": "emailservice"
+                }
+              },
+              "topologyKey": "kubernetes.io/hostname"
+            },
+            "weight": 100
+          }
+        ]
+      }
+    },
+    "template_init_resources": [],
+    "template_node_selector": {},
+    "template_resources": [
+      {
+        "limits": {
+          "cpu": "1",
+          "memory": "512Mi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      }
+    ],
+    "template_tolerations": [],
+    "uid": "91105b91-f86e-48fd-a622-b4cb0bc92765"
+  },
+  "frontend": {
+    "available_replicas": 1,
+    "generation": 805,
+    "min_ready_seconds": 0,
+    "observed_generation": 805,
+    "ready_replicas": 1,
+    "resource_version": "5083201",
+    "spec_replicas": 1,
+    "template_affinity": {
+      "podAntiAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "podAffinityTerm": {
+              "labelSelector": {
+                "matchLabels": {
+                  "app": "frontend"
+                }
+              },
+              "topologyKey": "kubernetes.io/hostname"
+            },
+            "weight": 100
+          }
+        ]
+      }
+    },
+    "template_init_resources": [],
+    "template_node_selector": {},
+    "template_resources": [
+      {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "150m",
+          "memory": "128Mi"
+        }
+      }
+    ],
+    "template_tolerations": [],
+    "uid": "4a1b67f7-23e3-40ad-b84c-4781157e59d1"
+  },
+  "paymentservice": {
+    "available_replicas": 1,
+    "generation": 10,
+    "min_ready_seconds": 0,
+    "observed_generation": 10,
+    "ready_replicas": 1,
+    "resource_version": "3799455",
+    "spec_replicas": 1,
+    "template_affinity": {
+      "podAntiAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "podAffinityTerm": {
+              "labelSelector": {
+                "matchLabels": {
+                  "app": "paymentservice"
+                }
+              },
+              "topologyKey": "kubernetes.io/hostname"
+            },
+            "weight": 100
+          }
+        ]
+      }
+    },
+    "template_init_resources": [],
+    "template_node_selector": {},
+    "template_resources": [
+      {
+        "limits": {
+          "cpu": "500m",
+          "memory": "512Mi"
+        },
+        "requests": {
+          "cpu": "150m",
+          "memory": "256Mi"
+        }
+      }
+    ],
+    "template_tolerations": [],
+    "uid": "d79de385-f5c5-499f-9f77-c0d5ed34abbe"
+  },
+  "productcatalogservice": {
+    "available_replicas": 2,
+    "generation": 304,
+    "min_ready_seconds": 0,
+    "observed_generation": 304,
+    "ready_replicas": 2,
+    "resource_version": "4031775",
+    "spec_replicas": 2,
+    "template_affinity": {
+      "podAntiAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "podAffinityTerm": {
+              "labelSelector": {
+                "matchLabels": {
+                  "app": "productcatalogservice"
+                }
+              },
+              "topologyKey": "kubernetes.io/hostname"
+            },
+            "weight": 100
+          }
+        ]
+      }
+    },
+    "template_init_resources": [],
+    "template_node_selector": {},
+    "template_resources": [
+      {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "150m",
+          "memory": "128Mi"
+        }
+      }
+    ],
+    "template_tolerations": [],
+    "uid": "0b5a5a9f-5c1a-44f0-97cd-4512540e520c"
+  },
+  "recommendationservice": {
+    "available_replicas": 1,
+    "generation": 383,
+    "min_ready_seconds": 0,
+    "observed_generation": 383,
+    "ready_replicas": 1,
+    "resource_version": "5487175",
+    "spec_replicas": 1,
+    "template_affinity": {
+      "podAntiAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "podAffinityTerm": {
+              "labelSelector": {
+                "matchLabels": {
+                  "app": "recommendationservice"
+                }
+              },
+              "topologyKey": "kubernetes.io/hostname"
+            },
+            "weight": 100
+          }
+        ]
+      }
+    },
+    "template_init_resources": [],
+    "template_node_selector": {},
+    "template_resources": [
+      {
+        "limits": {
+          "cpu": "1",
+          "memory": "512Mi"
+        },
+        "requests": {
+          "cpu": "150m",
+          "memory": "256Mi"
+        }
+      }
+    ],
+    "template_tolerations": [],
+    "uid": "eb3d783d-b008-4ea1-8ce9-59e0b5dcb888"
+  },
+  "redis-cart": {
+    "available_replicas": 1,
+    "generation": 6,
+    "min_ready_seconds": 0,
+    "observed_generation": 6,
+    "ready_replicas": 1,
+    "resource_version": "3799443",
+    "spec_replicas": 1,
+    "template_affinity": {
+      "podAntiAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "podAffinityTerm": {
+              "labelSelector": {
+                "matchLabels": {
+                  "app": "redis-cart"
+                }
+              },
+              "topologyKey": "kubernetes.io/hostname"
+            },
+            "weight": 100
+          }
+        ]
+      }
+    },
+    "template_init_resources": [],
+    "template_node_selector": {},
+    "template_resources": [
+      {
+        "limits": {
+          "cpu": "125m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "70m",
+          "memory": "200Mi"
+        }
+      }
+    ],
+    "template_tolerations": [],
+    "uid": "25b224e8-181e-42d5-ab14-87b81bd5cd1e"
+  },
+  "shippingservice": {
+    "available_replicas": 1,
+    "generation": 6,
+    "min_ready_seconds": 0,
+    "observed_generation": 6,
+    "ready_replicas": 1,
+    "resource_version": "3799023",
+    "spec_replicas": 1,
+    "template_affinity": {
+      "podAntiAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "podAffinityTerm": {
+              "labelSelector": {
+                "matchLabels": {
+                  "app": "shippingservice"
+                }
+              },
+              "topologyKey": "kubernetes.io/hostname"
+            },
+            "weight": 100
+          }
+        ]
+      }
+    },
+    "template_init_resources": [],
+    "template_node_selector": {},
+    "template_resources": [
+      {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "150m",
+          "memory": "128Mi"
+        }
+      }
+    ],
+    "template_tolerations": [],
+    "uid": "6b5c4303-e49d-48e1-9690-bbcf1c57e9a5"
+  }
+}

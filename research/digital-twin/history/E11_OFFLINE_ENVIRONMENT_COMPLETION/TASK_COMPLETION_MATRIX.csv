@@ -1,0 +1,9 @@
+task,status,evidence
+1,PARTIAL_SUPPORT,B01-B04: 11-service fits reused; empirical saturation not identified
+2,DONE_AND_VERIFIED,"01,03,04,13: equations and quadrature"
+3,PARTIAL_SUPPORT,07-12: raw recomputation; no causal generalization
+4,DONE_AND_VERIFIED,"04-06: fixed trajectories, reward decomposition"
+5,DONE,14: minimum specification with limitations
+6,DONE_AND_VERIFIED,03-06: isolated numerical correction
+7,PARTIAL_SUPPORT,raw D1/D2/D3 exported; lifecycle gaps explicit
+8,DONE,"13-15: exact candidate specification, no training"

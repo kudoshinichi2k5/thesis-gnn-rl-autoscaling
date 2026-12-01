@@ -1,0 +1,98 @@
+[
+  {
+    "block_id": "b",
+    "family": "nhpp",
+    "seed": 1,
+    "load_level": 0.5,
+    "arm_id": "b-11",
+    "attempt_id": "b-11-1",
+    "retry_of": null,
+    "selected": true,
+    "status": "COMPLETED",
+    "authorized": true,
+    "quality_pass": true,
+    "trace_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "initial_state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "frontend": 1,
+    "currencyservice": 1,
+    "censored_count": 0,
+    "failed_count": 0,
+    "metrics": {
+      "throughput": 6,
+      "p95_ms": 10,
+      "error_fraction": 0
+    }
+  },
+  {
+    "block_id": "b",
+    "family": "nhpp",
+    "seed": 1,
+    "load_level": 0.5,
+    "arm_id": "b-12",
+    "attempt_id": "b-12-1",
+    "retry_of": null,
+    "selected": true,
+    "status": "COMPLETED",
+    "authorized": true,
+    "quality_pass": true,
+    "trace_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "initial_state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "frontend": 1,
+    "currencyservice": 2,
+    "censored_count": 0,
+    "failed_count": 0,
+    "metrics": {
+      "throughput": 9,
+      "p95_ms": 10,
+      "error_fraction": 0
+    }
+  },
+  {
+    "block_id": "b",
+    "family": "nhpp",
+    "seed": 1,
+    "load_level": 0.5,
+    "arm_id": "b-21",
+    "attempt_id": "b-21-1",
+    "retry_of": null,
+    "selected": true,
+    "status": "COMPLETED",
+    "authorized": true,
+    "quality_pass": true,
+    "trace_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "initial_state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "frontend": 2,
+    "currencyservice": 1,
+    "censored_count": 0,
+    "failed_count": 0,
+    "metrics": {
+      "throughput": 10,
+      "p95_ms": 10,
+      "error_fraction": 0
+    }
+  },
+  {
+    "block_id": "b",
+    "family": "nhpp",
+    "seed": 1,
+    "load_level": 0.5,
+    "arm_id": "b-22",
+    "attempt_id": "b-22-1",
+    "retry_of": null,
+    "selected": true,
+    "status": "COMPLETED",
+    "authorized": true,
+    "quality_pass": true,
+    "trace_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "initial_state_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "frontend": 2,
+    "currencyservice": 2,
+    "censored_count": 0,
+    "failed_count": 0,
+    "metrics": {
+      "throughput": 14,
+      "p95_ms": 10,
+      "error_fraction": 0
+    }
+  }
+]

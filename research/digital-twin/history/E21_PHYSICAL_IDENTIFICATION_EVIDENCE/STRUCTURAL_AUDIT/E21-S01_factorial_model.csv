@@ -1,0 +1,5 @@
+frontend,currencyservice,capacity,bottleneck,physical,provenance
+1,1,51.29757046288269,currencyservice,11,"[4] Reduced V4.2 model, not measurements"
+1,2,51.79242176932457,frontend,12,"[4] Reduced V4.2 model, not measurements"
+2,1,51.29757046288269,currencyservice,12,"[4] Reduced V4.2 model, not measurements"
+2,2,102.59514092576538,currencyservice,13,"[4] Reduced V4.2 model, not measurements"

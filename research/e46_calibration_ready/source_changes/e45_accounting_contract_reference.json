@@ -1,0 +1,14 @@
+{
+  "schema": "e45-operation-start-slo-accounting-v1",
+  "status": "reused_and_frozen_for_e46",
+  "source_contract": "research/e44_existing_intervention_slo/results/operation_start_slo_resource_ledger.csv",
+  "threshold_ms": 500,
+  "population": "operation starts",
+  "violation": "latency_ms > threshold_ms",
+  "errors": "HTTP status >= 400 or recorded transport/error field",
+  "unresolved": "missing finite end timestamp or right-censored operation; no imputation",
+  "resource_cost": "CPU-request core-seconds; retain available replicas and observed CPU/throttle where present",
+  "lineage_required": ["workload identity", "trace/seed", "action request", "API ACK", "first Pod Ready", "last-not-ready", "rollback/restore", "operation start/end"],
+  "causal_rule": "matched pre/post effects only when action, readiness, workload identity, timing, and control design are observed; descriptive otherwise",
+  "prohibited": ["capacity fitting", "risk regression", "correlation-as-causality", "imputation of unresolved operations"]
+}

@@ -1,0 +1,1 @@
+E11 checkpoint PARTIAL. Đọc 01_EXECUTIVE_DECISION_VI.md và 03_TASK_COMPLETION_MATRIX.csv. Nhãn: [1] raw real; [2] derived real; [3] historical sim; [4] Reduced V4.2; [5] fixture; [6] kế hoạch; [7] E05–E10 do người dùng cung cấp. Không diễn giải kết quả fixture thành fidelity thực. Gói trong repo vì đây là writable root được cấp. Script tái chạy cần checkout nguồn và numpy/pandas.

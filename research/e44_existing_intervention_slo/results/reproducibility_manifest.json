@@ -1,0 +1,28 @@
+{
+  "schema": "e44_existing_intervention_slo_evidence_v1",
+  "scope": "offline existing D2, continuous pilot v5, D3 only",
+  "slo_ms": 500,
+  "fit_or_training_performed": false,
+  "cluster_access": false,
+  "sealed_test_accessed": false,
+  "inputs_sha256": {
+    "dataset/continuous-intervention-v1/frontend-pilot-20261120-r3.zip": "f536a5a6ef58ebe55b633e381e0a3d24270f4e95842f5be54958dbe538ac8951",
+    "dataset/continuous-intervention-v1/frontend-pilot-20261120-r3-analysis.json": "db6b5eb03b3701c0cdf3e7a166a976e75558b206c243d1a09b80658002aadef5",
+    "E11_COMPLETION_EVIDENCE/E11C-I01_INTERVENTION_raw.csv": "f549ba992be5ce95d60e8e99dc6c9b120d1e2b1dcafac2ca0d1120229783f283",
+    "E11_COMPLETION_EVIDENCE/E11C-I01_MATCHED_HOLD_raw.csv": "be1b6d66d61f4bb3d771cb8e452f86eaf0a4c7c38d225e3a6d21857f0028cafc",
+    "E11_COMPLETION_EVIDENCE/E11C-I02_cohorts.csv": "dcb284e252e42b85253582b03acee2d5874520c5e33dfead182f1632ee5bf28a",
+    "E11_COMPLETION_EVIDENCE/E11C-I04_DiD.csv": "c8a70775413bcd3f1981616a81d632183f8264b64b33d8ba623f5203b6e341f8",
+    "E11_COMPLETION_EVIDENCE/E11C-I05_d2_action_events.csv": "ec4a36617db487f219076354ec00f254e597805d2944122cb4b0d2e0a89a78ac",
+    "E11_COMPLETION_EVIDENCE/E11C-I05_d2_pilot_windows_enriched.csv": "e00d0569d57aa06061d0aff0ffb9706734177f5d24d58f6a5f5c779f26cc6334",
+    "E11_OFFLINE_ENVIRONMENT_COMPLETION/E11O-09_D2_lifecycle_derived.csv": "34d35ccf728b49886667197c3d4b0d13427ec069dab9175fab66c368f5772d43",
+    "E11_OFFLINE_ENVIRONMENT_COMPLETION/E11O-11_D3_lifecycle.csv": "fde2f813d384c2efdb1cbc43ec3dc5d90e938cf8bec7ae1bf1f000bfe2b9bed5",
+    "E11_OFFLINE_ENVIRONMENT_COMPLETION/D3_INTERVENTION_telemetry.jsonl": "df5e5b828c187b9f6fc333fb46ffef4606a29673bafc4c8162b2948697397644",
+    "E11_OFFLINE_ENVIRONMENT_COMPLETION/pilot_01_frontend_AAA_client_requests.csv": "bc9a86fb0386fbd8a62033cf5c922cc9a49e585f0f7faaf263bf30953f56700b",
+    "E11_OFFLINE_ENVIRONMENT_COMPLETION/pilot_02_currencyservice_AAA_client_requests.csv": "28c97a22fe54d0e7de1e21f3e5be73cb313b5e05afb1f70d57907030ecf27b94",
+    "E11_OFFLINE_ENVIRONMENT_COMPLETION/pilot_03_currencyservice_BAB_client_requests.csv": "e3f5032e619097279466d614f3e46c69df7bee03164364b5c9e2db59d8289e36",
+    "E11_OFFLINE_ENVIRONMENT_COMPLETION/pilot_04_currencyservice_ABA_client_requests.csv": "7d3f1959a5421c0004d59bde5f953812c8e109c7490769767becac213a64add7",
+    "E11_OFFLINE_ENVIRONMENT_COMPLETION/pilot_05_frontend_ABA_client_requests.csv": "2510792e1c1ee71c42e4430364bf9f4976814b8eb63e41139b103802cbafcfba",
+    "E11_OFFLINE_ENVIRONMENT_COMPLETION/pilot_06_frontend_BAB_client_requests.csv": "aac084302a4cc5f4506782df492e3051bf47600f059c0407da161c95bc3211d8"
+  },
+  "rows": 44
+}

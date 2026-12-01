@@ -1,0 +1,5 @@
+source,comparison,phase,treated_slo_fraction,control_slo_fraction,difference_slo_fraction,treated_errors,control_errors,treated_unresolved,control_unresolved,treated_cpu_core_seconds,control_cpu_core_seconds,identification_status
+continuous_v5,UP_vs_HOLD1,pre_action_60s,0.03247631935047361,0.010825439783491205,0.021650879566982407,0,0,0,0,9.812244999999999,9.26868,bounded descriptive matched arm; not causal
+continuous_v5,UP_vs_HOLD1,post_ready_120s,0.001694915254237288,0.0,0.001694915254237288,0,0,0,0,12.577935,12.484319999999997,bounded descriptive matched arm; not causal
+continuous_v5,DOWN_vs_HOLD2,pre_action_60s,0.0,0.013550135501355014,-0.013550135501355014,0,0,0,0,8.019705,7.935530000000002,bounded descriptive matched arm; not causal
+continuous_v5,DOWN_vs_HOLD2,post_ready_120s,0.0,0.0014858841010401188,-0.0014858841010401188,0,0,0,0,8.649475,10.399345000000004,bounded descriptive matched arm; not causal

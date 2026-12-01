@@ -1,0 +1,8 @@
+{
+  "vectors_per_state": 59049,
+  "states": 7,
+  "evaluations": 413343,
+  "seconds": 0.14253260003169999,
+  "invariants": "HOLD hợp lệ; mọi vector được nhận nằm trong physical pod budget",
+  "scope": "Validator đề xuất; chưa đối chiếu transaction runtime, placement hoặc memory cluster"
+}

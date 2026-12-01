@@ -1,0 +1,12 @@
+service,stable_proxy_rows,near_limit_ge_90pct,throttle_positive
+adservice,2321,0,12
+cartservice,2315,0,146
+checkoutservice,2321,0,10
+currencyservice,2310,36,2260
+emailservice,2321,0,0
+frontend,2306,7,1605
+paymentservice,2321,0,146
+productcatalogservice,2320,0,82
+recommendationservice,2307,0,0
+redis-cart,2321,0,724
+shippingservice,2321,0,0

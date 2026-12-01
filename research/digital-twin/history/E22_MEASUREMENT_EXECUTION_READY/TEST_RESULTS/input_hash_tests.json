@@ -1,0 +1,23 @@
+{
+  "comparisons": [
+    {
+      "path": "NOTEBOOK_SOURCE/E19_FRESH_INSTRUMENTED_SINGLE_SEED.ipynb",
+      "advertised": "c303d26aee052813b79339fd6ab157416a21b72857cb565d003d371d339d6cf9",
+      "actual": "aaf035063142262378d7dab11dacc2d4d59c1510fb27adb2c1fa6c5222a1439d",
+      "matches_advertised": false
+    },
+    {
+      "path": "NOTEBOOK_SOURCE/E20_QUEUE_QUADRATURE_AUDIT.ipynb",
+      "advertised": "41fb9aff9b766f3e9b6b8392c785760479e96d51ab6bdf42081581c0dd5596c5",
+      "actual": "5817b63b8dc46883dbc2a2c5070554c4d7b820e279bab19beeb39510726dcd3e",
+      "matches_advertised": false
+    },
+    {
+      "path": "E21_PHYSICAL_IDENTIFICATION_EVIDENCE.zip",
+      "advertised": "68aa76c3a8e271e426169c478f8a4130a5d4aa1077e81af81ed8ca251f22d64d",
+      "actual": "68aa76c3a8e271e426169c478f8a4130a5d4aa1077e81af81ed8ca251f22d64d",
+      "matches_advertised": true
+    }
+  ],
+  "note": "Whole-notebook archival hashes mismatch; exact class hashes checked separately; do not claim full archival identity"
+}

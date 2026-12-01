@@ -1,0 +1,9 @@
+{
+  "classification": "SYNTHETIC_MOCK",
+  "arms": 4,
+  "services": 11,
+  "raw_ingestion": true,
+  "registry_bound": true,
+  "interaction": 0.5,
+  "restored": true
+}

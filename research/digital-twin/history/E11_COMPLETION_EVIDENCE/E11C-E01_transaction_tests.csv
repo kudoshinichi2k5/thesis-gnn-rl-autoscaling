@@ -1,0 +1,5 @@
+case,total,accepted,rejected,forward_reverse_pass,rollback,transition_conservation
+pending,59049,466,58583,466,True,True
+terminating,59049,466,58583,466,True,True
+cooldown_before,59049,502,58547,502,True,True
+cooldown_equal,59049,968,58081,968,True,True

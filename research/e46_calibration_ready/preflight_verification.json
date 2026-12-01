@@ -1,0 +1,38 @@
+{
+  "schema": "e46-preflight-verification-v1",
+  "mode": "offline evidence reconciliation plus one read-only SSH attempt",
+  "selected_path": "thesis OpenStack/K3s node-app 192.168.120.242 via sudo k3s kubectl",
+  "forbidden_paths_not_used": ["WSL localhost kubeconfig", "AKS/EKS contexts", "default unrelated context"],
+  "offline_snapshot": {
+    "namespace": "online-boutique",
+    "namespace_uid": "61d42d55-68d5-4c9b-9aaa-6ff803dd18f4",
+    "server_version": "v1.34.9+k3s1",
+    "deployments": 11,
+    "namespace_pods": 13,
+    "all_cluster_pods": 19,
+    "ready_nodes": 3,
+    "hpas": 0,
+    "application_pods_ready_running": true,
+    "resource_admission": "BLOCKED_INCOMPLETE: three kube-system containers lack CPU/memory requests"
+  },
+  "gates": {
+    "prometheus_identity": "BLOCKED_NOT_VERIFIED",
+    "prometheus_freshness": "BLOCKED_NOT_VERIFIED",
+    "prometheus_coverage": "BLOCKED_NOT_VERIFIED",
+    "clock_alignment": "BLOCKED_NOT_VERIFIED",
+    "endpoint_identity": "BLOCKED_NOT_VERIFIED",
+    "resource_admission": "BLOCKED_INCOMPLETE",
+    "executor_production_path": "PASS_OFFLINE_SOURCE_AND_CONTRACT",
+    "frozen_manifest": "PASS",
+    "workload_launched": false,
+    "mutation_performed": false,
+    "sealed_test_accessed": false
+  },
+  "live_attempt": {
+    "command": "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=5 -i C:\\Users\\pc\\.ssh\\kltn_autoscaling ubuntu@192.168.120.242 hostname",
+    "result": "BLOCKED",
+    "stderr": "Identity file not accessible: Permission denied; connect to host 192.168.120.242 port 22: Permission denied",
+    "no_kubeconfig_or_token_archived": true
+  },
+  "decision": "NOT_READY_FOR_LIVE_PILOT"
+}

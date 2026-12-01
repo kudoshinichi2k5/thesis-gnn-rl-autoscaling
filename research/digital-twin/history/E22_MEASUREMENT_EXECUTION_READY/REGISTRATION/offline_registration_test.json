@@ -1,0 +1,13 @@
+{
+  "arms": 32,
+  "blocks": 8,
+  "stages": [
+    "QUALIFICATION",
+    "BRACKET_QUALIFICATION",
+    "REPLICATION"
+  ],
+  "trace_matching": "PASS",
+  "live_execution": false,
+  "authorization": "ABSENT",
+  "total_arm_seconds_if_all_authorized": 28800
+}

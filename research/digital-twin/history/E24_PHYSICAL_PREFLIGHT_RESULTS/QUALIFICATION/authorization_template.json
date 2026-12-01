@@ -1,0 +1,14 @@
+{
+  "approved": false,
+  "approved_by": null,
+  "expires_utc": null,
+  "allow_workload": false,
+  "allow_rollback": false,
+  "permitted_arm_ids": ["nhpp-220100-0.5-f1c1"],
+  "manifest_sha256": null,
+  "context": null,
+  "namespace": "online-boutique",
+  "server": null,
+  "namespace_uid": null,
+  "note": "Unapproved template only; cannot be passed to --execute"
+}

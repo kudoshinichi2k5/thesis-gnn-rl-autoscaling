@@ -1,0 +1,7 @@
+# E24 - targeted production-path correction
+
+E23 ZIP SHA256: 1ed3a8b218ac27329704eb6512ca7e16d1e735fc5eefeabc4257b09b2088fb69. 80/80 original manifest members verified from ZIP bytes; 39/39 original tests reproduced. Test pipeline rewrites TEST_RESULTS/mock_pipeline.json, so verify hashes before executing tests.
+
+Two independent offline regressions reproduce against E23: actual SubprocessBackend.receipt raises KeyError failed_count; explicit measurement-window throughput includes drain completions (3/600 instead of 2/600). Latency also mixes warmup-start requests into the measurement-start cohort. Candidate patch separates populations and binds the measurement/drain windows to the active registered arm, preserving HTTP errors as outcomes. Candidate passes 39 original and 2 added tests. No live access or training performed. This is a narrow offline candidate, not a production readiness certification.
+
+Run: E23_ROOT=/absolute/path/to/extracted/root python test_e23_production_contract.py -v (PowerShell: $env:E23_ROOT='...'; python test_e23_production_contract.py -v). The source candidate files and unified diffs are included. Apply only after verifying E23 source identity. Also check actual native recorder end-to-end and Prometheus timestamp freshness, qualification scope/order, and preflight CLI. Do not launch load or mutate cluster. Existing official registration contains 32 arms; only Q01 is contemplated after separate approval, not all 32.

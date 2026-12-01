@@ -1,0 +1,9 @@
+READINESS ONLY — do not execute an arm in E46-R1.
+
+python research/e46_r1_correction/e46_r1_executor.py --manifest research/e46_r1_correction/manifest.json --preflight --out <PREFLIGHT_OUT>
+
+After VPN/SSH is restored, fresh read-only preflight passes, and a signed authorization binds the finalized manifest hash and exactly one permitted arm:
+
+python E24_PHYSICAL_PREFLIGHT_RESULTS/SOURCE/campaign_executor.py --manifest research/e46_r1_correction/manifest.json --authorization <SIGNED_AUTHORIZATION_JSON> --execute --arm-id <ONE_REGISTERED_ARM> --out <RUN_OUT>
+
+The four-arm timed scheduler must use the E46-R1 adapter/backend path; no command launches workload during readiness. UP is issued only after launch and at anchor=300 seconds; HOLD issues no scale write.
