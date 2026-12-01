@@ -11,8 +11,6 @@ kltn-env
 
 # Local Python environments and disposable caches
 .venv/
-__pycache__/
-*.py[cod]
 .tmp-*/
 
 # Local calibration/smoke captures are large raw evidence; export/upload them separately.
@@ -21,3 +19,10 @@ dataset/digital-twin-smoke-*/
 
 # Generated RL pilot/review outputs; keep locally or publish outside source control.
 artifacts/rl/
+# Python bytecode (tự sinh khi chạy)
+__pycache__/
+*.py[cod]
+# Sản phẩm triển khai autoscaler trên máy build (DEPLOY_AUTOSCALER_MODELS.md): không commit
+/bundle/
+/models/
+/snapshots/

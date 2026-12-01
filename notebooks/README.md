@@ -3,26 +3,20 @@
 ```text
 notebooks/
 ├── dataset/       # phân tích workload và chất lượng telemetry
-├── gatgru/        # GAT-GRU final và ablation
+├── gatgru/        # tiền xử lý, ablation và huấn luyện GAT-GRU
 ├── gatlstm/       # baseline graph recurrent
 ├── lstm/          # baseline temporal
 ├── gru/           # baseline temporal
-├── comparison/    # so sánh forecast trên frozen split
+├── comparison/    # so sánh dự báo trên frozen split
+├── deployment_evaluation/  # đánh giá HPA và autoscaler trên cùng trace
 └── rl/            # Digital Twin + PPO trên Kaggle
 ```
 
-Notebook RL hiện hành duy nhất là
-[train_ppo_kaggle.ipynb](rl/train_ppo_kaggle.ipynb). Notebook:
+`deployment_evaluation/` đọc dữ liệu từ `dataset/raw-eval/` do `autoscaler/scripts/run-comparison.sh` tạo, tách biệt với `dataset/raw/`.
 
-1. nạp `digital_twin_manifest.json` bằng `KAGGLE_TWIN_MANIFEST`;
-2. chỉ dùng calibration train/validation để fit CPU, capacity, startup delay và
-   mixture-density latency;
-3. dựng Gymnasium Digital Twin với lifecycle Pod, adjacency tĩnh + edge động, lan truyền
-   tải caller→callee, queue/capacity và surrogate latency; replica nằm trong 1–3;
-4. gọi frozen GAT-GRU bằng `gatgru_inference.py`;
-5. chặn PPO bằng automatic gates và `TWIN_APPROVED=False`;
-6. train PPO multi-seed, chọn best checkpoint trên validation và chỉ mở test sau khi
-   protocol đã đóng băng.
+Các notebook dự báo dùng `dataset/raw/` và frozen split trong `dataset/splits.json`. Cache tiền xử lý nằm trong `dataset/processed/<model>/`; checkpoint, dự báo và metrics theo phiên bản nằm trong `artifacts/<model>/`.
+
+Notebook RL trên nhánh này là [train_ppo_kaggle.ipynb](rl/train_ppo_kaggle.ipynb). Notebook:
 
 Kaggle cần attach repository/dataset calibration và checkpoint
 `gatgru_selected_model_seed_4.pt`. Có thể override bằng:
