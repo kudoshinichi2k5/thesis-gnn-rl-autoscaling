@@ -1,0 +1,16 @@
+{
+  "schema": "gd068-train-fit-v1",
+  "status": "PARTIAL_RESOURCE_PROVENANCE_ONLY",
+  "split": "D1 TRAIN",
+  "fit_records": 11,
+  "fit_time_bins": 2310,
+  "parameters": {
+    "cpu_cores": {"role":"observed resource field", "transform":"none in observer candidate", "proxy":false},
+    "replicas": {"role":"available replica field", "transform":"none in observer candidate", "proxy":false}
+  },
+  "not_fitted": ["rps_in", "rps_in_delta", "rps_per_replica", "latency_p50_ms", "latency_p95_ms", "mem_mib", "net_rx_kBps", "net_tx_kBps", "call_rate", "call_ratio", "edge_latency_p95_ms"],
+  "provenance": ["evidence/real_d1/train/node_metrics.csv", "artifacts/m7_2_runtime_audit/historical_10x3_availability.json"],
+  "uses_valid": false,
+  "uses_sealed_test": false,
+  "warning": "This partial fit does not produce a frozen-compatible 105D history and cannot open the scientific gate."
+}

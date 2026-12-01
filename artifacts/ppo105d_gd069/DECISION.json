@@ -1,0 +1,13 @@
+{
+  "schema": "gd069-decision-v1",
+  "software": {"ready": true, "reason": "candidate observer lifecycle, provenance guards, p95 quantile and source import tests pass"},
+  "source_integrity": {"ready": true, "reason": "new v5 TRAIN-only package manifest verifies all 234 listed files; old v4 remains immutable"},
+  "observer_13ch": {"ready": false, "reason": "sampled Jaeger service/edge population, dynamic parent identity and action-conditioned mem/net remain unsupported"},
+  "action_fidelity": {"ready": false, "reason": "candidate emits explicit unavailable/proxy channels; no certified counterfactual response"},
+  "kaggle_preflight": {"ready": true, "reason": "main notebook selects schema kaggle-d1-train-only-package-v5-replay and retains SHA gates"},
+  "smoke_gate": {"ready": false, "reason": "105D scientific observer gate remains false; SMOKE/TRAIN/RESUME must stop before learn"},
+  "needs_operator_measurement": {"ready": true, "reason": "read-only trace/span identity and resource collector plus one optional approved HOLD/+1 pair"},
+  "ppo_learning_local": false,
+  "sealed_test_accessed": false,
+  "next_action": "Upload the v5 package and frozen model to Kaggle, run PREFLIGHT only, and do not run SMOKE until observer parity is genuinely GO."
+}

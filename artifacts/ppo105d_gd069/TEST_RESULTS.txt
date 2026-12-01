@@ -1,0 +1,10 @@
+GD069 — Kết quả kiểm thử
+
+PASS: python -m unittest -v tests/test_gd068_candidate_observer.py — 5/5 PASS.
+PASS: python artifacts/ppo105d_execution_sprint/behavioral_tests.py — 5/5 PASS.
+PASS: python -m py_compile research/ppo105d_gd068/candidate_observer.py tests/test_gd068_candidate_observer.py.
+PASS: Python kiểm tra package v5 — schema, 234 manifest files và SHA từng file.
+PASS: Notebook JSON parse sau khi chuyển sang schema v5.
+CHƯA CHẠY: pytest vì module không có; PPO .learn(); Kaggle runtime; cluster mutation; sealed TEST.
+
+Các PASS là software/provenance evidence, không phải scientific sensor parity.

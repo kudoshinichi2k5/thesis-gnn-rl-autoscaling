@@ -1,0 +1,14 @@
+{
+  "schema":"gd069-valid-parity-v1",
+  "status":"NO_GO",
+  "valid_run_count":1,
+  "valid_time_bins":2310,
+  "real_service_grid_fraction":0.8944420508401552,
+  "real_edge_grid_fraction":0.9213270142180094,
+  "simulated_attributed_edge_rows":0,
+  "simulated_mem_net_rows":0,
+  "redis_cart_server_span_rows":0,
+  "frozen_forecast_baseline":"TRAIN-only diagnostic exists; no complete candidate 105D VALID tensor was constructed",
+  "reasons":["stage events are not sampled Jaeger spans","dynamic parent/callee identity absent","action-conditioned memory/network absent","redis-cart server/edge population structurally absent"],
+  "certification_artifacts_created":false
+}

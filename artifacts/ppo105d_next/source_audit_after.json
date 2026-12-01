@@ -1,0 +1,20 @@
+{
+  "notebook": "notebooks/rl/GATGRU10X3_PPO105D_MAIN_ONE_NOTEBOOK.ipynb",
+  "code_cells": 14,
+  "research_track": "GAT-GRU 10+3 -> MaskablePPO 105D",
+  "startup_recommendationservice_nominal_sec": 25.0,
+  "explicit_recommendation_startup_override_lines": [
+    "STARTUP['recommendationservice']=max(STARTUP['recommendationservice'],60.0)",
+    "assert STARTUP['recommendationservice'] >= 60.0"
+  ],
+  "readiness_60s_present_in_executable_code": true,
+  "reward_appears_cancelled_only": false,
+  "reward_explicitly_counts_rejected": true,
+  "global_pod_budget_visible_in_notebook": false,
+  "requires_certified_history_module": true,
+  "requires_parity_npz": true,
+  "requires_parity_manifest": true,
+  "starts_in_preflight": true,
+  "note": "This audits source text only. External imported modules and data parity must be tested separately.",
+  "source_consistency": "NO_STATIC_CONFLICT_IDENTIFIED"
+}

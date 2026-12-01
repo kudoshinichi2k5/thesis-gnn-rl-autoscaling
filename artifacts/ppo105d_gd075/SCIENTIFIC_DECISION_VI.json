@@ -1,0 +1,19 @@
+{
+  "schema": "gd075-scientific-decision-v1",
+  "date": "2026-11-25",
+  "architecture": "frozen GAT-GRU v01 10+3 -> MaskablePPO 105D",
+  "engineering_105d_smoke_ready": {"status": "NOT_RUN", "reason": "Kaggle runtime/checkpoint inference was not executed in this session"},
+  "scientific_primary_105d_go": {"status": "FAIL", "reason": "simulator lacks identified Jaeger/Prometheus memory-network/dynamic-edge measurements"},
+  "ppo_training": {"status": "NOT_AUTHORIZED", "local_training": false, "sealed_test_accessed": false, "cluster_mutated": false},
+  "frozen_checkpoint_sha256": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+  "completed": ["authoritative interface", "real preprocessed pass-through bridge", "causal resettable simulator bridge", "joint action admission projector", "source fingerprints", "deterministic tests prepared"],
+  "reused_evidence": ["GD073", "GD074", "D1 TRAIN v6", "D1 VALID 2d98c92cf406e07a4533"],
+  "unresolved": ["readiness timing convention discrepancy 14.5294 vs 3.5294/9.4118 seconds", "sampled Jaeger service/edge identity parity", "latency p95 counterfactual response", "memory/network action response", "joint action support beyond component masks"],
+  "minimum_next_experiment": {
+    "source": ["Jaeger dynamic caller-callee spans", "Prometheus container_memory_working_set_bytes", "Prometheus network receive/transmit counters", "Kubernetes desired/available replicas"],
+    "domain": "one predeclared D1 TRAIN matched intervention plus untouched D1 VALID repeat",
+    "action": "one supported single-service +1/-1 intervention with timestamp and aggregate capacity admission record",
+    "acceptance": "complete 18x11x10 and 18x15x3 causal windows, channel coverage/uncertainty recorded, no future leakage, downstream forecast shift <= TRAIN reference error",
+    "output": "versioned sensor_parity_evidence.npz + sensor_parity_manifest.json + query/source hashes"
+  }
+}

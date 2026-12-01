@@ -1,0 +1,435 @@
+{
+  "split": "D1 TRAIN",
+  "runs": {
+    "0be3821898ff1bf27850": {
+      "status": "PLANNED_ACTION_SUPPORT_ONLY",
+      "joint_event_count": 3,
+      "component_counts": {
+        "up": 2,
+        "hold": 27,
+        "changed_components": 3,
+        "joint_events": 3,
+        "down": 1
+      },
+      "actions": [
+        {
+          "at_sec": 300,
+          "transition_mode": null,
+          "changed": {
+            "frontend": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 810,
+          "transition_mode": null,
+          "changed": {
+            "frontend": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 1320,
+          "transition_mode": null,
+          "changed": {
+            "frontend": -2
+          },
+          "action_support": "planned_only"
+        }
+      ],
+      "observed_replica_effect_linked": false,
+      "reason": "capacity schedule is an intervention design; this report does not infer causal effect from before/after rows"
+    },
+    "1dd565e9b789d6b6cb22": {
+      "status": "PLANNED_ACTION_SUPPORT_ONLY",
+      "joint_event_count": 3,
+      "component_counts": {
+        "up": 2,
+        "hold": 27,
+        "changed_components": 3,
+        "joint_events": 3,
+        "down": 1
+      },
+      "actions": [
+        {
+          "at_sec": 300,
+          "transition_mode": null,
+          "changed": {
+            "frontend": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 810,
+          "transition_mode": null,
+          "changed": {
+            "frontend": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 1320,
+          "transition_mode": null,
+          "changed": {
+            "frontend": -2
+          },
+          "action_support": "planned_only"
+        }
+      ],
+      "observed_replica_effect_linked": false,
+      "reason": "capacity schedule is an intervention design; this report does not infer causal effect from before/after rows"
+    },
+    "294e916740b8975d3498": {
+      "status": "PLANNED_ACTION_SUPPORT_ONLY",
+      "joint_event_count": 3,
+      "component_counts": {
+        "hold": 27,
+        "up": 2,
+        "changed_components": 3,
+        "joint_events": 3,
+        "down": 1
+      },
+      "actions": [
+        {
+          "at_sec": 300,
+          "transition_mode": null,
+          "changed": {
+            "productcatalogservice": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 810,
+          "transition_mode": null,
+          "changed": {
+            "productcatalogservice": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 1320,
+          "transition_mode": null,
+          "changed": {
+            "productcatalogservice": -2
+          },
+          "action_support": "planned_only"
+        }
+      ],
+      "observed_replica_effect_linked": false,
+      "reason": "capacity schedule is an intervention design; this report does not infer causal effect from before/after rows"
+    },
+    "2f99bf4a758a62afec6e": {
+      "status": "PLANNED_ACTION_SUPPORT_ONLY",
+      "joint_event_count": 3,
+      "component_counts": {
+        "hold": 27,
+        "up": 2,
+        "changed_components": 3,
+        "joint_events": 3,
+        "down": 1
+      },
+      "actions": [
+        {
+          "at_sec": 300,
+          "transition_mode": null,
+          "changed": {
+            "currencyservice": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 810,
+          "transition_mode": null,
+          "changed": {
+            "currencyservice": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 1320,
+          "transition_mode": null,
+          "changed": {
+            "currencyservice": -2
+          },
+          "action_support": "planned_only"
+        }
+      ],
+      "observed_replica_effect_linked": false,
+      "reason": "capacity schedule is an intervention design; this report does not infer causal effect from before/after rows"
+    },
+    "36a2426ee8d787dc2ae3": {
+      "status": "PLANNED_ACTION_SUPPORT_ONLY",
+      "joint_event_count": 3,
+      "component_counts": {
+        "hold": 27,
+        "up": 2,
+        "changed_components": 3,
+        "joint_events": 3,
+        "down": 1
+      },
+      "actions": [
+        {
+          "at_sec": 300,
+          "transition_mode": null,
+          "changed": {
+            "recommendationservice": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 810,
+          "transition_mode": null,
+          "changed": {
+            "recommendationservice": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 1320,
+          "transition_mode": null,
+          "changed": {
+            "recommendationservice": -2
+          },
+          "action_support": "planned_only"
+        }
+      ],
+      "observed_replica_effect_linked": false,
+      "reason": "capacity schedule is an intervention design; this report does not infer causal effect from before/after rows"
+    },
+    "37bac30acf5e38fa82af": {
+      "status": "PLANNED_ACTION_SUPPORT_ONLY",
+      "joint_event_count": 3,
+      "component_counts": {
+        "hold": 27,
+        "up": 2,
+        "changed_components": 3,
+        "joint_events": 3,
+        "down": 1
+      },
+      "actions": [
+        {
+          "at_sec": 300,
+          "transition_mode": null,
+          "changed": {
+            "currencyservice": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 810,
+          "transition_mode": null,
+          "changed": {
+            "currencyservice": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 1320,
+          "transition_mode": null,
+          "changed": {
+            "currencyservice": -2
+          },
+          "action_support": "planned_only"
+        }
+      ],
+      "observed_replica_effect_linked": false,
+      "reason": "capacity schedule is an intervention design; this report does not infer causal effect from before/after rows"
+    },
+    "6d7faf50c2a8d157c951": {
+      "status": "PLANNED_ACTION_SUPPORT_ONLY",
+      "joint_event_count": 3,
+      "component_counts": {
+        "up": 2,
+        "hold": 27,
+        "changed_components": 3,
+        "joint_events": 3,
+        "down": 1
+      },
+      "actions": [
+        {
+          "at_sec": 300,
+          "transition_mode": null,
+          "changed": {
+            "frontend": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 810,
+          "transition_mode": null,
+          "changed": {
+            "frontend": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 1320,
+          "transition_mode": null,
+          "changed": {
+            "frontend": -2
+          },
+          "action_support": "planned_only"
+        }
+      ],
+      "observed_replica_effect_linked": false,
+      "reason": "capacity schedule is an intervention design; this report does not infer causal effect from before/after rows"
+    },
+    "757704ff4222a6ff69c2": {
+      "status": "PLANNED_ACTION_SUPPORT_ONLY",
+      "joint_event_count": 3,
+      "component_counts": {
+        "hold": 27,
+        "up": 2,
+        "changed_components": 3,
+        "joint_events": 3,
+        "down": 1
+      },
+      "actions": [
+        {
+          "at_sec": 300,
+          "transition_mode": null,
+          "changed": {
+            "cartservice": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 810,
+          "transition_mode": null,
+          "changed": {
+            "cartservice": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 1320,
+          "transition_mode": null,
+          "changed": {
+            "cartservice": -2
+          },
+          "action_support": "planned_only"
+        }
+      ],
+      "observed_replica_effect_linked": false,
+      "reason": "capacity schedule is an intervention design; this report does not infer causal effect from before/after rows"
+    },
+    "83a33ae482badedbf14d": {
+      "status": "PLANNED_ACTION_SUPPORT_ONLY",
+      "joint_event_count": 3,
+      "component_counts": {
+        "hold": 27,
+        "up": 2,
+        "changed_components": 3,
+        "joint_events": 3,
+        "down": 1
+      },
+      "actions": [
+        {
+          "at_sec": 300,
+          "transition_mode": null,
+          "changed": {
+            "currencyservice": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 810,
+          "transition_mode": null,
+          "changed": {
+            "currencyservice": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 1320,
+          "transition_mode": null,
+          "changed": {
+            "currencyservice": -2
+          },
+          "action_support": "planned_only"
+        }
+      ],
+      "observed_replica_effect_linked": false,
+      "reason": "capacity schedule is an intervention design; this report does not infer causal effect from before/after rows"
+    },
+    "8928a94fc5d7b48f95e7": {
+      "status": "PLANNED_ACTION_SUPPORT_ONLY",
+      "joint_event_count": 3,
+      "component_counts": {
+        "hold": 27,
+        "up": 2,
+        "changed_components": 3,
+        "joint_events": 3,
+        "down": 1
+      },
+      "actions": [
+        {
+          "at_sec": 300,
+          "transition_mode": null,
+          "changed": {
+            "currencyservice": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 810,
+          "transition_mode": null,
+          "changed": {
+            "currencyservice": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 1320,
+          "transition_mode": null,
+          "changed": {
+            "currencyservice": -2
+          },
+          "action_support": "planned_only"
+        }
+      ],
+      "observed_replica_effect_linked": false,
+      "reason": "capacity schedule is an intervention design; this report does not infer causal effect from before/after rows"
+    },
+    "f44a52f17e188be177d9": {
+      "status": "PLANNED_ACTION_SUPPORT_ONLY",
+      "joint_event_count": 3,
+      "component_counts": {
+        "up": 2,
+        "hold": 27,
+        "changed_components": 3,
+        "joint_events": 3,
+        "down": 1
+      },
+      "actions": [
+        {
+          "at_sec": 300,
+          "transition_mode": null,
+          "changed": {
+            "frontend": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 810,
+          "transition_mode": null,
+          "changed": {
+            "frontend": 1
+          },
+          "action_support": "planned_only"
+        },
+        {
+          "at_sec": 1320,
+          "transition_mode": null,
+          "changed": {
+            "frontend": -2
+          },
+          "action_support": "planned_only"
+        }
+      ],
+      "observed_replica_effect_linked": false,
+      "reason": "capacity schedule is an intervention design; this report does not infer causal effect from before/after rows"
+    }
+  },
+  "sealed_test_accessed": false
+}

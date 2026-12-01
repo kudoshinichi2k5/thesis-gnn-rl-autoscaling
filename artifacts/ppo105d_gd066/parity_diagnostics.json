@@ -1,0 +1,9 @@
+{
+  "schema": "gd066-parity-diagnostics-v1",
+  "source_audit": {"train_node_rows": 2310, "valid_node_rows": 2310, "train_edge_rows": 3150, "valid_edge_rows": 3150, "train_attributed_edge_rows": 0, "valid_attributed_edge_rows": 0, "train_sim_mem_rows": 0, "valid_sim_mem_rows": 0, "train_sim_net_rows": 0, "valid_sim_net_rows": 0, "train_sim_jaeger_rps_rows": 0, "valid_sim_jaeger_rps_rows": 0},
+  "real_grid_availability": {"train_service_grid_fraction": 0.9077983627746661, "valid_service_grid_fraction": 0.8944420508401552, "train_edge_grid_fraction": 0.9311216429699842, "valid_edge_grid_fraction": 0.9213270142180094, "train_redis_server_span_rows": 0, "valid_redis_server_span_rows": 0, "train_cart_to_redis_edge_rows": 0, "valid_cart_to_redis_edge_rows": 0},
+  "paired_replay": {"train_cpu_mae_cores": 0.027689, "valid_cpu_mae_cores": 0.023126, "train_available_replica_mae": 0.00087, "valid_available_replica_mae": 0.011744, "interpretation":"descriptive resource/lifecycle comparison only; not 13-feature parity"},
+  "frozen_prediction_sensitivity": {"zero_mem_net_mean_abs_shift_rps_in": 6.359342098236084, "zero_mem_net_mean_abs_shift_cpu_cores": 0.046022675931453705, "interpretation":"zeroing missing channels is not an acceptable adapter"},
+  "status": "NO_GO",
+  "reason": "simulated stage telemetry lacks D1 sampled Jaeger population, dynamic edge identity, and action-conditioned memory/network response"
+}

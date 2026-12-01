@@ -1,0 +1,11 @@
+{
+  "schema": "gd072-v2-handoff-provenance-v1",
+  "contract": "configs/gatgru/feature_contract_v02.json",
+  "real_adapter": "research/ppo105d_v2/observation_adapters.py",
+  "integration_tests": ["tests/test_feature_contract_v02.py"],
+  "retrain_notebook": "notebooks/gatgru/GATGRU10X3_FEATURE_CONTRACT_V02_RETRAIN_KAGGLE.ipynb",
+  "source_policy": {"train": "D1 TRAIN only", "valid": "D1 VALID only", "sealed_test": false, "old_checkpoint_modified": false},
+  "current_checkout_limits": ["d1_train_only_v6_replay.zip is not present locally", "no paired v2 TRAIN/VALID tensor is present", "no neural or PPO training executed locally", "no Kubernetes mutation"],
+  "primary_architecture": "GAT-GRU 10+3 -> six horizons -> 65 operational + 40 forecast = PPO 105D",
+  "scientific_status": "NO_GO_UNTIL_FEATURE_PARITY_AND_COUNTERFACTUAL_ACCEPTANCE"
+}

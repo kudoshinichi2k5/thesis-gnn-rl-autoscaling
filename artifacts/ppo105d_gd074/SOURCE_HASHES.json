@@ -1,0 +1,21 @@
+{
+  "schema": "gd074-source-hashes-v1",
+  "generated_at": "2026-11-25",
+  "sources": {
+    "configs/gatgru/feature_contract_v02.json": "9846868ce5447f7ea43738085bfedc100fc0a167b1b4c72d8277aa91ba7c02cf",
+    "research/ppo105d_v2/readiness_delay_model.py": "1f6e9fec890505b3a82617cffe85999d31053ac43b387dfaf6777964075704d9",
+    "research/ppo105d_v2/d1_train_v2_builder.py": "92294b8ed2b37b1260f5d4a09dc36e01f3bfb6f433760fdb14cc1d0b6ddfd079",
+    "research/ppo105d_v2/action_support.py": "c754b382620c3d30309717355a8ba16ff0f04acc6edd1ce8c357c39f879e7eff",
+    "research/ppo105d_v2/observation_adapters.py": "7433b231db6c375d743c2ecfe338bcf4b343d65ff49f5c6f4405ed4726769d94",
+    "notebooks/rl/GATGRU10X3_PPO105D_MAIN_ONE_NOTEBOOK.ipynb": "a4ecd92abab6faaad08378aa700ef26dc1eaab624c01f1f2d9039cc2defe85af",
+    "notebooks/gatgru/GATGRU10X3_FEATURE_CONTRACT_V02_COMPLETE_RETRAIN_KAGGLE.ipynb": "67bfb9b1246f5033f6c07bcc7cfa228f79ac9e9d4f074bd73ca28139a021ac22",
+    "tests/test_feature_contract_v02.py": "a75855429f117dcf925e1329ce9ce38320022ce9f5c7a58c684ab3a156b7f9db",
+    "tests/test_gd074_readiness_delay_model.py": "dc104fe1351649156c1f933dfbd6ae31c1576eb4f52ead7d1b2c1aa06038ee0b"
+  },
+  "frozen_inputs": {
+    "d1_train_only_v6_replay.zip": "2d7dff7c56f57f3a6d8ea3d890d2d305ef81e5f91a14e9f50391c5131853456b",
+    "D1_VALID_2d98c92cf406e07a4533_EVIDENCE.zip": "0a8f7f6d285775457ab10fc63481650c1150d3162f27dc8d94f85a9dc35a5b71",
+    "results_16.zip": "cd538943bb7683fd4ff0e8c2e04204a9cff3288479437fb2dd37390a070506b3",
+    "old_gatgru_checkpoint": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5"
+  }
+}

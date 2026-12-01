@@ -1,0 +1,19 @@
+{
+  "schema": "ppo105d-real-ppo-advance-v1",
+  "REACTIVE_ENGINEERING_SMOKE_KAGGLE_READY": {
+    "value": true,
+    "executed_in_this_session": false,
+    "reason": "Notebook mode runs exactly 512 MaskablePPO transitions on existing 65D BoutiquePPOEnv, asserts weights_changed/finite_rewards/30-bit masks and exports research_only ZIP when user runs it on Kaggle."
+  },
+  "PREDICTIVE_105D_SCIENTIFIC_GO": {
+    "value": false,
+    "reason": "No D1-domain action-conditioned 10+3 observer; sampled Jaeger-equivalent service/edge channels, dynamic edge identity and action-conditioned memory/network remain unavailable."
+  },
+  "source_integrity": {
+    "value": false,
+    "reason": "Current notebook expects d1_train_only_v6_replay, but that v6 package is not present in this workspace; do not substitute stale v4/v5."
+  },
+  "local_ppo_learning": false,
+  "sealed_test_accessed": false,
+  "next_user_action": "Attach the exact v6 TRAIN-only package and frozen model to Kaggle, run PREFLIGHT only; run REACTIVE_ENGINEERING_SMOKE only as a research-only engineering check."
+}

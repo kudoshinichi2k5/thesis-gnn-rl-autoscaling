@@ -1,0 +1,9 @@
+GD071 — Kết quả kiểm thử
+
+PASS: python -m unittest -v tests/test_gd068_candidate_observer.py — 5/5 PASS.
+PASS: python -m unittest -v tests/test_reactive_engineering_smoke_static.py — 2/2 PASS.
+PASS: python artifacts/ppo105d_execution_sprint/behavioral_tests.py — 5/5 PASS.
+PASS: python -m py_compile research/ppo105d_gd068/candidate_observer.py tests/test_gd068_candidate_observer.py tests/test_reactive_engineering_smoke_static.py.
+PASS: JSON parse notebook và AST parse 30 code cells.
+NOT RUN: PPO .learn(), Kaggle runtime, cluster mutation, sealed TEST.
+BLOCKED: exact d1_train_only_v6_replay package absent from current workspace; no source substitution made.

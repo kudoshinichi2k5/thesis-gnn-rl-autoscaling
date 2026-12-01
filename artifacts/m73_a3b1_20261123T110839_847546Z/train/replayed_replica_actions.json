@@ -1,0 +1,160 @@
+[
+  {
+    "at_sec": 300,
+    "target": {
+      "frontend": 3,
+      "adservice": 1,
+      "cartservice": 2,
+      "checkoutservice": 1,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1
+    },
+    "before": {
+      "frontend": 3,
+      "adservice": 1,
+      "cartservice": 2,
+      "checkoutservice": 1,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 1,
+      "recommendationservice": 2,
+      "shippingservice": 1
+    },
+    "sim_scale_calls": [
+      {
+        "requested": {
+          "frontend": 0,
+          "adservice": 0,
+          "cartservice": 0,
+          "checkoutservice": 0,
+          "currencyservice": 0,
+          "emailservice": 0,
+          "paymentservice": 0,
+          "productcatalogservice": 1,
+          "recommendationservice": 0,
+          "shippingservice": 0
+        },
+        "applied": {
+          "productcatalogservice": 1
+        }
+      }
+    ],
+    "semantic_warning": "replayed desired-vector at one second; not K3s READY timing"
+  },
+  {
+    "at_sec": 810,
+    "target": {
+      "frontend": 3,
+      "adservice": 1,
+      "cartservice": 2,
+      "checkoutservice": 1,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 3,
+      "recommendationservice": 2,
+      "shippingservice": 1
+    },
+    "before": {
+      "frontend": 3,
+      "adservice": 1,
+      "cartservice": 2,
+      "checkoutservice": 1,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1
+    },
+    "sim_scale_calls": [
+      {
+        "requested": {
+          "frontend": 0,
+          "adservice": 0,
+          "cartservice": 0,
+          "checkoutservice": 0,
+          "currencyservice": 0,
+          "emailservice": 0,
+          "paymentservice": 0,
+          "productcatalogservice": 1,
+          "recommendationservice": 0,
+          "shippingservice": 0
+        },
+        "applied": {
+          "productcatalogservice": 1
+        }
+      }
+    ],
+    "semantic_warning": "replayed desired-vector at one second; not K3s READY timing"
+  },
+  {
+    "at_sec": 1320,
+    "target": {
+      "frontend": 3,
+      "adservice": 1,
+      "cartservice": 2,
+      "checkoutservice": 1,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 1,
+      "recommendationservice": 2,
+      "shippingservice": 1
+    },
+    "before": {
+      "frontend": 3,
+      "adservice": 1,
+      "cartservice": 2,
+      "checkoutservice": 1,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 3,
+      "recommendationservice": 2,
+      "shippingservice": 1
+    },
+    "sim_scale_calls": [
+      {
+        "requested": {
+          "frontend": 0,
+          "adservice": 0,
+          "cartservice": 0,
+          "checkoutservice": 0,
+          "currencyservice": 0,
+          "emailservice": 0,
+          "paymentservice": 0,
+          "productcatalogservice": -1,
+          "recommendationservice": 0,
+          "shippingservice": 0
+        },
+        "applied": {
+          "productcatalogservice": -1
+        }
+      },
+      {
+        "requested": {
+          "frontend": 0,
+          "adservice": 0,
+          "cartservice": 0,
+          "checkoutservice": 0,
+          "currencyservice": 0,
+          "emailservice": 0,
+          "paymentservice": 0,
+          "productcatalogservice": -1,
+          "recommendationservice": 0,
+          "shippingservice": 0
+        },
+        "applied": {
+          "productcatalogservice": -1
+        }
+      }
+    ],
+    "semantic_warning": "replayed desired-vector at one second; not K3s READY timing"
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "schema": "d1_k3s_desired_ready_available_interval_audit_v1",
+  "source_sha256": "a3bf30dfff13a6de448b01b1966c314a7f8cfdbe18f40773ac2b8506e825b672",
+  "action_count": 3,
+  "observations": [
+    {
+      "service": "productcatalogservice",
+      "action_index": 0,
+      "old_desired": 1,
+      "new_desired": 2,
+      "direction": "UP",
+      "command_completed_epoch": 1794210419.679969,
+      "command_duration_sec": 0.35987186431884766,
+      "readiness": {
+        "ready": {
+          "lower_exclusive_s": 0.764,
+          "upper_inclusive_s": 6.232,
+          "interval_censored": true,
+          "observed": true
+        },
+        "available": {
+          "lower_exclusive_s": 0.764,
+          "upper_inclusive_s": 6.232,
+          "interval_censored": true,
+          "observed": true
+        }
+      }
+    },
+    {
+      "service": "productcatalogservice",
+      "action_index": 1,
+      "old_desired": 2,
+      "new_desired": 3,
+      "direction": "UP",
+      "command_completed_epoch": 1794210933.0568845,
+      "command_duration_sec": 0.45017266273498535,
+      "readiness": {
+        "ready": {
+          "lower_exclusive_s": 6.278,
+          "upper_inclusive_s": 12.626,
+          "interval_censored": true,
+          "observed": true
+        },
+        "available": {
+          "lower_exclusive_s": 6.278,
+          "upper_inclusive_s": 12.626,
+          "interval_censored": true,
+          "observed": true
+        }
+      }
+    },
+    {
+      "service": "productcatalogservice",
+      "action_index": 2,
+      "old_desired": 3,
+      "new_desired": 1,
+      "direction": "DOWN",
+      "command_completed_epoch": 1794211440.1260355,
+      "command_duration_sec": 0.37972331047058105,
+      "readiness": {
+        "ready": {
+          "lower_exclusive_s": 0.0,
+          "upper_inclusive_s": 0.845,
+          "interval_censored": true,
+          "observed": true
+        },
+        "available": {
+          "lower_exclusive_s": 0.0,
+          "upper_inclusive_s": 0.845,
+          "interval_censored": true,
+          "observed": true
+        }
+      }
+    }
+  ],
+  "caveat": "Single D1 TRAIN Pareto run; snapshots interval-censor true delays; not general K3s startup calibration.",
+  "ppo_105d_training_authorized": false
+}

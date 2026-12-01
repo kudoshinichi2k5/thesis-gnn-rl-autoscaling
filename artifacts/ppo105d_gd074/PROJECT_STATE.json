@@ -1,0 +1,17 @@
+{
+  "schema": "gd074-project-state-v1",
+  "primary_architecture": "GAT-GRU 10+3 -> 65 operational + 40 forecast -> MaskablePPO 105D",
+  "scientific_status": "NO_GO",
+  "train_runs": 11,
+  "train_lifecycle_events": 33,
+  "valid_lifecycle_events": 17,
+  "valid_run_id": "2d98c92cf406e07a4533",
+  "readiness_profile": "candidate_optional_benchmark_preserved",
+  "raw_tensor_jsonl": true,
+  "npz_scalers_neural_fit": false,
+  "reactive_smoke": "DONE_EXTERNAL_EVIDENCE_NOT_RERUN",
+  "sealed_test_accessed": false,
+  "local_neural_training": false,
+  "cluster_mutation": false,
+  "blocking_dependencies": ["numpy/torch Kaggle runtime", "missing recovered readiness audit scripts", "action-conditioned feature parity and out-of-support acceptance"]
+}

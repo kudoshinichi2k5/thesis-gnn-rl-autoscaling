@@ -1,0 +1,16 @@
+run_id,source,target,time_bins,edge_rows,edge_coverage,edge_missing_rows
+2d98c92cf406e07a4533,frontend,productcatalogservice,211,211,1.0,0
+2d98c92cf406e07a4533,frontend,currencyservice,211,211,1.0,0
+2d98c92cf406e07a4533,frontend,cartservice,211,211,1.0,0
+2d98c92cf406e07a4533,frontend,recommendationservice,211,210,0.995260663507109,1
+2d98c92cf406e07a4533,frontend,shippingservice,211,210,0.995260663507109,1
+2d98c92cf406e07a4533,frontend,checkoutservice,211,201,0.95260663507109,10
+2d98c92cf406e07a4533,frontend,adservice,211,207,0.981042654028436,4
+2d98c92cf406e07a4533,recommendationservice,productcatalogservice,211,211,1.0,0
+2d98c92cf406e07a4533,checkoutservice,paymentservice,211,203,0.9620853080568721,8
+2d98c92cf406e07a4533,checkoutservice,productcatalogservice,211,210,0.995260663507109,1
+2d98c92cf406e07a4533,checkoutservice,shippingservice,211,210,0.995260663507109,1
+2d98c92cf406e07a4533,checkoutservice,emailservice,211,201,0.95260663507109,10
+2d98c92cf406e07a4533,checkoutservice,currencyservice,211,210,0.995260663507109,1
+2d98c92cf406e07a4533,checkoutservice,cartservice,211,210,0.995260663507109,1
+2d98c92cf406e07a4533,cartservice,redis-cart,211,0,0.0,211

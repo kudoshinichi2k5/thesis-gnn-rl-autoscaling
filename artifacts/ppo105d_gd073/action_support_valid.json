@@ -1,0 +1,9 @@
+{
+  "split": "D1 VALID",
+  "run_id": "2d98c92cf406e07a4533",
+  "sealed_test_accessed": false,
+  "result": {
+    "status": "ACTION_EVIDENCE_MISSING",
+    "required_artifact": "capacity_events.jsonl"
+  }
+}

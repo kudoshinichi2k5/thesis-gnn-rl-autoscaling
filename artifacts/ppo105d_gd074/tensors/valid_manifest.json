@@ -1,0 +1,14 @@
+{
+  "split": "D1 VALID",
+  "run": {
+    "path": "artifacts\\ppo105d_gd074\\tensors\\valid\\2d98c92cf406e07a4533.jsonl",
+    "bins": 211,
+    "complete_bins": 0,
+    "missing_bins": 211,
+    "numeric_arrays": true,
+    "masks": true,
+    "numpy_npz_export": false
+  },
+  "numpy_npz_exported": false,
+  "reason": "numpy unavailable in current runtime"
+}

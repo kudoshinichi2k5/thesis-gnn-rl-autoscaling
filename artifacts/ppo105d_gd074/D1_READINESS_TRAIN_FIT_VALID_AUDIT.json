@@ -1,0 +1,15 @@
+{
+  "schema": "gd074-readiness-train-fit-valid-audit-v1",
+  "fit_split": "D1 TRAIN",
+  "evaluation_split": "D1 VALID",
+  "fit_artifact": "D1_READINESS_TRAIN_FIT.json",
+  "evaluation_artifact": "D1_READINESS_VALID_EVALUATION.json",
+  "candidate_simulator_parameterization": true,
+  "benchmark_fixed_delay_preserved": true,
+  "valid_single_run": true,
+  "uncertainty": "10-second interval-censored availability observations; no exact Pod/API ACK time",
+  "action_support": {"train": "single-service +1 and bulk -2 only; no concurrent interventions", "valid": "joint scheduled actions; not used to fit interaction model"},
+  "readiness_scientific_go": false,
+  "blocker": "recovered external audit's 3.5294/9.4118 result cannot be independently rerun because named audit scripts/JSON are absent; local raw reconstruction is 14.5294 under its explicit convention",
+  "next_action": "attach D1_ACTION_RECONCILIATION.json and D1_READINESS_TRAIN_FIT_VALID_AUDIT.json source scripts/evidence or reconcile timestamp convention before freezing readiness profile"
+}

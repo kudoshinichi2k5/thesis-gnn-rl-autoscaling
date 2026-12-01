@@ -1,0 +1,18 @@
+GD072 validation
+
+PASS:
+- Feature Contract v2 JSON parse and exact 10+3 cardinality metadata.
+- Kaggle retraining notebook JSON parse and code-cell AST parse.
+- v2 adapter/test source py_compile.
+- Existing GD068 observer tests: 5/5.
+- Existing reactive static tests: 2/2.
+
+BLOCKED:
+- tests/test_feature_contract_v02.py runtime: current Python lacks numpy.
+- Real TRAIN/VALID fidelity: no paired v2 tensor in current checkout.
+- New GAT-GRU training and PPO training: Kaggle-only and not executed.
+
+NOT ACCESSED:
+- sealed D1 TEST.
+- Kubernetes/Locust live state.
+- old checkpoint mutation or overwrite.

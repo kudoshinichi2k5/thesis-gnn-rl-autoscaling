@@ -1,0 +1,23 @@
+{
+  "schema": "gd068-final-status-v1",
+  "overall": "NO_GO",
+  "features": {
+    "rps_in":"PROXY_ONLY: simulator stage rate is not sampled Jaeger service-span rate",
+    "rps_in_delta":"PROXY_ONLY: derived from non-equivalent stage rate",
+    "rps_per_replica":"UNSUPPORTED: depends on unavailable D1-equivalent rps_in",
+    "latency_p50_ms":"PROXY_ONLY: stage duration is not sampled server-span p50",
+    "latency_p95_ms":"PROXY_ONLY: stage duration is not sampled server-span p95",
+    "cpu_cores":"IMPLEMENTED: explicit resource snapshot path; action-conditioned parity not proven",
+    "mem_mib":"UNSUPPORTED: absent from simulator action-conditioned replay",
+    "net_rx_kBps":"UNSUPPORTED: absent from simulator action-conditioned replay",
+    "net_tx_kBps":"UNSUPPORTED: absent from simulator action-conditioned replay",
+    "replicas":"IMPLEMENTED: available-replica field accepted; simulator lifecycle is only an approximation",
+    "call_rate":"UNSUPPORTED: dynamic caller-callee identity absent",
+    "call_ratio":"UNSUPPORTED: source sampled count and dynamic edge identity absent",
+    "edge_latency_p95_ms":"UNSUPPORTED: sampled edge latency absent"
+  },
+  "implementation": {"candidate_observer":"IMPLEMENTED_BUT_NOT_CERTIFIED", "future_leakage_guard":"TESTED", "episode_reset":"TESTED", "certified_artifacts_created":false},
+  "tests": {"candidate_observer_unittest":"3/3 PASS", "behavioral_fixture":"5/5 PASS", "pytest":"NOT_RUN_MODULE_UNAVAILABLE", "ppo_learning":"NOT_RUN"},
+  "blocker": "No complete action-conditioned D1-domain 10+3 observation provider; Kaggle v4 source package also differs from current repo source.",
+  "next_step": "One read-only collector plan plus one optionally approved HOLD/+1 paired experiment; no cluster mutation in this session."
+}

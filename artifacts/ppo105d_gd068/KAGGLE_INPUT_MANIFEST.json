@@ -1,0 +1,11 @@
+{
+  "schema": "gd067-kaggle-input-manifest-v1",
+  "notebook_sha256": "40735F8D50740F4672BA07E221EAD269D53E81E64E1BF5B2DF98FC0737A5F6C5",
+  "frozen_checkpoint_sha256": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+  "base_package": {"name":"d1_train_only_v4_replay.zip", "sha256":"FBC21ABA78ACBCE82ED130A388D4571A747437CC746032EC8124CD885040AB3E", "sealed_test_payloads_included":false},
+  "source_manifest_status":"STALE_RELATIVE_TO_CURRENT_REPO",
+  "mismatches": ["modeling-common/request_queue_simulator.py", "modeling-common/gatgru_measurement_adapter.py"],
+  "replacement_status":"NOT_WIRED_OR_RELEASED",
+  "required_run_mode":"PREFLIGHT",
+  "expected_result":"NO_GO until certified observer and full source hash match are attached"
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "gd074-input-manifest-v1",
+  "train_archive": {"path": "C:/Users/pc/Downloads/d1_train_only_v6_replay.zip", "sha256": "2d7dff7c56f57f3a6d8ea3d890d2d305ef81e5f91a14e9f50391c5131853456b", "split": "D1 TRAIN", "runs": 11, "manifest_file_count": 234, "sealed_test_included": false},
+  "valid_archive": {"path": "D1_VALID_2d98c92cf406e07a4533_EVIDENCE.zip", "sha256": "0a8f7f6d285775457ab10fc63481650c1150d3162f27dc8d94f85a9dc35a5b71", "split": "D1 VALID", "run_id": "2d98c92cf406e07a4533", "sealed_test_included": false},
+  "raw_tensor_exports": {"train": "tensors/train/*.jsonl", "valid": "tensors/valid/2d98c92cf406e07a4533.jsonl", "node_shape_per_bin": [11, 10], "edge_shape_per_bin": [15, 3], "masks_preserved": true, "numpy_npz_exported": false},
+  "engineering_smoke_evidence": {"path": "C:/Users/pc/Downloads/results (16).zip", "sha256": "cd538943bb7683fd4ff0e8c2e04204a9cff3288479437fb2dd37390a070506b3", "status": "RECOVERED_DONE_NOT_RERUN", "scientific_105d": false},
+  "fit_policy": {"scalers_fit_split": "D1 TRAIN only", "valid_used_for_fit": false, "sealed_test_accessed": false},
+  "known_missingness": ["redis-cart sampled service rows", "cartservice->redis-cart sampled edge rows", "partial service and edge rows in both grids"],
+  "local_runtime_blocker": "numpy unavailable; numerical JSONL arrays and masks were built, npz/scaler/model fit deferred to Kaggle"
+}

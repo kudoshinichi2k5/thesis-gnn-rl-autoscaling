@@ -1,0 +1,38 @@
+{
+  "schema": "gd073-separate-valid-v2-coverage-v1",
+  "split": "D1 VALID",
+  "run_id": "2d98c92cf406e07a4533",
+  "meta_sha256": "7601e0350a575646cf5d66cd14f0a17b623ce70d46c25c21054131d489357dcf",
+  "summary": {
+    "run_id": "2d98c92cf406e07a4533",
+    "time_bins": 211,
+    "expected_node_rows": 2321,
+    "observed_node_rows": 2321,
+    "node_grid_coverage": 1.0,
+    "expected_edge_rows": 3165,
+    "observed_edge_rows": 2916,
+    "edge_grid_coverage": 0.9213270142180094,
+    "service_feature_support_rows": {
+      "rps_in": 2076,
+      "latency_p50_ms": 2076,
+      "latency_p95_ms": 2076
+    },
+    "node_feature_support_rows": {
+      "cpu_cores": 2321,
+      "mem_mib": 2321,
+      "net_rx_kBps": 2321,
+      "net_tx_kBps": 2321,
+      "replicas": 2321
+    },
+    "edge_feature_support_rows": {
+      "call_rate": 2916,
+      "call_ratio": 2916,
+      "edge_latency_p95_ms": 2916
+    },
+    "redis_cart_service_rows": 0,
+    "cart_to_redis_edge_rows": 0,
+    "historical_zero_fill_is_physical_observation": false
+  },
+  "fit_performed": false,
+  "sealed_test_accessed": false
+}

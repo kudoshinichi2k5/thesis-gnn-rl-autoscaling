@@ -1,0 +1,574 @@
+{
+  "schema": "gatgru_10x3_replay_domain_audit_v1",
+  "ppo_105d_training_authorized": false,
+  "status": "NO_GO",
+  "reason": "No action-conditioned sampled-Jaeger-equivalent 10+3 sensor",
+  "incomparable_domains": [
+    "simulated stage RPS vs sampled Jaeger spans",
+    "simulated enqueue-to-finish stage latency vs Jaeger server-span latency",
+    "dynamic caller-callee edge attribution absent"
+  ],
+  "train": {
+    "split": "TRAIN",
+    "node_rows": 2310,
+    "edge_rows": 3150,
+    "n_services": 11,
+    "n_edges": 15,
+    "macro_cpu_mae_cores": 0.027688960140630815,
+    "macro_ready_mae": 0.0008699434536755111,
+    "sim_edge_attributed_rows": 0,
+    "sim_edge_latency_rows": 0,
+    "services": {
+      "adservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.0034312523007491193,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 7.4123809523809525,
+          "median": 7.45
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 0.7488038277511961,
+          "median": 0.7
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "cartservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.013797400948674746,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 84.44857142857143,
+          "median": 84.5
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 8.448325358851674,
+          "median": 8.5
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "checkoutservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.01299073325241883,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 7.33,
+          "median": 7.4
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 0.7732057416267942,
+          "median": 0.8
+        },
+        "sim_stage_p95_coverage": 209,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "currencyservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.04156194577403371,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 281.7733333333333,
+          "median": 280.85
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 28.548803827751197,
+          "median": 28.6
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "emailservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.006249370705674819,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 7.319047619047619,
+          "median": 7.3
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 0.7435406698564593,
+          "median": 0.7
+        },
+        "sim_stage_p95_coverage": 209,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "frontend": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.10120519954282986,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 77.12904761904763,
+          "median": 77.1
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 7.808133971291866,
+          "median": 7.7
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "paymentservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.005079164908704858,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 7.31952380952381,
+          "median": 7.3
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 0.7301435406698564,
+          "median": 0.7
+        },
+        "sim_stage_p95_coverage": 209,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "productcatalogservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.05795013296292706,
+        "ready_mae": 0.009569377990430622,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 393.0290476190476,
+          "median": 393.95000000000005
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 39.63492822966507,
+          "median": 39.9
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "recommendationservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.032667218147629656,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 42.177142857142854,
+          "median": 42.1
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 4.27511961722488,
+          "median": 4.3
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "redis-cart": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.026072213400553962,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 111.96857142857142,
+          "median": 111.65
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 0,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "shippingservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.0035739296027423343,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 49.49,
+          "median": 49.6
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 5.0832535885167465,
+          "median": 5.0
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      }
+    },
+    "input_sha256": {
+      "observation_windows.csv": "8b2d44b316c8d38ae9bafb27d31df99d3e1aa54ebcb6aff6db99d432b940596f",
+      "real_edge_telemetry_separate_domain.csv": "bb2aec4def4d63a128184a4712c1cd1d963a974e03ada909e0614f08ef8d0805"
+    }
+  },
+  "valid": {
+    "split": "VALID",
+    "node_rows": 2310,
+    "edge_rows": 3150,
+    "n_services": 11,
+    "n_edges": 15,
+    "macro_cpu_mae_cores": 0.02312598070341999,
+    "macro_ready_mae": 0.0117442366246194,
+    "sim_edge_attributed_rows": 0,
+    "sim_edge_latency_rows": 0,
+    "services": {
+      "adservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.0016623286147711101,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 3.6895238095238096,
+          "median": 3.7
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 205,
+          "mean": 0.37609756097560976,
+          "median": 0.4
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 205,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "cartservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.03328417065256033,
+        "ready_mae": 0.028708133971291867,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 43.04714285714286,
+          "median": 43.5
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 4.2923444976076555,
+          "median": 4.2
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "checkoutservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.023973574757282175,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 3.6704761904761902,
+          "median": 3.7
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 200,
+          "mean": 0.354,
+          "median": 0.3
+        },
+        "sim_stage_p95_coverage": 209,
+        "real_jaeger_p95_coverage": 200,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "currencyservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.05475495026607395,
+        "ready_mae": 0.019138755980861243,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 144.80761904761906,
+          "median": 145.5
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 14.510526315789473,
+          "median": 14.4
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "emailservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.0031882834041273562,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 3.6704761904761902,
+          "median": 3.7
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 200,
+          "mean": 0.3675,
+          "median": 0.4
+        },
+        "sim_stage_p95_coverage": 209,
+        "real_jaeger_p95_coverage": 200,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "frontend": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.05886719960427582,
+        "ready_mae": 0.004784688995215311,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 39.376666666666665,
+          "median": 39.9
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 3.9320574162679427,
+          "median": 3.9
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "paymentservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.002130896655878945,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 3.6704761904761902,
+          "median": 3.7
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 202,
+          "mean": 0.37574257425742574,
+          "median": 0.3
+        },
+        "sim_stage_p95_coverage": 209,
+        "real_jaeger_p95_coverage": 202,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "productcatalogservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.031090899212589753,
+        "ready_mae": 0.014354066985645933,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 201.45761904761906,
+          "median": 203.2
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 20.12535885167464,
+          "median": 20.0
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "recommendationservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.02567133283407146,
+        "ready_mae": 0.06220095693779904,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 21.515238095238097,
+          "median": 21.75
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 2.1913875598086126,
+          "median": 2.2
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "redis-cart": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.011669080097121986,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 57.21904761904762,
+          "median": 57.75
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 0,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      },
+      "shippingservice": {
+        "n": 210,
+        "paired_cpu_n": 206,
+        "paired_ready_n": 209,
+        "cpu_mae_cores": 0.00809307163886701,
+        "ready_mae": 0.0,
+        "sim_stage_rps": {
+          "n": 210,
+          "mean": 25.185714285714287,
+          "median": 25.3
+        },
+        "real_sampled_jaeger_rps": {
+          "n": 209,
+          "mean": 2.4990430622009567,
+          "median": 2.5
+        },
+        "sim_stage_p95_coverage": 210,
+        "real_jaeger_p95_coverage": 209,
+        "sim_mem_coverage": 0,
+        "sim_net_rx_coverage": 0,
+        "sim_net_tx_coverage": 0,
+        "sim_jaeger_rps_coverage": 0,
+        "sim_attributed_edge_coverage": 0
+      }
+    },
+    "input_sha256": {
+      "observation_windows.csv": "3c30973c0f7804a4246e01093f0c604e0e309afac7d9c675da8dd6f889ef7ba1",
+      "real_edge_telemetry_separate_domain.csv": "26489e1287813e3e9828e2a5876283d7c9c28eab6edcebf8470dac9912446bec"
+    }
+  },
+  "warning": "These descriptive diagnostics are NOT parity, and VALID is not for calibration."
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "ppo105d-final-scientific-gate-v1",
+  "engineering_105d_smoke": "PREPARED_NOT_EXECUTED",
+  "scientific_primary_105d": "FAIL",
+  "ppo_training": "NOT_AUTHORIZED",
+  "sealed_test_accessed": false,
+  "local_neural_training": false,
+  "blocking_features": ["call_rate", "call_ratio", "edge_latency_p95_ms", "mem_mib", "net_rx_kBps", "net_tx_kBps"],
+  "readiness_convention": "UNRESOLVED_14.5294_VS_3.5294_9.4118",
+  "next_external_action": "Kaggle PREFLIGHT with exact v6 package and frozen checkpoint"
+}

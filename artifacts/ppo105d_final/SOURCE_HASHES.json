@@ -1,0 +1,18 @@
+{
+  "schema": "ppo105d-final-source-hashes-v1",
+  "date": "2026-11-25",
+  "primary_checkpoint_sha256": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+  "v6_train_package_sha256": "2d7dff7c56f57f3a6d8ea3d890d2d305ef81e5f91a14e9f50391c5131853456b",
+  "valid_evidence_sha256": "0a8f7f6d285775457ab10fc63481650c1150d3162f27dc8d94f85a9dc35a5b71",
+  "source_files": {
+    "notebooks/rl/GATGRU10X3_PPO105D_MAIN_ONE_NOTEBOOK.ipynb": "8348c5c6a3b1231dd027462cfd9b7db33668f2a10c81a868e27832731bf3666f",
+    "configs/gatgru/authoritative_gatgru_interface.json": "4f51a7404af0e6c8a1461b1945f2e2bd3c3abc7e10bea35e437b54b21b979466",
+    "research/ppo105d_v2/frozen_v01_bridge.py": "713621141426b895ce34830e5556d91c6bc26a9a3c8e9e40094dc485c3c6bc21",
+    "research/ppo105d_v2/joint_action_admission.py": "7fa2d6c35ba415f521e186897135bee52df7ac216576dacb3f8e4299eb45298d",
+    "research/ppo105d_v2/simulator_source_integrity.py": "c3886e00b08183deef30d5bb5eaee32b4661b49860d58a17b7b3f280cf7b4c0d",
+    "research/ppo105d_v2/unbounded_simulator.py": "781b9c1236666743d73c5e84f89722eafaedec32f1cc9e47531e04d27a5f71ff",
+    "research/ppo105d_v2/scientific_gate.py": "3256c786645ddfab82f960d3512af49ef935811fe746790536521d79a206f432",
+    "research/ppo105d_v2/k3s_readonly_preflight.py": "f25ec72900701df1ecbfb7db4b833582c3b91d7086565f4a52dfad0acf6f1710",
+    "configs/gatgru/feature_contract_v02.json": "9846868ce5447f7ea43738085bfedc100fc0a167b1b4c72d8277aa91ba7c02cf"
+  }
+}

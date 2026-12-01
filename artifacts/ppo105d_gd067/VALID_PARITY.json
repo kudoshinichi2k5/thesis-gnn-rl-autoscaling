@@ -1,0 +1,13 @@
+{
+  "schema": "gd067-valid-parity-v1",
+  "status": "NO_GO",
+  "valid_raw_payload_opened": true,
+  "sealed_test_opened": false,
+  "source_run_scope": "one existing D1 VALID run; no fitting on VALID",
+  "real_grid": {"service_rows": 2076, "expected_service_rows": 2321, "edge_rows": 2916, "expected_edge_rows": 3165, "service_grid_fraction": 0.8944420508401552, "edge_grid_fraction": 0.9213270142180094},
+  "simulated_support": {"attributed_edge_rows": 0, "edge_latency_rows": 0, "mem_rows": 0, "net_rx_rows": 0, "net_tx_rows": 0, "jaeger_equivalent_rps_rows": 0},
+  "paired_resource_diagnostics": {"cpu_mae_cores": 0.023126, "available_replica_mae": 0.011744, "interpretation":"descriptive only, not complete observer parity"},
+  "forecast_baseline": {"valid_frozen_checkpoint_replay":"NOT_CONSTRUCTED_AS_CERTIFIED_105D_HISTORY", "persistence_comparison":"not a valid parity certificate without complete action-conditioned 13-channel history", "train_only_diagnostic_source":"research/gatgru_d1_train_forecast_eval.json"},
+  "reasons": ["simulated stage RPS/latency is not sampled Jaeger service/server span population", "dynamic caller-callee identity absent", "memory/network action response absent", "redis-cart sampled server/edge coverage absent"],
+  "certified_artifacts_created": false
+}

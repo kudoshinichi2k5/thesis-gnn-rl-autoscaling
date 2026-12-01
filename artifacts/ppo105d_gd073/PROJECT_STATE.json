@@ -1,0 +1,16 @@
+{
+  "schema": "gd073-project-state-v1",
+  "date": "2026-11-25",
+  "primary_architecture": "GAT-GRU 10+3 -> six horizons -> 65 operational + 40 forecast -> MaskablePPO 105D",
+  "contract_v02": "IMPLEMENTED_BUT_SCIENTIFICALLY_BLOCKED",
+  "train_source": {"path": "C:/Users/pc/Downloads/d1_train_only_v6_replay.zip", "sha256": "2d7dff7c56f57f3a6d8ea3d890d2d305ef81e5f91a14e9f50391c5131853456b", "runs": 11, "manifest_files": 234, "sealed_test_included": false},
+  "valid_source": {"run_id": "2d98c92cf406e07a4533", "node_grid_coverage": 1.0, "edge_grid_coverage": 0.9213270142180094, "action_events_available": false},
+  "coverage": {"train_node_rows": 25531, "train_expected_node_rows": 25531, "train_edge_rows": 26335, "train_expected_edge_rows": 34815, "train_redis_cart_service_rows": 0, "train_cart_to_redis_edge_rows": 0},
+  "action_support": {"train_joint_events": 33, "train_up_components": 22, "train_down_components": 11, "valid_causal_support": false},
+  "scientific_go": false,
+  "local_neural_training": false,
+  "local_ppo_training": false,
+  "sealed_test_accessed": false,
+  "cluster_mutation": false,
+  "runtime_blocker": "numpy unavailable in current Python; no fabricated fit result"
+}
