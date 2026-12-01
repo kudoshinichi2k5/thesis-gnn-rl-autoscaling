@@ -4,7 +4,7 @@
 > `v05_selected_features_final` theo artifact bàn giao. Đây là handoff forecast, không
 > phải authorization cho PPO hoặc triển khai K3s; xem [pre-PPO gate](docs/pre_ppo_gate.md).
 >
-> **Cập nhật V10:** [V10 RL notebook](notebooks/rl/train_ppo_kaggle.ipynb) dùng
+> **Cập nhật V10 (lịch sử):** notebook `notebooks/rl/train_ppo_kaggle.ipynb` không còn trong worktree; xem [danh mục notebook hiện có](notebooks/README.md). Bản V10 từng dùng
 > `artifacts/gatgru/d1_finetuned_candidate/final_gatgru_finetuned.pt`
 > (SHA-256 `7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c`)
 > cho diagnostic-only preflight. Đây là fine-tune từ v05 seed 4 trên D1 TRAIN, chưa

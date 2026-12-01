@@ -1,0 +1,1429 @@
+{
+  "state": "VERIFIED",
+  "checkout_head": "6b193b9c5f30d84be3463cd2fa65621ee00ff659",
+  "branch": "feat/intervention-data-collection",
+  "created_utc": "2026-12-01T08:10:00.4862911Z",
+  "moves": [
+    {
+      "source": "D3_6FAIL_TARGETED_20261123.zip",
+      "destination": "artifacts/handoffs/d3/D3_6FAIL_TARGETED_20261123.zip",
+      "metadata": {
+        "name": "D3_6FAIL_TARGETED_20261123.zip",
+        "dir": false,
+        "bytes": 4512,
+        "dest": "artifacts/handoffs/d3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 4512,
+          "sha256": "DA86BD4FF16BA3A7814C3D63A164A063E8D544F17910686FA537468BFB07AC39"
+        }
+      ]
+    },
+    {
+      "source": "D3_CORE_P0_FIX_20261123.zip",
+      "destination": "artifacts/handoffs/d3/D3_CORE_P0_FIX_20261123.zip",
+      "metadata": {
+        "name": "D3_CORE_P0_FIX_20261123.zip",
+        "dir": false,
+        "bytes": 6917,
+        "dest": "artifacts/handoffs/d3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 6917,
+          "sha256": "5EBB1B4BFA05D31E3F9880C2640EF647D3D5FB590C86183FDC170D3E68F0FEDC"
+        }
+      ]
+    },
+    {
+      "source": "D3_CURRENT_SOURCE_FOR_RECONCILE.zip",
+      "destination": "artifacts/handoffs/d3/D3_CURRENT_SOURCE_FOR_RECONCILE.zip",
+      "metadata": {
+        "name": "D3_CURRENT_SOURCE_FOR_RECONCILE.zip",
+        "dir": false,
+        "bytes": 13195,
+        "dest": "artifacts/handoffs/d3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 13195,
+          "sha256": "10562D11801FA94AF528E6D4945E55045BB8E3833267172BD90AC9F058BCDAEF"
+        }
+      ]
+    },
+    {
+      "source": "D3_E2E_GATE_20261124.zip",
+      "destination": "artifacts/handoffs/d3/D3_E2E_GATE_20261124.zip",
+      "metadata": {
+        "name": "D3_E2E_GATE_20261124.zip",
+        "dir": false,
+        "bytes": 25845,
+        "dest": "artifacts/handoffs/d3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 25845,
+          "sha256": "047DE9ED6D3B47E6F9734BABCD665F5B9473BE1EAC7DA9899850F92535F6151D"
+        }
+      ]
+    },
+    {
+      "source": "D3_P0_HARDENING_20261123.zip",
+      "destination": "artifacts/handoffs/d3/D3_P0_HARDENING_20261123.zip",
+      "metadata": {
+        "name": "D3_P0_HARDENING_20261123.zip",
+        "dir": false,
+        "bytes": 25973,
+        "dest": "artifacts/handoffs/d3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 25973,
+          "sha256": "2CF7CE70FDCA8A46E6631EC1D4D03FEBD8799698A5AD74DD37EEA989B352A924"
+        }
+      ]
+    },
+    {
+      "source": "D3_PILOT_READINESS_20261123.zip",
+      "destination": "artifacts/handoffs/d3/D3_PILOT_READINESS_20261123.zip",
+      "metadata": {
+        "name": "D3_PILOT_READINESS_20261123.zip",
+        "dir": false,
+        "bytes": 29865,
+        "dest": "artifacts/handoffs/d3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 29865,
+          "sha256": "2139C88137EE4F6682D29E9746ADC583B281377A4D3287CF8EDA7BE749AD857D"
+        }
+      ]
+    },
+    {
+      "source": "DL_RL_10x3_INTEGRATION_SOURCE.zip",
+      "destination": "artifacts/handoffs/gatgru-ppo105d/DL_RL_10x3_INTEGRATION_SOURCE.zip",
+      "metadata": {
+        "name": "DL_RL_10x3_INTEGRATION_SOURCE.zip",
+        "dir": false,
+        "bytes": 70988,
+        "dest": "artifacts/handoffs/gatgru-ppo105d",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 70988,
+          "sha256": "B04C3080CCB7224774C6657B6333C81709AF66C90524B8B7089CA1A841120ACD"
+        }
+      ]
+    },
+    {
+      "source": "E22_CODEX_INPUT.zip",
+      "destination": "artifacts/handoffs/digital-twin/E22_CODEX_INPUT.zip",
+      "metadata": {
+        "name": "E22_CODEX_INPUT.zip",
+        "dir": false,
+        "bytes": 1017280,
+        "dest": "artifacts/handoffs/digital-twin",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 1017280,
+          "sha256": "A88CF0F87BFA9837C2B65C9E6E521CC1B0638BE8BFDFF4ECBFEED25E94BC6839"
+        }
+      ]
+    },
+    {
+      "source": "E24_PRODUCTION_PATH_FIX.zip",
+      "destination": "artifacts/handoffs/digital-twin/E24_PRODUCTION_PATH_FIX.zip",
+      "metadata": {
+        "name": "E24_PRODUCTION_PATH_FIX.zip",
+        "dir": false,
+        "bytes": 18067,
+        "dest": "artifacts/handoffs/digital-twin",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 18067,
+          "sha256": "CE6F6C117AF7C66C8A35C710D67AFA4107055E1467E2F71C837F102E900D71B9"
+        }
+      ]
+    },
+    {
+      "source": "E42_OFFLINE_ROOT_CAUSE_EVIDENCE.zip",
+      "destination": "artifacts/handoffs/digital-twin/E42_OFFLINE_ROOT_CAUSE_EVIDENCE.zip",
+      "metadata": {
+        "name": "E42_OFFLINE_ROOT_CAUSE_EVIDENCE.zip",
+        "dir": false,
+        "bytes": 84767,
+        "dest": "artifacts/handoffs/digital-twin",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 84767,
+          "sha256": "B479D095AF11400DAACEDCC1C26048053D0E15D40867CFB52F5006C9FA8C054D"
+        }
+      ]
+    },
+    {
+      "source": "E44_EXISTING_INTERVENTION_SLO_EVIDENCE.zip",
+      "destination": "artifacts/handoffs/digital-twin/E44_EXISTING_INTERVENTION_SLO_EVIDENCE.zip",
+      "metadata": {
+        "name": "E44_EXISTING_INTERVENTION_SLO_EVIDENCE.zip",
+        "dir": false,
+        "bytes": 14527,
+        "dest": "artifacts/handoffs/digital-twin",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 14527,
+          "sha256": "10E443A4F789EB32317E5AFFE5FCF32FCD49816D5B0C7CD339A5005525718F0E"
+        }
+      ]
+    },
+    {
+      "source": "E46_CALIBRATION_READY.zip",
+      "destination": "artifacts/handoffs/digital-twin/E46_CALIBRATION_READY.zip",
+      "metadata": {
+        "name": "E46_CALIBRATION_READY.zip",
+        "dir": false,
+        "bytes": 64823,
+        "dest": "artifacts/handoffs/digital-twin",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 64823,
+          "sha256": "2D3013E3A92589EE90ECDD2E535D28A65DA3D9BC3C91AD34AF1FCDD209939EF6"
+        }
+      ]
+    },
+    {
+      "source": "E46_R1_FINAL_READINESS.zip",
+      "destination": "artifacts/handoffs/digital-twin/E46_R1_FINAL_READINESS.zip",
+      "metadata": {
+        "name": "E46_R1_FINAL_READINESS.zip",
+        "dir": false,
+        "bytes": 74761,
+        "dest": "artifacts/handoffs/digital-twin",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 74761,
+          "sha256": "A804E8AEBA216B7BDE78CB50D07F7F8E23816D99B4829DB012239DD3B85CCFE5"
+        }
+      ]
+    },
+    {
+      "source": "E46_R1_OFFLINE_CORRECTION.zip",
+      "destination": "artifacts/handoffs/digital-twin/E46_R1_OFFLINE_CORRECTION.zip",
+      "metadata": {
+        "name": "E46_R1_OFFLINE_CORRECTION.zip",
+        "dir": false,
+        "bytes": 10134,
+        "dest": "artifacts/handoffs/digital-twin",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 10134,
+          "sha256": "FD17C9A3A133FFA996BC6F765C9CDF2A7388F1B7C9822D828D4E10176F50CA95"
+        }
+      ]
+    },
+    {
+      "source": "GATGRU_10X3_CALIBRATION_EVIDENCE.zip",
+      "destination": "artifacts/handoffs/gatgru-ppo105d/GATGRU_10X3_CALIBRATION_EVIDENCE.zip",
+      "metadata": {
+        "name": "GATGRU_10X3_CALIBRATION_EVIDENCE.zip",
+        "dir": false,
+        "bytes": 776188,
+        "dest": "artifacts/handoffs/gatgru-ppo105d",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 776188,
+          "sha256": "3B5FC10E30C9A31F6C9E5EAF77C639B6E55269E832EBBB88F76AB669FD9F6A31"
+        }
+      ]
+    },
+    {
+      "source": "GATGRU_10X3_PPO105D_OBSERVATION_CLOSURE.zip",
+      "destination": "artifacts/handoffs/gatgru-ppo105d/GATGRU_10X3_PPO105D_OBSERVATION_CLOSURE.zip",
+      "metadata": {
+        "name": "GATGRU_10X3_PPO105D_OBSERVATION_CLOSURE.zip",
+        "dir": false,
+        "bytes": 86195,
+        "dest": "artifacts/handoffs/gatgru-ppo105d",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 86195,
+          "sha256": "28BE07059C994BD419FDAA8EB74275FA04254BE59068297DC1D09DAA0D7A0D81"
+        }
+      ]
+    },
+    {
+      "source": "M73_A2_SAFE_20261123.zip",
+      "destination": "artifacts/handoffs/m7-3/M73_A2_SAFE_20261123.zip",
+      "metadata": {
+        "name": "M73_A2_SAFE_20261123.zip",
+        "dir": false,
+        "bytes": 14309,
+        "dest": "artifacts/handoffs/m7-3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 14309,
+          "sha256": "E82B01F8E9CD797DEFC26A865DA97D2D9C8C7A185375D3026DE4775D1E43B810"
+        }
+      ]
+    },
+    {
+      "source": "M73_A3B1_SAFE_20261123.zip",
+      "destination": "artifacts/handoffs/m7-3/M73_A3B1_SAFE_20261123.zip",
+      "metadata": {
+        "name": "M73_A3B1_SAFE_20261123.zip",
+        "dir": false,
+        "bytes": 22043,
+        "dest": "artifacts/handoffs/m7-3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 22043,
+          "sha256": "78484A69E2996E9B88AE20EC366CD43408B61090062AD71B5EF810CDF00E3304"
+        }
+      ]
+    },
+    {
+      "source": "M73_B1_300S_EVIDENCE.zip",
+      "destination": "artifacts/handoffs/m7-3/M73_B1_300S_EVIDENCE.zip",
+      "metadata": {
+        "name": "M73_B1_300S_EVIDENCE.zip",
+        "dir": false,
+        "bytes": 59568,
+        "dest": "artifacts/handoffs/m7-3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 59568,
+          "sha256": "5E848A7367DA3BF5ACB10A153EAFCC23631B4F81478748D9CCFB5CD702D17B1B"
+        }
+      ]
+    },
+    {
+      "source": "M73_B4_READONLY_PACKAGE_20261123.zip",
+      "destination": "artifacts/handoffs/m7-3/M73_B4_READONLY_PACKAGE_20261123.zip",
+      "metadata": {
+        "name": "M73_B4_READONLY_PACKAGE_20261123.zip",
+        "dir": false,
+        "bytes": 8485,
+        "dest": "artifacts/handoffs/m7-3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 8485,
+          "sha256": "0BFF8A952B543E6F6E3647C8A6DC29D7130E72EE1F0FB324043BC7BADA98B243"
+        }
+      ]
+    },
+    {
+      "source": "M73_B6_TRAIN_LIFECYCLE_20261123.zip",
+      "destination": "artifacts/handoffs/m7-3/M73_B6_TRAIN_LIFECYCLE_20261123.zip",
+      "metadata": {
+        "name": "M73_B6_TRAIN_LIFECYCLE_20261123.zip",
+        "dir": false,
+        "bytes": 9011,
+        "dest": "artifacts/handoffs/m7-3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 9011,
+          "sha256": "D7200242485E664B7C202431BC8237A106D4708F926BBBE04512F15B1430B5D6"
+        }
+      ]
+    },
+    {
+      "source": "M73_B7_SCIENCE_AND_EXPERIMENT_PLAN_20261123.zip",
+      "destination": "artifacts/handoffs/m7-3/M73_B7_SCIENCE_AND_EXPERIMENT_PLAN_20261123.zip",
+      "metadata": {
+        "name": "M73_B7_SCIENCE_AND_EXPERIMENT_PLAN_20261123.zip",
+        "dir": false,
+        "bytes": 15796,
+        "dest": "artifacts/handoffs/m7-3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 15796,
+          "sha256": "4B266F7C794A67B80327199F450A6943C0F3D3F42A92AD2A98C9CBA9B1FEAACA"
+        }
+      ]
+    },
+    {
+      "source": "M73_PATCH_SAFE_20261123.zip",
+      "destination": "artifacts/handoffs/m7-3/M73_PATCH_SAFE_20261123.zip",
+      "metadata": {
+        "name": "M73_PATCH_SAFE_20261123.zip",
+        "dir": false,
+        "bytes": 24253,
+        "dest": "artifacts/handoffs/m7-3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 24253,
+          "sha256": "66C8C0EB94886DE8B2FE65466CEAD96C03C3D292339E2E9BBEC36C4E8F91649C"
+        }
+      ]
+    },
+    {
+      "source": "M73_SOURCE_BUNDLE_20261123.zip",
+      "destination": "artifacts/handoffs/m7-3/M73_SOURCE_BUNDLE_20261123.zip",
+      "metadata": {
+        "name": "M73_SOURCE_BUNDLE_20261123.zip",
+        "dir": false,
+        "bytes": 64776,
+        "dest": "artifacts/handoffs/m7-3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 64776,
+          "sha256": "2BF47CD7B3FBD08144D27C694D8EBEDE4C6C583420CDCB492297BB5488EE042B"
+        }
+      ]
+    },
+    {
+      "source": "R30_PHYSICAL_QUALIFICATION.zip",
+      "destination": "artifacts/handoffs/r30-qualification/R30_PHYSICAL_QUALIFICATION.zip",
+      "metadata": {
+        "name": "R30_PHYSICAL_QUALIFICATION.zip",
+        "dir": false,
+        "bytes": 8001,
+        "dest": "artifacts/handoffs/r30-qualification",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 8001,
+          "sha256": "8F845C7AED898D56451DDF173CF68064F2C6461A14AC562F8936C6406C6FC9B9"
+        }
+      ]
+    },
+    {
+      "source": "R32_D1_VALID_CONTROL_EXISTING.zip",
+      "destination": "artifacts/handoffs/r32-control/R32_D1_VALID_CONTROL_EXISTING.zip",
+      "metadata": {
+        "name": "R32_D1_VALID_CONTROL_EXISTING.zip",
+        "dir": false,
+        "bytes": 64310790,
+        "dest": "artifacts/handoffs/r32-control",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 64310790,
+          "sha256": "B546B93CF6840CA665D88CC47D299C2EDCBD209C3E21BF7EB063B34CD6447825"
+        }
+      ]
+    },
+    {
+      "source": "V42_INDEPENDENT_EVALUATION_FIX.zip",
+      "destination": "artifacts/handoffs/v42/V42_INDEPENDENT_EVALUATION_FIX.zip",
+      "metadata": {
+        "name": "V42_INDEPENDENT_EVALUATION_FIX.zip",
+        "dir": false,
+        "bytes": 40249,
+        "dest": "artifacts/handoffs/v42",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 40249,
+          "sha256": "E5069822114A7F942497A0939DC28A5C026EC4ACF71D8345E78DEB66C50B779C"
+        }
+      ]
+    },
+    {
+      "source": "DL_RL_10x3_INTEGRATION_SOURCE",
+      "destination": "artifacts/handoffs/gatgru-ppo105d/DL_RL_10x3_INTEGRATION_SOURCE",
+      "metadata": {
+        "name": "DL_RL_10x3_INTEGRATION_SOURCE",
+        "dir": true,
+        "dest": "artifacts/handoffs/gatgru-ppo105d",
+        "count": 13,
+        "bytes": 196160
+      },
+      "contents": [
+        {
+          "rel": "configs",
+          "type": "directory"
+        },
+        {
+          "rel": "configs/gatgru",
+          "type": "directory"
+        },
+        {
+          "rel": "configs/gatgru/feature_contract_v01.json",
+          "type": "file",
+          "bytes": 1287,
+          "sha256": "DD8BA7249D34996FE9FA95F69F08B082C16F674343B7117E2DFD9B1C11693A41"
+        },
+        {
+          "rel": "configs/gatgru/graph_metadata.json",
+          "type": "file",
+          "bytes": 1421,
+          "sha256": "96EE6E42CEB792606230EE6FE759279D5EEABB6B37BCDFA2E9CCAED51A838780"
+        },
+        {
+          "rel": "modeling-common",
+          "type": "directory"
+        },
+        {
+          "rel": "modeling-common/boutique_request_paths.py",
+          "type": "file",
+          "bytes": 3574,
+          "sha256": "5B32307E649EC94021668D6D69D766C86DAE4C97F979B251864E753705D858CF"
+        },
+        {
+          "rel": "modeling-common/forecast_data.py",
+          "type": "file",
+          "bytes": 34901,
+          "sha256": "3ECD638DA1CD508789A1F2ED8194D3F71ACF819CBAADA47A1471E4DC5B244175"
+        },
+        {
+          "rel": "modeling-common/forecast_torch.py",
+          "type": "file",
+          "bytes": 29393,
+          "sha256": "A844AE21D7A54F50DB0B1FF0A2897B61166EF71CA133721867CFA87AD2961ABB"
+        },
+        {
+          "rel": "modeling-common/gatgru_inference.py",
+          "type": "file",
+          "bytes": 9542,
+          "sha256": "6171C6020FBB5CDF43F311A450D7EF8619CAEE1F75CD7BC246C2F8E17E278DF6"
+        },
+        {
+          "rel": "modeling-common/gatgru_measurement_adapter.py",
+          "type": "file",
+          "bytes": 10117,
+          "sha256": "4ED90A680D456C621C0A280EE6359011C9D8065AF20777F8BA303C19AEB40C94"
+        },
+        {
+          "rel": "modeling-common/request_queue_simulator.py",
+          "type": "file",
+          "bytes": 16983,
+          "sha256": "45E282B22C3FCF852330BD4F7E36AB4E1854EA7125613792E0BFB6EE83A4B350"
+        },
+        {
+          "rel": "modeling-common/rpc_telemetry_collector.py",
+          "type": "file",
+          "bytes": 8982,
+          "sha256": "AB179D8992BAFB243CAC8493D0002531D0D4D64D2A76B9586B740315DE2C85DF"
+        },
+        {
+          "rel": "modeling-common/session_workload.py",
+          "type": "file",
+          "bytes": 6105,
+          "sha256": "B2A6954ED0FA610DC36BEF0A047FF52282DE7A6CFB4DA1B695A54FFEA0CEB9DA"
+        },
+        {
+          "rel": "modeling-common/v10_ppo_environment_source.py",
+          "type": "file",
+          "bytes": 21889,
+          "sha256": "466B76D308691D0E19DF4225DC6B95CF3792C81276ED8235B15B5D67E4228334"
+        },
+        {
+          "rel": "modeling-common/v10_ppo_runtime_bundle.py",
+          "type": "file",
+          "bytes": 39978,
+          "sha256": "679366DB63D5EEFFAE7EC0109D6D7251A1328B718DF43F6C62163D15483D553B"
+        },
+        {
+          "rel": "notebooks",
+          "type": "directory"
+        },
+        {
+          "rel": "notebooks/rl",
+          "type": "directory"
+        },
+        {
+          "rel": "notebooks/rl/train_ppo_predictive_89d_kaggle_final.ipynb",
+          "type": "file",
+          "bytes": 11988,
+          "sha256": "73150E197AD75049DDB06810E867E877EF3275C665D6F404D310BB1DC7C4297F"
+        }
+      ]
+    },
+    {
+      "source": "GATGRU_10X3_PPO105D_OBSERVATION_CLOSURE",
+      "destination": "artifacts/handoffs/gatgru-ppo105d/GATGRU_10X3_PPO105D_OBSERVATION_CLOSURE",
+      "metadata": {
+        "name": "GATGRU_10X3_PPO105D_OBSERVATION_CLOSURE",
+        "dir": true,
+        "dest": "artifacts/handoffs/gatgru-ppo105d",
+        "count": 20,
+        "bytes": 337465
+      },
+      "contents": [
+        {
+          "rel": "docs",
+          "type": "directory"
+        },
+        {
+          "rel": "docs/k3s_10x3_observation_campaign_plan_vi.md",
+          "type": "file",
+          "bytes": 2460,
+          "sha256": "BA86DC4C82D96BE7003FC52D4B14565D269EAE81A6AAAA7B58DF218B4F9DBB62"
+        },
+        {
+          "rel": "evidence",
+          "type": "directory"
+        },
+        {
+          "rel": "evidence/train",
+          "type": "directory"
+        },
+        {
+          "rel": "evidence/train/replay_report.json",
+          "type": "file",
+          "bytes": 5029,
+          "sha256": "48660D639D4F9465C9F1ABE6CEA0422BC8C43DE0F4B9A0408621F98F63C05ACC"
+        },
+        {
+          "rel": "evidence/train/service_summary.csv",
+          "type": "file",
+          "bytes": 738,
+          "sha256": "37CCC80028C8A5CA25A11CC3EA93452372D4D78D79A0E26B275BDF79C77837EF"
+        },
+        {
+          "rel": "evidence/valid",
+          "type": "directory"
+        },
+        {
+          "rel": "evidence/valid/replay_report.json",
+          "type": "file",
+          "bytes": 5117,
+          "sha256": "13A939C9ED9C92B16370DC48F2BD4338D9705335A4C678E6DDA1DE4EBF2E2B64"
+        },
+        {
+          "rel": "evidence/valid/service_summary.csv",
+          "type": "file",
+          "bytes": 804,
+          "sha256": "EEC1C5DC7B075970AAEDDC22B6B6B49975CBD7B69A45A82BFB0AC2654C0D5059"
+        },
+        {
+          "rel": "modeling-common",
+          "type": "directory"
+        },
+        {
+          "rel": "modeling-common/forecast_data.py",
+          "type": "file",
+          "bytes": 34901,
+          "sha256": "3ECD638DA1CD508789A1F2ED8194D3F71ACF819CBAADA47A1471E4DC5B244175"
+        },
+        {
+          "rel": "modeling-common/forecast_torch.py",
+          "type": "file",
+          "bytes": 29393,
+          "sha256": "A844AE21D7A54F50DB0B1FF0A2897B61166EF71CA133721867CFA87AD2961ABB"
+        },
+        {
+          "rel": "modeling-common/gatgru_inference.py",
+          "type": "file",
+          "bytes": 9542,
+          "sha256": "6171C6020FBB5CDF43F311A450D7EF8619CAEE1F75CD7BC246C2F8E17E278DF6"
+        },
+        {
+          "rel": "modeling-common/request_queue_simulator.py",
+          "type": "file",
+          "bytes": 18072,
+          "sha256": "777A5DCC682DDBE6A822404EBB592B5E200130A9969DE9F79F1C314697FBACF5"
+        },
+        {
+          "rel": "modeling-common/rpc_telemetry_collector.py",
+          "type": "file",
+          "bytes": 8982,
+          "sha256": "AB179D8992BAFB243CAC8493D0002531D0D4D64D2A76B9586B740315DE2C85DF"
+        },
+        {
+          "rel": "modeling-common/shared_observation_ledger.py",
+          "type": "file",
+          "bytes": 8016,
+          "sha256": "DA5CF859BAE1BDB7E5B46FD9BB67C9607AB3A5071876EB43C22D29F9423E7288"
+        },
+        {
+          "rel": "modeling-common/simulated_gatgru_history.py",
+          "type": "file",
+          "bytes": 5878,
+          "sha256": "6DB7D93230F3A3F0A3270A6CF4472EF71C5F22D92E5F7546A15E498FAF68B7F6"
+        },
+        {
+          "rel": "notebooks",
+          "type": "directory"
+        },
+        {
+          "rel": "notebooks/rl",
+          "type": "directory"
+        },
+        {
+          "rel": "notebooks/rl/train_ppo_kaggle.ipynb",
+          "type": "file",
+          "bytes": 87150,
+          "sha256": "28D17F667FF921FCF09E61CAEA7A365B0583129D365F3AEF6FD6369D0869C8E3"
+        },
+        {
+          "rel": "research",
+          "type": "directory"
+        },
+        {
+          "rel": "research/d1_feature_contract_audit_v2.json",
+          "type": "file",
+          "bytes": 18012,
+          "sha256": "EEB8201E882C53008157885C5826E6DBEA290152F1789DFF20A542FE412941AC"
+        },
+        {
+          "rel": "research/nominal_d1_train_v10_candidate.json",
+          "type": "file",
+          "bytes": 2278,
+          "sha256": "25A6582325E36EDC0B61B1556925705E3E9EA8E3F391254AA987ED3661F5FE53"
+        },
+        {
+          "rel": "research/ppo_simulator_closure_contract_v1.json",
+          "type": "file",
+          "bytes": 69219,
+          "sha256": "885126F15072D305F8A65480192EC95FC229F9F11085C2D0BA30B59967DF5A2B"
+        },
+        {
+          "rel": "research/replay_shared_observation_d1.py",
+          "type": "file",
+          "bytes": 20320,
+          "sha256": "AE2941F84F10E2F76D04E054364DD03A874CACF6EA3577036F765279167AA98F"
+        },
+        {
+          "rel": "tests",
+          "type": "directory"
+        },
+        {
+          "rel": "tests/test_replay_shared_observation_d1.py",
+          "type": "file",
+          "bytes": 2847,
+          "sha256": "4CAD4582E31ECE215BF15E13B773197274A3AAA94F08156CF6278C93C139F533"
+        },
+        {
+          "rel": "tests/test_rpc_telemetry_collector.py",
+          "type": "file",
+          "bytes": 3544,
+          "sha256": "3B775DF1F334912E2F4874DFF5FA4FBED3DEDBCE92103E46E89ED568876E3489"
+        },
+        {
+          "rel": "tests/test_shared_observation_ledger.py",
+          "type": "file",
+          "bytes": 5163,
+          "sha256": "DD868474C286CC934A126374C05A0162AB71DE4475E87451F2F4D01878E1F589"
+        }
+      ]
+    },
+    {
+      "source": "GATGRU10X3_PPO105D_M7_2_INTEGRATED_EVIDENCE",
+      "destination": "artifacts/handoffs/gatgru-ppo105d/GATGRU10X3_PPO105D_M7_2_INTEGRATED_EVIDENCE",
+      "metadata": {
+        "name": "GATGRU10X3_PPO105D_M7_2_INTEGRATED_EVIDENCE",
+        "dir": true,
+        "dest": "artifacts/handoffs/gatgru-ppo105d",
+        "count": 49,
+        "bytes": 3107729
+      },
+      "contents": [
+        {
+          "rel": "configs",
+          "type": "directory"
+        },
+        {
+          "rel": "configs/gatgru",
+          "type": "directory"
+        },
+        {
+          "rel": "configs/gatgru/feature_contract_v01.json",
+          "type": "file",
+          "bytes": 1287,
+          "sha256": "DD8BA7249D34996FE9FA95F69F08B082C16F674343B7117E2DFD9B1C11693A41"
+        },
+        {
+          "rel": "configs/gatgru/graph_metadata.json",
+          "type": "file",
+          "bytes": 1421,
+          "sha256": "96EE6E42CEB792606230EE6FE759279D5EEABB6B37BCDFA2E9CCAED51A838780"
+        },
+        {
+          "rel": "docs",
+          "type": "directory"
+        },
+        {
+          "rel": "docs/k3s_10x3_observation_campaign_plan_vi.md",
+          "type": "file",
+          "bytes": 2460,
+          "sha256": "BA86DC4C82D96BE7003FC52D4B14565D269EAE81A6AAAA7B58DF218B4F9DBB62"
+        },
+        {
+          "rel": "evidence",
+          "type": "directory"
+        },
+        {
+          "rel": "evidence/historical_10x3_availability.json",
+          "type": "file",
+          "bytes": 5363,
+          "sha256": "967FF9B3A9ADA72ECF750F2EBEF4ABBADAD9DD63752CEC1CB4EC26965AFBAF30"
+        },
+        {
+          "rel": "evidence/k3s_transition_intervals_train.json",
+          "type": "file",
+          "bytes": 2244,
+          "sha256": "94D57E9D7082E3445CDDE8AAD23630179939228B8488E0F14A8B82575B27A6E2"
+        },
+        {
+          "rel": "evidence/observation_domain_audit.json",
+          "type": "file",
+          "bytes": 16934,
+          "sha256": "BB4A86CF4DDFE1EAB3B19F1291610A6E68911B68ACBD23EAEB9A6B268A87D7FD"
+        },
+        {
+          "rel": "evidence/real_d1",
+          "type": "directory"
+        },
+        {
+          "rel": "evidence/real_d1/train",
+          "type": "directory"
+        },
+        {
+          "rel": "evidence/real_d1/train/capacity_events.jsonl",
+          "type": "file",
+          "bytes": 557678,
+          "sha256": "A3BF30DFFF13A6DE448B01B1966C314A7F8CFDBE18F40773AC2B8506E825B672"
+        },
+        {
+          "rel": "evidence/real_d1/train/edge_metrics.csv",
+          "type": "file",
+          "bytes": 177170,
+          "sha256": "175BD9E05B11F1C28B9DF0C026CECC08885DB48E6A82C19327C7D656F4346D41"
+        },
+        {
+          "rel": "evidence/real_d1/train/meta.json",
+          "type": "file",
+          "bytes": 6186,
+          "sha256": "C1E11CD7BD2B3534F0E0CE9EF8A250905881731981B0CD9A455E6E0DEACC2CFE"
+        },
+        {
+          "rel": "evidence/real_d1/train/node_metrics.csv",
+          "type": "file",
+          "bytes": 248567,
+          "sha256": "3EE74334120DF90F6781F3730631C78745094CBB09F8E3F81C6960384D67D1AE"
+        },
+        {
+          "rel": "evidence/real_d1/train/service_metrics.csv",
+          "type": "file",
+          "bytes": 96360,
+          "sha256": "2BD4B6AFCE1E57920554DCB4093099BBB2D1907EDF3B23E9A47C5B56051D2081"
+        },
+        {
+          "rel": "evidence/real_d1/valid",
+          "type": "directory"
+        },
+        {
+          "rel": "evidence/real_d1/valid/edge_metrics.csv",
+          "type": "file",
+          "bytes": 173576,
+          "sha256": "06B72B60DF2EFA1E65B7927DE66AE2B0875602E395DFA52B9FDCCA6D3526B133"
+        },
+        {
+          "rel": "evidence/real_d1/valid/meta.json",
+          "type": "file",
+          "bytes": 7181,
+          "sha256": "7601E0350A575646CF5D66CD14F0A17B623CE70D46C25C21054131D489357DCF"
+        },
+        {
+          "rel": "evidence/real_d1/valid/node_metrics.csv",
+          "type": "file",
+          "bytes": 247575,
+          "sha256": "185FB3755B33FE47CAD119E908AA3C2FC0BFBEA8EAAB5318D55FA1C0EB65D2CB"
+        },
+        {
+          "rel": "evidence/real_d1/valid/service_metrics.csv",
+          "type": "file",
+          "bytes": 94042,
+          "sha256": "DFE99761809BFD8F7A9564B642F15F2D9058BCB88A03810EE156682B7DA708A8"
+        },
+        {
+          "rel": "evidence/replay_full",
+          "type": "directory"
+        },
+        {
+          "rel": "evidence/replay_full/train",
+          "type": "directory"
+        },
+        {
+          "rel": "evidence/replay_full/train/observation_windows.csv",
+          "type": "file",
+          "bytes": 341297,
+          "sha256": "8B2D44B316C8D38AE9BAFB27D31DF99D3E1AA54EBCB6AFF6DB99D432B940596F"
+        },
+        {
+          "rel": "evidence/replay_full/train/real_edge_telemetry_separate_domain.csv",
+          "type": "file",
+          "bytes": 190010,
+          "sha256": "BB2AEC4DEF4D63A128184A4712C1CD1D963A974E03ADA909E0614F08EF8D0805"
+        },
+        {
+          "rel": "evidence/replay_full/train/replayed_replica_actions.json",
+          "type": "file",
+          "bytes": 3916,
+          "sha256": "439A0768771C8B6FFD9F9DE068090D299EF46799143F1601577EEDBD44D9A9BA"
+        },
+        {
+          "rel": "evidence/replay_full/valid",
+          "type": "directory"
+        },
+        {
+          "rel": "evidence/replay_full/valid/observation_windows.csv",
+          "type": "file",
+          "bytes": 340706,
+          "sha256": "3C30973C0F7804A4246E01093F0C604E0E309AFAC7D9C675DA8DD6F889EF7BA1"
+        },
+        {
+          "rel": "evidence/replay_full/valid/real_edge_telemetry_separate_domain.csv",
+          "type": "file",
+          "bytes": 188532,
+          "sha256": "26489E1287813E3E9828E2A5876283D7C9C28EAB6EDCEBF8470DAC9912446BEC"
+        },
+        {
+          "rel": "evidence/replay_full/valid/replayed_replica_actions.json",
+          "type": "file",
+          "bytes": 5495,
+          "sha256": "D8F906D1B6144C6394F3DF78CEEF0FD64B59C989B4434B7E5D3D66D936FF49AB"
+        },
+        {
+          "rel": "evidence/train",
+          "type": "directory"
+        },
+        {
+          "rel": "evidence/train/replay_report.json",
+          "type": "file",
+          "bytes": 5029,
+          "sha256": "48660D639D4F9465C9F1ABE6CEA0422BC8C43DE0F4B9A0408621F98F63C05ACC"
+        },
+        {
+          "rel": "evidence/train/service_summary.csv",
+          "type": "file",
+          "bytes": 738,
+          "sha256": "37CCC80028C8A5CA25A11CC3EA93452372D4D78D79A0E26B275BDF79C77837EF"
+        },
+        {
+          "rel": "evidence/valid",
+          "type": "directory"
+        },
+        {
+          "rel": "evidence/valid/replay_report.json",
+          "type": "file",
+          "bytes": 5117,
+          "sha256": "13A939C9ED9C92B16370DC48F2BD4338D9705335A4C678E6DDA1DE4EBF2E2B64"
+        },
+        {
+          "rel": "evidence/valid/service_summary.csv",
+          "type": "file",
+          "bytes": 804,
+          "sha256": "EEC1C5DC7B075970AAEDDC22B6B6B49975CBD7B69A45A82BFB0AC2654C0D5059"
+        },
+        {
+          "rel": "MANIFEST_M7_2.json",
+          "type": "file",
+          "bytes": 5963,
+          "sha256": "8B7667E7413DB3692CB20BE321DEE5BF4511E23D171C201DC08FA77AB6C13B3C"
+        },
+        {
+          "rel": "modeling-common",
+          "type": "directory"
+        },
+        {
+          "rel": "modeling-common/boutique_request_paths.py",
+          "type": "file",
+          "bytes": 3574,
+          "sha256": "5B32307E649EC94021668D6D69D766C86DAE4C97F979B251864E753705D858CF"
+        },
+        {
+          "rel": "modeling-common/control_oriented_simulator.py",
+          "type": "file",
+          "bytes": 23923,
+          "sha256": "7F89A75F62CB0ADE9E1360BA7C9F5ECEAC0B53D9C91FA59CC47619B466F221C1"
+        },
+        {
+          "rel": "modeling-common/forecast_data.py",
+          "type": "file",
+          "bytes": 34901,
+          "sha256": "3ECD638DA1CD508789A1F2ED8194D3F71ACF819CBAADA47A1471E4DC5B244175"
+        },
+        {
+          "rel": "modeling-common/forecast_torch.py",
+          "type": "file",
+          "bytes": 29393,
+          "sha256": "A844AE21D7A54F50DB0B1FF0A2897B61166EF71CA133721867CFA87AD2961ABB"
+        },
+        {
+          "rel": "modeling-common/gatgru_inference.py",
+          "type": "file",
+          "bytes": 9542,
+          "sha256": "6171C6020FBB5CDF43F311A450D7EF8619CAEE1F75CD7BC246C2F8E17E278DF6"
+        },
+        {
+          "rel": "modeling-common/request_queue_simulator.py",
+          "type": "file",
+          "bytes": 18072,
+          "sha256": "777A5DCC682DDBE6A822404EBB592B5E200130A9969DE9F79F1C314697FBACF5"
+        },
+        {
+          "rel": "modeling-common/rpc_telemetry_collector.py",
+          "type": "file",
+          "bytes": 8982,
+          "sha256": "AB179D8992BAFB243CAC8493D0002531D0D4D64D2A76B9586B740315DE2C85DF"
+        },
+        {
+          "rel": "modeling-common/shared_observation_ledger.py",
+          "type": "file",
+          "bytes": 8016,
+          "sha256": "DA5CF859BAE1BDB7E5B46FD9BB67C9607AB3A5071876EB43C22D29F9423E7288"
+        },
+        {
+          "rel": "modeling-common/simulated_gatgru_history.py",
+          "type": "file",
+          "bytes": 5878,
+          "sha256": "6DB7D93230F3A3F0A3270A6CF4472EF71C5F22D92E5F7546A15E498FAF68B7F6"
+        },
+        {
+          "rel": "notebooks",
+          "type": "directory"
+        },
+        {
+          "rel": "notebooks/rl",
+          "type": "directory"
+        },
+        {
+          "rel": "notebooks/rl/GATGRU10X3_PPO105D_MAIN_ONE_NOTEBOOK.ipynb",
+          "type": "file",
+          "bytes": 87150,
+          "sha256": "14F3C18D5A594C32CD42944766AA29549E8BE0DA1BEFF0973FA03E96F25C941B"
+        },
+        {
+          "rel": "README_VI.md",
+          "type": "file",
+          "bytes": 7595,
+          "sha256": "D1755CBFC4030761863241395C69877357A77C555526334F4F9840CA2CFFD606"
+        },
+        {
+          "rel": "research",
+          "type": "directory"
+        },
+        {
+          "rel": "research/audit_10x3_replay_domain.py",
+          "type": "file",
+          "bytes": 5823,
+          "sha256": "D06FF11FE2E2381459B49F5EE42C1BEDA7287188431C1159604300D3AFDF9A79"
+        },
+        {
+          "rel": "research/audit_historical_10x3_coverage.py",
+          "type": "file",
+          "bytes": 5784,
+          "sha256": "D34DB54CE6D29BF589A8C4A5D67409BAA0D62BD3628EADC19B942FAE25E103E7"
+        },
+        {
+          "rel": "research/audit_k3s_transition_intervals.py",
+          "type": "file",
+          "bytes": 3294,
+          "sha256": "8973BB536C2157C9CA14911CD85CB0532C213B8DF194B9867E3B67E9F2986CA5"
+        },
+        {
+          "rel": "research/d1_feature_contract_audit_v2.json",
+          "type": "file",
+          "bytes": 18012,
+          "sha256": "EEB8201E882C53008157885C5826E6DBEA290152F1789DFF20A542FE412941AC"
+        },
+        {
+          "rel": "research/nominal_d1_train_v10_candidate.json",
+          "type": "file",
+          "bytes": 2278,
+          "sha256": "25A6582325E36EDC0B61B1556925705E3E9EA8E3F391254AA987ED3661F5FE53"
+        },
+        {
+          "rel": "research/ppo_simulator_closure_contract_v1.json",
+          "type": "file",
+          "bytes": 69219,
+          "sha256": "885126F15072D305F8A65480192EC95FC229F9F11085C2D0BA30B59967DF5A2B"
+        },
+        {
+          "rel": "research/replay_shared_observation_d1.py",
+          "type": "file",
+          "bytes": 20320,
+          "sha256": "AE2941F84F10E2F76D04E054364DD03A874CACF6EA3577036F765279167AA98F"
+        },
+        {
+          "rel": "scripts",
+          "type": "directory"
+        },
+        {
+          "rel": "scripts/probe_k3s_10x3_sources.py",
+          "type": "file",
+          "bytes": 4489,
+          "sha256": "928D60ED21AC2DFE1DA4AC8A11C7513D5FA0562528E4C554E424FFB3A9A34ED7"
+        },
+        {
+          "rel": "tests",
+          "type": "directory"
+        },
+        {
+          "rel": "tests/test_measurement_closure_audit.py",
+          "type": "file",
+          "bytes": 4214,
+          "sha256": "C528C07BDD0F2E46EA0D3DAC507D17A9854172BD4D98AADFD5A816AA6047564D"
+        },
+        {
+          "rel": "tests/test_replay_shared_observation_d1.py",
+          "type": "file",
+          "bytes": 2847,
+          "sha256": "4CAD4582E31ECE215BF15E13B773197274A3AAA94F08156CF6278C93C139F533"
+        },
+        {
+          "rel": "tests/test_rpc_telemetry_collector.py",
+          "type": "file",
+          "bytes": 3544,
+          "sha256": "3B775DF1F334912E2F4874DFF5FA4FBED3DEDBCE92103E46E89ED568876E3489"
+        },
+        {
+          "rel": "tests/test_shared_observation_ledger.py",
+          "type": "file",
+          "bytes": 5228,
+          "sha256": "16DA5D6D5253DEB4B8542C45FC91F72E63BD34C13ECB6B7D3BD1DDC4A0BC07FF"
+        }
+      ]
+    },
+    {
+      "source": "ENV_ACCEPTANCE_REPORT.md",
+      "destination": "docs/research-history/ppo105d/ENV_ACCEPTANCE_REPORT.md",
+      "metadata": {
+        "name": "ENV_ACCEPTANCE_REPORT.md",
+        "dir": false,
+        "bytes": 2146,
+        "dest": "docs/research-history/ppo105d",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 2146,
+          "sha256": "DCA93CC0C8D261BC0C6DC246201203CE18EF2DBC31271E18C3FD47C2ADE36876"
+        }
+      ]
+    },
+    {
+      "source": "M73_B4_RESEARCH_DECISIONS_20261123.md",
+      "destination": "docs/research-history/m7-3/M73_B4_RESEARCH_DECISIONS_20261123.md",
+      "metadata": {
+        "name": "M73_B4_RESEARCH_DECISIONS_20261123.md",
+        "dir": false,
+        "bytes": 6913,
+        "dest": "docs/research-history/m7-3",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 6913,
+          "sha256": "2388DB735CBF3B7E41C71A11023210712DECB62CAC9A1BCF8BDDBBDBA8B874B2"
+        }
+      ]
+    },
+    {
+      "source": "D3_CLUSTER_SCOPE_HOTFIX.py",
+      "destination": "scripts/d3-legacy/D3_CLUSTER_SCOPE_HOTFIX.py",
+      "metadata": {
+        "name": "D3_CLUSTER_SCOPE_HOTFIX.py",
+        "dir": false,
+        "bytes": 2486,
+        "dest": "scripts/d3-legacy",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 2486,
+          "sha256": "D379862CF30C0C1DD180D5577F722A6105419DB231E391A4BDE712448EDB6BD7"
+        }
+      ]
+    },
+    {
+      "source": "D3_FIX_NODEAPP_LOADGEN_SSH_20261124.sh",
+      "destination": "scripts/d3-legacy/D3_FIX_NODEAPP_LOADGEN_SSH_20261124.sh",
+      "metadata": {
+        "name": "D3_FIX_NODEAPP_LOADGEN_SSH_20261124.sh",
+        "dir": false,
+        "bytes": 3169,
+        "dest": "scripts/d3-legacy",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 3169,
+          "sha256": "84FC273ECB5D6E5132A576FBE11CB0B98F9574FE990F51D2D1EA5A07B85A4790"
+        }
+      ]
+    },
+    {
+      "source": "D3_VM_READONLY_DEPLOY_20261124.py",
+      "destination": "scripts/d3-legacy/D3_VM_READONLY_DEPLOY_20261124.py",
+      "metadata": {
+        "name": "D3_VM_READONLY_DEPLOY_20261124.py",
+        "dir": false,
+        "bytes": 8843,
+        "dest": "scripts/d3-legacy",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 8843,
+          "sha256": "997F287B041F6615C113A6210D7C92B90FE985B5823C7626541A1BAAEAAD6AFB"
+        }
+      ]
+    },
+    {
+      "source": "M73_B2_ROOT_CAUSE_PROBE.py",
+      "destination": "research/m7-3/legacy-tools/M73_B2_ROOT_CAUSE_PROBE.py",
+      "metadata": {
+        "name": "M73_B2_ROOT_CAUSE_PROBE.py",
+        "dir": false,
+        "bytes": 9560,
+        "dest": "research/m7-3/legacy-tools",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 9560,
+          "sha256": "B4C241E471F611C92B30A30EE48D58E070FCC2530F2941384FF9EC54C83C6E46"
+        }
+      ]
+    },
+    {
+      "source": "M73_B3_TIMING_READY_TRIAGE.py",
+      "destination": "research/m7-3/legacy-tools/M73_B3_TIMING_READY_TRIAGE.py",
+      "metadata": {
+        "name": "M73_B3_TIMING_READY_TRIAGE.py",
+        "dir": false,
+        "bytes": 9929,
+        "dest": "research/m7-3/legacy-tools",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 9929,
+          "sha256": "14B03D715BB001582D1DCDD42F4D39C3340C3F559BD977FD7AF518D8C5B0710C"
+        }
+      ]
+    },
+    {
+      "source": "M73_B4_ACTION_SUPPORT_AND_WORKFLOW.py",
+      "destination": "research/m7-3/legacy-tools/M73_B4_ACTION_SUPPORT_AND_WORKFLOW.py",
+      "metadata": {
+        "name": "M73_B4_ACTION_SUPPORT_AND_WORKFLOW.py",
+        "dir": false,
+        "bytes": 14031,
+        "dest": "research/m7-3/legacy-tools",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 14031,
+          "sha256": "1160F2EAD51266B3D1EE45C4732B14343D1260A4B55ADB6A093C9FF86CDD5908"
+        }
+      ]
+    },
+    {
+      "source": "M73_B5_TRAIN_ACTION_INVENTORY.py",
+      "destination": "research/m7-3/legacy-tools/M73_B5_TRAIN_ACTION_INVENTORY.py",
+      "metadata": {
+        "name": "M73_B5_TRAIN_ACTION_INVENTORY.py",
+        "dir": false,
+        "bytes": 6982,
+        "dest": "research/m7-3/legacy-tools",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 6982,
+          "sha256": "0D429467AA6EC5F9DBC34769DAD8832574B927F497529ADD5CF59F9F541A79FF"
+        }
+      ]
+    },
+    {
+      "source": "run_m73_a3b1_replay.py",
+      "destination": "research/m7-3/legacy-tools/run_m73_a3b1_replay.py",
+      "metadata": {
+        "name": "run_m73_a3b1_replay.py",
+        "dir": false,
+        "bytes": 8289,
+        "dest": "research/m7-3/legacy-tools",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 8289,
+          "sha256": "9D76209BBF50C8BDCA0FC1D92AF764C45F4EB09709A248E7800F6CF89F0373B0"
+        }
+      ]
+    },
+    {
+      "source": "audit_ppo105d_real_entrypoint.py",
+      "destination": "research/ppo105d/legacy-tools/audit_ppo105d_real_entrypoint.py",
+      "metadata": {
+        "name": "audit_ppo105d_real_entrypoint.py",
+        "dir": false,
+        "bytes": 3529,
+        "dest": "research/ppo105d/legacy-tools",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 3529,
+          "sha256": "1E3F5A3E17A6A6AD237272EFFC798A13EBE92498C661F359F330EDC6AC0A33AA"
+        }
+      ]
+    },
+    {
+      "source": "collect_ppo105d_sensor_handoff.py",
+      "destination": "research/ppo105d/legacy-tools/collect_ppo105d_sensor_handoff.py",
+      "metadata": {
+        "name": "collect_ppo105d_sensor_handoff.py",
+        "dir": false,
+        "bytes": 7777,
+        "dest": "research/ppo105d/legacy-tools",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 7777,
+          "sha256": "ABB191A0B482BA2713D5E8EFCAEFC62792DA0019386679820A408DD179484D3E"
+        }
+      ]
+    },
+    {
+      "source": "patch_ppo105d_main_env.py",
+      "destination": "research/ppo105d/legacy-tools/patch_ppo105d_main_env.py",
+      "metadata": {
+        "name": "patch_ppo105d_main_env.py",
+        "dir": false,
+        "bytes": 9577,
+        "dest": "research/ppo105d/legacy-tools",
+        "count": 1
+      },
+      "contents": [
+        {
+          "rel": "",
+          "type": "file",
+          "bytes": 9577,
+          "sha256": "A83DFD752D08B318174CE8721C2704157417EE6A4CFE65A194BEE3B540F781EB"
+        }
+      ]
+    }
+  ],
+  "restore": "Use source and destination entries in this manifest. Verify SHA-256 before reversing a move, and never overwrite a source path.",
+  "verified_utc": "2026-12-01T08:10:01.4467470Z"
+}

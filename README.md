@@ -1,11 +1,22 @@
 # thesis-gnn-rl-autoscaling
 
-> **Cập nhật 14/11/2026:** synthetic recovery v4 đã PASS toàn bộ gate cho thiết kế
+[Bản đồ repo và đường dẫn mới](docs/ROOT_LAYOUT.md).
+
+**Bằng chứng vật lý gần nhất (01/12/2026):** [R31 status](research/r31_env_metrics_campaign/CAMPAIGN_STATUS.md)
+giữ HOLD là FAILED/NO-GO và frontend UP là FAILED/SAFETY_CENSORED; không dùng hai
+attempt đó làm kết quả nhân quả đủ cửa sổ. [R34 observability contract](research/r34_observability_contract/MEASUREMENT_CONTRACT.md)
+phân biệt tải đến với throughput hoàn tất. [R35 targeted gap handoff](research/r35_env_targeted_gap_handoff/SOURCE_MAP.md)
+khôi phục đúng source collector D1 và chỉ ra dữ liệu Pod termination/drain còn thiếu;
+[bảng coverage](research/r35_env_targeted_gap_handoff/COVERAGE.csv) và [NO-GO hiện tại](research/r35_env_targeted_gap_handoff/PLAN_OR_NO_GO.md)
+là điểm vào cho công việc tiếp theo. Các kết luận và lệnh vận hành bên dưới thuộc
+các mốc lịch sử, không tự cấp phép workload hoặc scaling mới.
+
+> **Thông tin lịch sử 14/11/2026:** synthetic recovery v4 đã PASS toàn bộ gate cho thiết kế
 > focus-sweep 20/8/8 mới. Campaign thật vẫn **NO-GO** vì observation contract
 > (capture/own-time/downstream evidence) chưa được xác minh. Quyết định hiện hành nằm ở
 > [campaign_readiness.md](docs/campaign_readiness.md); mô tả recovery v3 bên dưới là lịch sử.
 >
-> **P2 hiện tại:** đã chuẩn bị additive `new_pilot` ở chế độ dry-run/fail-closed để
+> **P2 tại thời điểm báo cáo:** đã chuẩn bị additive `new_pilot` ở chế độ dry-run/fail-closed để
 > kiểm tra causal frontend/currencyservice; chưa chạy K3s, Locust hay scale replica.
 > Đây là chuẩn bị thí nghiệm, không phải bằng chứng nhân quả và không mở khóa PPO.
 
@@ -21,17 +32,19 @@ GVHD: TS. Huỳnh Văn Đặng. Sinh viên: Lê Trung Kiên (23520797), Trần T
 
 Repo chứa toàn bộ hạ tầng dưới dạng code: tạo máy ảo, dựng cụm Kubernetes, triển khai ứng dụng benchmark, giám sát/truy vết, sinh tải và thu thập dữ liệu. Đây là nền tảng để huấn luyện và đánh giá cơ chế autoscaling **GAT-GRU + PPO** so với **Kubernetes HPA**.
 
-**Trạng thái hiện tại:** GAT-GRU v05 vẫn là artifact handoff đã ghi nhận; checkpoint D1 fine-tuned đang được dùng cho V10 preflight, chưa được promote. [Notebook RL trên Kaggle](notebooks/rl/train_ppo_kaggle.ipynb) hiện chạy diagnostic-only, không train PPO. Kết luận V10 là NO-GO do contract feature chưa tương thích; xem [báo cáo sửa Environment](docs/V10_ENV_REPAIR_REPORT_VI.md).
+**Điểm bắt đầu:** xem [research/README.md](research/README.md) và [notebooks/README.md](notebooks/README.md) để tìm mã, notebook và bằng chứng. Các báo cáo mô tả những thời điểm khác nhau; checkpoint D1 fine-tuned vẫn là candidate, xem [bàn giao DL → RL](README_DL_TO_RL_HANDOFF.md).
+
+**Kết quả E74 (offline):** `results (65).zip` trong [kho bằng chứng ngoài repo](docs/research-history/e74-archive.md) chứa 11 worker PPO đã hoàn tất trong mô phỏng. Kết quả này không xác nhận SLO request thực hoặc cho phép triển khai cluster. Giữ tên và đường dẫn các ZIP nghiên cứu ở root khi script hoặc manifest còn tham chiếu; xem [quy ước research](research/README.md) trước khi di chuyển.
 
 - Workload phát triển gồm **NHPP, MMPP, Pareto, ON/OFF**. Không giả định Jaeger sampling rate cho adapter RL nếu chưa xác minh cấu hình và coverage theo đúng dataset.
-- RL theo [Digital Twin bán cơ chế có hiệu chỉnh xác suất](docs/RL_DESIGN_PLAN.md): workload trace, replica lifecycle, queue/backlog, CPU work-conservation và mixture-density latency. PPO vẫn bị chặn tới khi calibration validation đạt gate.
+- [RL_DESIGN_PLAN.md](docs/RL_DESIGN_PLAN.md) mô tả thiết kế Digital Twin và gate của giai đoạn trước. Các run PPO E74 sau đó đã được thực hiện **offline trong mô phỏng**; không suy ra gate triển khai hoặc chất lượng trên cluster từ việc training hoàn tất.
 - Audit collection/P2 hiện kết luận **NO-GO cho campaign chính thức và PPO**: recovery
   chưa nhận dạng được capacity `mu`, support replica2/3 còn thiếu và observation contract
   thực chưa được xác minh; causal intervention evidence vẫn thiếu. Quyết định chuẩn nằm
   trong [campaign readiness](docs/campaign_readiness.md), [pre-PPO gate](docs/pre_ppo_gate.md)
-  và [trạng thái nghiên cứu hiện tại](research/THESIS_STATUS.md).
+  và [nhật ký nghiên cứu](research/THESIS_STATUS.md); các tài liệu này cần được đọc theo mốc thời gian.
 - [Bàn giao DL → RL](README_DL_TO_RL_HANDOFF.md) mô tả artifact v05 và lineage; [kế hoạch RL](docs/RL_DESIGN_PLAN.md) mô tả công việc tiếp theo.
-- [Notebook RL trên Kaggle](notebooks/rl/train_ppo_kaggle.ipynb) là artifact huấn luyện duy nhất; lịch sử surrogate v5–v16 không còn nằm trên đường chạy hiện tại.
+- [Danh mục notebook](notebooks/README.md) ghi rõ các đường dẫn đang có trong workspace.
 
 ---
 
@@ -185,7 +198,7 @@ thesis-gnn-rl-autoscaling/
 │   ├── README.md                # điểm vào và quy ước tổ chức
 │   ├── THESIS_STATUS.md         # trạng thái chuẩn hiện tại
 │   └── p2/, p2b/                # audit TRAIN-only và structural review
-├── tests/                       # regression test cho simulation/modeling core
+├── tests/                       # regression test; xem tests/README.md, dynamics/ và pre_kaggle/
 ├── configs/gatgru/              # Frozen feature contract và graph contract cho inference
 ├── docs/RL_DESIGN_PLAN.md        # Thiết kế RL và điều kiện trước khi train chính thức
 └── modeling-common/             # Code dùng chung: dữ liệu, mô hình, Optuna, metric

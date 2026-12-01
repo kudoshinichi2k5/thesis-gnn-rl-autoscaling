@@ -19,3 +19,5 @@ không thay thế artifact v05 trong handoff/deployment manifest và chưa đư�
 model chính thức. Xem [báo cáo V10](../docs/V10_ENV_REPAIR_REPORT_VI.md).
 
 Không ghi output training vào `notebooks/` hoặc `dataset/raw/`.
+
+`repo_snapshots/tree.txt` là ảnh chụp cấu trúc thư mục được chuyển khỏi repo root. Đây là file sinh ra, không phải danh mục hiện hành; dùng cây file thực tế để kiểm tra đường dẫn.
