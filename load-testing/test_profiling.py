@@ -22,6 +22,9 @@ SPEC.loader.exec_module(profiling)
 ARRIVAL_SPEC = importlib.util.spec_from_file_location("arrival_models_test", HERE / "arrival_models.py")
 arrival = importlib.util.module_from_spec(ARRIVAL_SPEC)
 ARRIVAL_SPEC.loader.exec_module(arrival)
+CONTRACT_SPEC = importlib.util.spec_from_file_location("workload_measurement_contract_test", HERE / "workload_measurement_contract.py")
+measurement_contract = importlib.util.module_from_spec(CONTRACT_SPEC)
+CONTRACT_SPEC.loader.exec_module(measurement_contract)
 
 
 
@@ -1602,6 +1605,7 @@ class ExecutionLoggingTests(unittest.TestCase):
         classes = [node for node in tree.body if isinstance(node, ast.ClassDef)
                    and node.name in ('ExecutionLog', 'Client')]
         self.ns = dict(Path=Path, csv=csv, json=json, time=time, urlsplit=urlsplit,
+                       measurement_contract=measurement_contract,
                        CONFIG={'model': 'mmpp'})
         exec(compile(ast.Module(body=classes, type_ignores=[]), 'locustfile.py', 'exec'), self.ns)
         self.log = self.ns['ExecutionLog'](self.tmp.name)
@@ -1654,6 +1658,22 @@ class ExecutionLoggingTests(unittest.TestCase):
         self.assertEqual(summary['http_error_responses'], 1)
         self.assertEqual(summary['driver_exceptions'], 0)
         self.assertEqual(summary['transport_errors'], 0)
+
+    def test_dispatch_lag_is_not_worker_start_lag(self):
+        with patch.object(time, 'time', return_value=102.25), \
+             patch.object(time, 'monotonic', return_value=12.25):
+            self.log.record_dispatch('one', self.event, 100, 102.05, 12.05, 50, False)
+            self.log.start_session('one', self.event, 100, 10,
+                                   dispatch_epoch=102.05, dispatch_lag=50)
+        dispatch = self.rows('dispatch_events')[0]
+        self.assertEqual(float(dispatch['lag_ms']), 50)
+        self.assertEqual(len(self.log.recent_lags), 1)
+        self.log.finish_session('one')
+        self.log.close()
+        row = self.rows('sessions')[0]
+        self.assertEqual(float(row['lag_ms']), 50)
+        self.assertEqual(float(row['worker_start_lag_ms']), 250)
+        self.assertEqual(float(row['dispatch_ts']), 102.05)
 
     def test_redirects_are_one_operation_with_hop_evidence(self):
         self.start()

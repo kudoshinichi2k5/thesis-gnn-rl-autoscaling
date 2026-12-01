@@ -12,6 +12,7 @@ the existing open-loop arrival semantics in arrival_models.py.
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import os
@@ -67,33 +68,55 @@ def build_trace_from_registration(
     multiplier: float,
     config_module_path: str | None = None,
 ) -> dict[str, Any]:
-    """Reconstruct the registered arrival trace deterministically."""
+    """Build a single-scaled trace, aligned with D3 _load_arrival_trace."""
     if config_module_path:
         import importlib
-
-        cfg_module = importlib.import_module(config_module_path)
-        base_cfg = cfg_module.CONFIG
+        base_config = importlib.import_module(config_module_path).CONFIG
     else:
-        base_cfg = am.scaled_config(
-            __import__(f"scenarios.{scenario}", fromlist=["CONFIG"]).CONFIG,
-            multiplier,
-        )
-    cfg = am.scaled_config(base_cfg, multiplier)
-    trace = am.build_trace(cfg, duration_sec, seed)
-    return trace
+        base_config = __import__(f"scenarios.{scenario}", fromlist=["CONFIG"]).CONFIG
+    config = am.scaled_config(base_config, multiplier)
+    return am.build_trace(config, duration_sec, seed)
 
 
 def planned_event_hash(trace: dict[str, Any]) -> str:
-    """Stable hash of the planned arrival schedule."""
-    payload = {
-        "model": trace["model"],
-        "seed": int(trace["seed"]),
-        "duration": int(trace["duration"]),
-        "events": trace["events"],
-        "rate": trace["rate"],
-        "meta": trace.get("meta", {}),
-    }
-    return sha256_str(json.dumps(payload, sort_keys=True, separators=(",", ":")))
+    """SHA-256 of the events-only canonical JSON used by D3 harness."""
+    return sha256_str(json.dumps(
+        trace["events"], sort_keys=True, separators=(",", ":"), ensure_ascii=True
+    ))
+
+
+def compute_op_count_and_hash(csv_path: Path) -> tuple[int, str]:
+    """Count recorded client requests and hash the ORIGINAL ordered CSV bytes.
+
+    A missing, empty or malformed file is a hard failure, never a fallback to
+    values supplied on the command line. Count means valid log rows (not a
+    guessed 'completed' status at a hardcoded column index).
+    """
+    raw = csv_path.read_bytes()  # FileNotFoundError intentionally propagates
+    if not raw:
+        raise ValueError("client_requests.csv is empty")
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise ValueError("client_requests.csv is not UTF-8") from exc
+    from io import StringIO
+    reader = csv.DictReader(StringIO(text))
+    required = {"request_id", "session_id", "endpoint", "t_start", "t_end"}
+    if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
+        raise ValueError("client_requests.csv schema missing required columns")
+    count = 0
+    for index, row in enumerate(reader, start=2):
+        if None in row or any(not str(row.get(key) or "").strip() for key in required):
+            raise ValueError(f"client_requests.csv malformed row {index}")
+        try:
+            start, end = float(row["t_start"]), float(row["t_end"])
+        except (ValueError, TypeError) as exc:
+            raise ValueError(f"client_requests.csv invalid timestamps at row {index}") from exc
+        import math
+        if not (math.isfinite(start) and math.isfinite(end) and end >= start):
+            raise ValueError(f"client_requests.csv invalid time ordering at row {index}")
+        count += 1
+    return count, hashlib.sha256(raw).hexdigest()
 
 
 def write_start_receipt(
@@ -141,8 +164,13 @@ def write_final_receipt(
     artifact_hashes: dict[str, str] | None,
     wall_start_ns: int | None,
     wall_end_ns: int | None,
+    client_requests_csv: Path | None = None,
 ) -> Path:
-    """Write the final receipt after workload completion. Atomic write."""
+    """Write the final receipt after workload completion. Atomic write.
+    
+    If client_requests_csv is provided, compute actual operation count and hash
+    from the CSV file (fail-closed: if CSV doesn't exist, use provided values).
+    """
     receipt = {
         "schema": "d3_workload_final_receipt_v1",
         "d3_run_id": d3_run_id,
@@ -155,7 +183,7 @@ def write_final_receipt(
         "workload_multiplier": start_receipt.get("workload_multiplier"),
         "verified_start_utc": start_receipt.get("verified_start_utc"),
         "exit_code": exit_code,
-        "actual_client_operation_count": int(actual_client_operation_count),
+        "actual_client_operation_count": actual_client_operation_count,
         "actual_client_operation_hash": actual_client_operation_hash,
         "actual_client_operation_timestamps": actual_operations_timestamps or [],
         "artifact_hashes": artifact_hashes or {},
@@ -164,6 +192,17 @@ def write_final_receipt(
         "producer": "locust-d3-adapter",
         "completed_utc": utc_now_iso(),
     }
+    
+    # If client_requests_csv is provided, compute actual counts from it
+    if client_requests_csv is not None:
+        csv_count, csv_hash = compute_op_count_and_hash(client_requests_csv)
+        # Use CSV values if they provide more specific information
+        # (override only if we have actual data)
+        if csv_count > 0:
+            receipt["actual_client_operation_count"] = csv_count
+        if csv_hash:
+            receipt["actual_client_operation_hash"] = csv_hash
+    
     path = out_dir / "final_receipt.json"
     atomic_write_json(path, receipt)
     return path

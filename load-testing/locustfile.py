@@ -35,6 +35,7 @@ from locust import HttpUser, constant, events, task
 from locust.clients import HttpSession
 
 import arrival_models as am
+import workload_measurement_contract as measurement_contract
 
 SCENARIO = os.environ.get('SCENARIO', 'nhpp')
 SEED = int(os.environ.get('SEED', '1'))
@@ -77,9 +78,11 @@ class ExecutionLog:
         self.files = {}
         self.writers = {}
         schemas = {
-            'sessions': ['session_id', 'scheduled_ts', 'actual_start_ts', 'planned_size',
+            'dispatch_events': ['session_id', 'scheduled_ts', 'dispatch_ts',
+                                'lag_ms', 'dropped'],
+            'sessions': ['session_id', 'scheduled_ts', 'dispatch_ts', 'actual_start_ts', 'planned_size',
                          'actual_size', 'end_ts', 'dropped', 'kind', 'source',
-                         'planned_requests', 'lag_ms', 'outcome', 'driver_error', 'censored_at'],
+                         'planned_requests', 'lag_ms', 'worker_start_lag_ms', 'outcome', 'driver_error', 'censored_at'],
             'client_requests': ['session_id', 'endpoint', 't_start', 't_end', 'status',
                                 'latency_ms', 'redirect_count', 'error', 'request_id',
                                 'method', 'redirect_chain', 'censored_at'],
@@ -113,17 +116,22 @@ class ExecutionLog:
         self.latest_health_status = 'STARTING'
         self.abort_category = ''
         self.abort_reason = ''
+        self.abort_sample = None
         self.recorder_error = None
 
-    def start_session(self, session_id, event, origin, dispatch_mono, dropped=False):
+    def start_session(self, session_id, event, origin, dispatch_mono, dropped=False,
+                      dispatch_epoch=None, dispatch_lag=None):
         actual = time.time()
-        lag = max(0.0, (time.monotonic() - dispatch_mono - event['t']) * 1000)
+        worker_lag = measurement_contract.dispatch_lag_ms(time.monotonic(), dispatch_mono, event['t'])
+        lag = worker_lag if dispatch_lag is None else dispatch_lag
+        dispatch_epoch = actual if dispatch_epoch is None else dispatch_epoch
         planned = (event['size'] + (3 if CONFIG['model'] == 'pareto' else 1)
                    if event['kind'] == 'session' else 1)
-        row = dict(session_id=session_id, scheduled_ts=origin + event['t'],
+        row = dict(session_id=session_id, scheduled_ts=origin + event['t'], dispatch_ts=dispatch_epoch,
                    actual_start_ts='' if dropped else actual, planned_size=event['size'],
                    actual_size=0, end_ts='', dropped=int(dropped), kind=event['kind'],
                    source=event['source'], planned_requests=planned, lag_ms=lag,
+                   worker_start_lag_ms=worker_lag,
                    outcome='dropped' if dropped else 'running', driver_error='', censored_at='')
         if dropped:
             self.dropped += 1
@@ -132,7 +140,14 @@ class ExecutionLog:
             self.sessions[session_id] = row
             self.counts['sessions_started'] += 1
             self.lags.append(lag)
-            self.recent_lags.append((time.monotonic(), lag))
+
+    def record_dispatch(self, session_id, event, origin, dispatch_epoch, dispatch_mono, lag, dropped):
+        self.writers['dispatch_events'].writerow(dict(
+            session_id=session_id, scheduled_ts=origin + event['t'],
+            dispatch_ts=dispatch_epoch, lag_ms=lag, dropped=int(dropped)))
+        self.files['dispatch_events'].flush()
+        if not dropped:
+            self.recent_lags.append((dispatch_mono, lag))
 
     def finish_session(self, session_id, error=None):
         row = self.sessions.pop(session_id)
@@ -203,8 +218,15 @@ class ExecutionLog:
             if latencies[int(.95*(len(latencies)-1))] > rules['max_client_p95_ms']:
                 raise RuntimeError('abort: client p95')
         if len(self.recent_lags) >= rules['min_lag_samples']:
-            lags = sorted(r[1] for r in self.recent_lags)
-            if lags[int(.99*(len(lags)-1))] > rules['max_scheduling_p99_ms']:
+            lags = [r[1] for r in self.recent_lags]
+            rolling_p99 = measurement_contract.percentile_floor(lags, .99)
+            if rolling_p99 > rules['max_scheduling_p99_ms']:
+                self.abort_sample = dict(guard='rolling_dispatch_lag_p99',
+                    guard_class='trace_fidelity', observed_epoch=time.time(),
+                    window_seconds=rules['window_sec'], sample_count=len(lags),
+                    percentile_method='sorted_floor_q_times_n_minus_1',
+                    rolling_p99_ms=rolling_p99, rolling_max_ms=max(lags),
+                    ceiling_ms=rules['max_scheduling_p99_ms'])
                 raise RuntimeError('abort: scheduling lag')
         mem = {line.split(':')[0]: int(line.split()[1]) for line in Path('/proc/meminfo').read_text().splitlines()}
         if mem['MemAvailable'] < rules['min_loadgen_available_mib']*1024:
@@ -264,6 +286,7 @@ class ExecutionLog:
             'status': self.latest_health_status,
             'abort_category': self.abort_category,
             'abort_reason': self.abort_reason,
+            'abort_sample': self.abort_sample,
             'sessions_started': self.counts['sessions_started'],
             'sessions_completed': self.counts['sessions_completed'],
             'driver_exceptions': self.counts['driver_exceptions'],
@@ -307,12 +330,7 @@ class ExecutionLog:
     def summary(self):
         values = sorted(self.lags)
         def percentile(q):
-            if not values:
-                return None
-            index = (len(values) - 1) * q
-            lo = int(index)
-            hi = min(lo + 1, len(values) - 1)
-            return values[lo] + (values[hi] - values[lo]) * (index - lo)
+            return measurement_contract.percentile_floor(values, q)
         return dict(self.counts, execution_schema_version=1,
                     request_censored=len(self.requests), session_censored=len(self.sessions),
                     scheduling_lag_ms=dict(count=len(values), p50=percentile(.5),
@@ -395,8 +413,9 @@ class ArrivalDriver(HttpUser):
             client = self.clients[ev['source']] = Client(self, random.Random(SEED * 1_000_003 + ev['source']))
         client.do(client.random_action(), session_id)
 
-    def _run(self, ev, session_id, origin, dispatch_mono):
-        RECORDER.start_session(session_id, ev, origin, dispatch_mono)
+    def _run(self, ev, session_id, origin, dispatch_mono, dispatch_epoch, dispatch_lag):
+        RECORDER.start_session(session_id, ev, origin, dispatch_mono,
+                               dispatch_epoch=dispatch_epoch, dispatch_lag=dispatch_lag)
         try:
             (self._session if ev['kind'] == 'session' else self._request)(ev, session_id)
             STATS['completed'] += 1
@@ -440,9 +459,10 @@ class ArrivalDriver(HttpUser):
                     }
                     STATS['execution_logging_error'] = str(exc)
                     STATS['execution_logging_failure'] = failure
-                    category = 'HTTP_SAFETY_ABORT' if str(exc).startswith('abort: client') else (
+                    category = 'TRACE_FIDELITY_ABORT' if str(exc) == 'abort: scheduling lag' else (
+                        'HTTP_SAFETY_ABORT' if str(exc).startswith('abort: client') else (
                         'SAFETY_ABORT' if str(exc).startswith('abort:') else 'INSTRUMENTATION_FAILURE'
-                    )
+                    ))
                     RECORDER.publish_health(
                         status='FAILED',
                         error=failure,
@@ -474,12 +494,22 @@ class ArrivalDriver(HttpUser):
                 gevent.sleep(delay)
             STATS['planned'] += 1
             session_id = f'{SCENARIO}-{SEED}-{event_id}'
-            if pool.full():
+            # Capture the trace-fidelity lag at the dispatch decision, before
+            # a worker greenlet can wait in the runnable queue.
+            dispatch_mono = time.monotonic()
+            dispatch_epoch = time.time()
+            dispatch_lag = measurement_contract.dispatch_lag_ms(dispatch_mono, t0, ev['t'])
+            saturated = pool.full()
+            RECORDER.record_dispatch(session_id, ev, STATS['trace_start_epoch'],
+                                     dispatch_epoch, dispatch_mono, dispatch_lag, saturated)
+            if saturated:
                 STATS['dropped'] += 1
-                RECORDER.start_session(session_id, ev, STATS['trace_start_epoch'], t0, dropped=True)
+                RECORDER.start_session(session_id, ev, STATS['trace_start_epoch'], t0, dropped=True,
+                                       dispatch_epoch=dispatch_epoch, dispatch_lag=dispatch_lag)
                 continue
             STATS['started'] += 1
-            pool.spawn(self._run, ev, session_id, STATS['trace_start_epoch'], t0)
+            pool.spawn(self._run, ev, session_id, STATS['trace_start_epoch'], t0,
+                       dispatch_epoch, dispatch_lag)
             STATS['max_in_flight'] = max(STATS['max_in_flight'], len(pool))
         while True:                                # trace exhausted: idle until --run-time stops the test
             gevent.sleep(30)

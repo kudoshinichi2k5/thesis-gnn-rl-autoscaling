@@ -112,9 +112,19 @@ class Task1RollbackAdmissionTests(unittest.TestCase):
             ["fake"],
             settle_sec=0,
             poll_sec=0.01,
+            admission={
+                "proof": {"expires_epoch": 9999999999},
+                "preflight": {
+                    "namespace": "online-boutique",
+                    "kube_context": "test-context",
+                    "deployments": {
+                        "recommendationservice": {"uid": "uid-rec", "generation": 4}
+                    },
+                },
+            },
         )
         runner._record_mutation(
-            "recommendationservice", "uid-rec", 5, 1, 2, "intervention"
+            "recommendationservice", "uid-rec", 4, 1, 2, "intervention"
         )
         record = {}
         runner._admission_check(
@@ -139,6 +149,16 @@ class Task1RollbackAdmissionTests(unittest.TestCase):
             ["fake"],
             settle_sec=0,
             poll_sec=0.01,
+            admission={
+                "proof": {"expires_epoch": 9999999999},
+                "preflight": {
+                    "namespace": "online-boutique",
+                    "kube_context": "test-context",
+                    "deployments": {
+                        "recommendationservice": {"uid": "uid-rec", "generation": 1}
+                    },
+                },
+            },
         )
         with self.assertRaises(D3.D3ExecutionError):
             runner._admission_check(
@@ -162,6 +182,16 @@ class Task1RollbackAdmissionTests(unittest.TestCase):
             ["fake"],
             settle_sec=0,
             poll_sec=0.01,
+            admission={
+                "proof": {"expires_epoch": 9999999999},
+                "preflight": {
+                    "namespace": "online-boutique",
+                    "kube_context": "test-context",
+                    "deployments": {
+                        "recommendationservice": {"uid": "uid-rec", "generation": 1}
+                    },
+                },
+            },
         )
         runner._record_mutation("recommendationservice", "uid-rec", 1, 1, 1, "intervention")
         with self.assertRaises(D3.D3ExecutionError):

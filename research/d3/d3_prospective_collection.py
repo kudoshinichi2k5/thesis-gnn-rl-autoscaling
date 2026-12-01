@@ -1,5 +1,7 @@
 """Fail-closed D3 prospective intervention collection harness.
 
+D3_E2E_INTEGRATED_V1: offline-tested START/FINAL contract; live remains operator-gated.
+
 The default command is an offline dry-run. Kubernetes mutation is reachable
 only through ``--execute --approve-live`` and requires an explicit namespace,
 capacity proof, service allowlist, replica bound, workload command, and output
@@ -28,6 +30,7 @@ from urllib.request import urlopen
 
 try:
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    from cryptography.exceptions import InvalidSignature
 except ImportError:  # pragma: no cover - live admission remains unavailable
     Ed25519PublicKey = None
 
@@ -188,7 +191,7 @@ def load_manifest(path: Path = DEFAULT_MANIFEST) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     with path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
-        if set(reader.fieldnames or ()) != REQUIRED_FIELDS:
+        if set(reader.fieldnames or ()) not in (REQUIRED_FIELDS, REQUIRED_FIELDS | {"workload_multiplier"}):
             raise D3ValidationError("D3 manifest schema does not match the registered fields")
         for row in reader:
             targets = _parse_targets(row["target_services"])
@@ -206,6 +209,9 @@ def load_manifest(path: Path = DEFAULT_MANIFEST) -> list[dict[str, Any]]:
                 raise D3ValidationError("manifest numeric field is invalid") from exc
             if seed < 0 or duration <= 0 or not 0 <= action_time < duration:
                 raise D3ValidationError("manifest timing is invalid")
+            multiplier = float(row.get("workload_multiplier", 1.0))
+            if not 0 < multiplier <= 1.0:
+                raise D3ValidationError("registered workload multiplier outside (0,1]")
             transition = _parse_replica_transition(row["transition"], targets)
             if row["variant"] == "MATCHED_HOLD" and row["action_kind"] != "HOLD":
                 raise D3ValidationError("MATCHED_HOLD must have HOLD action_kind")
@@ -245,7 +251,7 @@ def build_dry_run(manifest_path: Path = DEFAULT_MANIFEST) -> dict[str, Any]:
     planned: list[dict[str, Any]] = []
     for row in rows:
         trace = _load_arrival_trace(
-            row["workload"], row["duration_sec"], row["seed"], 1.0
+            row["workload"], row["duration_sec"], row["seed"], float(row.get("workload_multiplier", 1.0))
         )
         planned.append(
             {
@@ -310,7 +316,7 @@ def verify_capacity_signature(proof: Mapping[str, Any], public_key_path: Path) -
         Ed25519PublicKey.from_public_bytes(raw_key).verify(
             signature, _signed_proof_payload(proof)
         )
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, InvalidSignature) as exc:
         raise D3ValidationError("operator Ed25519 signature is invalid") from exc
     if sha256_bytes(raw_key) != proof.get("trusted_public_key_sha256"):
         raise D3ValidationError("operator public key hash is not the pinned trusted key")
@@ -506,6 +512,13 @@ def inventory(
                     container.get("resources", {}).get("requests", {})
                     for container in item.get("spec", {}).get("containers", [])
                 ],
+                # D3_OBSERVED_RESOURCE_DEFAULTS_V1
+                # These fields come directly from the admitted Pod spec.
+                "resource_spec_observed": True,
+                "resource_limits": [
+                    container.get("resources", {}).get("limits", {})
+                    for container in item.get("spec", {}).get("containers", [])
+                ],
                 "init_resource_requests": [
                     container.get("resources", {}).get("requests", {})
                     for container in item.get("spec", {}).get("initContainers", [])
@@ -520,6 +533,7 @@ def inventory(
                         "name": container.get("name"),
                         "restart_policy": container.get("restartPolicy"),
                         "requests": container.get("resources", {}).get("requests", {}),
+                        "limits": container.get("resources", {}).get("limits", {}),
                     }
                     for container in item.get("spec", {}).get("initContainers", [])
                 ],
@@ -561,51 +575,54 @@ def _pod_requested_sum(pods: Sequence[Mapping[str, Any]], resource: str) -> floa
 
 
 def _effective_pod_request(pod: Mapping[str, Any], resource: str) -> float | None:
-    """Effective CPU/memory request for one pod.
+    """Effective Pod request with ordered native sidecar startup phases.
 
-    Regular containers are summed. One-shot init containers are summed (they run
-    to completion and must be schedulable alongside the app). Restartable native
-    sidecar init containers (restartPolicy=Always) share the app lifecycle and are
-    compared with regular containers using max(), not summed. Pod overhead is
-    added. Missing requests are fail-closed (None), never treated as zero headroom.
-
-    Effective = one_shot_init_sum + max(regular_sum, sidecar_max) + overhead
+    For every init container: peak sidecars started earlier + this init request.
+    Runtime phase: app container requests + all persistent sidecars.
+    Apply Pod overhead once. Unknown requests remain unknown (None).
     """
-    regular_values = [
-        request.get(resource) for request in pod.get("resource_requests", [])
-    ]
-    regular_sum = _quantity_sum(regular_values, resource)
-
-    one_shot_sum = 0.0
-    sidecar_values: list[float] = []
-    for ic in pod.get("init_containers", []):
-        requests = ic.get("requests") or {}
-        qty = _parse_quantity(requests.get(resource), resource)
+    requests = pod.get("resource_requests", [])
+    observed = pod.get("resource_spec_observed") is True
+    limits = pod.get("resource_limits", [])
+    if observed and len(limits) != len(requests):
+        return None
+    values = []
+    for i, item in enumerate(requests):
+        if not isinstance(item, Mapping):
+            return None
+        value = item.get(resource)
+        if value is None and observed:
+            value = (limits[i] or {}).get(resource, "0")
+        values.append(value)
+    app_requests = _quantity_sum(values, resource)
+    if app_requests is None or pod.get("pod_level_resources"):
+        return None
+    running_sidecars = 0.0
+    init_peak = 0.0
+    for item in pod.get("init_containers", []):
+        qty_value = (item.get("requests") or {}).get(resource)
+        if qty_value is None and observed:
+            qty_value = (item.get("limits") or {}).get(resource, "0")
+        qty = _parse_quantity(qty_value, resource)
         if qty is None:
             return None
-        if ic.get("restart_policy") == "Always":
-            sidecar_values.append(qty)
+        if item.get("restart_policy") == "Always":
+            running_sidecars += qty
+            init_peak = max(init_peak, running_sidecars)
         else:
-            one_shot_sum += qty
-
-    sidecar_max = max(sidecar_values) if sidecar_values else 0.0
-
-    if regular_sum is None:
+            init_peak = max(init_peak, running_sidecars + qty)
+    overhead_fields = pod.get("pod_overhead") or {}
+    overhead = _parse_quantity(overhead_fields.get(resource), resource)
+    if overhead_fields.get(resource) is not None and overhead is None:
         return None
-
-    overhead = _parse_quantity(
-        (pod.get("pod_overhead") or {}).get(resource), resource
-    )
-    if pod.get("pod_level_resources"):
-        return None
-
-    return one_shot_sum + max(regular_sum, sidecar_max) + (overhead or 0.0)
+    return max(init_peak, app_requests + running_sidecars) + (overhead or 0.0)
 
 
 def _cluster_capacity_evidence(
     nodes: Sequence[Mapping[str, Any]],
     pods: Sequence[Mapping[str, Any]],
     deployments: Mapping[str, Mapping[str, Any]],
+    placement_service: str = "recommendationservice",
 ) -> dict[str, Any]:
     blockers: list[str] = []
     per_node: dict[str, Any] = {}
@@ -638,6 +655,76 @@ def _cluster_capacity_evidence(
             "headroom_verified": not reasons,
         }
         blockers.extend(f"{name}:{reason}" for reason in reasons)
+
+    # D3_B7_SCOPED_PLACEMENT_V1
+    # A tainted control-plane is not a blocker if an eligible worker
+    # can accommodate the registered recommendationservice increment.
+    # This is scoped placement evidence, NOT an operator authorization.
+    candidate_nodes = []
+    recommendation = deployments.get(placement_service, {})
+    affinity = recommendation.get("template_affinity") or {}
+    selector = recommendation.get("template_node_selector") or {}
+
+    def hard_affinity_present():
+        na = affinity.get("nodeAffinity") or {}
+        pa = affinity.get("podAffinity") or {}
+        aa = affinity.get("podAntiAffinity") or {}
+        return bool(
+            na.get("requiredDuringSchedulingIgnoredDuringExecution")
+            or pa.get("requiredDuringSchedulingIgnoredDuringExecution")
+            or aa.get("requiredDuringSchedulingIgnoredDuringExecution")
+        )
+
+    target_pods = [
+        pod for pod in pods
+        if pod.get("namespace") == EXPECTED_NAMESPACE
+        and str(pod.get("name", "")).startswith(placement_service + "-")
+        and pod.get("phase") == "Running"
+        and not pod.get("deletion_timestamp")
+    ]
+
+    if recommendation and len(target_pods) >= 1 and all(p.get("spec") == target_pods[0].get("spec") for p in target_pods) and not hard_affinity_present():
+        target_cpu = _effective_pod_request(target_pods[0], "cpu")
+        target_mem = _effective_pod_request(target_pods[0], "memory")
+
+        if target_cpu is not None and target_mem is not None:
+            for node in nodes:
+                name = node.get("metadata", {}).get("name")
+                state = per_node.get(name, {})
+                if not state.get("headroom_verified"):
+                    continue
+                if node.get("spec", {}).get("unschedulable"):
+                    continue
+                if not any(
+                    c.get("type") == "Ready" and c.get("status") == "True"
+                    for c in node.get("status", {}).get("conditions", [])
+                ):
+                    continue
+                labels = node.get("metadata", {}).get("labels", {})
+                if any(labels.get(k) != v for k, v in selector.items()):
+                    continue
+                if (
+                    state["requested_cpu_cores"] + target_cpu
+                    > state["allocatable_cpu_cores"]
+                    or state["requested_memory_bytes"] + target_mem
+                    > state["allocatable_memory_bytes"]
+                    or state["scheduled_pod_count"] + 1
+                    > state["allocatable_pods"]
+                ):
+                    continue
+                candidate_nodes.append(name)
+
+    if candidate_nodes:
+        # Keep the control-plane taint visible in per_node diagnostics.
+        # Exclude only taint-only failures on non-candidate nodes.
+        blockers = [
+            b for b in blockers
+            if not (
+                b.endswith(":taints_or_tolerations_require_scheduler_verification")
+                and b.split(":", 1)[0] not in candidate_nodes
+            )
+        ]
+
     target_checks = {}
     for service in ("recommendationservice", "frontend"):
         deployment = deployments.get(service)
@@ -655,6 +742,7 @@ def _cluster_capacity_evidence(
     return {
         "observed_from_cluster": True,
         "per_node": per_node,
+        "placement_service": placement_service,
         "target_checks": target_checks,
         "blockers": blockers,
         "capacity_ok": not blockers,
@@ -662,7 +750,7 @@ def _cluster_capacity_evidence(
     }
 
 
-def _preflight_snapshot(client: KubectlClient, output_root: Path) -> dict[str, Any]:
+def _preflight_snapshot(client: KubectlClient, output_root: Path, placement_service: str = "recommendationservice") -> dict[str, Any]:
     """Create reviewable read-only evidence; it never authorizes mutation."""
     nodes = client.cluster_json("get", "nodes")
     current = inventory(client)
@@ -691,7 +779,7 @@ def _preflight_snapshot(client: KubectlClient, output_root: Path) -> dict[str, A
         "events": current["events"],
         "active_hpas": current["hpas"],
         "capacity_evidence": _cluster_capacity_evidence(
-            nodes.get("items", []), cluster["pods"], current["deployments"]
+            nodes.get("items", []), cluster["pods"], current["deployments"], placement_service
         ),
         "mutation_authorized": False,
         "expiry_required_for_operator_proof": True,
@@ -935,9 +1023,11 @@ class IstioTelemetryCollector(PrometheusTelemetryCollector):
 class JaegerTelemetryCollector:
     """Record raw trace identity/timestamps without creating RPC observations."""
 
-    def __init__(self, base_url: str, service: str = "frontend", timeout: float = 5.0):
+    def __init__(self, base_url: str, service: str = "frontend.online-boutique", timeout: float = 5.0):
         self.base_url = base_url.rstrip("/")
         self.service = service
+        self.start_us = None
+        self.seen_trace_ids = set()
         self.timeout = timeout
 
     def __call__(self, clock: Mapping[str, Any]) -> dict[str, Any]:
@@ -948,6 +1038,20 @@ class JaegerTelemetryCollector:
             ) as response:
                 payload = json.loads(response.read().decode("utf-8"))
             traces = payload.get("data", [])
+            filtered = []
+            for trace in traces:
+                trace_id = trace.get("traceID")
+                if not trace_id or trace_id in self.seen_trace_ids:
+                    continue
+                if self.start_us is not None and not any(
+                    isinstance(span.get("startTime"), (int, float))
+                    and span["startTime"] >= self.start_us
+                    for span in trace.get("spans", [])
+                ):
+                    continue
+                self.seen_trace_ids.add(trace_id)
+                filtered.append(trace)
+            traces = filtered
             return {
                 "source": "jaeger.api",
                 "service": self.service,
@@ -1114,6 +1218,10 @@ class D3Runner:
     sleeper: Callable[[float], None] = time.sleep
     telemetry_timeout_sec: float = 1.0
     lateness_tolerance_sec: float = 2.0
+    startup_wait_sec: float = 60.0
+    completion_wait_sec: float = 30.0
+    _telemetry_executor: Any = field(default=None, init=False, repr=False)
+    _telemetry_pending: Any = field(default=None, init=False, repr=False)
     admission: Mapping[str, Any] | None = None
     mutation_journal: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
 
@@ -1135,6 +1243,8 @@ class D3Runner:
             "reason": reason,
             "executed_utc": datetime.now(timezone.utc).isoformat(),
         }
+        self.output_root.mkdir(parents=True, exist_ok=True)
+        _append_jsonl(self.output_root / "mutation_journal.jsonl", entry)
         self.mutation_journal.setdefault(service, []).append(entry)
 
     def _journal_entries_for(self, service: str) -> list[dict[str, Any]]:
@@ -1159,6 +1269,8 @@ class D3Runner:
         skipped so the harness can run offline without a live cluster.
         """
         if self.admission is None:
+            if isinstance(self.client, KubectlClient):
+                raise D3ExecutionError("real Kubernetes mutation requires verified live admission")
             if mode == "intervention":
                 return
             record.setdefault(
@@ -1193,13 +1305,26 @@ class D3Runner:
                 # Rollback: accept generation drift only if this service was mutated by D3
                 # (recorded in journal). UID must still match.
                 journal = self._journal_entries_for(name)
-                if not any(j.get("uid") == live.get("uid") for j in journal):
-                    # No D3-owned mutation recorded for this service; reject unexpected
-                    # generation change as a possible external intervention.
-                    if live.get("generation") != identity.get("generation"):
+                if journal:
+                    latest = journal[-1]
+                    if str(latest.get("reason", "")).startswith("INTENT_"):
                         raise D3ExecutionError(
-                            f"unauthorized external generation drift before rollback: {name}"
+                            f"ambiguous in-flight API write requires operator reconciliation: {name}"
                         )
+                    prior_generation = latest.get("generation")
+                    if (
+                        latest.get("uid") != live.get("uid")
+                        or not isinstance(prior_generation, int)
+                        or live.get("generation") != prior_generation + 1
+                        or live.get("spec_replicas") != latest.get("to_replicas")
+                    ):
+                        raise D3ExecutionError(
+                            f"rollback ownership/generation/replica drift: {name}"
+                        )
+                elif live.get("generation") != identity.get("generation"):
+                    raise D3ExecutionError(
+                        f"unauthorized external generation drift before rollback: {name}"
+                    )
         if current.get("hpas"):
             raise D3ExecutionError("active HPA/competing scaler detected before mutation")
         nodes = self.client.cluster_json("get", "nodes")
@@ -1243,28 +1368,36 @@ class D3Runner:
         capture_started = self.monotonic()
         current = inventory(self.client)
         collector = self.telemetry_collector or ProvenanceTelemetryCollector()
-        executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
-        future = executor.submit(collector, current["clock"])
+        if self._telemetry_executor is None:
+            self._telemetry_executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
         telemetry_timed_out = False
-        try:
-            telemetry = dict(future.result(timeout=self.telemetry_timeout_sec))
-        except concurrent.futures.TimeoutError:
+        previous = self._telemetry_pending
+        if previous is not None and not previous.done():
             telemetry_timed_out = True
-            future.cancel()
             telemetry = {
                 "schema": "d3_telemetry_snapshot_v1",
-                "status": "TIMEOUT",
+                "status": "BACKPRESSURE_SKIP",
                 "missingness": "all_fields_missing",
             }
-        except Exception as exc:
-            telemetry = {
-                "schema": "d3_telemetry_snapshot_v1",
-                "status": "ERROR",
-                "missingness": "all_fields_missing",
-                "error": f"{type(exc).__name__}: {exc}",
-            }
-        finally:
-            executor.shutdown(wait=False, cancel_futures=True)
+        else:
+            future = self._telemetry_executor.submit(collector, current["clock"])
+            self._telemetry_pending = future
+            try:
+                telemetry = dict(future.result(timeout=self.telemetry_timeout_sec))
+            except concurrent.futures.TimeoutError:
+                telemetry_timed_out = True
+                telemetry = {
+                    "schema": "d3_telemetry_snapshot_v1",
+                    "status": "TIMEOUT",
+                    "missingness": "all_fields_missing",
+                }
+            except Exception as exc:
+                telemetry = {
+                    "schema": "d3_telemetry_snapshot_v1",
+                    "status": "ERROR",
+                    "missingness": "all_fields_missing",
+                    "error": f"{type(exc).__name__}: {exc}",
+                }
         current["telemetry"] = telemetry
         current["sampling"] = {
             "capture_started_monotonic": capture_started,
@@ -1297,6 +1430,11 @@ class D3Runner:
                 f"scale precondition failed for {service}: expected {expected_before}, observed {observed}"
             )
         request_clock = clock_sample()
+        live_dep = before["deployments"].get(service, {})
+        self._record_mutation(
+            service, live_dep.get("uid"), live_dep.get("generation"),
+            expected_before, target, "INTENT_" + admission_mode,
+        )
         try:
             self.client.mutate(
                 "scale",
@@ -1407,6 +1545,10 @@ class D3Runner:
         current_vector = validate_inventory_snapshot(current)
         for service, replicas in original.items():
             if current_vector.get(service) != replicas:
+                if self.admission is not None and not self._journal_entries_for(service):
+                    raise D3ExecutionError(
+                        f"unowned replica change during restore: {service}"
+                    )
                 self._scale(
                     record,
                     service,
@@ -1452,6 +1594,8 @@ class D3Runner:
             },
         }
         process: subprocess.Popen[str] | None = None
+        capture_pool = None
+        pending_capture = None
         run_started = self.monotonic()
         action_done = False
         workload_start_clock = clock_sample()
@@ -1488,20 +1632,79 @@ class D3Runner:
                     "D3_SEED": str(row["seed"]),
                     "D3_TRACE_ID": row["exogenous_arrival_trace_id"],
                     "D3_RECEIPT_PATH": str(self._receipt_path(out, row)),
+                    "D3_START_RECEIPT_PATH": str(out / "start_receipt.json"),
+                    "D3_FINAL_RECEIPT_PATH": str(out / "final_receipt.json"),
+                    "D3_CLIENT_CSV_PATH": str(out / "client_requests.csv"),
+                    "D3_PLANNED_TRACE_HASH": str(row.get("planned_trace_hash", "")),
+                    "D3_PLANNED_EVENT_HASH": str(row.get("planned_event_hash", "")),
+                    "D3_PLANNED_EVENT_COUNT": str(row.get("planned_event_count", "")),
+                    "D3_REGISTERED_MULTIPLIER": str(row.get("registered_multiplier", 1.0)),
                     "D3_EXPECTED_DURATION_SEC": str(row["duration_sec"]),
                     "D3_EXPECTED_ACTION_TIME_SEC": str(row["action_time_sec"]),
                 },
                 text=True,
             )
             record["workload_start_clock"] = workload_start_clock
+            if self.admission is not None:
+                # A remote SSH process is not the load generator start clock.
+                # START evidence must be observed before action timing begins.
+                if str(LOAD_TESTING) not in sys.path:
+                    sys.path.insert(0, str(LOAD_TESTING))
+                from d3_e2e_contract import verify_start, EvidenceError, _utc_ns
+                start_path = out / "start_receipt.json"
+                startup_deadline = time.monotonic() + self.startup_wait_sec
+                while not start_path.is_file():
+                    if process.poll() is not None:
+                        raise D3ExecutionError("remote workload exited before START receipt")
+                    if time.monotonic() >= startup_deadline:
+                        raise D3ExecutionError("START receipt handshake timed out")
+                    time.sleep(0.1)
+                try:
+                    start_receipt = verify_start(start_path, row, run_id)
+                except EvidenceError as exc:
+                    raise D3ExecutionError(f"invalid START receipt: {exc}") from exc
+                clock_bound = _read_json(out / "clock_bound.json")
+                if (clock_bound.get("schema") != "d3_ssh_midpoint_bound_v1"
+                    or clock_bound.get("d3_run_id") != run_id):
+                    raise D3ExecutionError("unverified cross-VM clock bound")
+                offset = clock_bound.get("remote_to_local_wall_offset_ns")
+                uncertainty = clock_bound.get("uncertainty_bound_ns")
+                measured_at = clock_bound.get("sampled_local_wall_ns")
+                local_clock = clock_sample()
+                if (not all(isinstance(x, int) for x in (offset, uncertainty, measured_at))
+                    or uncertainty < 0 or uncertainty > 1_000_000_000
+                    or abs(local_clock["wall_time_ns"] - measured_at) > 120_000_000_000):
+                    raise D3ExecutionError("clock bound missing, too wide, or stale")
+                remote_start_ns = _utc_ns(start_receipt["verified_start_utc"])
+                start_local_ns = remote_start_ns + offset
+                if (start_local_ns < workload_start_clock["wall_time_ns"] - uncertainty - 1_000_000_000
+                    or start_local_ns > local_clock["wall_time_ns"] + uncertainty):
+                    raise D3ExecutionError("remote workload start outside verified local window")
+                run_started = self.monotonic() - (
+                    local_clock["wall_time_ns"] - start_local_ns
+                ) / 1_000_000_000
+                record["start_receipt"] = start_receipt
+                jaeger = getattr(self.telemetry_collector, "collectors", {}).get("jaeger") if self.telemetry_collector else None
+                if jaeger is not None and hasattr(jaeger, "seen_trace_ids"):
+                    jaeger.start_us = start_local_ns // 1000
+                    jaeger.seen_trace_ids.clear()
+                record["clock_anchor"] = {
+                    "policy": "driver_marker_mtime_plus_verified_ssh_clock_bound",
+                    "cross_vm_offset_bound_verified": True,
+                    "uncertainty_bound_ns": uncertainty,
+                    "clock_bound_sha256": sha256_file(out / "clock_bound.json"),
+                    "scientific_timing_validated": True,
+                }
             end_deadline = run_started + float(row["duration_sec"])
             action_deadline = run_started + float(row["action_time_sec"])
+            # D3_INDEPENDENT_ACTION_SCHEDULER_V1
+            # Slow telemetry must not block the registered action.
+            capture_pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
             while self.monotonic() < end_deadline:
                 if process.poll() is not None:
                     raise D3ExecutionError(
                         f"workload exited before registered horizon: returncode={process.returncode}"
                     )
-                current = self._capture(record, jsonl_path)
                 now = self.monotonic()
                 if not action_done and now >= action_deadline:
                     actual_offset = now - run_started
@@ -1514,17 +1717,19 @@ class D3Runner:
                     }
                     if lateness > self.lateness_tolerance_sec:
                         raise D3ExecutionError("action deadline missed due to sampling lateness")
-                    receipt = validate_run_receipt(
-                        self._receipt_path(out, row),
-                        row,
-                        run_id,
-                        row.get("planned_trace_hash"),
-                        row.get("planned_event_count"),
-                        row.get("planned_event_hash"),
-                        row.get("registered_multiplier", 1.0),
-                        workload_start_clock["wall_time_ns"],
-                        clock_sample()["wall_time_ns"],
-                    )
+                    if self.admission is None:
+                        # Explicitly offline legacy-fixture compatibility only.
+                        receipt = validate_run_receipt(
+                            self._receipt_path(out, row), row, run_id,
+                            row.get("planned_trace_hash"),
+                            row.get("planned_event_count"),
+                            row.get("planned_event_hash"),
+                            row.get("registered_multiplier", 1.0),
+                            workload_start_clock["wall_time_ns"],
+                            clock_sample()["wall_time_ns"],
+                        )
+                    else:
+                        receipt = record["start_receipt"]
                     record["workload_receipt"] = receipt
                     record["action_clock"] = clock_sample()
                     if row["variant"] == "INTERVENTION":
@@ -1539,22 +1744,60 @@ class D3Runner:
                                 )
                     record["scale_requests"] = record.get("scale_requests", [])
                     action_done = True
+                # At most one in-flight capture. Never block action scheduling.
+                if pending_capture is not None and pending_capture.done():
+                    pending_capture.result()
+                    pending_capture = None
+                if pending_capture is None:
+                    pending_capture = capture_pool.submit(
+                        self._capture, record, jsonl_path
+                    )
                 remaining = end_deadline - self.monotonic()
                 if remaining > 0:
-                    self.sleeper(min(self.poll_sec, remaining))
+                    sleep_sec = min(self.poll_sec, remaining)
+                    if not action_done:
+                        sleep_sec = min(
+                            sleep_sec,
+                            max(0.0, action_deadline - self.monotonic()),
+                        )
+                    if sleep_sec > 0:
+                        self.sleeper(sleep_sec)
             if process.poll() is None:
-                raise D3ExecutionError("workload did not report successful completion at horizon")
+                try:
+                    process.wait(timeout=self.completion_wait_sec)
+                except subprocess.TimeoutExpired as exc:
+                    raise D3ExecutionError("workload did not finish in bounded drain window") from exc
             if process.returncode != 0:
                 raise D3ExecutionError(f"workload failed at horizon: returncode={process.returncode}")
             if not action_done:
                 raise D3ExecutionError("run horizon ended before action/receipt handshake")
             record["workload_returncode"] = process.returncode
+            if self.admission is not None:
+                from d3_e2e_contract import verify_final, EvidenceError
+                try:
+                    final = verify_final(
+                        out / "final_receipt.json", record["start_receipt"],
+                        out / "client_requests.csv", float(row["duration_sec"]),
+                    )
+                except EvidenceError as exc:
+                    raise D3ExecutionError(f"invalid FINAL receipt: {exc}") from exc
+                record["final_receipt"] = final
+                record["final_receipt_verified"] = True
+            else:
+                record["final_receipt_verified"] = False
             record["status"] = "COMPLETED"
         except Exception as exc:
             record["status"] = "ABORTED"
             record["error"] = f"{type(exc).__name__}: {exc}"
             raise
         finally:
+            if capture_pool is not None:
+                # Finish the only in-flight capture before persisting the run.
+                capture_pool.shutdown(wait=True)
+            if self._telemetry_executor is not None:
+                self._telemetry_executor.shutdown(wait=False)
+                self._telemetry_executor = None
+                self._telemetry_pending = None
             if process is not None and process.poll() is None:
                 process.terminate()
                 try:
@@ -1596,7 +1839,7 @@ class D3Runner:
             outputs.append(self.run_row(run_row, baseline, fingerprint))
             if outputs[-1].get("restore", {}).get("status") != "STABLE":
                 raise D3ExecutionError("restore barrier was not stable after pair member")
-        receipts = [output.get("workload_receipt", {}) for output in outputs]
+        receipts = [output.get("final_receipt", {}) for output in outputs]
         fingerprints = {output.get("initial_fingerprint") for output in outputs}
         trace_ids = {receipt.get("arrival_trace_hash") for receipt in receipts}
         if len(fingerprints) != 1 or len(trace_ids) != 1:
@@ -1617,11 +1860,16 @@ class D3Runner:
             "actual_client_operation_counts": [
                 receipt.get("actual_client_operation_count") for receipt in receipts
             ],
-            "treatment_effect_allowed": all(
+            "paired_evidence_ready": all(
                 output.get("status") == "COMPLETED"
                 and output.get("restore", {}).get("status") == "STABLE"
+                and output.get("final_receipt_verified") is True
+                and output.get("clock_anchor", {}).get("scientific_timing_validated") is True
+                and len(output.get("telemetry", [])) > 0
                 for output in outputs
             ),
+            "treatment_effect_allowed": False,  # client-facing SLO and clock-bound validation still required
+            "no_causal_effect_claim_from_single_pair": True,
             "coverage": [
                 {
                     "run_id": output["run_id"],
@@ -1646,6 +1894,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=ROOT / "artifacts" / "d3")
     parser.add_argument("--dry-run", action="store_true", default=False)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--placement-service", choices=["recommendationservice","frontend"], default="recommendationservice")
     parser.add_argument("--preflight", action="store_true")
     parser.add_argument("--approve-live", action="store_true")
     parser.add_argument("--namespace")
@@ -1662,6 +1911,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--istio-prometheus")
     parser.add_argument("--jaeger")
     args = parser.parse_args(argv)
+    if str(LOAD_TESTING) not in sys.path:
+        sys.path.insert(0, str(LOAD_TESTING))
+    from d3_grouped_prometheus import GroupedPrometheusTelemetryCollector
     if args.analyze_run is not None:
         result = analyze_run_artifact(args.analyze_run)
         destination = args.analyze_run.with_name("interval_analysis.json")
@@ -1672,7 +1924,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not args.namespace or not args.kube_context:
             raise D3ValidationError("--preflight requires --namespace and --kube-context")
         client = KubectlClient(args.namespace, args.kube_context)
-        snapshot = _preflight_snapshot(client, args.out)
+        snapshot = _preflight_snapshot(client, args.out, args.placement_service)
         print(f"PREFLIGHT written to {snapshot['artifact_path']}")
         print(f"mutation_authorized={snapshot['mutation_authorized']}")
         return 0
@@ -1723,14 +1975,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         raise D3ValidationError(f"unknown or incomplete pair-id: {args.pair_id}")
     for row in selected:
         planned_trace = _load_arrival_trace(
-            row["workload"], row["duration_sec"], row["seed"], 1.0
+            row["workload"], row["duration_sec"], row["seed"], float(row.get("workload_multiplier", 1.0))
         )
         row["planned_trace_hash"] = planned_trace["trace_identity"]
         row["planned_event_count"] = planned_trace["event_count"]
         row["planned_event_hash"] = planned_trace["event_hash"]
-        row["registered_multiplier"] = 1.0
+        row["registered_multiplier"] = float(row.get("workload_multiplier", 1.0))
     baseline = validate_inventory_snapshot(inventory(client))
     for row in selected:
+        if "workload_multiplier" in row:
+            ev = preflight["capacity_evidence"]
+            if (row["targets"] != ("frontend",) or ev.get("placement_service") != "frontend"
+                    or not ev.get("capacity_ok") or not json.loads(row["initial_service_replica_vector"]) == baseline
+                    or preflight["active_hpas"]):
+                raise D3ValidationError("frontend registration mismatch or unresolved capacity/HPA")
+            if row["exogenous_arrival_trace_id"] != row["planned_trace_hash"]:
+                raise D3ValidationError("frontend trace differs from registration")
         if any(service not in allowed for service in row["targets"]):
             raise D3ValidationError("manifest target is absent from the live allowlist")
     # Live execution is deliberately not implicit and requires a second, explicit
@@ -1746,7 +2006,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.prometheus or args.istio_prometheus or args.jaeger:
         runner.telemetry_collector = ProvenanceTelemetryCollector(
             prometheus=(
-                PrometheusTelemetryCollector(args.prometheus, args.namespace)
+                GroupedPrometheusTelemetryCollector(args.prometheus, args.namespace)
                 if args.prometheus
                 else None
             ),

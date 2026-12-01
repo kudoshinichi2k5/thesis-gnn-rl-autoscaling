@@ -1,5 +1,13 @@
 # Load testing và thu raw dataset
 
+**Đính chính theo source đã chạy:** `capacity_events.jsonl` của D1 `collection_v6_2`
+ghi `desired`, `ready`, `available`, `total` từ Deployment và suy ra `pending`; nó
+không ghi Pod UID, EndpointSlice, deletionTimestamp hay container/sidecar end.
+Source đúng SHA và cadence thực được ghi trong [R35 source map](../research/r35_env_targeted_gap_handoff/SOURCE_MAP.md).
+`collect_metrics.py` tạo Jaeger service/edge bins từ span lấy mẫu và cAdvisor
+resource rows, không tạo cảm biến offered demand toàn cluster; xem [R34 contract](../research/r34_observability_contract/MEASUREMENT_CONTRACT.md).
+Các lệnh chạy lịch sử phía dưới không phải phê duyệt mới; R31 hiện [SAFETY_CENSORED / NO-GO](../research/r31_env_metrics_campaign/CAMPAIGN_STATUS.md).
+
 > **P2 status (14/11/2026):** profile `new_pilot` là additive preparation cho causal
 > screening/intervention, mặc định dry-run và fail-closed. Chưa được chạy workload, scale
 > replica hoặc sửa HPA. Ngân sách pilot là **17 Pod tổng**, gồm `redis-cart=1`; không dùng
@@ -112,7 +120,7 @@ Thư mục mặc định là `dataset/digital-twin-smoke-v1` và
 study cũ bằng protocol mới. Test được thu cùng campaign nhưng notebook khóa test cho tới khi
 Digital Twin, reward và quy tắc chọn checkpoint đã đóng băng.
 
-Notebook [train_ppo_kaggle.ipynb](../notebooks/rl/train_ppo_kaggle.ipynb) nạp manifest bằng
+Notebook lịch sử `train_ppo_kaggle.ipynb` (hiện không còn trong worktree; xem [danh mục notebook](../notebooks/README.md)) từng nạp manifest bằng
 `KAGGLE_TWIN_MANIFEST`: train/validation dùng hiệu chỉnh và gate; test đóng.
 
 Kiểm thử local: `python3 -B -m unittest discover -s load-testing -p test_profiling.py -v`.
