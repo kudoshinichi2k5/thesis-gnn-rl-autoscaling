@@ -8,10 +8,15 @@ notebooks/
 ├── lstm/          # baseline temporal
 ├── gru/           # baseline temporal
 ├── comparison/    # so sánh forecast trên frozen split
+├── deployment_evaluation/  # so sánh HPA và autoscaler trên cùng trace
 └── rl/            # Digital Twin + PPO trên Kaggle
 ```
 
-Lưu ý: `rl/train_ppo_kaggle.ipynb` được nhắc trong hướng dẫn lịch sử bên dưới nhưng hiện đã bị xóa trong worktree. Notebook 105D đang có là [GATGRU10X3_PPO105D_MAIN_ONE_NOTEBOOK.ipynb](rl/GATGRU10X3_PPO105D_MAIN_ONE_NOTEBOOK.ipynb). Hướng dẫn sau là lịch sử, không phải cấu hình hiện hành.
+`deployment_evaluation/` đọc kết quả kiểm tra ngắn trong `dataset/raw-eval/` (do `autoscaler/scripts/run-comparison.sh` tạo), không đọc `dataset/raw/`.
+
+Các notebook forecast đọc raw runs từ `dataset/raw/` và frozen split từ `dataset/splits.json`. Derived preprocessing cache và output của notebook baseline nằm trong `dataset/processed/<model>/`; checkpoint, prediction và metrics của các experiment có version nằm trong `artifacts/<model>/`.
+
+Notebook PPO lịch sử được giữ tại [bản lưu upstream](rl/archive/train_ppo_kaggle_4ba6f4e.ipynb). Notebook 105D hiện có là [GATGRU10X3_PPO105D_MAIN_ONE_NOTEBOOK.ipynb](rl/GATGRU10X3_PPO105D_MAIN_ONE_NOTEBOOK.ipynb). Các hướng dẫn lịch sử bên dưới không phải cấu hình hiện hành.
 
 Notebook RL lịch sử `train_ppo_kaggle.ipynb` từng:
 

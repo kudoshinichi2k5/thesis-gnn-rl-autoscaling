@@ -359,7 +359,7 @@ Pha K là **bộ nhớ dùng chung** của vòng lặp: các pha khác đọc ng
 **Vòng phản hồi của Knowledge.** Phần này giúp K không chỉ là nơi lưu trữ:
 1. **Giám sát độ chính xác online:** controller so sánh dự báo $\hat y_{t+k}$ với giá trị thực khi thời điểm $t+k$ đến, rồi xuất `autoscaler_forecast_error` (MAE trượt 10 phút).
 2. **Phát hiện drift và fallback:** ngưỡng drift được hiệu chỉnh trên validation. Khi predictor lỗi nhưng CPU metric còn mới, dùng rule CPU đã kiểm thử; nếu mất telemetry thì giữ replica, chặn scale-down và báo lỗi. Không dùng CPU stale để fallback.
-3. **Huấn luyện lại ngoài cụm:** lưu Decision Log và telemetry thành dataset phiên bản mới; dùng chúng kiểm tra/hiệu chỉnh simulator, rồi thu rollout PPO mới trong simulator. Không đưa log lịch sử trực tiếp vào PPO như offline replay buffer; không ghi đè dataset/checkpoint DL đã đóng băng.
+3. **Huấn luyện lại ngoài cụm:** lưu Decision Log và telemetry thành dataset phiên bản mới; dùng chúng kiểm tra/hiệu chỉnh simulator, rồi thu rollout PPO mới trong simulator. Không đưa log lịch sử trực tiếp vào PPO như offline replay buffer; không ghi đè dataset/checkpoint DL đã đóng băng. Chỉ đăng ký phiên bản mới vào Model Registry sau khi qua kiểm thử đã định.
 4. **Triển khai có kiểm soát:** phiên bản mới chạy ở chế độ **shadow** (dự báo và quyết định nhưng không thực thi, chỉ ghi log) cho đến khi chỉ số trong Decision Log đạt yêu cầu, sau đó mới chuyển sang `active`.
 
 ---
