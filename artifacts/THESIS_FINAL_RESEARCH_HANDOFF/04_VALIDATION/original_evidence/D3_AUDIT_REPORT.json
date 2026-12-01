@@ -1,0 +1,136 @@
+{
+  "pair_id": "B7_11001",
+  "structural_complete": true,
+  "baseline_restored": true,
+  "replicas": {
+    "desired": 1,
+    "ready": 1,
+    "available": 1
+  },
+  "runs": [
+    {
+      "run_id": "D3-B7_11001-INTERVENTION-0119f58b0435",
+      "variant": "INTERVENTION",
+      "status": "COMPLETED",
+      "error": null,
+      "action_schedule": {
+        "actual_offset_sec": 240.00045158620924,
+        "lateness_sec": 0.00045158620923757553,
+        "planned_offset_sec": 240.0,
+        "tolerance_sec": 2.0
+      },
+      "action_timing_pass": true,
+      "scale_requests": [
+        {
+          "api_ack_clock": {
+            "clock_uncertainty_ns": 1405,
+            "monotonic_ns": 1375907486784356,
+            "utc": "2026-11-24T03:46:21.568989+00:00",
+            "wall_time_ns": 1795491981568988592
+          },
+          "atomic": false,
+          "expected_before": 1,
+          "request_clock": {
+            "clock_uncertainty_ns": 1192,
+            "monotonic_ns": 1375907162838614,
+            "utc": "2026-11-24T03:46:21.245043+00:00",
+            "wall_time_ns": 1795491981245043089
+          },
+          "service": "recommendationservice",
+          "status": "ACKNOWLEDGED",
+          "target": 2
+        },
+        {
+          "api_ack_clock": {
+            "clock_uncertainty_ns": 1039,
+            "monotonic_ns": 1376285141489857,
+            "utc": "2026-11-24T03:52:39.223694+00:00",
+            "wall_time_ns": 1795492359223694325
+          },
+          "atomic": false,
+          "expected_before": 2,
+          "request_clock": {
+            "clock_uncertainty_ns": 826,
+            "monotonic_ns": 1376284821147934,
+            "utc": "2026-11-24T03:52:38.903352+00:00",
+            "wall_time_ns": 1795492358903352611
+          },
+          "service": "recommendationservice",
+          "status": "ACKNOWLEDGED",
+          "target": 1
+        }
+      ],
+      "restore_status": "STABLE",
+      "start_receipt_exists": true,
+      "final_receipt_exists": true,
+      "clock_bound_exists": true,
+      "telemetry_samples": 238,
+      "client_files": [
+        {
+          "path": "/home/ubuntu/d3-live/B7_11001/attempt_20261124T034209Z_1271373/D3-B7_11001-INTERVENTION-0119f58b0435/client_requests.csv",
+          "rows": 11964,
+          "columns": [
+            "session_id",
+            "endpoint",
+            "t_start",
+            "t_end",
+            "status",
+            "latency_ms",
+            "redirect_count",
+            "error",
+            "request_id",
+            "method",
+            "redirect_chain",
+            "censored_at"
+          ]
+        }
+      ],
+      "run_sha256": "115ed77b712ce70ba1e2d6b8444091d81ab5397ba08a1aa24356e69dbe0302fd"
+    },
+    {
+      "run_id": "D3-B7_11001-MATCHED_HOLD-993f769e2117",
+      "variant": "MATCHED_HOLD",
+      "status": "COMPLETED",
+      "error": null,
+      "action_schedule": {
+        "actual_offset_sec": 240.00165767618455,
+        "lateness_sec": 0.0016576761845499277,
+        "planned_offset_sec": 240.0,
+        "tolerance_sec": 2.0
+      },
+      "action_timing_pass": true,
+      "scale_requests": [],
+      "restore_status": "STABLE",
+      "start_receipt_exists": true,
+      "final_receipt_exists": true,
+      "clock_bound_exists": true,
+      "telemetry_samples": 243,
+      "client_files": [
+        {
+          "path": "/home/ubuntu/d3-live/B7_11001/attempt_20261124T034209Z_1271373/D3-B7_11001-MATCHED_HOLD-993f769e2117/client_requests.csv",
+          "rows": 11964,
+          "columns": [
+            "session_id",
+            "endpoint",
+            "t_start",
+            "t_end",
+            "status",
+            "latency_ms",
+            "redirect_count",
+            "error",
+            "request_id",
+            "method",
+            "redirect_chain",
+            "censored_at"
+          ]
+        }
+      ],
+      "run_sha256": "a05d072e531935a321f3ffe802d088ee952a16ed2fa25b5db5757b2552ba00bd"
+    }
+  ],
+  "limitations": [
+    "Receipt existence is not cryptographic verification",
+    "Matching workload trace and telemetry completeness require scientific audit",
+    "A single matched pair does not certify general causal fidelity"
+  ]
+}

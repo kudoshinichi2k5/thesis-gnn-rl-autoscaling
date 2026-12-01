@@ -1,0 +1,15 @@
+{
+  "schema": "readiness-reconciliation-v2",
+  "source": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\dataset\\digital-twin-calibration-v2-official-v6-2-rsync\\2d98c92cf406e07a4533\\capacity_events.jsonl",
+  "source_sha256": "aff1f2be18de41771b0a2426a5088c64dd9875797801234a20cd56e6fc6eb0c3",
+  "fit_split": "D1_TRAIN",
+  "evaluation_split": "D1_VALID",
+  "event_count": 17,
+  "mae_by_timestamp_convention_seconds": {
+    "last_not_target_lower_bound": 9.783812158248004,
+    "first_target_upper_bound": 4.34401535987854,
+    "interval_midpoint": 7.05549169287962
+  },
+  "resolution": "The three MAEs differ because they use lower bound, upper bound, or interval midpoint of sampled availability; none is exact Pod Ready/API ACK time.",
+  "scientific_use": "interval-censored only; midpoint retained for descriptive comparison"
+}

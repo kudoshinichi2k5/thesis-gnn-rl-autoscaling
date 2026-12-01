@@ -1,0 +1,31 @@
+{
+  "baseline_shift_mae": 4.240600109100342,
+  "groups": [
+    {
+      "group": "rps",
+      "forecast_shift_mae": 0.2471247911453247,
+      "reduction_vs_all_supported": 3.9934754371643066
+    },
+    {
+      "group": "latency",
+      "forecast_shift_mae": 4.335894584655762,
+      "reduction_vs_all_supported": -0.09529447555541992
+    },
+    {
+      "group": "cpu_replicas",
+      "forecast_shift_mae": 4.274604797363281,
+      "reduction_vs_all_supported": -0.03400468826293945
+    },
+    {
+      "group": "memory_network",
+      "forecast_shift_mae": 4.240600109100342,
+      "reduction_vs_all_supported": 0.0
+    },
+    {
+      "group": "dynamic_edges",
+      "forecast_shift_mae": 4.240600109100342,
+      "reduction_vs_all_supported": 0.0,
+      "note": "simulated dynamic edges unavailable; real/model-convention edge input held fixed"
+    }
+  ]
+}

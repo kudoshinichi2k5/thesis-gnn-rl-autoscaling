@@ -1,0 +1,64 @@
+{
+  "schema": "v42_mixed_initial_persistence_ablation",
+  "research_only": true,
+  "scientific_go": false,
+  "deployable": false,
+  "sealed_test_accessed": false,
+  "source_environment_sha256": "4e19549bef6897b695b3f4d6f98f904725cb21460fe56cf40db788435bb3363c",
+  "environment_cell_sha256": "e8b35a3517fd6f1ce53478de16a4c53b46f007d63da0fb942fdf39a3ae8af48a",
+  "comparison_code_sha256": "0f9e4eb44d09229f617c6e978b4cce1c4a70f888b3e5323b288b7356527792b9",
+  "frozen_checkpoint_sha256": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+  "seeds": [
+    2026
+  ],
+  "target_steps_per_policy": 32768,
+  "augmentation": false,
+  "training_initial_modes": [
+    "recorded",
+    "minimum"
+  ],
+  "evaluation_initial_modes": [
+    "recorded",
+    "minimum"
+  ],
+  "initial_mode_is_observation_feature": false,
+  "reward_scale": 1.0,
+  "action_space": "Discrete(21)",
+  "observations": {
+    "PERSISTENCE_PPO": 105
+  },
+  "forecast_provider": "last_observed_cpu_rps_repeated_at_30_60s",
+  "reference_experiment": "v42_mixed_initial_single_seed",
+  "protocol": "Fresh persistence-only PPO. Latest fixed-budget primary, best development secondary. Same reset schedule, source environment, 7 fit/4 development traces and both initial modes as Mixed Initial. Compare offline, no old policy inputs. Development traces reused, not independent test. No native HPA.",
+  "limitations": [
+    "Conditional sensor validation uses same-bin real completions and available replicas as Ready proxy, not autonomous simulator replay or exact measurement clock parity",
+    "D1 TRAIN sub-splits share arrival traces and frozen predictor was fitted on D1 TRAIN",
+    "Single bottleneck client-equivalent fluid queue; CPU cap is candidate, no independent saturation fit",
+    "QoS model observational, not identified causal effect; no HTTP error model; p95 proxy is a mean of bin-level predictions, not episode p95; reward redesigned with original weights",
+    "Session operations approximated using causal lagged planned operation counts; no response-dependent session fidelity",
+    "Redis zero sampled channels are imputation convention; all sensors modeled; startup timers fitted to sampled Ready intervals where supported; fallback candidate assumptions, available used as Ready proxy in fit"
+  ],
+  "runtime": {
+    "sb3": "2.9.2",
+    "sb3_contrib": "2.9.2",
+    "torch": "2.11.0+cpu"
+  },
+  "runs": [
+    {
+      "policy": "PERSISTENCE_PPO",
+      "seed": 2026,
+      "initial_development_return": -4.767650087874589,
+      "status": "TARGET_REACHED",
+      "initial_sha256": "369302f78e5b4fc93bbb77f7d67e61f3009f9a1fd3e5864bd1decf881d543221",
+      "best_sha256": "d6d221bbcb9d3c28ad131403d47c84926db3f9f6dc9459b9bb63465bff7a9bfb",
+      "steps": 32768,
+      "best_steps": 32768,
+      "best_development_return": -2.276064043213334,
+      "latest_development_return": -2.276064043213334,
+      "latest_sha256": "d6d221bbcb9d3c28ad131403d47c84926db3f9f6dc9459b9bb63465bff7a9bfb",
+      "selection_status": "CANDIDATE_IMPROVES_INITIAL"
+    }
+  ],
+  "status": "COMPARISON_COMPLETE",
+  "elapsed_session_seconds": 206.43048995899994
+}

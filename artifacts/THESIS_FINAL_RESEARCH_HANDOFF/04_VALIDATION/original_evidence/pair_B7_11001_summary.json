@@ -1,0 +1,36 @@
+{
+  "actual_client_operation_counts": [
+    11964,
+    11964
+  ],
+  "actual_client_operations_identical": false,
+  "coverage": [
+    {
+      "jsonl": "/home/ubuntu/d3-live/B7_11001/attempt_20261124T034209Z_1271373/D3-B7_11001-INTERVENTION-0119f58b0435/telemetry.jsonl",
+      "run_id": "D3-B7_11001-INTERVENTION-0119f58b0435",
+      "telemetry_samples": 238
+    },
+    {
+      "jsonl": "/home/ubuntu/d3-live/B7_11001/attempt_20261124T034209Z_1271373/D3-B7_11001-MATCHED_HOLD-993f769e2117/telemetry.jsonl",
+      "run_id": "D3-B7_11001-MATCHED_HOLD-993f769e2117",
+      "telemetry_samples": 243
+    }
+  ],
+  "initial_state_identical": true,
+  "no_causal_effect_claim_from_single_pair": true,
+  "open_loop_trace_identity_identical": true,
+  "pair_id": "B7_11001",
+  "paired_evidence_ready": true,
+  "run_order": [
+    {
+      "run_id": "D3-B7_11001-INTERVENTION-0119f58b0435",
+      "variant": "INTERVENTION"
+    },
+    {
+      "run_id": "D3-B7_11001-MATCHED_HOLD-993f769e2117",
+      "variant": "MATCHED_HOLD"
+    }
+  ],
+  "schema": "d3_pair_evidence_summary_v1",
+  "treatment_effect_allowed": false
+}

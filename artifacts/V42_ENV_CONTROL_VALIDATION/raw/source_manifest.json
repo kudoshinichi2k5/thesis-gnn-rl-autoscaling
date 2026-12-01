@@ -1,0 +1,30 @@
+{
+  "notebook_sha256": "70427c173a72fe63211634ce53d3823855212812cd9e395c9dd19304a0dac247",
+  "d1_train_zip_sha256": "5752d1a71ff7b5e2c1b62b9f3a27b079e396985b378d7866b3d155d61de08996",
+  "gatgru_sha256": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+  "ppo_sha256": {
+    "PREDICTIVE_PPO": "181eee58ac6cf72582463b9cce75c5a513e6e59fc883638234c8ca5545fe79dc",
+    "PERSISTENCE_PPO": "d6d221bbcb9d3c28ad131403d47c84926db3f9f6dc9459b9bb63465bff7a9bfb",
+    "REACTIVE_PPO": "84db2ab8d92eb8fec26c9c2385edfc84763e741974a28d3d4317b1fa8034b593"
+  },
+  "d1_package_schema": "kaggle-d1-train-only-package-v5-replay",
+  "d1_train_run_count": 11,
+  "d1_train_execution_ids": [
+    "0be3821898ff1bf27850",
+    "1dd565e9b789d6b6cb22",
+    "294e916740b8975d3498",
+    "2f99bf4a758a62afec6e",
+    "36a2426ee8d787dc2ae3",
+    "37bac30acf5e38fa82af",
+    "6d7faf50c2a8d157c951",
+    "757704ff4222a6ff69c2",
+    "83a33ae482badedbf14d",
+    "8928a94fc5d7b48f95e7",
+    "f44a52f17e188be177d9"
+  ],
+  "request_queue_source_sha256_not_executed": "66c1777a2d415205c71be774d53509dbcaedeec27108f65b398c8211f9abdc73",
+  "scipy": "1.18.1",
+  "torch": "2.11.0+cpu",
+  "stable_baselines3": "2.8.0",
+  "sb3_contrib": "2.8.0"
+}

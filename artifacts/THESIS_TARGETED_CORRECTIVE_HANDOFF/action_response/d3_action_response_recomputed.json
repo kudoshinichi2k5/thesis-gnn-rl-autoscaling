@@ -1,0 +1,85 @@
+{
+  "schema": "d3-action-response-recomputed-v2",
+  "pair_id": "B7_11001",
+  "raw_sha256": {
+    "INTERVENTION": "f549ba992be5ce95d60e8e99dc6c9b120d1e2b1dcafac2ca0d1120229783f283",
+    "HOLD": "be1b6d66d61f4bb3d771cb8e452f86eaf0a4c7c38d225e3a6d21857f0028cafc"
+  },
+  "runs": {
+    "INTERVENTION": {
+      "pre_0_240": {
+        "requests": 4711,
+        "throughput_rps": 19.629166666666666,
+        "p95_ms": 232.41881048306823,
+        "mean_ms": 138.89039751367434,
+        "errors": 0,
+        "error_fraction": 0.0
+      },
+      "transition_240_300": {
+        "requests": 1134,
+        "throughput_rps": 18.9,
+        "p95_ms": 234.88755559083063,
+        "mean_ms": 137.50735569352733,
+        "errors": 0,
+        "error_fraction": 0.0
+      },
+      "post_300_600": {
+        "requests": 6034,
+        "throughput_rps": 20.113333333333333,
+        "p95_ms": 253.41340942541126,
+        "mean_ms": 145.64067841616153,
+        "errors": 0,
+        "error_fraction": 0.0
+      }
+    },
+    "HOLD": {
+      "pre_0_240": {
+        "requests": 4711,
+        "throughput_rps": 19.629166666666666,
+        "p95_ms": 228.24293153826147,
+        "mean_ms": 136.03112715262048,
+        "errors": 0,
+        "error_fraction": 0.0
+      },
+      "transition_240_300": {
+        "requests": 1135,
+        "throughput_rps": 18.916666666666668,
+        "p95_ms": 237.11305796168742,
+        "mean_ms": 139.0691361958284,
+        "errors": 0,
+        "error_fraction": 0.0
+      },
+      "post_300_600": {
+        "requests": 6033,
+        "throughput_rps": 20.11,
+        "p95_ms": 251.4008829370141,
+        "mean_ms": 144.39558171148934,
+        "errors": 0,
+        "error_fraction": 0.0
+      }
+    }
+  },
+  "descriptive_comparison": {
+    "pre_0_240": {
+      "intervention_minus_hold_p95_ms": 4.175878944806755,
+      "intervention_minus_hold_error_fraction": 0.0,
+      "intervention_minus_hold_throughput_rps": 0.0
+    },
+    "transition_240_300": {
+      "intervention_minus_hold_p95_ms": -2.2255023708567876,
+      "intervention_minus_hold_error_fraction": 0.0,
+      "intervention_minus_hold_throughput_rps": -0.016666666666669272
+    },
+    "post_300_600": {
+      "intervention_minus_hold_p95_ms": 2.0125264883971568,
+      "intervention_minus_hold_error_fraction": 0.0,
+      "intervention_minus_hold_throughput_rps": 0.0033333333333338544
+    }
+  },
+  "causal_generalization": false,
+  "limitations": [
+    "single matched pair",
+    "order/carryover not identified",
+    "no counterfactual ground truth"
+  ]
+}

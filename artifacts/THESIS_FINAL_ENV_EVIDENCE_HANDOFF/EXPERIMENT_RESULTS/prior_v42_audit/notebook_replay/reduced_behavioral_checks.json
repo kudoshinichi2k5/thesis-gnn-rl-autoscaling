@@ -1,0 +1,43 @@
+{
+  "software_checks_passed": true,
+  "research_only": true,
+  "scientific_go": false,
+  "matched_simulation_timeline": [
+    {
+      "time_sec": 210.0,
+      "ready": 1,
+      "desired": 2,
+      "hold_p95_proxy_ms": 183.66252630839008,
+      "up_p95_proxy_ms": 183.66252630839008,
+      "hold_backlog": 0.0,
+      "up_backlog": 0.0
+    },
+    {
+      "time_sec": 240.0,
+      "ready": 1,
+      "desired": 2,
+      "hold_p95_proxy_ms": 189.44679608468348,
+      "up_p95_proxy_ms": 189.44679608468348,
+      "hold_backlog": 0.0,
+      "up_backlog": 0.0
+    },
+    {
+      "time_sec": 270.0,
+      "ready": 2,
+      "desired": 2,
+      "hold_p95_proxy_ms": 138.69557320631594,
+      "up_p95_proxy_ms": 138.69557320631594,
+      "hold_backlog": 0.0,
+      "up_backlog": 0.0
+    },
+    {
+      "time_sec": 300.0,
+      "ready": 2,
+      "desired": 2,
+      "hold_p95_proxy_ms": 145.82036867858284,
+      "up_p95_proxy_ms": 145.82036867858284,
+      "hold_backlog": 0.0,
+      "up_backlog": 0.0
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "predeclared": true,
+  "mathematical_invariants": "PASS only if authoritative core assertions and all episode conservation/mask checks pass; exact assertions retained from notebook",
+  "trajectory_validation": "describe per-metric replay error and mark factual fit distinct from causal action evidence",
+  "action_response": "control support requires repeated matched UP/HOLD and DOWN/HOLD evidence across services; single pair cannot pass",
+  "sensitivity": "Predeclared stability criterion: full ranking of the three trained policies and top service-direction preference unchanged across every evidence-derived scenario; any change flags sensitivity; unsupported dimensions remain NOT ESTIMABLE.",
+  "parameter_ranges": [
+    {
+      "id": "nominal",
+      "service": "all",
+      "capacity_multiplier": 1.0,
+      "source": "V4.2 frozen candidate"
+    },
+    {
+      "id": "V41_currency_upper",
+      "service": "currencyservice",
+      "capacity_multiplier": 1.206,
+      "source": "V41 61/2175 windows; maximum observed/candidate ratio 1.206"
+    },
+    {
+      "id": "V41_frontend_upper",
+      "service": "frontend",
+      "capacity_multiplier": 1.194,
+      "source": "V41 57/2171 windows; maximum observed/candidate ratio 1.194"
+    }
+  ],
+  "startup_uncertainty": "empirical D1 TRAIN interval censored events only; D3 separate validation point; no synthetic interval where absent",
+  "sealed_test_accessed": false,
+  "training_performed": false,
+  "sensitivity_scenarios": [
+    "nominal",
+    "V41_currency_upper",
+    "V41_frontend_upper",
+    "D1_startup_lower",
+    "D1_startup_upper",
+    "D3_recommendation_ACK_to_READY",
+    "queue_latency_bootstrap_q05",
+    "queue_latency_bootstrap_q50",
+    "queue_latency_bootstrap_q95"
+  ],
+  "sensitivity_acceptance": "No changes in full policy ranking and top service-direction preference across all nine scenarios."
+}

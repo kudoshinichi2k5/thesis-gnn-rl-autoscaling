@@ -1,0 +1,144 @@
+{
+  "source": {
+    "package_path": "C:\\Users\\pc\\Downloads\\d1_train_only_v6_replay.zip",
+    "package_sha256": "2d7dff7c56f57f3a6d8ea3d890d2d305ef81e5f91a14e9f50391c5131853456b",
+    "schema": "kaggle-d1-train-only-package-v6-replay",
+    "manifest_file_count": 234,
+    "simulator_path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\artifacts\\THESIS_TARGETED_CORRECTIVE_HANDOFF\\corrected_source\\frozen_v6\\modeling-common\\request_queue_simulator.py",
+    "simulator_sha256": "db36f4295214dfff26ab26b9853ca09d85d0a4d98e5454997e61dff2b60b665c",
+    "sealed_test_included": false,
+    "source_root": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\artifacts\\THESIS_TARGETED_CORRECTIVE_HANDOFF\\corrected_source\\frozen_v6"
+  },
+  "comparison": {
+    "repo_sha256": "66c1777a2d415205c71be774d53509dbcaedeec27108f65b398c8211f9abdc73",
+    "frozen_v6_sha256": "db36f4295214dfff26ab26b9853ca09d85d0a4d98e5454997e61dff2b60b665c",
+    "same_source": false,
+    "diff_lines": 73,
+    "v6_features_detected": {
+      "optional_unbounded_max_replicas": false,
+      "atomic_joint_cpu_request_envelope": false,
+      "rejected_request_accounting": true,
+      "desired_ready_terminating_state": true
+    },
+    "decision": "use frozen v6 db36f4 for every corrective replay; repo 66c177 is not substituted"
+  },
+  "readiness": {
+    "schema": "readiness-reconciliation-v2",
+    "source": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\dataset\\digital-twin-calibration-v2-official-v6-2-rsync\\2d98c92cf406e07a4533\\capacity_events.jsonl",
+    "source_sha256": "aff1f2be18de41771b0a2426a5088c64dd9875797801234a20cd56e6fc6eb0c3",
+    "fit_split": "D1_TRAIN",
+    "evaluation_split": "D1_VALID",
+    "event_count": 17,
+    "mae_by_timestamp_convention_seconds": {
+      "last_not_target_lower_bound": 9.783812158248004,
+      "first_target_upper_bound": 4.34401535987854,
+      "interval_midpoint": 7.05549169287962
+    },
+    "resolution": "The three MAEs differ because they use lower bound, upper bound, or interval midpoint of sampled availability; none is exact Pod Ready/API ACK time.",
+    "scientific_use": "interval-censored only; midpoint retained for descriptive comparison"
+  },
+  "forecast": {
+    "schema": "supported-channel-hybrid-forecast-validation-v1",
+    "split": "D1_VALID",
+    "execution_id": "2d98c92cf406e07a4533",
+    "aligned_bins": 209,
+    "history_windows": 192,
+    "forecast_rows": 40,
+    "checkpoint_sha256": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+    "simulator_sha256": "db36f4295214dfff26ab26b9853ca09d85d0a4d98e5454997e61dff2b60b665c",
+    "full_10x3_parity": false,
+    "method": "real/model-convention input baseline; replace only simulator-supported node channels; hold memory/network/dynamic edges fixed",
+    "limitations": [
+      "simulated stage rates are not sampled Jaeger rates",
+      "missing real entries use frozen model zero-fill convention",
+      "dynamic edges are not simulated",
+      "one correlated VALID run"
+    ]
+  },
+  "d3": {
+    "schema": "d3-action-response-recomputed-v2",
+    "pair_id": "B7_11001",
+    "raw_sha256": {
+      "INTERVENTION": "f549ba992be5ce95d60e8e99dc6c9b120d1e2b1dcafac2ca0d1120229783f283",
+      "HOLD": "be1b6d66d61f4bb3d771cb8e452f86eaf0a4c7c38d225e3a6d21857f0028cafc"
+    },
+    "runs": {
+      "INTERVENTION": {
+        "pre_0_240": {
+          "requests": 4711,
+          "throughput_rps": 19.629166666666666,
+          "p95_ms": 232.41881048306823,
+          "mean_ms": 138.89039751367434,
+          "errors": 0,
+          "error_fraction": 0.0
+        },
+        "transition_240_300": {
+          "requests": 1134,
+          "throughput_rps": 18.9,
+          "p95_ms": 234.88755559083063,
+          "mean_ms": 137.50735569352733,
+          "errors": 0,
+          "error_fraction": 0.0
+        },
+        "post_300_600": {
+          "requests": 6034,
+          "throughput_rps": 20.113333333333333,
+          "p95_ms": 253.41340942541126,
+          "mean_ms": 145.64067841616153,
+          "errors": 0,
+          "error_fraction": 0.0
+        }
+      },
+      "HOLD": {
+        "pre_0_240": {
+          "requests": 4711,
+          "throughput_rps": 19.629166666666666,
+          "p95_ms": 228.24293153826147,
+          "mean_ms": 136.03112715262048,
+          "errors": 0,
+          "error_fraction": 0.0
+        },
+        "transition_240_300": {
+          "requests": 1135,
+          "throughput_rps": 18.916666666666668,
+          "p95_ms": 237.11305796168742,
+          "mean_ms": 139.0691361958284,
+          "errors": 0,
+          "error_fraction": 0.0
+        },
+        "post_300_600": {
+          "requests": 6033,
+          "throughput_rps": 20.11,
+          "p95_ms": 251.4008829370141,
+          "mean_ms": 144.39558171148934,
+          "errors": 0,
+          "error_fraction": 0.0
+        }
+      }
+    },
+    "descriptive_comparison": {
+      "pre_0_240": {
+        "intervention_minus_hold_p95_ms": 4.175878944806755,
+        "intervention_minus_hold_error_fraction": 0.0,
+        "intervention_minus_hold_throughput_rps": 0.0
+      },
+      "transition_240_300": {
+        "intervention_minus_hold_p95_ms": -2.2255023708567876,
+        "intervention_minus_hold_error_fraction": 0.0,
+        "intervention_minus_hold_throughput_rps": -0.016666666666669272
+      },
+      "post_300_600": {
+        "intervention_minus_hold_p95_ms": 2.0125264883971568,
+        "intervention_minus_hold_error_fraction": 0.0,
+        "intervention_minus_hold_throughput_rps": 0.0033333333333338544
+      }
+    },
+    "causal_generalization": false,
+    "limitations": [
+      "single matched pair",
+      "order/carryover not identified",
+      "no counterfactual ground truth"
+    ]
+  },
+  "decision": "PARTIAL_SUPPORT"
+}

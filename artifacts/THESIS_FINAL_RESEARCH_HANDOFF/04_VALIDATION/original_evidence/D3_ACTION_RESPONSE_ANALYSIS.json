@@ -1,0 +1,176 @@
+{
+  "pair": "B7_11001",
+  "purpose": "Digital Twin action-response validation",
+  "runs": {
+    "INTERVENTION": {
+      "status": "COMPLETED",
+      "requests": 11964,
+      "action": {
+        "actual_offset_sec": 240.00045158620924,
+        "lateness_sec": 0.00045158620923757553,
+        "planned_offset_sec": 240.0,
+        "tolerance_sec": 2.0
+      },
+      "scale_requests": [
+        {
+          "api_ack_clock": {
+            "clock_uncertainty_ns": 1405,
+            "monotonic_ns": 1375907486784356,
+            "utc": "2026-11-24T03:46:21.568989+00:00",
+            "wall_time_ns": 1795491981568988592
+          },
+          "atomic": false,
+          "expected_before": 1,
+          "request_clock": {
+            "clock_uncertainty_ns": 1192,
+            "monotonic_ns": 1375907162838614,
+            "utc": "2026-11-24T03:46:21.245043+00:00",
+            "wall_time_ns": 1795491981245043089
+          },
+          "service": "recommendationservice",
+          "status": "ACKNOWLEDGED",
+          "target": 2
+        },
+        {
+          "api_ack_clock": {
+            "clock_uncertainty_ns": 1039,
+            "monotonic_ns": 1376285141489857,
+            "utc": "2026-11-24T03:52:39.223694+00:00",
+            "wall_time_ns": 1795492359223694325
+          },
+          "atomic": false,
+          "expected_before": 2,
+          "request_clock": {
+            "clock_uncertainty_ns": 826,
+            "monotonic_ns": 1376284821147934,
+            "utc": "2026-11-24T03:52:38.903352+00:00",
+            "wall_time_ns": 1795492358903352611
+          },
+          "service": "recommendationservice",
+          "status": "ACKNOWLEDGED",
+          "target": 1
+        }
+      ],
+      "telemetry_samples": 238,
+      "start_anchor_utc": "2026-11-24T03:42:17.810921+00:00",
+      "time_alignment_plausible": true,
+      "first_observed_ready2_sec": 312.953232049942,
+      "windows": {
+        "pre": {
+          "start_cohort_requests": 4711,
+          "completed_uncensored": 4711,
+          "errors": 0,
+          "censored": 0,
+          "p50_ms": 125.84915501065552,
+          "p95_ms": 232.41881048306823,
+          "mean_latency_ms": 138.89039751367434
+        },
+        "transition_240_300": {
+          "start_cohort_requests": 1134,
+          "completed_uncensored": 1134,
+          "errors": 0,
+          "censored": 0,
+          "p50_ms": 127.8408884536475,
+          "p95_ms": 234.88755559083063,
+          "mean_latency_ms": 137.50735569352733
+        },
+        "post_300_600": {
+          "start_cohort_requests": 6034,
+          "completed_uncensored": 6034,
+          "errors": 0,
+          "censored": 0,
+          "p50_ms": 125.6049535004422,
+          "p95_ms": 253.41340942541126,
+          "mean_latency_ms": 145.64067841616153
+        }
+      },
+      "planned_trace_identity": {
+        "planned_trace_hash": "816110a99f944704184298986971e53133f180cb24ccc717e60605947d2e465a",
+        "planned_event_hash": "04d42263fb47b14123d00ab7bf928501fbade331303407f7cd82da0f01410573",
+        "planned_event_count": 1800,
+        "seed": 11001
+      }
+    },
+    "MATCHED_HOLD": {
+      "status": "COMPLETED",
+      "requests": 11964,
+      "action": {
+        "actual_offset_sec": 240.00165767618455,
+        "lateness_sec": 0.0016576761845499277,
+        "planned_offset_sec": 240.0,
+        "tolerance_sec": 2.0
+      },
+      "scale_requests": [],
+      "telemetry_samples": 243,
+      "start_anchor_utc": "2026-11-24T03:53:14.617490+00:00",
+      "time_alignment_plausible": true,
+      "first_observed_ready2_sec": null,
+      "windows": {
+        "pre": {
+          "start_cohort_requests": 4711,
+          "completed_uncensored": 4711,
+          "errors": 0,
+          "censored": 0,
+          "p50_ms": 120.47096714377403,
+          "p95_ms": 228.24293153826147,
+          "mean_latency_ms": 136.03112715262048
+        },
+        "transition_240_300": {
+          "start_cohort_requests": 1135,
+          "completed_uncensored": 1135,
+          "errors": 0,
+          "censored": 0,
+          "p50_ms": 124.41715295426548,
+          "p95_ms": 237.11305796168742,
+          "mean_latency_ms": 139.0691361958284
+        },
+        "post_300_600": {
+          "start_cohort_requests": 6033,
+          "completed_uncensored": 6033,
+          "errors": 0,
+          "censored": 0,
+          "p50_ms": 127.22982512786984,
+          "p95_ms": 251.4008829370141,
+          "mean_latency_ms": 144.39558171148934
+        }
+      },
+      "planned_trace_identity": {
+        "planned_trace_hash": "816110a99f944704184298986971e53133f180cb24ccc717e60605947d2e465a",
+        "planned_event_hash": "04d42263fb47b14123d00ab7bf928501fbade331303407f7cd82da0f01410573",
+        "planned_event_count": 1800,
+        "seed": 11001
+      }
+    }
+  },
+  "validity": {
+    "registered_trace_identity_matches": true,
+    "both_time_aligned": true,
+    "same_client_record_count": true,
+    "both_actions_within_2sec": true
+  },
+  "limitations": [
+    "Single matched pair, not an independent causal estimate",
+    "Order effects and carryover still require assessment",
+    "Client p95 uses completed, uncensored requests only",
+    "Nominal windows are not a replacement for actual Pod READY time",
+    "Structural receipts have not been independently reverified here",
+    "No simulator fidelity conclusion without matched Twin replay"
+  ],
+  "descriptive_comparison": {
+    "pre": {
+      "intervention_minus_hold_p95_ms": 4.175878944806755,
+      "intervention_minus_hold_errors": 0,
+      "intervention_minus_hold_completions": 0
+    },
+    "transition_240_300": {
+      "intervention_minus_hold_p95_ms": -2.2255023708567876,
+      "intervention_minus_hold_errors": 0,
+      "intervention_minus_hold_completions": -1
+    },
+    "post_300_600": {
+      "intervention_minus_hold_p95_ms": 2.0125264883971568,
+      "intervention_minus_hold_errors": 0,
+      "intervention_minus_hold_completions": 1
+    }
+  }
+}

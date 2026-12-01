@@ -1,0 +1,35 @@
+{
+  "schema": "scientific-gate-v3",
+  "status": "FAIL",
+  "scientific_go": false,
+  "reasons": [
+    "evidence_manifest is required; attestations are not evidence",
+    "missing or non-finite recomputed metric: node_coverage_fraction",
+    "missing or non-finite recomputed metric: edge_coverage_fraction",
+    "missing or non-finite recomputed metric: forecast_shift_metric",
+    "missing or non-finite recomputed metric: forecast_reference_metric",
+    "missing or non-finite recomputed metric: desired_available_alignment_fraction",
+    "missing or non-finite recomputed metric: client_p95_response_metric",
+    "missing or non-finite recomputed metric: error_response_metric",
+    "missing or non-finite recomputed metric: action_support_fraction"
+  ],
+  "required_metrics": [
+    "node_coverage_fraction",
+    "edge_coverage_fraction",
+    "forecast_shift_metric",
+    "forecast_reference_metric",
+    "desired_available_alignment_fraction",
+    "client_p95_response_metric",
+    "error_response_metric",
+    "action_support_fraction"
+  ],
+  "config": {
+    "min_channel_coverage": 1,
+    "max_forecast_shift_ratio": 1,
+    "min_replica_alignment": 1,
+    "max_client_p95_mae_ms": 10,
+    "max_error_fraction_mae": 0.01,
+    "min_action_support": 1
+  },
+  "recomputed_evidence": null
+}

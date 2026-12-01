@@ -1,0 +1,9 @@
+limitation,classification,evidence,impact,minimum_corrective_action,test_accessed,source
+single bottleneck fluid capacity,NON-BLOCKING WITH LIMITATIONS,ReducedCore mu=min_i(...),causal magnitude may be biased,calibrate or bound with D3 evidence,false,current notebook cell13
+startup and drain timing,NON-BLOCKING WITH LIMITATIONS,cell13 lifecycle plus prior D3 conventions,short-horizon action ranking can shift,report timing uncertainty and measure bounded intervention,false,current notebook and D3 registry
+latency is proxy,NON-BLOCKING WITH LIMITATIONS,queue/latency formula and no request-level queue,not a tail-latency guarantee,retain proxy wording and compare only matched simulation metrics,false,current notebook
+HTTP error model missing,BLOCKING FOR HTTP-ERROR CLAIM,`http_error_rate=None`,cannot claim error-aware QoS fidelity,add evidence/model only with explicit approved semantic change,false,current notebook
+action scope mismatch,BLOCKING FOR ORIGINAL MULTI-SERVICE CLAIM,Discrete(21) vs MultiDiscrete([3]*10),limits generalization claim,freeze thesis claim to current scope or obtain approval for action change,false,current notebook
+frontend prospective live evidence,EXTERNALLY BLOCKED,read-only preflight failed on unrelated context/DNS/SSH,ranking reversal remains unresolved,repeat preregistered experiment after authorized access,false,frontend protocol
+sealed TEST data,RESOLVED,manifest and archive checks,prevents leakage,keep sealed and excluded,true only absence checked; payload not opened,archive integrity metadata
+current source replacement,RESOLVED,current notebook SHA in protocol lock,prevents stale audit attribution,retain SHA manifest,false,current notebook

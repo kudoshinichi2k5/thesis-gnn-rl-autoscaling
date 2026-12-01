@@ -1,0 +1,307 @@
+{
+  "schema": "thesis-targeted-corrective-handoff-manifest-v1",
+  "decision": "PARTIAL_SUPPORT",
+  "file_count": 60,
+  "files": [
+    {
+      "path": "action_response/d3_action_response_recomputed.json",
+      "sha256": "59de28f618458f1bbf2226a407ff1035eade81fa2feb852c1d8a99e015a97848",
+      "size": 2605
+    },
+    {
+      "path": "corrected_source/frozen_v6/configs/gatgru/graph_metadata.json",
+      "sha256": "96ee6e42ceb792606230ee6fe759279d5eeabb6b37bcdfa2e9ccaed51a838780",
+      "size": 1421
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/boutique_request_paths.py",
+      "sha256": "5b32307e649ec94021668d6d69d766c86dae4c97f979b251864e753705d858cf",
+      "size": 3574
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/calibration_pipeline.py",
+      "sha256": "5c940734e79405040742e40a61939ec3876922c243a3cdd36f67b581c6dc62d7",
+      "size": 11828
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/control_oriented_simulator.py",
+      "sha256": "7f89a75f62cb0ade9e1360ba7c9f5eceac0b53d9c91fa59cc47619b466f221c1",
+      "size": 23923
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/factual_replay_validation.py",
+      "sha256": "41b3b0cc927a4b6f9a1f68aebfb01b1db6f4e9342b6ab262772059b1edf03158",
+      "size": 26999
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/forecast_data.py",
+      "sha256": "3ecd638da1cd508789a1f2ed8194d3f71acf819cbaada47a1471e4dc5b244175",
+      "size": 34901
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/forecast_torch.py",
+      "sha256": "8130421930513c0967b0f7b760e70891b450353cd3792255c58d3a35f8820084",
+      "size": 25174
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/gatgru_inference.py",
+      "sha256": "e6805cacded095a5284e943d6974a1e39af059c5bcd488c1c1b8cefafff4e541",
+      "size": 8820
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/gatgru_inference_projection.py",
+      "sha256": "31ade2912cc19d1f58f425401ca5599ebaa9e7212c8a6d900963bdc4385b7272",
+      "size": 1213
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/gatgru_measurement_adapter.py",
+      "sha256": "4ed90a680d456c621c0a280ee6359011c9d8065af20777f8ba303c19aeb40c94",
+      "size": 10117
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/request_queue_gym.py",
+      "sha256": "94754324cf6930ada1960d861465f79405dab2b70c78abbbf1f613cf49eb04a8",
+      "size": 8307
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/request_queue_simulator.py",
+      "sha256": "db36f4295214dfff26ab26b9853ca09d85d0a4d98e5454997e61dff2b60b665c",
+      "size": 22718
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/session_workload.py",
+      "sha256": "1d5d814f5f3930cba38234908c69aa95b57760cb8dfe6cc117756aad7890859b",
+      "size": 5842
+    },
+    {
+      "path": "corrected_source/frozen_v6/package_manifest.json",
+      "sha256": "bfb951f3ecd210becee38bac615ee4c35cf77c1645e08cd89ba7a7992955489a",
+      "size": 41721
+    },
+    {
+      "path": "d3/archive_inventory.json",
+      "sha256": "6868f39d0cd4866787f16c8bb3f1cdf8df1f3fe29b8e5a5da9bb4e5df1ea89bd",
+      "size": 4453
+    },
+    {
+      "path": "d3/d3_action_response_recomputed.json",
+      "sha256": "59de28f618458f1bbf2226a407ff1035eade81fa2feb852c1d8a99e015a97848",
+      "size": 2605
+    },
+    {
+      "path": "d3/readiness_events_recomputed.csv",
+      "sha256": "651f4aacafc215bace0f074d86dab885154d379ace3dc8f4a80f9e253af3ada3",
+      "size": 2975
+    },
+    {
+      "path": "d3/readiness_reconciliation.json",
+      "sha256": "5bf174e79300e4e88bc0cbff2d95778c8da7aba510b4df31bd04550402354cd5",
+      "size": 845
+    },
+    {
+      "path": "dependency_versions.txt",
+      "sha256": "9df811d590819743b6bf501a1a673b486c5d9013834c4e3c181ce183b556d825",
+      "size": 64
+    },
+    {
+      "path": "EXACT_NEXT_EXTERNAL_ACTION_VI.md",
+      "sha256": "a21e25757e92f0abfaf30708caf77c12d408ba62075bf83699b7986194cf0bf5",
+      "size": 563
+    },
+    {
+      "path": "execution_summary.json",
+      "sha256": "4e0adb293ea8001e594067463dea87700c3c5954cd5aef9039830a9381721c3e",
+      "size": 5875
+    },
+    {
+      "path": "forecast/channel_group_occlusion.json",
+      "sha256": "c9ab1b7f4a7b50c0fd6b8cb9cf6689183c645722f55b2b5f8b9117d940fe9f2b",
+      "size": 887
+    },
+    {
+      "path": "forecast/forecast_output_fidelity.csv",
+      "sha256": "5fefdb28406c8cb242a931e7633dcf250afb284c9a3c49c0349497c55358b458",
+      "size": 3628
+    },
+    {
+      "path": "forecast/forecast_validation_summary.json",
+      "sha256": "a07279c20006f8d3f09ca268ef3256a6eccaa6c7c15f47cc23c2abfdb74c0401",
+      "size": 790
+    },
+    {
+      "path": "forecast/node_channel_fidelity.csv",
+      "sha256": "37488b4753c77639943108558af81b2f16cf5e584614d04afb9e0913b6e918e1",
+      "size": 2704
+    },
+    {
+      "path": "forecast/paired_forecasts_supported_channel_hybrid.npz",
+      "sha256": "614149eb89adc62f92b55d6aea49d752353258ca1227f4775fb52861b36d237a",
+      "size": 188030
+    },
+    {
+      "path": "gate/adversarial_regression_tests.log",
+      "sha256": "e48e02e814e6d94d2755eaccb4552ee854a2cd86c8b42bf13b49ce864fa32b32",
+      "size": 1274
+    },
+    {
+      "path": "gate/gate_execution.log",
+      "sha256": "0c3544278eb3f4492e5d66edc6e692d0301aaed8bbe5f4c4d37da56d4acdb1e8",
+      "size": 71
+    },
+    {
+      "path": "gate/notebook_contract.log",
+      "sha256": "67445613ee26b768387a3d3027c309acfa3b341c8ec50caa4466f7b1576f36dc",
+      "size": 27
+    },
+    {
+      "path": "gate/scientific_gate.py",
+      "sha256": "93f80a8a9a0dc22734d284211527975d77d10ae4b764195c4f8be3f8ba198224",
+      "size": 14866
+    },
+    {
+      "path": "gate/scientific_gate_result.json",
+      "sha256": "a2e6bcb6aa42fcb5280c4fcb0ce0753ff9138b496fb9b72de689ebc55aa90490",
+      "size": 1324
+    },
+    {
+      "path": "inputs/scientific_gate.py",
+      "sha256": "93f80a8a9a0dc22734d284211527975d77d10ae4b764195c4f8be3f8ba198224",
+      "size": 14866
+    },
+    {
+      "path": "KAGGLE_REACTIVE_PREDICTIVE_MAIN.ipynb",
+      "sha256": "56f97ad36fac43ad839316599d1ba331d0701d67a57a60828a639cfa497bc21c",
+      "size": 152083
+    },
+    {
+      "path": "latency/latency_correction_experiment.py",
+      "sha256": "481b5eec380e1133a8cc3c5ec185c8a0c27c19310269dfcdf52baca401998118",
+      "size": 3991
+    },
+    {
+      "path": "latency/latency_correction_result.json",
+      "sha256": "a0445d298caeebfb59559aa25b66d9347b773c69b1f6b330f41ea32ac4b8af68",
+      "size": 889
+    },
+    {
+      "path": "observation_fidelity/node_channel_fidelity.csv",
+      "sha256": "37488b4753c77639943108558af81b2f16cf5e584614d04afb9e0913b6e918e1",
+      "size": 2704
+    },
+    {
+      "path": "packaging_verification.log",
+      "sha256": "0e4c3e98b2cbc417e56e1153ea51742e65a6e14b484e54556ab5df50a5c4a1ba",
+      "size": 99
+    },
+    {
+      "path": "readiness/readiness_events_recomputed.csv",
+      "sha256": "651f4aacafc215bace0f074d86dab885154d379ace3dc8f4a80f9e253af3ada3",
+      "size": 2975
+    },
+    {
+      "path": "readiness/readiness_reconciliation.json",
+      "sha256": "5bf174e79300e4e88bc0cbff2d95778c8da7aba510b4df31bd04550402354cd5",
+      "size": 845
+    },
+    {
+      "path": "REPRODUCIBILITY_VI.md",
+      "sha256": "d108938fca913195af9d09e7c53f716718220d224b72f61c8051d7081461505d",
+      "size": 1587
+    },
+    {
+      "path": "SCIENTIFIC_REPORT_VI.md",
+      "sha256": "ae37560f4c199a79d7aaf85944c2787f67ce87d4e3c1101e71a8943362988a5d",
+      "size": 6436
+    },
+    {
+      "path": "source/baseline_repository/request_queue_simulator.py",
+      "sha256": "66c1777a2d415205c71be774d53509dbcaedeec27108f65b398c8211f9abdc73",
+      "size": 20744
+    },
+    {
+      "path": "source/immutable_v6/modeling-common/boutique_request_paths.py",
+      "sha256": "5b32307e649ec94021668d6d69d766c86dae4c97f979b251864e753705d858cf",
+      "size": 3574
+    },
+    {
+      "path": "source/immutable_v6/modeling-common/calibration_pipeline.py",
+      "sha256": "5c940734e79405040742e40a61939ec3876922c243a3cdd36f67b581c6dc62d7",
+      "size": 11828
+    },
+    {
+      "path": "source/immutable_v6/modeling-common/control_oriented_simulator.py",
+      "sha256": "7f89a75f62cb0ade9e1360ba7c9f5eceac0b53d9c91fa59cc47619b466f221c1",
+      "size": 23923
+    },
+    {
+      "path": "source/immutable_v6/modeling-common/factual_replay_validation.py",
+      "sha256": "41b3b0cc927a4b6f9a1f68aebfb01b1db6f4e9342b6ab262772059b1edf03158",
+      "size": 26999
+    },
+    {
+      "path": "source/immutable_v6/modeling-common/forecast_data.py",
+      "sha256": "3ecd638da1cd508789a1f2ed8194d3f71acf819cbaada47a1471e4dc5b244175",
+      "size": 34901
+    },
+    {
+      "path": "source/immutable_v6/modeling-common/forecast_torch.py",
+      "sha256": "8130421930513c0967b0f7b760e70891b450353cd3792255c58d3a35f8820084",
+      "size": 25174
+    },
+    {
+      "path": "source/immutable_v6/modeling-common/gatgru_inference.py",
+      "sha256": "e6805cacded095a5284e943d6974a1e39af059c5bcd488c1c1b8cefafff4e541",
+      "size": 8820
+    },
+    {
+      "path": "source/immutable_v6/modeling-common/gatgru_inference_projection.py",
+      "sha256": "31ade2912cc19d1f58f425401ca5599ebaa9e7212c8a6d900963bdc4385b7272",
+      "size": 1213
+    },
+    {
+      "path": "source/immutable_v6/modeling-common/gatgru_measurement_adapter.py",
+      "sha256": "4ed90a680d456c621c0a280ee6359011c9d8065af20777f8ba303c19aeb40c94",
+      "size": 10117
+    },
+    {
+      "path": "source/immutable_v6/modeling-common/request_queue_gym.py",
+      "sha256": "94754324cf6930ada1960d861465f79405dab2b70c78abbbf1f613cf49eb04a8",
+      "size": 8307
+    },
+    {
+      "path": "source/immutable_v6/modeling-common/request_queue_simulator.py",
+      "sha256": "db36f4295214dfff26ab26b9853ca09d85d0a4d98e5454997e61dff2b60b665c",
+      "size": 22718
+    },
+    {
+      "path": "source/immutable_v6/modeling-common/session_workload.py",
+      "sha256": "1d5d814f5f3930cba38234908c69aa95b57760cb8dfe6cc117756aad7890859b",
+      "size": 5842
+    },
+    {
+      "path": "source_fingerprints/frozen_v6_source.json",
+      "sha256": "0f158d46b7c2e7cece96be77e52519ea8675b5f462f1d237da86b45988e8d6bc",
+      "size": 709
+    },
+    {
+      "path": "source_fingerprints/request_queue_simulator_repo_vs_v6.diff",
+      "sha256": "ace8bb9704d8c2e3c274dfaae4caa052ba5904b3c9447821209bdf40e390409a",
+      "size": 4711
+    },
+    {
+      "path": "source_fingerprints/simulator_source_comparison.json",
+      "sha256": "7c7f052ab18f9273db3f14af2402c99b4b2d3450c8a41eb6809519fce8737e78",
+      "size": 545
+    },
+    {
+      "path": "SOURCE_HASHES.json",
+      "sha256": "98cf3e30315d24cfe386ebf0a09554c5a00240b1033671fbfda3d63d3a844336",
+      "size": 691
+    },
+    {
+      "path": "SUPPORTED_ACTION_MATRIX_VI.csv",
+      "sha256": "5e9a383ae1355ed0cb5c8cb3c7bd28b6372e2e081de9f1c6adae06fde057930c",
+      "size": 508
+    }
+  ]
+}
