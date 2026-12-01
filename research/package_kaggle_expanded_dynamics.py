@@ -41,6 +41,8 @@ RAW_FILES = (
     "node_windows_30s.csv",
     "service_windows_30s.csv",
 )
+LOCAL_D2_ARCHIVES = {'pilot_v2_client_raw.zip': 'artifacts/handoffs/measurement-pilot/pilot_v2_client_raw.zip', 'pilot_v2_tracing_raw.zip': 'artifacts/handoffs/measurement-pilot/pilot_v2_tracing_raw.zip', 'pilot_v2_restore_evidence.zip': 'artifacts/handoffs/measurement-pilot/pilot_v2_restore_evidence.zip', 'system_id_pilot_v2_analysis.zip': 'artifacts/handoffs/measurement-pilot/system_id_pilot_v2_analysis.zip', 'results (8).zip': 'artifacts/handoffs/digital-twin/results (8).zip'}
+
 D2_REFERENCE_MEMBERS = {
     "results (8).zip": (
         "digital_twin_rl/pilot_empirical_evidence/dataset_manifest.json",
@@ -103,11 +105,11 @@ def _add_d2_reference(stage: Path, hashes: dict[str, str]) -> dict:
     source_hashes = reference["source_archives_sha256"]
     member_hashes = {}
     for archive_name, expected in source_hashes.items():
-        source = ROOT / archive_name
+        source = ROOT / LOCAL_D2_ARCHIVES.get(archive_name, archive_name)
         if not source.is_file() or _sha256(source).lower() != str(expected).lower():
             raise ValueError(f"D2 reference source archive identity mismatch: {archive_name}")
     source_paths = {
-        archive_name: ROOT / archive_name
+        archive_name: ROOT / LOCAL_D2_ARCHIVES.get(archive_name, archive_name)
         for archive_name in D2_REFERENCE_MEMBERS
     }
     for archive_name, source in source_paths.items():

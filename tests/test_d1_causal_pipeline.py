@@ -70,7 +70,7 @@ class TestScalerConsistency:
         Y_global_train = np.random.randn(100, 6).astype(np.float32)
         Y_node_train = np.random.randn(100, 6, 11).astype(np.float32)
         
-        loader.fit_scalers(X_train, Y_global_train, Y_node_train)
+        loader.fit_scalers(X_train, Y_global_train, Y_node_train, source_split='TRAIN')
         
         # Verify scalers exist and have correct shapes
         assert loader.X_scaler is not None
@@ -95,7 +95,7 @@ class TestScalerConsistency:
         Y_global_train = np.random.randn(100, 6).astype(np.float32)
         Y_node_train = np.random.randn(100, 6, 11).astype(np.float32)
         
-        loader.fit_scalers(X_train, Y_global_train, Y_node_train)
+        loader.fit_scalers(X_train, Y_global_train, Y_node_train, source_split='TRAIN')
         
         # Transform twice; should be identical
         X1, Y_g1, Y_n1 = loader.transform(X_train.copy(), Y_global_train.copy(), Y_node_train.copy())
@@ -113,7 +113,7 @@ class TestScalerConsistency:
         Y_global_train = np.random.randn(50, 6).astype(np.float32)
         Y_node_train = np.random.randn(50, 6, 11).astype(np.float32)
         
-        loader.fit_scalers(X_train, Y_global_train, Y_node_train)
+        loader.fit_scalers(X_train, Y_global_train, Y_node_train, source_split='TRAIN')
         
         X_scaled, Y_g_scaled, Y_n_scaled = loader.transform(
             X_train.copy(), Y_global_train.copy(), Y_node_train.copy()
@@ -135,11 +135,11 @@ class TestCheckpointSerialization:
         Y_global_train = np.random.randn(100, 6).astype(np.float32)
         Y_node_train = np.random.randn(100, 6, 11).astype(np.float32)
         
-        loader1.fit_scalers(X_train, Y_global_train, Y_node_train)
+        loader1.fit_scalers(X_train, Y_global_train, Y_node_train, source_split='TRAIN')
         
         # Save checkpoint
         ckpt = loader1.checkpoint_dict()
-        assert ckpt['schema'] == 'causal_window_pipeline_v1'
+        assert ckpt['schema'] == 'shared_two_head_d1_causal_v2'
         assert 'X_scaler' in ckpt
         assert 'Y_scaler_global' in ckpt
         assert 'Y_scaler_node' in ckpt

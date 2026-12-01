@@ -19,9 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 D1_ROOT = ROOT / "dataset" / "digital-twin-calibration-v2-official-v6-2-rsync"
-D2_CLIENT = ROOT / "pilot_v2_client_raw.zip"
-D2_ANALYSIS = ROOT / "system_id_pilot_v2_analysis.zip"
-D2_TRACES = ROOT / "pilot_v2_tracing_raw.zip"
+D2_CLIENT = ROOT / "artifacts/handoffs/measurement-pilot/pilot_v2_client_raw.zip"
+D2_ANALYSIS = ROOT / "artifacts/handoffs/measurement-pilot/system_id_pilot_v2_analysis.zip"
+D2_TRACES = ROOT / "artifacts/handoffs/measurement-pilot/pilot_v2_tracing_raw.zip"
 SMOKE_ROOT = ROOT / "dataset" / "digital-twin-smoke-v1"
 CONTROLLED = (
     "frontend", "cartservice", "currencyservice",

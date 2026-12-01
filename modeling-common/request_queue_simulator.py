@@ -11,7 +11,7 @@ import heapq
 import math
 from typing import Mapping
 
-from control_oriented_simulator import SERVICES, ServiceSpec
+from control_oriented_simulator import SERVICES, SERVICE_EDGES, ServiceSpec
 
 CONTROLLED = tuple(s for s in SERVICES if s != "redis-cart")
 
@@ -26,6 +26,9 @@ class _Request:
     status: str = "waiting"
     admitted: bool = False
     completed_at: float | None = None
+    # Optional caller-declared semantics, NOT inferred from stage order.
+    callers_by_group: tuple[tuple[str | None, ...], ...] | None = None
+    caller_provenance: str | None = None
 
 
 @dataclass
@@ -58,6 +61,7 @@ class RequestQueueSimulator:
         max_replicas: Mapping[str, int],
         tick_seconds: float = 1.0,
         queue_limits: Mapping[str, int] | int | None = None,
+        observation_ledger=None,  # optional simulated event sink; no physical-state changes
     ) -> None:
         maps = (specs, demand_core_seconds, effective_capacity_cores, startup_seconds, drain_seconds,
                 initial_replicas, min_replicas, max_replicas)
@@ -108,6 +112,7 @@ class RequestQueueSimulator:
             if type(queue_limits) is not int or queue_limits < 1:
                 raise ValueError("queue_limits must be a positive integer or a complete mapping")
             self.queue_limits = dict.fromkeys(SERVICES, queue_limits)
+        self.observation_ledger = observation_ledger
         self.time = 0.0
         self.replicas = {s: [_Replica("ready") for _ in range(initial_replicas[s])] for s in SERVICES}
         self.queues = {s: deque() for s in SERVICES}
@@ -130,16 +135,49 @@ class RequestQueueSimulator:
         self.admitted_requests = 0
         self.rejected_requests = 0
 
-    def schedule(self, arrival: float, groups: tuple[tuple[str, ...], ...]) -> int:
+    def schedule(
+        self, arrival: float, groups: tuple[tuple[str, ...], ...], *,
+        callers_by_group: tuple[tuple[str | None, ...], ...] | None = None,
+        caller_provenance: str | None = None,
+    ) -> int:
+        """Schedule simulated CPU stages; optional caller metadata is diagnostic ONLY.
+
+        A caller annotation must be provided explicitly per job and supported by
+        an independent code/trace provenance. Neither stage ordering nor static
+        topology is sufficient to infer an RPC parent. No attribution is emitted
+        when this metadata is absent. It does not modify simulator dynamics.
+        """
         if (isinstance(arrival, bool) or not isinstance(arrival, (int, float))
                 or not math.isfinite(arrival) or arrival < self.time):
             raise ValueError("arrival must be finite and not in the past")
         if (not groups or any(not group or any(s not in SERVICES for s in group) for group in groups)):
             raise ValueError("each nonempty stage group must contain known services")
+        group_tuple = tuple(tuple(group) for group in groups)
+        declared = None
+        if callers_by_group is not None:
+            if (not isinstance(caller_provenance, str) or not caller_provenance.strip()
+                    or not isinstance(callers_by_group, (tuple, list))
+                    or len(callers_by_group) != len(group_tuple)):
+                raise ValueError("caller metadata needs matching groups and explicit provenance")
+            declared_groups = []
+            for stages, parents in zip(group_tuple, callers_by_group):
+                if not isinstance(parents, (tuple, list)) or len(parents) != len(stages):
+                    raise ValueError("caller metadata must match every job in every stage group")
+                for callee, caller in zip(stages, parents):
+                    if caller is not None and (not isinstance(caller, str)
+                                               or (caller, callee) not in SERVICE_EDGES):
+                        raise ValueError(f"Invalid declared caller/callee edge: {caller!r}->{callee!r}")
+                declared_groups.append(tuple(parents))
+            declared = tuple(declared_groups)
+        elif caller_provenance is not None:
+            raise ValueError("Provenance without caller metadata is ambiguous")
         self.offered_requests += 1
         identifier = self.next_id
         self.next_id += 1
-        self.requests[identifier] = _Request(identifier, float(arrival), tuple(tuple(x) for x in groups))
+        self.requests[identifier] = _Request(
+            identifier, float(arrival), group_tuple,
+            callers_by_group=declared, caller_provenance=caller_provenance,
+        )
         self.request_counts["waiting"] += 1
         heapq.heappush(self.arrivals, (float(arrival), identifier))
         return identifier
@@ -190,8 +228,18 @@ class RequestQueueSimulator:
         self._change_request_status(request, "active")
         request.outstanding = len(group)
         stage_time = self.time if enqueued_at is None else enqueued_at
-        for service in group:
-            self.queues[service].append(_Job(request, service, self.demand[service], stage_time))
+        for position, service in enumerate(group):
+            job = _Job(request, service, self.demand[service], stage_time)
+            if self.observation_ledger is not None:
+                if request.callers_by_group is None:
+                    self.observation_ledger.start_job(id(job), service, stage_time)
+                else:
+                    self.observation_ledger.start_job(
+                        id(job), service, stage_time,
+                        caller=request.callers_by_group[request.group_index][position],
+                        provenance=request.caller_provenance,
+                    )
+            self.queues[service].append(job)
             self.invocations_enqueued[service] += 1
 
     def _cancel(self, request: _Request) -> None:
@@ -203,6 +251,8 @@ class RequestQueueSimulator:
             for job in queue:
                 if job.request is request:
                     self.invocations_cancelled[service] += 1
+                    if self.observation_ledger is not None:
+                        self.observation_ledger.remove_job(id(job), service, self.time, "cancelled")
                 else:
                     remaining.append(job)
             self.queues[service] = remaining
@@ -210,6 +260,8 @@ class RequestQueueSimulator:
             for replica in replicas:
                 if replica.job is not None and replica.job.request is request:
                     self.invocations_cancelled[service] += 1
+                    if self.observation_ledger is not None:
+                        self.observation_ledger.remove_job(id(replica.job), service, self.time, "cancelled")
                     replica.job = None
 
     def _reject(self, request: _Request, overloaded_service: str) -> None:
@@ -222,6 +274,8 @@ class RequestQueueSimulator:
             for job in queue:
                 if job.request is request:
                     self.invocations_rejected[service] += 1
+                    if self.observation_ledger is not None:
+                        self.observation_ledger.remove_job(id(job), service, self.time, "rejected")
                 else:
                     remaining.append(job)
             self.queues[service] = remaining
@@ -229,6 +283,8 @@ class RequestQueueSimulator:
             for replica in replicas:
                 if replica.job is not None and replica.job.request is request:
                     self.invocations_rejected[service] += 1
+                    if self.observation_ledger is not None:
+                        self.observation_ledger.remove_job(id(replica.job), service, self.time, "rejected")
                     replica.job = None
         if not request.admitted:
             request.outstanding = 0
@@ -236,6 +292,8 @@ class RequestQueueSimulator:
     def _complete_job(self, job: _Job, completed_at: float) -> None:
         request = job.request
         self.invocations_completed[job.service] += 1
+        if self.observation_ledger is not None:
+            self.observation_ledger.finish_job(id(job), job.service, completed_at)
         if request.status != "active":
             return
         request.outstanding -= 1
@@ -333,8 +391,10 @@ class RequestQueueSimulator:
                 "active_invocations": sum(r.job is not None for r in reps),
                 "cpu_core_seconds": self.cpu_core_seconds[service],
             }
+        # Keep rejection visible beside cancellation; callers must not infer
+        # rejection from an unfinished or missing request bucket.
         counts = {status: self.request_counts[status]
-                  for status in ("waiting", "active", "completed", "cancelled")}
+                  for status in ("waiting", "active", "completed", "cancelled", "rejected")}
         unfinished = counts["waiting"] + counts["active"]
         return {
             "time": self.time, "services": states, "requests": counts,

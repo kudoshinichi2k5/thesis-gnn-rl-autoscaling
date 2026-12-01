@@ -1,0 +1,21 @@
+{
+  "schema": "ppo105d-feature-identifiability-v1",
+  "split_policy": "TRAIN may calibrate; VALID evaluates; sealed TEST untouched",
+  "features": [
+    {"name":"rps_in","status":"incomparable_domain","unit":"sampled spans/s","window":"10s right-aligned","origin":"D1 Jaeger service.request_count","runtime":"sim stage RPS is not Jaeger"},
+    {"name":"rps_in_delta","status":"incomparable_domain","unit":"sampled spans/s per bin","window":"difference of completed 10s bins","origin":"D1 preprocessing","runtime":"no equivalent action-conditioned sampled spans"},
+    {"name":"rps_per_replica","status":"missing","unit":"sampled spans/s/available replica","window":"10s","origin":"D1 rps_in and available replicas","runtime":"depends on missing equivalent rps_in"},
+    {"name":"latency_p50_ms","status":"incomparable_domain","unit":"ms","window":"10s sampled server spans","origin":"D1 Jaeger","runtime":"stage latency is not server-span latency"},
+    {"name":"latency_p95_ms","status":"incomparable_domain","unit":"ms","window":"10s sampled server spans","origin":"D1 Jaeger","runtime":"stage latency is not server-span latency"},
+    {"name":"cpu_cores","status":"measured_but_not_parity_validated","unit":"cores","window":"trailing 40s PromQL aggregation","origin":"D1 node metrics","runtime":"instrumentation exists; independent parity not certified"},
+    {"name":"mem_mib","status":"measured_but_not_parity_validated","unit":"MiB","window":"aligned 10s bins","origin":"D1 node.mem_bytes / 2^20","runtime":"simulator coverage absent"},
+    {"name":"net_rx_kBps","status":"measured_but_not_parity_validated","unit":"kB/s","window":"aligned 10s bins","origin":"D1 node.net_rx_bps / 1024","runtime":"simulator coverage absent"},
+    {"name":"net_tx_kBps","status":"measured_but_not_parity_validated","unit":"kB/s","window":"aligned 10s bins","origin":"D1 node.net_tx_bps / 1024","runtime":"simulator coverage absent"},
+    {"name":"replicas","status":"measured_but_not_parity_validated","unit":"available replicas","window":"aligned 10s bins","origin":"kube_deployment_status_replicas_available","runtime":"must preserve available, not ready"},
+    {"name":"call_rate","status":"incomparable_domain","unit":"sampled edge spans/s","window":"10s","origin":"D1 observed spans","runtime":"dynamic attribution absent"},
+    {"name":"call_ratio","status":"incomparable_domain","unit":"ratio","window":"same 10s source bin","origin":"D1 edge/source sampled counts","runtime":"cannot infer from static graph or operation order"},
+    {"name":"edge_latency_p95_ms","status":"incomparable_domain","unit":"ms","window":"10s sampled edge spans","origin":"D1 Jaeger edge spans","runtime":"dynamic edge latency absent"}
+  ],
+  "support_counts": {"train_node_rows": 2310, "valid_node_rows": 2310, "train_edge_rows": 3150, "valid_edge_rows": 3150, "train_attributed_edge_rows": 0, "valid_attributed_edge_rows": 0},
+  "decision": "NO_GO_FOR_105D_CERTIFICATION"
+}

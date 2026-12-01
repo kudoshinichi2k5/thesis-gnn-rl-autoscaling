@@ -7,6 +7,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "modeling-common"))
+from forecast_data import SERVICES
 
 
 class FakeSim:
@@ -20,7 +21,7 @@ class FakeSim:
             "time": self.time,
             "services": {
                 s: {"ready": self.ready, "cpu_core_seconds": self.cpu}
-                for s in ("frontend", "cartservice")
+                for s in SERVICES
             },
         }
 
@@ -43,9 +44,8 @@ class SharedHistoryIntegrationTests(unittest.TestCase):
         namespace = {
             "__name__": "__main__",
             "BoutiquePPOEnv": BaseEnv,
-            "meta": {"services": ("frontend", "cartservice"),
-                     "node_features": ("rps_in", "cpu_cores")},
-            "SERVICE_EDGES": (("frontend", "cartservice"),),
+            "meta": {"services": SERVICES, "node_features": ("rps_in", "cpu_cores")},
+            "SERVICE_EDGES": (),
             "spaces": object(), "SPEC": {}, "DEMAND": {}, "CAPACITY": {},
             "np": np,
         }
@@ -69,8 +69,8 @@ class SharedHistoryIntegrationTests(unittest.TestCase):
         self.assertEqual(len(history.rows), 18)
         self.assertEqual(len(row), 3)
         self.assertEqual(row[1].shape, (1,))
-        self.assertEqual(row[2].shape, (2, 1))
-        with self.assertRaisesRegex(RuntimeError, "incompatible"):
+        self.assertEqual(row[2].shape, (11, 1))
+        with self.assertRaisesRegex(RuntimeError, "Legacy 40D forecast API retired"):
             history.predict_40()
 
     def test_available_zero_is_preserved_during_startup(self):

@@ -34,12 +34,19 @@ class _Session:
 class SessionWorkload:
     """Replay exogenous session/request arrivals; subsequent actions await response."""
 
-    def __init__(self, *, simulator, events, model, seed, think_mean_sec):
+    def __init__(self, *, simulator, events, model, seed, think_mean_sec,
+                 stage_parent_provider=None):
         if model not in ("nhpp", "mmpp", "pareto", "onoff"):
             raise ValueError("unsupported workload model")
         if type(seed) is not int or not math.isfinite(think_mean_sec) or think_mean_sec <= 0:
             raise ValueError("invalid workload seed or think time")
         self.simulator = simulator
+        # Optional caller-verified attribution provider. With no provider, the
+        # original request/session dynamics and random draws remain unchanged.
+        # Any returned parent labels stay diagnostic, not Jaeger-equivalent.
+        if stage_parent_provider is not None and not callable(stage_parent_provider):
+            raise ValueError("stage_parent_provider must be callable")
+        self.stage_parent_provider = stage_parent_provider
         self.model, self.seed, self.think = model, seed, think_mean_sec
         self.events = list(events)
         previous = -1.0
@@ -80,8 +87,24 @@ class SessionWorkload:
         cart_count = len(client.cart | {product}) if operation == "add" else len(client.cart)
         session.pending_operation = operation
         session.pending_product = product
-        session.request_id = self.simulator.schedule(
-            self.simulator.time, operation_stages(operation, cart_items=cart_count))
+        groups = operation_stages(operation, cart_items=cart_count)
+        if self.stage_parent_provider is None:
+            session.request_id = self.simulator.schedule(self.simulator.time, groups)
+        else:
+            # Provider must return None (unknown) or a pair
+            # (callers_by_group, explicit_provenance).  All shape and graph
+            # validity checks remain owned by RequestQueueSimulator.schedule.
+            parent_info = self.stage_parent_provider(operation, cart_count, groups)
+            if parent_info is None:
+                session.request_id = self.simulator.schedule(self.simulator.time, groups)
+            else:
+                if (not isinstance(parent_info, (tuple, list))
+                        or len(parent_info) != 2):
+                    raise ValueError("stage_parent_provider must return None or (parents, provenance)")
+                parents, provenance = parent_info
+                session.request_id = self.simulator.schedule(
+                    self.simulator.time, groups,
+                    callers_by_group=parents, caller_provenance=provenance)
         self.counts["operations_started"] += 1
 
     def before_tick(self):

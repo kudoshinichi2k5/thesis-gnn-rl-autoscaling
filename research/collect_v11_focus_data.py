@@ -25,7 +25,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--campaign', required=True, type=Path, help='Full official-v6-2-rsync campaign directory')
     parser.add_argument('--repo', type=Path, default=None, help='Optional thesis repository root for sampling/collection scripts')
-    parser.add_argument('--output', type=Path, default=Path('v11_focus_evidence.zip'))
+    parser.add_argument('--output', type=Path, default=Path('artifacts/handoffs/measurement-pilot/v11_focus_evidence.zip'))
     args = parser.parse_args()
     root = args.campaign.expanduser().resolve()
     if not root.is_dir():

@@ -366,7 +366,7 @@ def main():
         type=Path,
         default=ROOT / "dataset" / "digital-twin-calibration-v2-official-v6-2-rsync",
     )
-    parser.add_argument("--results-zip", type=Path, default=ROOT / "results (8).zip")
+    parser.add_argument("--results-zip", type=Path, default=ROOT / "artifacts/handoffs/digital-twin/results (8).zip")
     parser.add_argument(
         "--output-root",
         type=Path,

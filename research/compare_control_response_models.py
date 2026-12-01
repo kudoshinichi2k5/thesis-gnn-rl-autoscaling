@@ -23,8 +23,8 @@ from gatgru_measurement_adapter import MeasurementBridgeConfig  # noqa: E402
 
 
 D1_ROOT = ROOT / "dataset" / "digital-twin-calibration-v2-official-v6-2-rsync"
-D2_CLIENT_ARCHIVE = ROOT / "pilot_v2_client_raw.zip"
-D2_ANALYSIS_ARCHIVE = ROOT / "system_id_pilot_v2_analysis.zip"
+D2_CLIENT_ARCHIVE = ROOT / "artifacts/handoffs/measurement-pilot/pilot_v2_client_raw.zip"
+D2_ANALYSIS_ARCHIVE = ROOT / "artifacts/handoffs/measurement-pilot/system_id_pilot_v2_analysis.zip"
 NODE_METRICS = (
     "cpu_cores", "cpu_sidecar_cores", "cpu_throttle_ratio", "mem_bytes",
     "net_rx_bps", "net_tx_bps", "cpu_request_cores", "cpu_limit_cores",

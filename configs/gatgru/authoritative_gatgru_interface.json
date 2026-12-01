@@ -1,0 +1,65 @@
+{
+  "schema": "authoritative-frozen-gatgru-v01-interface-v1",
+  "status": "FROZEN_SOURCE_OF_TRUTH",
+  "model": {
+    "kind": "edge-aware-gatgru",
+    "checkpoint_sha256": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+    "input_shape": [18, 11, 10],
+    "edge_input_shape": [18, 15, 3],
+    "output_shape": [6, 11, 2],
+    "targets": ["rps_in", "cpu_cores"],
+    "forecast_horizons_seconds": [10, 20, 30, 40, 50, 60],
+    "ppo_extraction": {"scalable_services": 10, "horizons_seconds": [30, 60], "values_per_service_horizon": ["cpu_cores", "rps_in"], "forecast_dimensions": 40}
+  },
+  "graph": {
+    "services": ["frontend", "adservice", "cartservice", "checkoutservice", "currencyservice", "emailservice", "paymentservice", "productcatalogservice", "recommendationservice", "redis-cart", "shippingservice"],
+    "edges": [["frontend", "productcatalogservice"], ["frontend", "currencyservice"], ["frontend", "cartservice"], ["frontend", "recommendationservice"], ["frontend", "shippingservice"], ["frontend", "checkoutservice"], ["frontend", "adservice"], ["recommendationservice", "productcatalogservice"], ["checkoutservice", "paymentservice"], ["checkoutservice", "productcatalogservice"], ["checkoutservice", "shippingservice"], ["checkoutservice", "emailservice"], ["checkoutservice", "currencyservice"], ["checkoutservice", "cartservice"], ["cartservice", "redis-cart"]],
+    "edge_direction": "both",
+    "redis_cart_index": 9,
+    "controlled_services": ["frontend", "adservice", "cartservice", "checkoutservice", "currencyservice", "emailservice", "paymentservice", "productcatalogservice", "recommendationservice", "shippingservice"]
+  },
+  "channels": {
+    "node": [
+      {"name": "rps_in", "unit": "sampled Jaeger server spans/s", "window": "trailing 10s", "source": "Jaeger service server spans; CORRECT_COVERAGE=false", "missing": "historical preprocessing may zero-fill absent span rows; this is model convention, not physical zero", "simulator": "service-hop starts are only an uncertain proxy"},
+      {"name": "rps_in_delta", "unit": "sampled spans/s delta", "window": "current minus previous aligned 10s bin", "source": "derived from rps_in", "missing": "invalid if either source bin is absent", "simulator": "derived from proxy only"},
+      {"name": "rps_per_replica", "unit": "sampled spans/s/available replica", "window": "trailing 10s", "source": "rps_in joined to available replicas", "missing": "invalid when replica join is absent; zero available is explicit state", "simulator": "proxy rate divided by ready replicas"},
+      {"name": "latency_p50_ms", "unit": "ms", "window": "trailing 10s", "source": "sampled Jaeger server-span duration", "missing": "empty population is missing, never physical zero", "simulator": "not present in snapshot"},
+      {"name": "latency_p95_ms", "unit": "ms", "window": "trailing 10s", "source": "sampled Jaeger server-span duration", "missing": "empty/insufficient population is missing", "simulator": "not present in snapshot"},
+      {"name": "cpu_cores", "unit": "cores", "window": "trailing 40s counter rate ending at 10s grid", "source": "Prometheus container_cpu_usage_seconds_total", "missing": "counter reset/scrape gap invalid", "simulator": "cpu_core_seconds difference; resource-accounting proxy"},
+      {"name": "mem_mib", "unit": "MiB", "window": "10s gauge sample", "source": "Prometheus container_memory_working_set_bytes", "missing": "stale/missing gauge is out of support", "simulator": "not present in snapshot"},
+      {"name": "net_rx_kBps", "unit": "kB/s", "window": "trailing 40s counter rate", "source": "Prometheus pod/container receive counter", "missing": "counter reset/scrape gap invalid", "simulator": "not present in snapshot"},
+      {"name": "net_tx_kBps", "unit": "kB/s", "window": "trailing 40s counter rate", "source": "Prometheus pod/container transmit counter", "missing": "counter reset/scrape gap invalid", "simulator": "not present in snapshot"},
+      {"name": "replicas", "unit": "available replicas", "window": "instantaneous 10s grid", "source": "Kubernetes kube_deployment_status_replicas_available", "missing": "absent gauge missing; zero available is explicit", "simulator": "ready replica count; not Kubernetes equivalence"}
+    ],
+    "edge": [
+      {"name": "call_rate", "unit": "sampled Jaeger edge spans/s", "window": "trailing 10s", "source": "dynamic caller/callee Jaeger correlation", "missing": "identity ambiguity invalid; no static-topology zero fill", "simulator": "requires explicit caller metadata; stage order is insufficient"},
+      {"name": "call_ratio", "unit": "ratio", "window": "same 10s edge/caller bins", "source": "verified edge rate divided by caller service rate", "missing": "missing edge identity or caller denominator invalid", "simulator": "only from explicitly declared caller/callee events"},
+      {"name": "edge_latency_p95_ms", "unit": "ms", "window": "trailing 10s", "source": "dynamic caller/callee Jaeger edge spans", "missing": "empty/ambiguous edge population invalid", "simulator": "no accepted counterfactual edge-latency model"}
+    ]
+  },
+  "preprocessing": {
+    "step_seconds": 10,
+    "history_bins": 18,
+    "window_timestamp": "right-aligned end timestamp; all inputs strictly at or before window end",
+    "transforms": {"rps_in": "log1p", "rps_in_delta": "slog1p", "rps_per_replica": "log1p", "latency_p50_ms": "log1p", "latency_p95_ms": "log1p", "cpu_cores": "log1p", "mem_mib": "log1p", "net_rx_kBps": "log1p", "net_tx_kBps": "log1p", "replicas": "none", "call_rate": "log1p", "call_ratio": "log1p", "edge_latency_p95_ms": "log1p"},
+    "scaler_policy": "frozen checkpoint scalers; D0 TRAIN p99.9 clip then transformed z-score; no D1 refit",
+    "zero_fill_policy": "historical model preprocessing convention only for absent sampled span rows; bridge retains channel provenance and must not call it measured zero",
+    "gauge_policy": "bounded causal forward fill up to 3 bins with recorded age, then explicit model default in original pipeline",
+    "leakage_policy": "no future bins, no VALID/TEST fitting, no cross-run windows",
+    "frozen_scalers": {
+      "node": {"clip": [61.065799713134766, 14.199999809265137, 26.165800094604492, 438.7783508300781, 1438.9903564453125, 1.0953377485275269, 423.1183166503906, 352.8551330566406, 1463.38720703125, 11.0], "mean": [1.0083016157150269, -0.004839616362005472, 0.7431551218032837, 1.6905663013458252, 2.2772202491760254, 0.0812937319278717, 3.700993776321411, 2.3830983638763428, 2.502171516418457, 1.8612087965011597], "std": [1.0153125524520874, 0.6538353562355042, 0.7374058365821838, 1.4741168022155762, 1.7774744033813477, 0.12080921232700348, 0.9814916849136353, 1.4291346073150635, 1.7468938827514648, 1.7564135789871216], "kinds": ["log1p", "slog1p", "log1p", "log1p", "log1p", "log1p", "log1p", "log1p", "log1p", "none"]},
+      "target": {"clip": [61.065799713134766, 1.0953377485275269], "mean": [1.0083016157150269, 0.0812937319278717], "std": [1.0153125524520874, 0.12080921232700348], "kinds": ["log1p", "log1p"]},
+      "edge": {"clip": [59.06119918823242, 13.0, 981.1221923828125], "mean": [0.7404481172561646, 0.5559930801391602, 2.121159076690674], "std": [0.9038523435592656, 0.6186545491218567, 1.4726823568344116], "kinds": ["log1p", "log1p", "log1p"]}
+    }
+  },
+  "source_fingerprints": {
+    "feature_contract_v01.json": "dd8ba7249d34996fe9fa95f69f08b082c16f674343b7117e2dfd9b1c11693a41",
+    "graph_metadata.json": "96ee6e42ceb792606230ee6fe759279d5eeabb6b37bcdfa2e9ccaed51a838780",
+    "forecast_data.py": "3ecd638da1cd508789a1f2ed8194d3f71acf819cbaada47a1471e4dc5b244175",
+    "forecast_torch.py": "a844ae21d7a54f50db0b1ff0a2897b61166ef71ca133721867cfa87ad2961abb",
+    "gatgru_inference.py": "6171c6020fbb5cdf43f311a450d7ef8619caee1f75cd7bc246c2f8e17e278df6",
+    "final_fit_report.json": "33ef2510aff57ed7ed5822c8f6d592b84a662290db8f5653ddea0c9a273db8d3",
+    "checkpoint": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c"
+  },
+  "scientific_boundary": {"status": "BRIDGE_NOT_CERTIFIED", "simulator_stage_rate_is_not_sampled_jaeger_rate": true, "static_graph_is_not_dynamic_edge_attribution": true, "missing_channels_are_not_physical_zero": true}
+}

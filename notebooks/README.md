@@ -11,8 +11,9 @@ notebooks/
 └── rl/            # Digital Twin + PPO trên Kaggle
 ```
 
-Notebook RL hiện hành duy nhất là
-[train_ppo_kaggle.ipynb](rl/train_ppo_kaggle.ipynb). Notebook:
+Lưu ý: `rl/train_ppo_kaggle.ipynb` được nhắc trong hướng dẫn lịch sử bên dưới nhưng hiện đã bị xóa trong worktree. Notebook 105D đang có là [GATGRU10X3_PPO105D_MAIN_ONE_NOTEBOOK.ipynb](rl/GATGRU10X3_PPO105D_MAIN_ONE_NOTEBOOK.ipynb). Hướng dẫn sau là lịch sử, không phải cấu hình hiện hành.
+
+Notebook RL lịch sử `train_ppo_kaggle.ipynb` từng:
 
 1. nạp `digital_twin_manifest.json` bằng `KAGGLE_TWIN_MANIFEST`;
 2. chỉ dùng calibration train/validation để fit CPU, capacity, startup delay và
@@ -33,5 +34,4 @@ KAGGLE_TWIN_MANIFEST=/kaggle/input/<calibration>/digital_twin_manifest.json
 KAGGLE_GATGRU_CHECKPOINT=/kaggle/input/<model>/gatgru_selected_model_seed_4.pt
 ```
 
-Kết quả surrogate v5–v16 nằm trong `artifacts/rl/` chỉ để audit và không thuộc đường
-train hiện tại. Thiết kế đầy đủ ở [RL_DESIGN_PLAN.md](../docs/RL_DESIGN_PLAN.md).
+Các hướng dẫn trên mô tả một giai đoạn cũ; kiểm tra notebook và evidence của từng run trước khi tái lập. Thiết kế lịch sử ở [RL_DESIGN_PLAN.md](../docs/RL_DESIGN_PLAN.md).

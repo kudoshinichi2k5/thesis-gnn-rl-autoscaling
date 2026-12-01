@@ -31,7 +31,7 @@ def verify_provenance(config: dict) -> dict[str, str]:
         raise ContractError("configuration is missing provenance")
     files = {
         "d1_campaign_order_sha256": ROOT / "dataset" / "digital-twin-calibration-v2-official-v6-2-rsync" / "campaign_order.json",
-        "twin_archive_sha256": ROOT / "results (8).zip",
+        "twin_archive_sha256": ROOT / "artifacts/handoffs/digital-twin/results (8).zip",
         "kubernetes_values_sha256": ROOT / "k8s-manifests" / "online-boutique" / "values-override.yaml",
     }
     actual = {}
