@@ -75,7 +75,7 @@ check "Online Boutique container resource usage" k top pods -n online-boutique -
 check "Deployment images, service accounts, requests and limits" \
   k -n online-boutique get deployments -o 'custom-columns=NAME:.metadata.name,SA:.spec.template.spec.serviceAccountName,IMAGES:.spec.template.spec.containers[*].image,REQ_CPU:.spec.template.spec.containers[*].resources.requests.cpu,REQ_MEM:.spec.template.spec.containers[*].resources.requests.memory,LIM_CPU:.spec.template.spec.containers[*].resources.limits.cpu,LIM_MEM:.spec.template.spec.containers[*].resources.limits.memory'
 check "Deployment readiness, rollout strategy and probes" \
-  k -n online-boutique get deployments -o 'custom-columns=NAME:.metadata.name,READY:.status.readyReplicas,AVAILABLE:.status.availableReplicas,STRATEGY:.spec.strategy.type,MAXSURGE:.spec.strategy.rollingUpdate.maxSurge,MAXUNAVAILABLE:.spec.strategy.rollingUpdate.maxUnavailable,TERM_GRACE:.spec.template.spec.terminationGracePeriodSeconds,READY_HTTP:.spec.template.spec.containers[*].readinessProbe.httpGet.path,READY_TCP:.spec.template.spec.containers[*].readinessProbe.tcpSocket.port,LIVE_HTTP:.spec.template.spec.containers[*].livenessProbe.httpGet.path,STARTUP_HTTP:.spec.template.spec.containers[*].startupProbe.httpGet.path'
+  k -n online-boutique get deployments -o 'custom-columns=NAME:.metadata.name,READY:.status.readyReplicas,AVAILABLE:.status.availableReplicas,STRATEGY:.spec.strategy.type,MAXSURGE:.spec.strategy.rollingUpdate.maxSurge,MAXUNAVAILABLE:.spec.strategy.rollingUpdate.maxUnavailable,TERM_GRACE:.spec.template.spec.terminationGracePeriodSeconds,READY_HTTP:.spec.template.spec.containers[*].readinessProbe.httpGet.path,READY_TCP:.spec.template.spec.containers[*].readinessProbe.tcpSocket.port,READY_GRPC:.spec.template.spec.containers[*].readinessProbe.grpc.port,READY_EXEC:.spec.template.spec.containers[*].readinessProbe.exec.command,LIVE_HTTP:.spec.template.spec.containers[*].livenessProbe.httpGet.path,LIVE_TCP:.spec.template.spec.containers[*].livenessProbe.tcpSocket.port,LIVE_GRPC:.spec.template.spec.containers[*].livenessProbe.grpc.port,LIVE_EXEC:.spec.template.spec.containers[*].livenessProbe.exec.command,STARTUP_HTTP:.spec.template.spec.containers[*].startupProbe.httpGet.path,STARTUP_GRPC:.spec.template.spec.containers[*].startupProbe.grpc.port,STARTUP_EXEC:.spec.template.spec.containers[*].startupProbe.exec.command'
 check "All Pods and restart counts" k get pods -A
 check "Pod security context summary" \
   k get pods -A -o 'custom-columns=NS:.metadata.namespace,NAME:.metadata.name,NODE:.spec.nodeName,SA:.spec.serviceAccountName,POD_NONROOT:.spec.securityContext.runAsNonRoot,POD_USER:.spec.securityContext.runAsUser,SECCOMP:.spec.securityContext.seccompProfile.type,AUTOMOUNT:.spec.automountServiceAccountToken,CONTAINER_NONROOT:.spec.containers[*].securityContext.runAsNonRoot,CONTAINER_USER:.spec.containers[*].securityContext.runAsUser,PRIVILEGED:.spec.containers[*].securityContext.privileged,READONLY_FS:.spec.containers[*].securityContext.readOnlyRootFilesystem,ALLOW_PRIV_ESC:.spec.containers[*].securityContext.allowPrivilegeEscalation,CAP_DROP:.spec.containers[*].securityContext.capabilities.drop'
@@ -93,7 +93,7 @@ check "ServiceAccount inventory (no token contents)" \
 check "Service inventory" \
   k get services -A -o 'custom-columns=NS:.metadata.namespace,NAME:.metadata.name,TYPE:.spec.type,PORTS:.spec.ports[*].port,NODEPORTS:.spec.ports[*].nodePort'
 check "Ingress inventory" k get ingress -A
-check "Endpoints and EndpointSlices" k get endpoints,endpointslices -A
+check "EndpointSlices" k get endpointslices.discovery.k8s.io -A
 check "PersistentVolumes" k get pv
 check "PersistentVolumeClaims" k get pvc -A
 check "StorageClasses" k get storageclasses
@@ -132,15 +132,92 @@ check() {
 prometheus_query() {
   curl -fsS --max-time 10 -G http://127.0.0.1:9090/api/v1/query --data-urlencode "query=$1"
 }
+prometheus_targets_check() {
+  local payload
+  payload="$(curl -fsS --max-time 10 'http://127.0.0.1:9090/api/v1/targets?state=active')" || return $?
+  printf '%s' "$payload" | python3 -c '
+import json
+import sys
+
+targets = json.load(sys.stdin).get("data", {}).get("activeTargets", [])
+if not targets:
+    print("ERROR: Prometheus returned no active targets.")
+    raise SystemExit(1)
+
+failed = False
+for target in targets:
+    job = target.get("labels", {}).get("job", "<unknown>")
+    health = target.get("health", "unknown")
+    error = target.get("lastError") or "-"
+    print(f"job={job} health={health} lastError={error}")
+    failed |= health != "up"
+
+raise SystemExit(1 if failed else 0)
+'
+}
+metric_freshness_check() {
+  local label="$1"
+  local query="$2"
+  local limit="$3"
+  local warning="$4"
+  local payload
+  payload="$(prometheus_query "$query")" || return $?
+  printf '%s' "$payload" | python3 -c '
+import json
+import sys
+
+label, limit, warning = sys.argv[1], float(sys.argv[2]), float(sys.argv[3])
+result = json.load(sys.stdin).get("data", {}).get("result", [])
+if not result:
+    print(f"ERROR: no samples found for {label}.")
+    raise SystemExit(1)
+
+failed = False
+for sample in result:
+    age = float(sample["value"][1])
+    job = sample.get("metric", {}).get("job", "<unknown>")
+    print(f"job={job} age={age:.3f}s limit={limit:.1f}s")
+    if age > limit:
+        print(f"ERROR: {label} exceeds the freshness limit.")
+        failed = True
+    elif age >= warning:
+        print(f"WARNING: {label} is close to the freshness limit.")
+
+raise SystemExit(1 if failed else 0)
+' "$label" "$limit" "$warning"
+}
+jaeger_services_summary() {
+  local payload
+  payload="$(curl -fsS --max-time 10 http://127.0.0.1:16686/api/services)" || return $?
+  printf '%s' "$payload" | python3 -c '
+import json
+import sys
+
+response = json.load(sys.stdin)
+services = response.get("data", [])
+if services:
+    print("Indexed Jaeger services: " + ", ".join(services))
+else:
+    print("INFO: Jaeger has no indexed services; trace activity/freshness is not established.")
+'
+}
 
 hostname
 check "Monitoring container status" sudo -n docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
 check "Prometheus readiness" curl -fsS --max-time 10 http://127.0.0.1:9090/-/ready
+check "Prometheus active target health and scrape errors" prometheus_targets_check
 check "Prometheus target health by job" prometheus_query 'sum by(job)(up)'
-check "Prometheus sample age by job" prometheus_query 'max by(job)(time()-timestamp(up))'
-check "cAdvisor memory metric freshness by job" \
-  prometheus_query 'max by(job)(time()-timestamp(container_memory_working_set_bytes))'
-check "Jaeger services API" curl -fsS --max-time 10 http://127.0.0.1:16686/api/services
+check "Prometheus target sample age" \
+  metric_freshness_check "up metric" 'max by(job)(time()-timestamp(up))' 30 25
+check "cAdvisor CPU metric freshness" \
+  metric_freshness_check "cAdvisor CPU metric" 'max by(job)(time()-timestamp(container_cpu_usage_seconds_total))' 30 25
+check "cAdvisor memory metric freshness" \
+  metric_freshness_check "cAdvisor memory metric" 'max by(job)(time()-timestamp(container_memory_working_set_bytes))' 30 25
+check "Node CPU metric freshness" \
+  metric_freshness_check "node CPU metric" 'max by(job)(time()-timestamp(node_cpu_seconds_total))' 30 25
+check "Node memory metric freshness" \
+  metric_freshness_check "node memory metric" 'max by(job)(time()-timestamp(node_memory_MemAvailable_bytes))' 30 25
+check "Jaeger indexed services" jaeger_services_summary
 
 exit "$FAILED"
 REMOTE_OBSERVABILITY
@@ -161,28 +238,24 @@ collect_openstack_audit() {
 
   local failed=0
   local found=0
-  local server_rows
   local group_ids
+  local rule_ids
+  local rule_id
   local id
   local name
 
-  server_rows="$(openstack server list -f value -c ID -c Name)" || return $?
-  if [[ -z "$server_rows" ]]; then
-    echo "ERROR: OpenStack returned no servers; verify the active project context."
-    failed=1
-  else
-    while IFS= read -r id name; do
-      case "$name" in
-        node-app|node-app-worker-1|node-app-worker-2|node-observability|node-loadgen)
-          found=1
-          if ! openstack server show "$id" -f value -c name -c status -c flavor -c security_groups; then
-            failed=1
-          fi
-          ;;
-      esac
-    done <<< "$server_rows"
-    if [[ "$found" -eq 0 ]]; then
-      echo "ERROR: None of the expected cluster/monitoring VM names were found."
+  for name in node-app node-app-worker-1 node-app-worker-2 node-observability node-loadgen; do
+    printf '\n--- VM %s ---\n' "$name"
+    if openstack server show "$name" -f value -c name -c status -c flavor -c security_groups; then
+      found=1
+    else
+      failed=1
+    fi
+  done
+  if [[ "$found" -eq 0 ]]; then
+    echo "ERROR: No expected cluster/monitoring VM names resolved in the active project."
+    echo "Observed server names/status in the active project:"
+    if ! openstack server list -f value -c Name -c Status; then
       failed=1
     fi
   fi
@@ -198,9 +271,16 @@ collect_openstack_audit() {
       if ! openstack security group show "$id" -f value -c name; then
         failed=1
       fi
-      if ! openstack security group rule list "$id" -f table; then
+      rule_ids="$(openstack security group rule list "$id" -f value -c ID)" || {
         failed=1
-      fi
+        continue
+      }
+      while IFS= read -r rule_id; do
+        [[ -n "$rule_id" ]] || continue
+        if ! openstack security group rule show "$rule_id" -f yaml; then
+          failed=1
+        fi
+      done <<< "$rule_ids"
     done <<< "$group_ids"
   fi
 
