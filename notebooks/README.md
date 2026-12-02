@@ -17,7 +17,9 @@ notebooks/
 
 Các notebook forecast đọc raw runs từ `dataset/raw/` và frozen split từ `dataset/splits.json`. Derived preprocessing cache và output của notebook baseline nằm trong `dataset/processed/<model>/`; checkpoint, prediction và metrics của các experiment có version nằm trong `artifacts/<model>/`.
 
-Notebook PPO lịch sử được giữ tại [bản lưu upstream](rl/archive/train_ppo_kaggle_4ba6f4e.ipynb). Notebook 105D hiện có là [GATGRU10X3_PPO105D_MAIN_ONE_NOTEBOOK.ipynb](rl/GATGRU10X3_PPO105D_MAIN_ONE_NOTEBOOK.ipynb). Các hướng dẫn lịch sử bên dưới không phải cấu hình hiện hành.
+**Notebook PPO hiện hành cho nghiên cứu mô phỏng:** [E80_SINGLE_PREDICTIVE_CRITIC_REUSE_491520.ipynb](rl/E80_SINGLE_PREDICTIVE_CRITIC_REUSE_491520.ipynb). Đây là E80 Predictive PPO chạy đơn với seed 2028 và 491.520 bước, không phải notebook đối chiếu R38 ba seed hay cấu hình triển khai lên cụm.
+
+Các notebook [105D](rl/GATGRU10X3_PPO105D_MAIN_ONE_NOTEBOOK.ipynb), [V4.2 mixed reset](rl/GATGRU10X3_PPO_V42_MIXED_INITIAL_SINGLE_SEED.ipynb) và [bản lưu upstream](rl/archive/train_ppo_kaggle_4ba6f4e.ipynb) là bản lịch sử. Giữ nguyên đường dẫn cũ để các hồ sơ và script tái lập vẫn tìm được đúng nguồn. Các hướng dẫn bên dưới mô tả cấu hình lịch sử.
 
 Notebook RL lịch sử `train_ppo_kaggle.ipynb` từng:
 
