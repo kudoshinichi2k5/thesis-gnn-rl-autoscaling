@@ -124,7 +124,17 @@ Script đọc IP hiện tại từ file runtime `cluster-setup/node-ips.env`, SS
 
 Entry point này chỉ gọi lệnh đọc, không lấy nội dung Secret, thay đổi tài nguyên, chạy workload hay scale replica. Mỗi mục lỗi được in rõ; script vẫn chạy tiếp các nguồn còn lại và trả exit code khác `0` nếu có kiểm tra không hoàn tất. Nếu một IP trong file runtime đã cũ, cập nhật file bằng quy trình Terraform hiện có rồi chạy lại.
 
+Phần OpenStack dùng danh sách VM/port tổng hợp thay vì truy vấn từng VM; mỗi lời gọi có timeout mặc định 10 giây và thông báo riêng nếu timeout/lỗi. Với OpenStack API phản hồi chậm, có thể tăng giới hạn, ví dụ `OPENSTACK_CALL_TIMEOUT=20 bash cluster-setup/read-only-audit.sh`.
+
 ## Bảo mật
+
+### Xoay token scrape Istio cho P2 (mã nguồn, chưa xác nhận triển khai)
+
+Các file `p2-istio-token-rotation-rbac.yaml`, `p2-istio-token-rotator.py`, `p2-istio-token-rotator.service` và `p2-istio-token-rotator.timer` là cấu hình bổ sung cho việc xoay token của job Prometheus `p2-istio-envoy`. Chúng không nằm trong luồng cài đặt `00`–`07` ở trên; sự hiện diện của file không chứng minh timer đang chạy trên VM.
+
+- Role trong namespace `online-boutique` chỉ cho ServiceAccount `kube-system/prometheus-remote` tạo TokenRequest cho `p2-istio-reader`.
+- Script chạy trên `node-observability`, đọc token xác thực và CA trong `/home/ubuntu/monitoring-stack`, yêu cầu token mới có hạn 8 giờ, thay file `p2-istio-token.txt`, tạo lại container Prometheus và chỉ báo thành công khi cả 13 target Istio của job đều UP. Nếu kiểm tra thất bại, script phục hồi file token trước đó và thử tạo lại Prometheus.
+- Timer systemd được khai báo chạy mỗi 4 giờ theo UTC, có độ trễ ngẫu nhiên tối đa 5 phút. Trước khi triển khai cần kiểm tra endpoint Kubernetes API `10.42.0.208:6443`, đường dẫn file, quyền truy cập, tên job và số target theo môi trường hiện tại. Việc áp RBAC, cài service/timer và xác nhận trạng thái thực tế cần thực hiện riêng.
 
 - Không commit hoặc chia sẻ `k3s-node-token.txt`, kubeconfig, Prometheus token, `ksm-kubeconfig`, OpenRC credentials, SSH private key hoặc Terraform state.
 - Token kubelet hiện gắn quyền `system:kubelet-api-admin`; bảo vệ/rotate nếu có dấu hiệu bị lộ.

@@ -123,6 +123,8 @@ Môi trường chạy trên **OpenStack (UIT NetChallenge)**, gồm 5 máy ảo 
 Tổng hợp cấu hình: [`docs/cluster_configuration.md`](docs/cluster_configuration.md).
 Chi tiết triển khai: [`terraform-openstack/README.md`](terraform-openstack/README.md), [`cluster-setup/README.md`](cluster-setup/README.md).
 
+Hướng dẫn cluster có mục [kiểm toán chỉ đọc](cluster-setup/README.md#kiểm-toán-chỉ-đọc-từ-một-nơi) và [cấu hình xoay token scrape Istio cho P2](cluster-setup/README.md#xoay-token-scrape-istio-cho-p2-mã-nguồn-chưa-xác-nhận-triển-khai). Các file xoay token là mã nguồn bổ sung, chưa phải xác nhận đã triển khai trên VM.
+
 ---
 
 ## 3. Công cụ, công nghệ và mục tiêu sử dụng
