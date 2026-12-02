@@ -25,7 +25,9 @@ dataset/digital-twin-calibration-*/
 dataset/digital-twin-smoke-*/
 
 # Generated RL pilot/review outputs; keep locally or publish outside source control.
-artifacts/rl/
+/artifacts/rl/*
+!/artifacts/rl/e80/
+/artifacts/rl/e80/*
 outputs/
 
 # Generated autoscaler deployment bundles
@@ -72,3 +74,6 @@ Desktop.ini
 *.tfstate
 *.tfstate.*
 *.tfplan
+
+# Frozen E80 handoff checkpoint only.
+!/artifacts/rl/e80/ppo_e80_predictive_seed2028_step491520.zip
