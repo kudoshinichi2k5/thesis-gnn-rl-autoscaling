@@ -235,32 +235,40 @@ collect_openstack_audit() {
     echo "ERROR: OpenStack CLI is not installed in this WSL environment."
     return 127
   fi
-
-  local failed=0
-  local found=0
-  local group_ids
-  local rule_ids
-  local rule_id
-  local id
-  local name
-
-  for name in node-app node-app-worker-1 node-app-worker-2 node-observability node-loadgen; do
-    printf '\n--- VM %s ---\n' "$name"
-    if openstack server show "$name" -f value -c name -c status -c flavor -c security_groups; then
-      found=1
-    else
-      failed=1
-    fi
-  done
-  if [[ "$found" -eq 0 ]]; then
-    echo "ERROR: No expected cluster/monitoring VM names resolved in the active project."
-    echo "Observed server names/status in the active project:"
-    if ! openstack server list -f value -c Name -c Status; then
-      failed=1
-    fi
+  if ! command -v timeout >/dev/null 2>&1; then
+    echo "ERROR: GNU timeout is not installed; refusing unbounded OpenStack requests."
+    return 127
   fi
 
-  group_ids="$(openstack security group list -f value -c ID)" || return $?
+  local call_timeout="${OPENSTACK_CALL_TIMEOUT:-10}"
+  local failed=0
+  local group_ids
+  local group_name
+  local id
+
+  openstack_request() {
+    local title="$1"
+    shift
+    printf '\n[OpenStack] %s (timeout %ss)\n' "$title" "$call_timeout" >&2
+    timeout --foreground "${call_timeout}s" "$@"
+    local status=$?
+    if [[ "$status" -eq 124 ]]; then
+      printf 'ERROR: OpenStack request timed out: %s\n' "$title" >&2
+    elif [[ "$status" -ne 0 ]]; then
+      printf 'ERROR: OpenStack request failed (exit %s): %s\n' "$status" "$title" >&2
+    fi
+    return "$status"
+  }
+
+  if ! openstack_request "VM inventory" openstack server list --long -f table -c ID -c Name -c Status -c Flavor; then
+    failed=1
+  fi
+  if ! openstack_request "Port and attached security-group inventory" \
+    openstack port list --long -f table -c ID -c Name -c Status -c "Security Groups" -c "Device Owner" -c "Device ID"; then
+    failed=1
+  fi
+
+  group_ids="$(openstack_request "Security-group ID inventory" openstack security group list -f value -c ID)" || return $?
   if [[ -z "$group_ids" ]]; then
     echo "ERROR: OpenStack returned no security group IDs; verify the active project context."
     failed=1
@@ -268,19 +276,15 @@ collect_openstack_audit() {
     while IFS= read -r id; do
       [[ -n "$id" ]] || continue
       printf '\n--- Security group %s ---\n' "$id"
-      if ! openstack security group show "$id" -f value -c name; then
+      group_name="$(openstack_request "Security-group name for $id" openstack security group show "$id" -f value -c name)" || {
+        failed=1
+        group_name="unknown"
+      }
+      printf 'Name: %s\n' "$group_name"
+      if ! openstack_request "Rules for security group $group_name" \
+        openstack security group rule list "$id" --long -f yaml; then
         failed=1
       fi
-      rule_ids="$(openstack security group rule list "$id" -f value -c ID)" || {
-        failed=1
-        continue
-      }
-      while IFS= read -r rule_id; do
-        [[ -n "$rule_id" ]] || continue
-        if ! openstack security group rule show "$rule_id" -f yaml; then
-          failed=1
-        fi
-      done <<< "$rule_ids"
     done <<< "$group_ids"
   fi
 
