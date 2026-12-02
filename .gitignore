@@ -32,3 +32,43 @@ outputs/
 /bundle/
 /models/
 /snapshots/
+
+# Local research and test trees; rules do not untrack existing files.
+/research/
+/tests/
+# Keep the large expanded profiles local even if /research/ is later narrowed.
+/research/empirical_profiles_v1/profiles.jsonl
+/research/empirical_profiles_v2/profiles.jsonl
+
+# Analysis outputs and handoff archives; keep source data and fixtures versionable.
+/dataset/raw-eval/
+/artifacts/local-evidence/
+/artifacts/**/*.zip
+/load-testing/*_runner_bundle.zip
+/results (*.zip
+
+# Generated tooling caches, local editors and OS files.
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Runtime secrets and Terraform state/plans, not checked-in templates.
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
