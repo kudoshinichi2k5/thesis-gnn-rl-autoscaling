@@ -1,9 +1,0 @@
-{
-  "schema": "gd074-d1-action-reconciliation-v1",
-  "sealed_test_accessed": false,
-  "train": {"source": "artifacts/m73_b6_train_lifecycle/m73_b6_train_lifecycle_events.csv", "events": 33, "desired_available_corroborated": "33/33", "concurrent_events": 0, "scope": "planned/intervention telemetry with interval-censored sampled timestamps"},
-  "valid": {"source": "D1_VALID_2d98c92cf406e07a4533_EVIDENCE/2d98c92cf406e07a4533/meta.json + node_metrics.csv", "events": 17, "desired_available_corroborated": "17/17", "scope": "single correlated VALID run", "exact_api_ack": false, "causal_qos_effect": false},
-  "semantics": {"desired": "replicas_desired grid observation", "available": "node_metrics replicas field; sampled available state", "action_time": "metadata schedule time, not proven API write timestamp", "interval_resolution_seconds": 10},
-  "reproduction": {"train_fit_profile": "artifacts/ppo105d_gd074/D1_READINESS_TRAIN_FIT.json", "valid_evaluation": "artifacts/ppo105d_gd074/D1_READINESS_VALID_EVALUATION.json", "local_service_direction_median_mae_seconds": 14.529411764705882, "recovered_external_claim_mae_seconds": 3.5294, "recovered_external_pooled_mae_seconds": 9.4118, "status": "SEMANTIC_RECONCILIATION_REQUIRED", "reason": "recovered D1 readiness audit files/scripts are not present in current checkout; local raw-grid reconstruction uses a different interval/action-time convention"},
-  "decision": "candidate_only; do_not_use_as_physical_ack_or_scientific_GO"
-}

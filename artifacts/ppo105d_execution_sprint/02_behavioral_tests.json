@@ -1,9 +1,0 @@
-{
-  "schema": "ppo105d-execution-sprint-behavioral-v1",
-  "fixture_population": "TEST_FIXTURE_NOT_REAL_TELEMETRY",
-  "passed": 5,
-  "failed": 0,
-  "errors": 0,
-  "skipped": 0,
-  "status": "PASS"
-}
