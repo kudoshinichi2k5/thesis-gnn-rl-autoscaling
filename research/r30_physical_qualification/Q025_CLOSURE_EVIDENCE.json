@@ -1,0 +1,31 @@
+{
+  "classification": "SAFETY_CENSORED_NO_GO",
+  "historical_classification_changed": false,
+  "attempt_id": "95c4b222-9b0a-4eb3-a0b7-ecd1f407931b",
+  "original_evidence_zip_sha256": "2013bfb663d757581348f3088f1a3b3580e90b482043b5b79ec14547cee2fff3",
+  "historical_lag_semantics": "worker_start_monotonic_minus_scheduled_monotonic_ms",
+  "controller_guard": "cumulative_max_scheduler_lag_ms_over_100",
+  "native_guard": "rolling_30_second_p99_over_100_after_20_samples",
+  "trigger_status_observed_epoch": 1796086398.9051673,
+  "trigger_status_max_lag_ms": 135.81165478689172,
+  "trigger_session_row": {
+    "session_id": "nhpp-220100-666",
+    "scheduled_ts": "1796086384.9828238",
+    "actual_start_ts": "1796086385.1186333",
+    "planned_size": "1",
+    "actual_size": "2",
+    "end_ts": "1796086386.3517303",
+    "dropped": "0",
+    "kind": "session",
+    "source": "666",
+    "planned_requests": "2",
+    "lag_ms": "135.81165478689172",
+    "outcome": "completed",
+    "driver_error": "",
+    "censored_at": ""
+  },
+  "driver_whole_exposure_p99_ms": 6.0379899142996765,
+  "raw_sessions_sha256": "626687024ef360902cf853793e20cd54f9f8b767ad27f635ef1298805ab53535",
+  "raw_status_jsonl_sha256": "699d58d5dd344b2d4998c41079c0363e21018efef3ee19d90d2ee6369e7e050e",
+  "note": "This preserves the original worker-start measurement and stop. The new dispatch contract applies only to future source bundles."
+}

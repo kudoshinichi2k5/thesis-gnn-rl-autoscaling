@@ -1,0 +1,34 @@
+run_id,action_index,service,from_replicas,to_replicas,requested_delta,simulator_status,detail
+0be3821898ff1bf27850,0,frontend,1,2,1,APPLIED,bounded startup scenario based on observed D1 TRAIN upper bounds
+0be3821898ff1bf27850,1,frontend,2,3,1,APPLIED,bounded startup scenario based on observed D1 TRAIN upper bounds
+0be3821898ff1bf27850,2,frontend,3,1,-2,BLOCKED_UNSUPPORTED_MULTI_STEP_RESET,No multi-step downscale/drain model was applied.
+1dd565e9b789d6b6cb22,0,frontend,1,2,1,APPLIED,bounded startup scenario based on observed D1 TRAIN upper bounds
+1dd565e9b789d6b6cb22,1,frontend,2,3,1,APPLIED,bounded startup scenario based on observed D1 TRAIN upper bounds
+1dd565e9b789d6b6cb22,2,frontend,3,1,-2,BLOCKED_UNSUPPORTED_MULTI_STEP_RESET,No multi-step downscale/drain model was applied.
+294e916740b8975d3498,0,productcatalogservice,1,2,1,BLOCKED,insufficient independent TRAIN executions for startup support
+294e916740b8975d3498,1,productcatalogservice,2,3,1,BLOCKED,insufficient independent TRAIN executions for startup support
+294e916740b8975d3498,2,productcatalogservice,3,1,-2,BLOCKED_UNSUPPORTED_MULTI_STEP_RESET,No multi-step downscale/drain model was applied.
+2f99bf4a758a62afec6e,0,currencyservice,1,2,1,APPLIED,bounded startup scenario based on observed D1 TRAIN upper bounds
+2f99bf4a758a62afec6e,1,currencyservice,2,3,1,BLOCKED,physical Pod budget exceeded during startup
+2f99bf4a758a62afec6e,2,currencyservice,3,1,-2,BLOCKED_UNSUPPORTED_MULTI_STEP_RESET,No multi-step downscale/drain model was applied.
+36a2426ee8d787dc2ae3,0,recommendationservice,1,2,1,BLOCKED,insufficient independent TRAIN executions for startup support
+36a2426ee8d787dc2ae3,1,recommendationservice,2,3,1,BLOCKED,insufficient independent TRAIN executions for startup support
+36a2426ee8d787dc2ae3,2,recommendationservice,3,1,-2,BLOCKED_UNSUPPORTED_MULTI_STEP_RESET,No multi-step downscale/drain model was applied.
+37bac30acf5e38fa82af,0,currencyservice,1,2,1,APPLIED,bounded startup scenario based on observed D1 TRAIN upper bounds
+37bac30acf5e38fa82af,1,currencyservice,2,3,1,BLOCKED,physical Pod budget exceeded during startup
+37bac30acf5e38fa82af,2,currencyservice,3,1,-2,BLOCKED_UNSUPPORTED_MULTI_STEP_RESET,No multi-step downscale/drain model was applied.
+6d7faf50c2a8d157c951,0,frontend,1,2,1,APPLIED,bounded startup scenario based on observed D1 TRAIN upper bounds
+6d7faf50c2a8d157c951,1,frontend,2,3,1,APPLIED,bounded startup scenario based on observed D1 TRAIN upper bounds
+6d7faf50c2a8d157c951,2,frontend,3,1,-2,BLOCKED_UNSUPPORTED_MULTI_STEP_RESET,No multi-step downscale/drain model was applied.
+757704ff4222a6ff69c2,0,cartservice,1,2,1,BLOCKED,insufficient independent TRAIN executions for startup support
+757704ff4222a6ff69c2,1,cartservice,2,3,1,BLOCKED,insufficient independent TRAIN executions for startup support
+757704ff4222a6ff69c2,2,cartservice,3,1,-2,BLOCKED_UNSUPPORTED_MULTI_STEP_RESET,No multi-step downscale/drain model was applied.
+83a33ae482badedbf14d,0,currencyservice,1,2,1,APPLIED,bounded startup scenario based on observed D1 TRAIN upper bounds
+83a33ae482badedbf14d,1,currencyservice,2,3,1,BLOCKED,physical Pod budget exceeded during startup
+83a33ae482badedbf14d,2,currencyservice,3,1,-2,BLOCKED_UNSUPPORTED_MULTI_STEP_RESET,No multi-step downscale/drain model was applied.
+8928a94fc5d7b48f95e7,0,currencyservice,1,2,1,APPLIED,bounded startup scenario based on observed D1 TRAIN upper bounds
+8928a94fc5d7b48f95e7,1,currencyservice,2,3,1,BLOCKED,physical Pod budget exceeded during startup
+8928a94fc5d7b48f95e7,2,currencyservice,3,1,-2,BLOCKED_UNSUPPORTED_MULTI_STEP_RESET,No multi-step downscale/drain model was applied.
+f44a52f17e188be177d9,0,frontend,1,2,1,APPLIED,bounded startup scenario based on observed D1 TRAIN upper bounds
+f44a52f17e188be177d9,1,frontend,2,3,1,APPLIED,bounded startup scenario based on observed D1 TRAIN upper bounds
+f44a52f17e188be177d9,2,frontend,3,1,-2,BLOCKED_UNSUPPORTED_MULTI_STEP_RESET,No multi-step downscale/drain model was applied.

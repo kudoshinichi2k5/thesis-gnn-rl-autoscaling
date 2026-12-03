@@ -37,6 +37,9 @@ rules:
 - apiGroups: ["", "apps"]
   resources: ["pods", "deployments", "nodes", "replicasets"]
   verbs: ["get", "list", "watch"]
+- apiGroups: [""]
+  resources: ["pods/proxy"]
+  verbs: ["get"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
@@ -73,7 +76,7 @@ clusters:
 - name: k3s
   cluster:
     server: https://${NODE_APP_PRIVATE_IP}:6443
-    insecure-skip-tls-verify: true
+    certificate-authority: /etc/kubernetes/k3s-ca.crt
 users:
 - name: ksm-reader
   user:
@@ -86,6 +89,9 @@ contexts:
 current-context: default
 KCONF_EOF
 chmod 600 monitoring-stack/ksm-kubeconfig
+kubectl config view --raw --minify -o jsonpath='{.clusters[0].cluster.certificate-authority-data}' \
+  | base64 -d > monitoring-stack/k3s-ca.crt
+chmod 600 monitoring-stack/k3s-ca.crt
 
 if [ ! -f cluster-setup/prometheus-remote-token.txt ]; then
   echo "❌ Không tìm thấy cluster-setup/prometheus-remote-token.txt. Hãy chạy 01-install-server.sh trước." >&2
@@ -118,6 +124,33 @@ scrape_configs:
   - job_name: 'kube-state-metrics'
     static_configs:
       - targets: ['kube-state-metrics:8080']
+
+  # Scrape Envoy through the Kubernetes API proxy; the observability VM does
+  # not need a route to the Pod CIDR and no Pod IP is persisted.
+  - job_name: 'istio-envoy-api-proxy'
+    scheme: https
+    tls_config:
+      ca_file: /etc/prometheus/k3s-ca.crt
+    bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    kubernetes_sd_configs:
+      - api_server: https://${NODE_APP_PRIVATE_IP}:6443
+        role: pod
+        tls_config:
+          ca_file: /etc/prometheus/k3s-ca.crt
+        bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_namespace]
+        regex: online-boutique
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_annotation_sidecar_istio_io_status]
+        regex: .+
+        action: keep
+      - source_labels: [__meta_kubernetes_namespace, __meta_kubernetes_pod_name]
+        regex: (.+);(.+)
+        target_label: __metrics_path__
+        replacement: /api/v1/namespaces/$1/pods/$2:15020/proxy/stats/prometheus
+      - target_label: __address__
+        replacement: ${NODE_APP_PRIVATE_IP}:6443
 PROM_EOF
 
 mkdir -p monitoring-stack/file_sd
@@ -140,6 +173,7 @@ services:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./file_sd:/etc/prometheus/file_sd:ro
       - ./prometheus-remote-token.txt:/var/run/secrets/kubernetes.io/serviceaccount/token:ro
+      - ./k3s-ca.crt:/etc/prometheus/k3s-ca.crt:ro
       - prom_data:/prometheus
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
@@ -165,6 +199,7 @@ services:
     container_name: kube-state-metrics
     volumes:
       - ./ksm-kubeconfig:/kubeconfig:ro
+      - ./k3s-ca.crt:/etc/kubernetes/k3s-ca.crt:ro
     command:
       - '--kubeconfig=/kubeconfig'
     restart: unless-stopped
@@ -197,6 +232,10 @@ services:
       - BADGER_EPHEMERAL=false
       - BADGER_DIRECTORY_VALUE=/badger/data
       - BADGER_DIRECTORY_KEY=/badger/key
+    command:
+      # Raw spans are exported after every run; keep a rescue window without
+      # accumulating the complete long campaign in the 4 GB VM.
+      - '--badger.span-store-ttl=3h0m0s'
     volumes:
       - jaeger_data:/badger
     restart: unless-stopped

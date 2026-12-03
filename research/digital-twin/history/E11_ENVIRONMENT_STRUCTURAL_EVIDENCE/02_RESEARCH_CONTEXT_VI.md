@@ -1,0 +1,1 @@
+[7] E09 thất bại ổn định; E10 replay 64 episode, HOLD cải thiện 73/160 windows; gộp cải thiện 15/16 Pareto, backlog trung bình giảm 18,69%. Giữ GAT–GRU frozen và 225D candidate. Không dùng các số này làm kết quả đo E11.

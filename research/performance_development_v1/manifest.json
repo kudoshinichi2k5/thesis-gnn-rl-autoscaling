@@ -1,0 +1,13 @@
+{
+  "schema": "d1-aligned-performance-data-v1",
+  "records": 1540,
+  "fit_records": 770,
+  "fit_trace_groups": 4,
+  "source_provenance_sha256": "1eec76f34cecc66de4a0c4be24af0c7365b1e4515f65dff1d99db3699eae7454",
+  "aligned_sha256": "fcd8a6844e4f3c3cc1e12edeb1cbf9b0addbf606ed5c105fcd75208b443377a6",
+  "cohort": "completion p95 for sequential model; start cohort retained separately",
+  "censoring": "unfinished start count retained; no inferred SLO fraction",
+  "physical_inventory": "unavailable rather than inferred from desired/ready",
+  "sealed_test_accessed": false,
+  "model_fitting_performed": false
+}

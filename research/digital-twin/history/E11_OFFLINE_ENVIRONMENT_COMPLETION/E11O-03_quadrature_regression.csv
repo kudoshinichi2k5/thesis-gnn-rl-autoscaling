@@ -1,0 +1,5 @@
+q,rate,capacity,dt,original_ms,corrected_ms,analytic_ms,pass_test
+0,20,10,10,0.0,5000.0,5000,True
+100,0,10,10,10000.0,5000.0,5000,True
+50,0,10,10,5000.0,1250.0,1250,True
+0,5,10,10,0.0,0.0,0,True

@@ -1,0 +1,8 @@
+{
+  "tests_run": 14,
+  "passed": 14,
+  "failed": 0,
+  "provenance": "SYNTHETIC_FIXTURE",
+  "live_calls": 0,
+  "scope": "typed validation, retry custody, duplicate, manifest binding, finite metrics, clustered uncertainty"
+}

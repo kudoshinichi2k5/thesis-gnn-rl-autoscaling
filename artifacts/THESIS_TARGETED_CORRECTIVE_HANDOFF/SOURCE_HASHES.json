@@ -1,0 +1,10 @@
+{
+  "schema": "targeted-corrective-source-hashes-v1",
+  "hashes": {
+    "source/immutable_v6/modeling-common/request_queue_simulator.py": "db36f4295214dfff26ab26b9853ca09d85d0a4d98e5454997e61dff2b60b665c",
+    "source/baseline_repository/request_queue_simulator.py": "66c1777a2d415205c71be774d53509dbcaedeec27108f65b398c8211f9abdc73",
+    "gate/scientific_gate.py": "93f80a8a9a0dc22734d284211527975d77d10ae4b764195c4f8be3f8ba198224",
+    "inputs/attempt_20261124T034209Z_1271373.zip": "b6c0f87930db17f411afb8caa2515e52139fce22f4096d493cf22dc1729a3e44",
+    "inputs/D1_VALID_2d98c92cf406e07a4533_EVIDENCE.zip": "0a8f7f6d285775457ab10fc63481650c1150d3162f27dc8d94f85a9dc35a5b71"
+  }
+}

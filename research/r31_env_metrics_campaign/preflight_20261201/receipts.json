@@ -1,0 +1,84 @@
+{
+  "hostname": {
+    "exit_code": 0,
+    "stderr": "",
+    "local_before_epoch": 1796088816.024287,
+    "local_after_epoch": 1796088816.652805,
+    "stdout_sha256": "d24b5dade6c6f153bcb1ef1f7c9fb46689259997b06439f05f3c76f327f4d880"
+  },
+  "clock": {
+    "exit_code": 0,
+    "stderr": "",
+    "local_before_epoch": 1796088816.6537127,
+    "local_after_epoch": 1796088817.1758115,
+    "stdout_sha256": "f1b3edf5afbd5944fc9dadf2fa8a16c267ef548a267a1a75cd42bead7c2c3c3b"
+  },
+  "context": {
+    "exit_code": 0,
+    "stderr": "",
+    "local_before_epoch": 1796088817.176558,
+    "local_after_epoch": 1796088817.9327295,
+    "stdout_sha256": "01666ec060466c14b9fa06c613fbac449163f2a2017558fe16526209ab78c6b0"
+  },
+  "namespace": {
+    "exit_code": 0,
+    "stderr": "",
+    "local_before_epoch": 1796088817.9336166,
+    "local_after_epoch": 1796088818.8639839,
+    "stdout_sha256": "30d41821b947a9182432e319ed64b33e5f6461e03a7fe6f3902c845245ba1310"
+  },
+  "nodes": {
+    "exit_code": 0,
+    "stderr": "",
+    "local_before_epoch": 1796088818.865013,
+    "local_after_epoch": 1796088819.6954145,
+    "stdout_sha256": "55684583b4f69be0924fdfeebe5f7a1b6748eb7c786c669535bc619a0ff700d8"
+  },
+  "pods_all": {
+    "exit_code": 0,
+    "stderr": "",
+    "local_before_epoch": 1796088819.696535,
+    "local_after_epoch": 1796088821.177242,
+    "stdout_sha256": "fdf69ca6133e7568776773dcf7f678a475a2734f3ed56d82f021742530225555"
+  },
+  "deployments": {
+    "exit_code": 0,
+    "stderr": "",
+    "local_before_epoch": 1796088821.1827583,
+    "local_after_epoch": 1796088821.9303617,
+    "stdout_sha256": "3534131cf025e4d962109d92bf17f021c9106718c53e2ba0959f956158a63b13"
+  },
+  "hpa": {
+    "exit_code": 0,
+    "stderr": "",
+    "local_before_epoch": 1796088821.9938126,
+    "local_after_epoch": 1796088822.8129833,
+    "stdout_sha256": "7a779468a2dde976a9b896541df1e4ef805e813093bd5edb40ef1a6eea588edf"
+  },
+  "quotas": {
+    "exit_code": 0,
+    "stderr": "",
+    "local_before_epoch": 1796088822.876236,
+    "local_after_epoch": 1796088823.8048296,
+    "stdout_sha256": "7a779468a2dde976a9b896541df1e4ef805e813093bd5edb40ef1a6eea588edf"
+  },
+  "limits": {
+    "exit_code": 0,
+    "stderr": "",
+    "local_before_epoch": 1796088823.805769,
+    "local_after_epoch": 1796088824.899216,
+    "stdout_sha256": "7a779468a2dde976a9b896541df1e4ef805e813093bd5edb40ef1a6eea588edf"
+  },
+  "services": {
+    "exit_code": 0,
+    "stderr": "",
+    "local_before_epoch": 1796088824.899971,
+    "local_after_epoch": 1796088825.8249505,
+    "stdout_sha256": "17534fb3f841f23eefbf9a2b10904518080f86b5e0c0df13feb13f1c5059b2c4"
+  },
+  "captured_utc": "2026-12-01T01:33:45.825944+00:00",
+  "metadata": {
+    "host": "192.168.120.242",
+    "namespace": "online-boutique"
+  }
+}

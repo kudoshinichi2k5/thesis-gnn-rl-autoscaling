@@ -1,0 +1,22 @@
+{
+  "actual_client_operation_count": 11964,
+  "actual_client_operation_hash": "be1b6d66d61f4bb3d771cb8e452f86eaf0a4c7c38d225e3a6d21857f0028cafc",
+  "arrival_trace_hash": "816110a99f944704184298986971e53133f180cb24ccc717e60605947d2e465a",
+  "artifact_hashes": {
+    "client_requests.csv": "be1b6d66d61f4bb3d771cb8e452f86eaf0a4c7c38d225e3a6d21857f0028cafc"
+  },
+  "completed_utc": "2026-11-24T04:03:29.469424+00:00",
+  "d3_run_id": "D3-B7_11001-MATCHED_HOLD-993f769e2117",
+  "exit_code": 0,
+  "pair_id": "B7_11001",
+  "planned_event_count": 1800,
+  "planned_event_hash": "04d42263fb47b14123d00ab7bf928501fbade331303407f7cd82da0f01410573",
+  "producer": "locust-d3-adapter",
+  "scenario": "pareto",
+  "schema": "d3_workload_final_receipt_v1",
+  "seed": 11001,
+  "verified_start_utc": "2026-11-24T03:53:14.617490+00:00",
+  "wall_end_ns": 1795493009304139558,
+  "wall_start_ns": 1795492393822813316,
+  "workload_multiplier": 1.0
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "task1_measurement_capacity_local_v1",
+  "created_date": "2026-11-17",
+  "decision_seed": 42,
+  "scope": "offline repository evidence only",
+  "data_policy": {
+    "d1_train_used": true,
+    "development_used_for_fit": false,
+    "validation_used_for_fit": false,
+    "sealed_test_accessed": false,
+    "kubernetes_mutation": false,
+    "ppo_training": false
+  },
+  "measurement_contract": {
+    "designed_frontend": "100% planned HTTP operations/second from workload generator",
+    "graph_offered": "designed frontend rate propagated with TRAIN fan-out; queue input",
+    "admitted": "not separately identified in v11.9",
+    "completed": "server request completions/second; sampled services use HT expansion",
+    "sampled": "raw Jaeger server-span count per 10 second tick at configured p=0.10",
+    "ht": "sampled_count / (10 seconds * 0.10)",
+    "latency_mdn_train": "completed sampled/HT service RPS",
+    "window_p95_train": "designed frontend RPS mapped to graph-offered service RPS",
+    "latency_mdn_serve_after_fix": "completed RPS",
+    "window_p95_serve_after_fix": "graph-offered RPS",
+    "forecast_observation_serve_after_fix": "completed RPS",
+    "queue_serve_after_fix": "graph offered RPS"
+  },
+  "saved_train_capacity_artifact": {
+    "archive": "results (8).zip",
+    "entry": "digital_twin_rl/capacity_support_train.csv",
+    "execution_count_declared": 11,
+    "row_level_execution_identity_present": false,
+    "held_out_status": "NOT_IDENTIFIABLE",
+    "reason": "The saved CSV is aggregated by service and cannot support leave-one-execution-out refitting. The canonical notebook now emits LOO folds when row-level D1 TRAIN is attached."
+  },
+  "provenance": {
+    "results_zip_sha256": "30A1DDA8F551A15555C9046751E7AF6A892553C54C0E0B60F2B6B7126461CB7A",
+    "capacity_support_train_entry_sha256": "27C0D521C653F9489B6055FE18F027EA699BB2C47C8835B2D463BA2434FDB483",
+    "canonical_notebook_sha256": "1F6E43D67298FAF01F1A1CCAA6981C53DE1F93382E94E925CB002AEA5C28D5F7",
+    "capacity_support_py_sha256": "A3242C907813043A13E4262762949C2B30C0B58DEA100363D42DC19CCF914E20",
+    "twin_measurement_contract_py_sha256": "C39D6A3B9A562CF6CECB20652F1A6D3F43F5DDF1D0DD13631151929EC0ACD59F"
+  },
+  "legacy_scientific_state": {
+    "legacy_gate_count": 17,
+    "legacy_gate_results_modified": false,
+    "ppo_unlock_changed": false
+  }
+}

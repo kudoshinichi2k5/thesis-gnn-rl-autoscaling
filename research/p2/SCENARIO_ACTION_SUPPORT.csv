@@ -1,0 +1,27 @@
+scenario,service,action_delta,replica_baseline,workload_intensity,metric_family,split,evidence_class,realized_state,interventional_status,limitation
+mmpp,frontend,+1,1 or schedule-dependent,0.5,client+server+resource+READY,TRAIN,D1 quasi pre/post,desired and sampled READY,insufficient,D1 order is not randomized
+mmpp,frontend,-2,3 or schedule-dependent,0.5,client+server+resource+READY,TRAIN,D1 quasi pre/post,desired and sampled READY,insufficient,not the PPO -1 action
+mmpp,frontend,+1/-1,1/2,development pilot,client+server+resource+READY,D2 development,lifecycle pilot,READY and physical observed,insufficient,only two nonrandomized action cycles
+mmpp,currencyservice,+1,1 or schedule-dependent,0.5,client+server+resource+READY,TRAIN,D1 quasi pre/post,desired and sampled READY,insufficient,D1 order is not randomized
+mmpp,currencyservice,-2,3 or schedule-dependent,0.5,client+server+resource+READY,TRAIN,D1 quasi pre/post,desired and sampled READY,insufficient,not the PPO -1 action
+mmpp,currencyservice,+1/-1,1/2,development pilot,client+server+resource+READY,D2 development,lifecycle pilot,READY and physical observed,insufficient,only two nonrandomized action cycles
+mmpp,cartservice,unknown,unknown,0.5,observational telemetry,TRAIN,observational only,not an assigned treatment,insufficient,no focused MMPP intervention
+mmpp,productcatalogservice,unknown,unknown,0.5,observational telemetry,TRAIN,observational only,not an assigned treatment,insufficient,no focused MMPP intervention
+mmpp,recommendationservice,unknown,unknown,0.5,observational telemetry,TRAIN,observational only,not an assigned treatment,insufficient,no focused MMPP intervention
+nhpp,frontend,+1/-2,schedule-dependent,0.75,client+server+resource+READY,TRAIN,D1 quasi pre/post,desired and sampled READY,insufficient,no randomized assignment or exact -1
+nhpp,currencyservice,+1/-2,schedule-dependent,0.75,client+server+resource+READY,TRAIN,D1 quasi pre/post,desired and sampled READY,insufficient,no randomized assignment or exact -1
+nhpp,recommendationservice,+1/-2,schedule-dependent,0.75,client+server+resource+READY,TRAIN,D1 quasi pre/post,desired and sampled READY,insufficient,scenario and service focus are confounded
+nhpp,cartservice,unknown,unknown,0.75,observational telemetry,TRAIN,observational only,not an assigned treatment,insufficient,no focused NHPP intervention
+nhpp,productcatalogservice,unknown,unknown,0.75,observational telemetry,TRAIN,observational only,not an assigned treatment,insufficient,no focused NHPP intervention
+onoff,frontend,+1/-2,schedule-dependent,1.25,client+server+resource+READY,TRAIN,D1 quasi pre/post,desired and sampled READY,insufficient,carryover and phase are uncontrolled
+onoff,currencyservice,+1/-2,schedule-dependent,1.25,client+server+resource+READY,TRAIN,D1 quasi pre/post,desired and sampled READY,insufficient,carryover and phase are uncontrolled
+onoff,cartservice,+1/-2,schedule-dependent,1.25,client+server+resource+READY,TRAIN,D1 quasi pre/post,desired and sampled READY,insufficient,scenario and service focus are confounded
+onoff,productcatalogservice,unknown,unknown,1.25,observational telemetry,TRAIN,observational only,not an assigned treatment,insufficient,no focused ON/OFF intervention
+onoff,recommendationservice,unknown,unknown,1.25,observational telemetry,TRAIN,observational only,not an assigned treatment,insufficient,no focused ON/OFF intervention
+pareto,frontend,+1/-2,schedule-dependent,2.4649420542587386,client+server+resource+READY,TRAIN,D1 quasi pre/post,desired and sampled READY,insufficient,tail workload and treatment timing are confounded
+pareto,currencyservice,+1/-2,schedule-dependent,2.4649420542587386,client+server+resource+READY,TRAIN,D1 quasi pre/post,desired and sampled READY,insufficient,tail workload and treatment timing are confounded
+pareto,productcatalogservice,+1/-2,schedule-dependent,2.4649420542587386,client+server+resource+READY,TRAIN,D1 quasi pre/post,desired and sampled READY,insufficient,scenario and service focus are confounded
+pareto,cartservice,unknown,unknown,2.4649420542587386,observational telemetry,TRAIN,observational only,not an assigned treatment,insufficient,no focused Pareto intervention
+pareto,recommendationservice,unknown,unknown,2.4649420542587386,observational telemetry,TRAIN,observational only,not an assigned treatment,insufficient,no focused Pareto intervention
+all,joint controlled-service action,unknown,unknown,scenario-specific,none,none,unsupported,not observed,insufficient,single-service evidence cannot identify joint effects
+all,frontend,+1/-1,1/2,scenario-specific,preregistered client+resource+lifecycle,NEW planned,fixed counterbalanced AB/BA plus A/A,not collected,planned,requires live approval and a reviewed executor

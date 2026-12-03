@@ -1,0 +1,8 @@
+{
+  "fixture_reproduction": "PASS",
+  "fixture_equal_observation_alias": true,
+  "native_workload_screen": "LIMITED_TO_INVENTORY_SUMMARY",
+  "candidate_status": "NO_PROMOTION",
+  "reason": "No causal congestion signal with complete native train/serve semantics is present in the supplied offline payload. Adding a simulator backlog or reconstructed future-arrival feature would violate the observation contract.",
+  "recommended_action": "retain E20 environment; collect request-start/completion/inflight or queue metrics in a later approved measurement stage before proposing an observation change."
+}

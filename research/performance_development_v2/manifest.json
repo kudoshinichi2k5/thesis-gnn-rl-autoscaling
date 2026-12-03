@@ -1,0 +1,14 @@
+{
+  "schema": "d1-aligned-performance-data-v2",
+  "records": 1540,
+  "fit_records": 770,
+  "fit_trace_groups": 4,
+  "aligned_sha256": "2adc3bbd69033521d9f0527f9b7dca936429239720a4d63b8040f8e545db5dad",
+  "source_aligned_sha256": "fcd8a6844e4f3c3cc1e12edeb1cbf9b0addbf606ed5c105fcd75208b443377a6",
+  "raw_train_package_sha256": "c0a2274dd1242f842ea7366a226ce82d7d00e2b2c5de7760fa98c67bf112b7ee",
+  "slo_threshold_ms": 500,
+  "slo_threshold_role": "thesis analysis threshold, not inferred from raw metadata",
+  "cohorts": "start and completion stored separately; validation/control remain unavailable",
+  "sealed_test_accessed": false,
+  "model_fitting_performed": false
+}

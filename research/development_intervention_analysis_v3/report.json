@@ -1,0 +1,75 @@
+{
+  "schema": "d2-development-intervention-descriptive-v1",
+  "source_package_sha256": "f82fffb7d2549cdd60c95b7b547ad67b4c9ab9568598fa54cc5df96e24348a93",
+  "d1_command_counts": [
+    {
+      "split": "control",
+      "role": "drift_control",
+      "command_events_recorded": 9,
+      "command_events_usable": 9,
+      "action_groups_usable": 9
+    },
+    {
+      "split": "train",
+      "role": "study",
+      "command_events_recorded": 33,
+      "command_events_usable": 33,
+      "action_groups_usable": 33
+    },
+    {
+      "split": "validation",
+      "role": "study",
+      "command_events_recorded": 136,
+      "command_events_usable": 136,
+      "action_groups_usable": 32
+    }
+  ],
+  "d1_same_trace_same_observed_desired_vector_different_runs": 3,
+  "comparisons": [
+    {
+      "service": "frontend",
+      "control": "pilot_01_frontend_AAA",
+      "treatment": "pilot_05_frontend_ABA",
+      "design": "A hold versus A-to-B at first boundary; third phase is carryover",
+      "same_original_deployment_snapshot": true,
+      "observed_session_id_sets_equal": true,
+      "session_ids_do_not_verify_scheduled_trace": true,
+      "action_up_ready_interval_sec": [
+        11.262860298156738,
+        16.60469627380371
+      ],
+      "action_down_ready_interval_sec": [
+        0.0,
+        0.7274842262268066
+      ],
+      "traffic_draining_verified": false,
+      "independent_workload_trace_groups": 1
+    },
+    {
+      "service": "currencyservice",
+      "control": "pilot_02_currencyservice_AAA",
+      "treatment": "pilot_04_currencyservice_ABA",
+      "design": "A hold versus A-to-B at first boundary; third phase is carryover",
+      "same_original_deployment_snapshot": true,
+      "observed_session_id_sets_equal": true,
+      "session_ids_do_not_verify_scheduled_trace": true,
+      "action_up_ready_interval_sec": [
+        6.3140294551849365,
+        11.891337633132936
+      ],
+      "action_down_ready_interval_sec": [
+        0.0,
+        0.659400463104248
+      ],
+      "traffic_draining_verified": false,
+      "independent_workload_trace_groups": 1
+    }
+  ],
+  "limitations": [
+    "Matched nominal window offsets do not prove identical actual scheduled arrivals.",
+    "Only one MMPP trace; runs/windows are not independent traces and no valid uncertainty interval is available.",
+    "Phase 3 has prior treatment; no matched hold-B control exists for downscaling.",
+    "Completion and start cohorts differ; neither request drain nor counterfactual errors are identified.",
+    "Original baseline snapshots do not establish full physical/terminating inventory or all background states at every boundary."
+  ]
+}

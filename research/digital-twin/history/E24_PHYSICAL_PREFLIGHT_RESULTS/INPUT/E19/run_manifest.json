@@ -1,0 +1,728 @@
+{
+  "schema": "e19_fresh_instrumented_v1",
+  "research_only": true,
+  "scientific_go": false,
+  "deployable": false,
+  "sealed_test_accessed": false,
+  "evaluation_scope": "8 known D1 TRAIN development cases for plateau plus 64 separate synthetic development cases at latest checkpoint; no final TEST",
+  "frontend_experiment": "preregistered but not executed; excluded from validation claims",
+  "source_environment_sha256": "e8b35a3517fd6f1ce53478de16a4c53b46f007d63da0fb942fdf39a3ae8af48a",
+  "reference_mixed_reset_sha256": "a5f651ae090f344540fb49d22f832b30ea5216df05c643ffe88ae09963fd8932",
+  "mixed_reset_sha256": "e1f877ca123dac71ac5d2b19cea76dbb6e1f70478b0594720db00b9d6b33769d",
+  "frozen_checkpoint_sha256": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+  "calibration_sha256": "dce5a6217a45d266e50491609b24728fdc38922252cb81bdde72c89477045249",
+  "data_manifest_sha256": "bfb951f3ecd210becee38bac615ee4c35cf77c1645e08cd89ba7a7992955489a",
+  "seeds": [
+    2028
+  ],
+  "target_steps_per_policy": 245760,
+  "primary": "fresh E18-matched training with in-run diagnostics",
+  "augmentation": false,
+  "arrival_multiplier_augmentation": false,
+  "synthetic_workload_realizations": true,
+  "training_initial_modes": [
+    "recorded",
+    "minimum"
+  ],
+  "action_space": "Discrete(21)",
+  "deadline_ms": 1623.1597898351897,
+  "pod_budget": 18,
+  "scenarios": [
+    "original",
+    "refit_all",
+    "leave_one_out_0be3821898ff1bf27850",
+    "leave_one_out_1dd565e9b789d6b6cb22",
+    "leave_one_out_294e916740b8975d3498",
+    "leave_one_out_2f99bf4a758a62afec6e",
+    "leave_one_out_36a2426ee8d787dc2ae3",
+    "leave_one_out_37bac30acf5e38fa82af",
+    "leave_one_out_757704ff4222a6ff69c2"
+  ],
+  "runtime": {
+    "python": "3.13.18",
+    "sb3": "2.9.2",
+    "sb3_contrib": "2.9.2",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3"
+  },
+  "limitations": [
+    "Conditional sensor validation uses same-bin real completions and available replicas as Ready proxy, not autonomous simulator replay or exact measurement clock parity",
+    "D1 TRAIN sub-splits share arrival traces and frozen predictor was fitted on D1 TRAIN",
+    "Single bottleneck client-equivalent fluid queue; CPU cap is candidate, no independent saturation fit",
+    "QoS model observational, not identified causal effect; no HTTP error model; p95 proxy is a mean of bin-level predictions, not episode p95; reward redesigned with original weights",
+    "Session operations approximated using causal lagged planned operation counts; no response-dependent session fidelity",
+    "Redis zero sampled channels are imputation convention; all sensors modeled; startup timers fitted to sampled Ready intervals where supported; fallback candidate assumptions, available used as Ready proxy in fit",
+    "CPU coefficient ensemble is TRAIN-derived model sensitivity, not empirical saturation or a physical probability distribution. All parameter sets seen during training. Synthetic development bank previously viewed; not a blind test.",
+    "Native generator source hash differs from historical collection, but simulator-effective 10s counts and event counts must match all 11 D1 TRAIN runs; synthetic realizations retain native parameters but are not real-cluster evidence.",
+    "Fixed-budget evaluation, regardless of observed plateau. No deployment approval. Prior E13/E14/E16 are historical development evidence, not input models.",
+    "E18 is a development experiment, not convergence proof or independent test. Initial source selection remains conditional."
+  ],
+  "runs": [
+    {
+      "policy": "PREDICTIVE_PPO",
+      "seed": 2028,
+      "status": "TARGET_REACHED",
+      "steps": 245760,
+      "latest_sha256": "cbde07b2c164b9e3d6ba0222e13ccca62fafb88ee843afca207796c83b960b7c",
+      "best_development_step": 172032,
+      "best_development_return": -1.8168871722965065,
+      "first_operational_plateau_step": null,
+      "plateau_at_final_budget": false,
+      "learning_rate": 3e-05,
+      "entropy_coefficient": 0.005,
+      "stability_status": "CAP_REACHED_NOT_STABLE"
+    }
+  ],
+  "status": "E19_COMPLETE",
+  "baseline_execution": false,
+  "final_evaluation_executed": false,
+  "previous_ppo_checkpoint_loaded": false,
+  "previous_ppo_results_loaded": false,
+  "planned_fresh_training_seeds": [
+    2028
+  ],
+  "training_hyperparameters": {
+    "n_envs": 1,
+    "n_steps": 2048,
+    "batch_size": 64,
+    "n_epochs": 5,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.005,
+    "max_grad_norm": 0.5,
+    "target_kl": 0.03
+  },
+  "learning_rate_schedule": {
+    "kind": "absolute_step_chunk_linear",
+    "initial": 0.0003,
+    "decay_start": 65536,
+    "decay_end": 196608,
+    "floor": 3e-05
+  },
+  "entropy_schedule": {
+    "kind": "constant",
+    "value": 0.005
+  },
+  "observation_dims": {
+    "PREDICTIVE_PPO": 225
+  },
+  "observation_extension": {
+    "schema": "v42_causal_history_225d_v1",
+    "base_observation_dim": 105,
+    "added_observation_dim": 120,
+    "observation_dim": 225,
+    "source": "same complete causal node history as frozen GAT-GRU; no extra telemetry channels",
+    "base_contract": "policy_representation.json",
+    "history_bins": 18,
+    "bin_seconds": 10,
+    "block_bins": 3,
+    "order": "oldest-to-newest block, controlled service, cpu/rps",
+    "controlled_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "controlled_services": [
+      "frontend",
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "shippingservice"
+    ],
+    "node_features": [
+      "rps_in",
+      "rps_in_delta",
+      "rps_per_replica",
+      "latency_p50_ms",
+      "latency_p95_ms",
+      "cpu_cores",
+      "mem_mib",
+      "net_rx_kBps",
+      "net_tx_kBps",
+      "replicas"
+    ],
+    "cpu_index": 5,
+    "rps_index": 0,
+    "cpu_scale": [
+      0.620540201663971,
+      0.061950698494911194,
+      0.18899628520011902,
+      0.08660859614610672,
+      0.623792290687561,
+      0.03646359220147133,
+      0.024251898750662804,
+      0.26478487253189087,
+      0.33759215474128723,
+      0.047699399292469025,
+      0.04704410210251808
+    ],
+    "rps_scale": [
+      8.899999618530273,
+      4.199999809265137,
+      9.699999809265137,
+      1.0,
+      37.329994201660156,
+      1.0,
+      1.0,
+      44.42999267578125,
+      5.0,
+      1.0,
+      5.92999267578125
+    ],
+    "transform": "nonnegative channel values, 30s arithmetic mean then log1p(mean/TRAIN scale)",
+    "deployment_validation": "NOT_RUN; require same complete aligned raw history; no zero-fill new missing data"
+  },
+  "capacity_ensemble": {
+    "schema": "e13_train_only_capacity_sensitivity_ensemble",
+    "sampling": "balanced shuffled blocks over family, trace slot, initial mode and capacity scenario",
+    "source": "E11-S: original frozen calibration, full D1 7-fit-run nonnegative least-squares refit, seven leave-one-fit-run-out refits (CPU versus replicas and client completion RPS 10s); not empirical saturation or a probability distribution of real capacity",
+    "scenario_order": [
+      "original",
+      "refit_all",
+      "leave_one_out_0be3821898ff1bf27850",
+      "leave_one_out_1dd565e9b789d6b6cb22",
+      "leave_one_out_294e916740b8975d3498",
+      "leave_one_out_2f99bf4a758a62afec6e",
+      "leave_one_out_36a2426ee8d787dc2ae3",
+      "leave_one_out_37bac30acf5e38fa82af",
+      "leave_one_out_757704ff4222a6ff69c2"
+    ],
+    "services": [
+      "frontend",
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "redis-cart",
+      "shippingservice"
+    ],
+    "coefficients": {
+      "original": [
+        [
+          0.04380797532290308,
+          0.00880808444735227
+        ],
+        [
+          0.019047623496906807,
+          0.00030844072287473343
+        ],
+        [
+          0.001830767865609041,
+          0.002911830485383741
+        ],
+        [
+          0.0,
+          0.0008930099437889757
+        ],
+        [
+          0.05697519868825019,
+          0.008636370052501972
+        ],
+        [
+          0.0,
+          0.0003866574445537566
+        ],
+        [
+          0.0,
+          0.00023732407983558649
+        ],
+        [
+          0.00739807100088399,
+          0.0038553929115636228
+        ],
+        [
+          0.0,
+          0.004741492566122022
+        ],
+        [
+          0.0032612721954659515,
+          0.0004588884843968749
+        ],
+        [
+          0.0,
+          0.0005687262678544732
+        ]
+      ],
+      "refit_all": [
+        [
+          0.0467657108564677,
+          0.0084629435237356
+        ],
+        [
+          0.0184429441950625,
+          0.0003145870188718
+        ],
+        [
+          0.0045031569117775,
+          0.0027565574139308
+        ],
+        [
+          0.0,
+          0.0008760915354203
+        ],
+        [
+          0.0625617694409836,
+          0.0082409772185078
+        ],
+        [
+          0.0,
+          0.0003803954322495
+        ],
+        [
+          0.0,
+          0.0002325938794034
+        ],
+        [
+          0.0106500495082619,
+          0.0036338886189267
+        ],
+        [
+          0.0,
+          0.0046594877206034
+        ],
+        [
+          0.0043868180968825,
+          0.0004311166681046
+        ],
+        [
+          0.0,
+          0.0005592350154119
+        ]
+      ],
+      "leave_one_out_0be3821898ff1bf27850": [
+        [
+          0.0459630155727174,
+          0.0085621508096667
+        ],
+        [
+          0.0167969256715348,
+          0.0003194800389213
+        ],
+        [
+          0.0050423813639521,
+          0.0027737887732076
+        ],
+        [
+          0.0,
+          0.0009222325280708
+        ],
+        [
+          0.0596320413468991,
+          0.0083020912488599
+        ],
+        [
+          0.0,
+          0.0004012919673652
+        ],
+        [
+          0.0,
+          0.0002473584566829
+        ],
+        [
+          0.0100268639212569,
+          0.0036603352786561
+        ],
+        [
+          0.0,
+          0.0047454187380727
+        ],
+        [
+          0.005061864275313,
+          0.0004313221064923
+        ],
+        [
+          0.0,
+          0.0005828702191994
+        ]
+      ],
+      "leave_one_out_1dd565e9b789d6b6cb22": [
+        [
+          0.0396477335550397,
+          0.0089907612225825
+        ],
+        [
+          0.0213179331041304,
+          0.0001846850665844
+        ],
+        [
+          0.0041869354324039,
+          0.0028485027474207
+        ],
+        [
+          0.0,
+          0.0009888791060636
+        ],
+        [
+          0.0647557814392024,
+          0.0080832524452569
+        ],
+        [
+          0.0,
+          0.0004201268390498
+        ],
+        [
+          0.0,
+          0.000260049162202
+        ],
+        [
+          0.0109119838876738,
+          0.0037399574123404
+        ],
+        [
+          0.0,
+          0.0048481516923875
+        ],
+        [
+          0.0035350511212816,
+          0.0004665984040018
+        ],
+        [
+          0.0,
+          0.0006015861917054
+        ]
+      ],
+      "leave_one_out_294e916740b8975d3498": [
+        [
+          0.0458536833189463,
+          0.0085112651460458
+        ],
+        [
+          0.0144346884778716,
+          0.0005324116488493
+        ],
+        [
+          0.0059062817383662,
+          0.0025390541517767
+        ],
+        [
+          0.0,
+          0.0006745526121669
+        ],
+        [
+          0.0608068363338592,
+          0.0084142452814381
+        ],
+        [
+          0.0,
+          0.0002956770528164
+        ],
+        [
+          0.0,
+          0.000169907392728
+        ],
+        [
+          0.0061872273184537,
+          0.003748745541959
+        ],
+        [
+          0.0,
+          0.0042152581273889
+        ],
+        [
+          0.004887759589851,
+          0.000395702428503
+        ],
+        [
+          0.0,
+          0.0004722812638955
+        ]
+      ],
+      "leave_one_out_2f99bf4a758a62afec6e": [
+        [
+          0.0636294934797968,
+          0.007484969462986
+        ],
+        [
+          0.0260899101350787,
+          0.0001358091364463
+        ],
+        [
+          0.0061152278415343,
+          0.0026947997009904
+        ],
+        [
+          0.0,
+          0.0009026055923823
+        ],
+        [
+          0.0849591334869584,
+          0.007298595066543
+        ],
+        [
+          0.0,
+          0.0003876863423671
+        ],
+        [
+          0.0,
+          0.0002385369540792
+        ],
+        [
+          0.0160150296894187,
+          0.0034319734102434
+        ],
+        [
+          0.0,
+          0.0047095214660136
+        ],
+        [
+          0.0036768071280837,
+          0.0004482878520018
+        ],
+        [
+          0.0,
+          0.0005691209168935
+        ]
+      ],
+      "leave_one_out_36a2426ee8d787dc2ae3": [
+        [
+          0.0486293925969728,
+          0.0082678692812637
+        ],
+        [
+          0.0217052359927663,
+          0.0001648588591512
+        ],
+        [
+          0.0041595765022165,
+          0.0028469621477164
+        ],
+        [
+          0.0,
+          0.000991236265024
+        ],
+        [
+          0.0664495859429734,
+          0.0078348359070808
+        ],
+        [
+          0.0,
+          0.0004202531192219
+        ],
+        [
+          0.0,
+          0.0002605054069239
+        ],
+        [
+          0.0110000974441345,
+          0.0037422300752365
+        ],
+        [
+          0.0,
+          0.0048754121090079
+        ],
+        [
+          0.0034527578375782,
+          0.0004711219021794
+        ],
+        [
+          0.0,
+          0.0006045873062911
+        ]
+      ],
+      "leave_one_out_37bac30acf5e38fa82af": [
+        [
+          0.0460197740647704,
+          0.0085690333867142
+        ],
+        [
+          0.0139461099908784,
+          0.0005577405308942
+        ],
+        [
+          0.0054506054044818,
+          0.0026025925906808
+        ],
+        [
+          0.0,
+          0.0006701661418927
+        ],
+        [
+          0.0479013113170649,
+          0.0093972456015093
+        ],
+        [
+          0.0,
+          0.0003193780208829
+        ],
+        [
+          0.0,
+          0.0001923011841783
+        ],
+        [
+          0.0126172271339352,
+          0.0033137147609642
+        ],
+        [
+          0.0,
+          0.0043755379702514
+        ],
+        [
+          0.0056063109062435,
+          0.0003554536401158
+        ],
+        [
+          0.0,
+          0.0004733874007461
+        ]
+      ],
+      "leave_one_out_757704ff4222a6ff69c2": [
+        [
+          0.0430325244196226,
+          0.0085765883305989
+        ],
+        [
+          0.016028696726235,
+          0.0003217151224559
+        ],
+        [
+          0.0019692711607177,
+          0.0028948693462921
+        ],
+        [
+          0.0,
+          0.0009306756141886
+        ],
+        [
+          0.0571151091336577,
+          0.0083054383576822
+        ],
+        [
+          0.0,
+          0.0003997847798773
+        ],
+        [
+          0.0,
+          0.0002462857644433
+        ],
+        [
+          0.010370479775573,
+          0.0036581779621009
+        ],
+        [
+          0.0,
+          0.0047533746860596
+        ],
+        [
+          0.0047053576956598,
+          0.0004338355886582
+        ],
+        [
+          0.0,
+          0.0005884963141986
+        ]
+      ]
+    },
+    "scenario_id_in_observation": false,
+    "unchanged": [
+      "reward",
+      "limits",
+      "lifecycle",
+      "action masks",
+      "normalizers",
+      "GAT-GRU",
+      "workload distribution"
+    ],
+    "evaluation": "E12 matched development panel; parameter sets seen during training, not independent test"
+  },
+  "convergence_rule": {
+    "min_steps": 65536,
+    "window": 5,
+    "interval": 8192,
+    "mean_abs_tol": 0.1,
+    "mean_rel_tol": 0.05,
+    "case_range_tol": 0.25,
+    "action_agreement_min": 0.9,
+    "probe_at_steps": 32768,
+    "minimum_stop_steps": 237568
+  },
+  "checkpoint_selection": "latest at matched 245760 steps; no early stopping or best-model selection",
+  "workload_sampling": {
+    "mode": "shuffled full factorial reset blocks",
+    "train_seed_range": [
+      930001,
+      930032
+    ],
+    "development_seed_range": [
+      940001,
+      940008
+    ],
+    "native_intensity": "original D1 TRAIN multipliers, no arbitrary intensity augmentation",
+    "synthetic_fit_realizations": 128,
+    "synthetic_dev_realizations": 32,
+    "vendor_sha256": {
+      "arrival_models.py": "dd6fe9c916305c6de5dfcabac971cdc8bb62035ae43c332ca6f74ec869c13225",
+      "mmpp.py": "b367822bd0e9fef0d0eefbba6a63b07022a2bd0ba4fb69d6778c4cf01724e474",
+      "nhpp.py": "9d15668c300543d640b2c49c5acb065296a3f8acb2fe5f1682b07f262c7ea77c",
+      "onoff.py": "55b9d636ed8ed8632c00e2645a13f20e1325e1b2ed1b1b71222421247bb0cd92",
+      "pareto.py": "8c861ff1827e8505b5dba78787e2652c322dc22e478be779a256814c7f404346"
+    },
+    "calibration_fit_unchanged": true,
+    "synthetic_telemetry_is_not_real": true
+  },
+  "diagnostics_revision": "E19 probability drift, paired stochastic returns, current-policy one-action swap",
+  "predictive_reference_status": "fresh seed 2028, no prior PPO",
+  "diagnostics_scope": {
+    "ppo_update_interval": 2048,
+    "family_interval": 8192,
+    "synthetic_panel_interval": 32768,
+    "synthetic_panel": "first predeclared dev item per family, both modes; diagnostic only",
+    "reward_components": [
+      "r_qos",
+      "r_resource",
+      "r_churn"
+    ],
+    "reversal_penalty_exists": false,
+    "official_inference_preflight_episodes": 8
+  },
+  "diagnostic_gates": "unchanged; no numeric PPO diagnostic is a standalone convergence gate",
+  "reset_coverage": {
+    "total_slots": 2376,
+    "episodes": 4096,
+    "original_unique": 1965,
+    "original_missing": 411,
+    "balanced_unique": 2376,
+    "balanced_missing": 0,
+    "scope": "family, trace slot, initial mode, capacity scenario"
+  },
+  "e18_reset_cell_sha256": "7f71064fe28a6c246f78af8bc6139a38f482f192373a340483b99b737f9f9e19",
+  "locked_evaluation_executed": false,
+  "robustness_episodes": 144,
+  "fresh_seed_plateau_at_matched_budget": false,
+  "baseline_reset_inventory_match": null,
+  "all_three_reset_inventories_match": null,
+  "quality_decision": "REVIEW_REQUIRED",
+  "fresh_training_steps": 245760,
+  "episodes": 8,
+  "decisions": 480,
+  "synthetic_development_episodes": 64,
+  "synthetic_development_decisions": 3840,
+  "elapsed_session_seconds": 2276.072958596,
+  "actual_reset_coverage": 2376,
+  "reset_schedule_verified": true,
+  "e19_diagnostics_complete": true,
+  "e19_diagnostic_counts": {
+    "stochastic": 160,
+    "branch_cases": 32,
+    "probe_summary": 36,
+    "errors": 0
+  },
+  "ppo_checkpoint_inputs": false,
+  "ppo_checkpoint_reloads": false
+}

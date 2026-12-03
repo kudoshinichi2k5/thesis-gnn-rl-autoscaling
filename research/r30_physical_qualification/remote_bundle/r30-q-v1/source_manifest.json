@@ -1,0 +1,48 @@
+{
+  "schema": "r30-remote-q-source-v1",
+  "status": "LOCAL_STAGING_ONLY",
+  "target": "/home/ubuntu/load-testing/r30-q-v1",
+  "venv": "/home/ubuntu/load-testing/.venv",
+  "files": [
+    {
+      "path": "r30_remote_runner.py",
+      "sha256": "d8d294ea4d6c8e434bed3d0b8ef3cb870465871e6e35211598f19949dbf1f32d"
+    },
+    {
+      "path": "locustfile.py",
+      "sha256": "3a92f6d126b567008ee172dd3001273de139bd9e974ac09cc2093de75060d0c4"
+    },
+    {
+      "path": "arrival_models.py",
+      "sha256": "dd6fe9c916305c6de5dfcabac971cdc8bb62035ae43c332ca6f74ec869c13225"
+    },
+    {
+      "path": "d3_locust_adapter.py",
+      "sha256": "59b771eaf3542531dcb6d376256a3bc60fae0d4b666d811790e81397218abb0e"
+    },
+    {
+      "path": "d3_e2e_contract.py",
+      "sha256": "6618cdb51338bf62bda259c9439e462d9a4bb213d066b53ae05ff090b1f4c18a"
+    },
+    {
+      "path": "scenarios/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "scenarios/nhpp.py",
+      "sha256": "9d15668c300543d640b2c49c5acb065296a3f8acb2fe5f1682b07f262c7ea77c"
+    },
+    {
+      "path": "scenarios/mmpp.py",
+      "sha256": "b367822bd0e9fef0d0eefbba6a63b07022a2bd0ba4fb69d6778c4cf01724e474"
+    },
+    {
+      "path": "scenarios/onoff.py",
+      "sha256": "55b9d636ed8ed8632c00e2645a13f20e1325e1b2ed1b1b71222421247bb0cd92"
+    },
+    {
+      "path": "scenarios/pareto.py",
+      "sha256": "8c861ff1827e8505b5dba78787e2652c322dc22e478be779a256814c7f404346"
+    }
+  ]
+}

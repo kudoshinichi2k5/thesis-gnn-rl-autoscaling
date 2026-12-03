@@ -1,0 +1,1651 @@
+{
+  "schema": "r31-up-lifecycle-baseline-v1",
+  "attempt_result": {
+    "attempt_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa",
+    "arm_id": "R31-DEV-00-frontend-UP-low-02-UP",
+    "status": "FAILED",
+    "primary_error": "GateError('remote_safety_lag')",
+    "cleanup_errors": []
+  },
+  "baseline_replicas_ready": true,
+  "uids_templates_unchanged": true,
+  "hpa_count": 0,
+  "deployment_comparison": [
+    {
+      "service": "frontend",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "after_ready": 1,
+      "same_uid": true,
+      "same_template": true
+    },
+    {
+      "service": "adservice",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "after_ready": 1,
+      "same_uid": true,
+      "same_template": true
+    },
+    {
+      "service": "cartservice",
+      "before_replicas": 2,
+      "after_replicas": 2,
+      "after_ready": 2,
+      "same_uid": true,
+      "same_template": true
+    },
+    {
+      "service": "checkoutservice",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "after_ready": 1,
+      "same_uid": true,
+      "same_template": true
+    },
+    {
+      "service": "currencyservice",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "after_ready": 1,
+      "same_uid": true,
+      "same_template": true
+    },
+    {
+      "service": "emailservice",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "after_ready": 1,
+      "same_uid": true,
+      "same_template": true
+    },
+    {
+      "service": "paymentservice",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "after_ready": 1,
+      "same_uid": true,
+      "same_template": true
+    },
+    {
+      "service": "productcatalogservice",
+      "before_replicas": 2,
+      "after_replicas": 2,
+      "after_ready": 2,
+      "same_uid": true,
+      "same_template": true
+    },
+    {
+      "service": "recommendationservice",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "after_ready": 1,
+      "same_uid": true,
+      "same_template": true
+    },
+    {
+      "service": "shippingservice",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "after_ready": 1,
+      "same_uid": true,
+      "same_template": true
+    },
+    {
+      "service": "redis-cart",
+      "before_replicas": 1,
+      "after_replicas": 1,
+      "after_ready": 1,
+      "same_uid": true,
+      "same_template": true
+    }
+  ],
+  "events": {
+    "ACTION_INTENT": [
+      {
+        "time_utc": "2026-12-01T02:41:26.604039+00:00",
+        "event": "ACTION_INTENT",
+        "attempt_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa",
+        "request_epoch": 1796092886.6040251,
+        "service": "frontend",
+        "from_replicas": 1,
+        "target": 2,
+        "resource_version": "5083201"
+      }
+    ],
+    "ACTION_ACK": [
+      {
+        "time_utc": "2026-12-01T02:41:27.286833+00:00",
+        "event": "ACTION_ACK",
+        "attempt_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa",
+        "request_epoch": 1796092886.6040251,
+        "ack_epoch": 1796092887.2868035,
+        "service": "frontend",
+        "target": 2,
+        "deployment_uid": "4a1b67f7-23e3-40ad-b84c-4781157e59d1",
+        "resource_version": "6223636"
+      }
+    ],
+    "READY_OBSERVED": [
+      {
+        "time_utc": "2026-12-01T02:41:55.395454+00:00",
+        "event": "READY_OBSERVED",
+        "attempt_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa",
+        "epoch": 1796092915.3954418
+      }
+    ],
+    "RESTORE_INTENT": [
+      {
+        "time_utc": "2026-12-01T02:45:55.726454+00:00",
+        "event": "RESTORE_INTENT",
+        "attempt_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa",
+        "service": "frontend",
+        "observed_resource_version": "6223694"
+      }
+    ],
+    "RESTORE_ACK": [
+      {
+        "time_utc": "2026-12-01T02:45:56.496361+00:00",
+        "event": "RESTORE_ACK",
+        "attempt_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa",
+        "service": "frontend",
+        "resource_version": "6224005"
+      }
+    ],
+    "BASELINE_VERIFIED": [
+      {
+        "time_utc": "2026-12-01T02:46:18.540789+00:00",
+        "event": "BASELINE_VERIFIED",
+        "attempt_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa"
+      }
+    ],
+    "PRIMARY_FAILURE": [
+      {
+        "time_utc": "2026-12-01T02:45:39.651852+00:00",
+        "event": "PRIMARY_FAILURE",
+        "attempt_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa",
+        "error": "GateError('remote_safety_lag')"
+      }
+    ],
+    "STOP_CONFIRMED": [
+      {
+        "time_utc": "2026-12-01T02:45:46.279966+00:00",
+        "event": "STOP_CONFIRMED",
+        "attempt_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa"
+      }
+    ],
+    "PARTIAL_EVIDENCE_COPIED": [
+      {
+        "time_utc": "2026-12-01T02:45:49.207291+00:00",
+        "event": "PARTIAL_EVIDENCE_COPIED",
+        "attempt_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa"
+      }
+    ]
+  },
+  "frontend_pod_samples": [
+    {
+      "sample_epoch": 1796092588.3198016,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092602.1516194,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092615.812593,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092629.107793,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092641.2720072,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092653.2894173,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092667.690628,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092682.7843368,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092695.2288687,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092708.6276796,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092721.460002,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092735.6724002,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092749.6295567,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092762.3136284,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092775.6328802,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092788.7460647,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092801.7090254,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092816.5398018,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092829.136982,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092842.762344,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092857.5125494,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092870.520001,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092885.8668208,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092900.868593,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": false,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796092900.868593,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092914.6850495,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796092914.6850495,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092928.8450358,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796092928.8450358,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092942.5817442,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796092942.5817442,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092956.7182388,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796092956.7182388,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092970.860773,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796092970.860773,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092984.9461253,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796092984.9461253,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796092997.9134336,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796092997.9134336,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796093011.731138,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796093011.731138,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796093026.2252283,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796093026.2252283,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796093041.116493,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796093041.116493,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796093054.849386,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796093054.849386,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796093067.736445,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796093067.736445,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796093081.8084319,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796093081.8084319,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796093097.3751957,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796093097.3751957,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796093115.3091302,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796093115.3091302,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796093132.6226056,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796093132.6226056,
+      "event": "STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796093155.7086062,
+      "event": "CLEANUP_STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "ad9a8ac2-4f67-4743-9da9-3ee1e4a671a4",
+      "pod_name": "frontend-86ccb7f976-7qrr9",
+      "node": "node-app-worker-1",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://64ae97fa0223ad1f86980b19fc5b1fa15bedd4bba9eb12db5ecb5bb9a0087f32",
+        "istio-init": "containerd://f8c2d69d3ff4867a4e18456f28a0bc4af053c6313ac0c1c60f940753ee85038b",
+        "istio-proxy": "containerd://3f1d1e6f8f330efde5440163a399c3e339470b61ef4a1cd3e2b40ca53266392e"
+      }
+    },
+    {
+      "sample_epoch": 1796093155.7086062,
+      "event": "CLEANUP_STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796093164.4028852,
+      "event": "RESTORE_STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    },
+    {
+      "sample_epoch": 1796093177.7481987,
+      "event": "RESTORE_STATE_SAMPLE",
+      "service": "frontend",
+      "pod_uid": "5774ce87-c089-4f11-81aa-cb58ddce8f3f",
+      "pod_name": "frontend-86ccb7f976-x4bll",
+      "node": "node-app-worker-2",
+      "phase": "Running",
+      "deletion_timestamp": null,
+      "ready": true,
+      "effective_request": {
+        "cpu": 0.25,
+        "memory": 268435456.0
+      },
+      "app_only_request": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "container_ids": {
+        "server": "containerd://51f307f6e7f710fa6e0b8663b3d7d82936c850b383ca582df2064b2271e366ef",
+        "istio-init": "containerd://3d1adcb5cc273482e9bb984180105cbd94404bd6ee4a6803fa9acd71f49576a7",
+        "istio-proxy": "containerd://a9722ae16ef58d0c8eab0582f3c3d97e2c12b31be09861a958139f3725143362"
+      }
+    }
+  ]
+}

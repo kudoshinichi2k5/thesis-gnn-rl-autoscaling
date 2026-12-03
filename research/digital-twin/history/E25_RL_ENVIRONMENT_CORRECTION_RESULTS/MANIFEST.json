@@ -1,0 +1,19 @@
+{
+  "schema": "e25-rl-environment-correction-v1",
+  "decision": "NO-GO_PROMOTION_RETAIN_E20",
+  "files": {
+    "EXECUTIVE_DECISION_VI.md": "71eeca00ee975889a5d859be2c6ed8a28d9436dfde7d0f540ca6154cac607ef6",
+    "NEXT_FRESH_PPO_SPEC.md": "b3ed4a88177afd0008670ea17be00c69beec0a880264fb0bc5ec7eed1cfd3f56",
+    "REPORT_VI.md": "d711b083e58cdb6f84c7a885ead4ec759ac3a51c950e50b5261905935490e64b",
+    "CANDIDATE_SOURCE/observability_candidate.py": "26f0d6dab297f7c51f8e714dc2fdd0673e8180c0443ce26724328e5f2e449215",
+    "CANDIDATE_SOURCE/run_e25_offline.py": "76112ccfccb8fed9514b4ff9affd86e2bfdeb234bfa87f3e60e5c2cac364b06e",
+    "FEATURE_PROVENANCE/README_VI.md": "a47646252a62831f91ee55792e6f738c174fb5ac622b2f1110590e8b3b015f7a",
+    "MATCHED_VALIDATION/acceptance_criteria.json": "9f9b3b9f9ddad0551bbfd8091e6811eaa579be1de39791a900c0e88d61e8c014",
+    "MATCHED_VALIDATION/decision.json": "289a1b1cd20a7abb9917e97efa0974b8c2767a9f079f05cf46d2b2c566e103be",
+    "NATIVE_WORKLOAD_DIAGNOSTICS/inventory_rows.json": "d60865172532b1bfed233160d8400cc08180961b59b0afce1444eccefd2c2fc2",
+    "NATIVE_WORKLOAD_DIAGNOSTICS/inventory_summary.json": "e0b4f0c83da21530542ce9ba80f0e54f7c1fba198fadc5035e65210a85be83e5",
+    "OBSERVABILITY_AUDIT/E25_RL_OBSERVABILITY_FIXTURE.zip": "a1bbac66c25b42a0abc9be85a0692278f1ae34a38ca28c7c4e6a857372ad4923",
+    "OBSERVABILITY_AUDIT/fixture_reproduction.json": "4ba0ff4bd6068fcbcd12c040d7e6688683c76cdd8a866a3decebe3d9af5d357a",
+    "TESTS_AND_RESULTS/test_e25_offline.py": "39fe9fb2f05459cdf6c4ae10245c34ffc6babb8949e15fa0a62ca6fe3956a253"
+  }
+}

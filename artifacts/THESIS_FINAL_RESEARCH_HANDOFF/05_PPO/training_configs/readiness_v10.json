@@ -1,0 +1,18 @@
+{
+  "decision": "DO_NOT_TRAIN_MAIN_PREDICTIVE_PPO",
+  "structural_closed_loop_verified": true,
+  "main_reason": "Semantic feature mismatch, not checkpoint loading or evidence PPO reward is wrong",
+  "blocking_findings": [
+    "mem_mib: 100% missing zero sentinel, not a measurement",
+    "net_rx_kBps: 100% missing zero sentinel, not a measurement",
+    "net_tx_kBps: 100% missing zero sentinel, not a measurement",
+    "Simulator RPS / D1 sampled-span RPS contract unresolved",
+    "Per-edge source RPC instrumentation not validated",
+    "Latency surrogates not independently validated against K3s"
+  ],
+  "nonblocking_diagnostics": [
+    "V7 CPU optimization NOT applied; Kaggle source hashes differ",
+    "Edge inputs unchanged post-action for: mmpp,nhpp,onoff (not necessarily wrong absent a bottleneck)"
+  ],
+  "next_action": "Patch observer in authoritative repo; fit/calibrate on D1 TRAIN; validate held-out development; regression-test paired trajectories; freeze source hashes; then one training run"
+}

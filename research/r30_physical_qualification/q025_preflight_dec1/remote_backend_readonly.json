@@ -1,0 +1,33 @@
+{
+  "context": "default",
+  "server": "https://127.0.0.1:6443",
+  "namespace": "online-boutique",
+  "namespace_uid": "61d42d55-68d5-4c9b-9aaa-6ff803dd18f4",
+  "nodes": [
+    "node-app",
+    "node-app-worker-1",
+    "node-app-worker-2"
+  ],
+  "deployments": {
+    "adservice": 1,
+    "cartservice": 2,
+    "checkoutservice": 1,
+    "currencyservice": 1,
+    "emailservice": 1,
+    "frontend": 1,
+    "paymentservice": 1,
+    "productcatalogservice": 2,
+    "recommendationservice": 1,
+    "redis-cart": 1,
+    "shippingservice": 1
+  },
+  "hpa_count": 0,
+  "node_metric_count": 3,
+  "workload_launches": 0,
+  "scale_writes": 0,
+  "q_snapshot_and_node_usage_gate": "PASS_AT_CAPTURE",
+  "registration_and_resource_version_gate": "PASS_AT_CAPTURE",
+  "remote_source_gate": "PASS_AT_CAPTURE",
+  "loadgen_idle_gate": "PASS_AT_CAPTURE",
+  "prelaunch_telemetry_gate": "PASS_AT_CAPTURE"
+}

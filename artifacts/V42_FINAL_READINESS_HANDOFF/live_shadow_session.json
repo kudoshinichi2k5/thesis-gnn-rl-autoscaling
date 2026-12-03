@@ -1,0 +1,27 @@
+﻿{
+    "schema":  "v42_live_shadow_session_v1",
+    "mode":  "READ_ONLY_SHADOW",
+    "status":  "BLOCKED",
+    "valid_live_decisions":  0,
+    "prometheus":  {
+                       "endpoint":  "http://192.168.120.137:9090",
+                       "result":  "UNREACHABLE",
+                       "probe":  "GET /api/v1/query?query=up",
+                       "error":  "WebException"
+                   },
+    "jaeger":  {
+                   "endpoint":  "http://192.168.120.137:16686",
+                   "result":  "UNREACHABLE",
+                   "probe":  "GET /api/services",
+                   "error":  "WebException"
+               },
+    "kubernetes":  {
+                       "kubectl":  "not available in PATH",
+                       "kubeconfig":  "access denied while checking user profile config"
+                   },
+    "telemetry_bins_collected":  0,
+    "actions_executed":  0,
+    "cluster_mutations":  0,
+    "synthetic_fixture_used_for_live":  false,
+    "reason":  "No reachable telemetry endpoints or accessible Kubernetes read-only client; no live observations fabricated."
+}

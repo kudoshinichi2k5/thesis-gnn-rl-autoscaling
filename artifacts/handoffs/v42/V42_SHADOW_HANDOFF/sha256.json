@@ -1,0 +1,23 @@
+{
+  "forecast_torch.py": "8130421930513c0967b0f7b760e70891b450353cd3792255c58d3a35f8820084",
+  "reduced_calibration.json": "dce5a6217a45d266e50491609b24728fdc38922252cb81bdde72c89477045249",
+  "AGENT_TASK.md": "6bc0b8e945ea7a91bd99862409ae01baa95ac3c8fd8f62add5972b562fab2441",
+  "policy_representation.json": "364b43eafcf5f7ac0f65d00bbe46f393212c42cefe2392e3d28277f133a1543e",
+  "gatgru_inference.py": "e6805cacded095a5284e943d6974a1e39af059c5bcd488c1c1b8cefafff4e541",
+  "README.md": "b5766d5c900269c0085fbc8eece2bca78cd96c4e204fda1954f73f8d627db6bf",
+  "gatgru_measurement_adapter.py": "4ed90a680d456c621c0a280ee6359011c9d8065af20777f8ba303c19aeb40c94",
+  "forecast_data.py": "3ecd638da1cd508789a1f2ed8194d3f71acf819cbaada47a1471e4dc5b244175",
+  "shared_observation_functions.py": "6fe62ef31d68ae9da36e0f2f16b9c3c87f47778b39a12fadf36af3ea37a6fbd1",
+  "shadow_policy.py": "ff063b3464bba71321fd155e35170e4bedc9653742b3a183d9174b3c2030e0fb",
+  "models/PERSISTENCE_PPO.zip": "d6d221bbcb9d3c28ad131403d47c84926db3f9f6dc9459b9bb63465bff7a9bfb",
+  "models/REACTIVE_PPO.zip": "84db2ab8d92eb8fec26c9c2385edfc84763e741974a28d3d4317b1fa8034b593",
+  "models/final_gatgru_finetuned.pt": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+  "models/PREDICTIVE_PPO.zip": "181eee58ac6cf72582463b9cce75c5a513e6e59fc883638234c8ca5545fe79dc",
+  "reference/synthetic_snapshot.json": "9259d2cced0779fd9a8e78f4e50b91d6f6f73deb5859f5dfd1ab4cc4dba46e59",
+  "reference/v42_mixed_initial_persistence_ablation_manifest.json": "7d2ec2da72c19add08f3aa27ce8b4872798d5ed14709a92367758577a20043bb",
+  "reference/v42_mixed_initial_single_seed_manifest.json": "f463d2a0d8adf0bde8010c154fd34970cf0dc205ac555cd85151def220dfecd6",
+  "reference/development_comparison.csv": "bc5dab2c85c8058be5cbc32b9dc06d1d3abc468a0992871dcca12ea876d436fe",
+  "reference/numerical_replay_check.csv": "4c50a831dbf255842c1d351488bd49c44da390a428ae6a65eba07de463b5688e",
+  "live_read_only_collector.py": "0af595874e1ccd1ec1195605a3d40a0476d583a2f5141ebfaacfb1bee74dc735",
+  "tests/test_live_read_only_collector.py": "67c4b65a4a59d57ec7cd33e12bd6240f2b72b0036275834761d5bb546e3ddb7d"
+}

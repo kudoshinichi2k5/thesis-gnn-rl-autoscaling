@@ -1,0 +1,26 @@
+{
+  "schema": "e46-r1-timed-pilot-v1",
+  "status": "READINESS_ONLY_NOT_AUTHORIZED_NOT_EXECUTED",
+  "family": "pareto",
+  "seed": 220100,
+  "load_level": 0.5,
+  "event_hash": "f150101786fae5cc59faf9d5b9600d72130b2009a072e7bbefbdcedc957a2350",
+  "trace_file": "E24_PHYSICAL_PREFLIGHT_RESULTS/QUALIFICATION/CAMPAIGN/REGISTRATION/traces/pareto-220100-0.5.json",
+  "trace_file_sha256": "e6bc778544a258608c0ca0de9a27389cf41f48b5e3dbcf2c325db5ef38088fbf",
+  "trace_suitability": {"status":"PASS_EXISTING_EVIDENCE","basis":"registered E24 Pareto trace, event hash reproduced; E42-E44 established the 500-ms discrepancy; no new outcomes used","limitation":"event size is planned arrivals, not operation count"},
+  "service": "frontend",
+  "baseline": {"frontend": 1, "currencyservice": 1},
+  "anchor_seconds": 300,
+  "duration_seconds": 900,
+  "drain_seconds": 120,
+  "readiness_timeout_seconds": 120,
+  "arms": [
+    {"block_id":"A","order":0,"arm_id":"E46-A-HOLD-1","action":"HOLD","from_replicas":1,"to_replicas":1},
+    {"block_id":"A","order":1,"arm_id":"E46-A-UP-1-2","action":"SCALE_UP","from_replicas":1,"to_replicas":2},
+    {"block_id":"B","order":2,"arm_id":"E46-B-UP-1-2","action":"SCALE_UP","from_replicas":1,"to_replicas":2},
+    {"block_id":"B","order":3,"arm_id":"E46-B-HOLD-1","action":"HOLD","from_replicas":1,"to_replicas":1}
+  ],
+  "accounting": {"threshold_ms":500,"population":"operation starts","errors":"HTTP status >=400 or transport/error","unresolved":"missing end or censored; never impute","resource_cost":"sum(application pod CPU requests x observed lifetime)","receipts":["action API request","API ACK","first Pod Ready","last-not-ready","rollback/restore"]},
+  "safety": {"no_action_before_anchor":true,"hpa_absent_required":true,"rollback_required":true,"max_client_lag_ms":100,"max_telemetry_age_seconds":10},
+  "authorization": {"live_authorization":false,"permitted_arm_ids":[],"operator":null}
+}

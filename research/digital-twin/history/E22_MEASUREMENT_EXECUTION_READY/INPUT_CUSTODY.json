@@ -1,0 +1,29 @@
+{
+  "input_zip_sha256": "a88cf0f87bfa9837c2b65c9e6e521cc1b0638be8bfdff4ecbfeed25e94bc6839",
+  "E21_nested_manifest_verified": 61,
+  "files": {
+    "E19_exact_factorial.csv": "93287baf083ec916f5659e3deaba6dced1cdbd7eefa09bf17bf748c7f2303279",
+    "E19_exact_vs_E21_capacity.csv": "ee4ba60579ed4ade3bc616eff5cecef78142a18083cd30438d01569c32ebe7a2",
+    "E21_PHYSICAL_IDENTIFICATION_EVIDENCE.zip": "68aa76c3a8e271e426169c478f8a4130a5d4aa1077e81af81ed8ca251f22d64d",
+    "E22_RECONCILIATION_VI.md": "3362cce0c71baa0328149307a58b239fe16bf92c667ab0f9b42de8218e51c7ec",
+    "KLTN_MASTER_R7.md": "48516e75412bea9ffc9670e8d69812255feb70858672a9c7afc9980f5d030f0e",
+    "E19/capacity_ensemble_contract.json": "4825a6d17f1419ef2cb1feccb80c75723587d52444ed27c1d8bb42d62289deaa",
+    "E19/e19_first_action_branches.csv": "fcd0e6fdcaa5f2c28b072ae59ca295ef6a4749f79c430f6e451bc6b24b11e653",
+    "E19/e19_probe_drift.csv": "8b8adeced9de4e49397ba8720a02fc6c853746fc1e242630040838e54ecc5102",
+    "E19/e19_stochastic_returns.csv": "7d50dbc5d8ddededbc7948c8e920d4af621c53250b88594cad90ea0bd9cb1e01",
+    "E19/history_observation_contract.json": "0c37f239ba3aaafcf0b6811c8c1bbd318a7256b9fd0baed58a1e4df7963e8134",
+    "E19/native_workload_inventory.json": "c79a0612bbb1d3c776a67d29a66c7c9afb852ded1a9cdf5d6fdeec2b86b759f6",
+    "E19/policy_representation.json": "364b43eafcf5f7ac0f65d00bbe46f393212c42cefe2392e3d28277f133a1543e",
+    "E19/reduced_calibration.json": "dce5a6217a45d266e50491609b24728fdc38922252cb81bdde72c89477045249",
+    "E19/run_manifest.json": "ea1cce5f993412a67ea9b36546c9640b17c967c52a706af4f4ef41da0d83ae60",
+    "E19/training_episode_inventory.csv": "2098600a746c26fd5c332ddc39d42d09ef696817902e2170a1f6ec8e0a9ef26f",
+    "E20/corrected_core_candidate.py": "cdb75a8c655cec0c30b74f2045dfb4454fddfefaff882bd1088c720d59879a7f",
+    "E20/e20_manifest.json": "de3a40512114ff876dc67fc78eb5df118c3bf411e23197c7b8298edbbbc6120e",
+    "E20/e20_paired_deltas.csv": "4a82cf7a356e8256a94512a027d24090c44996bfb3b3aa8a48671917899ddfa8",
+    "E20/e20_replay_summary.csv": "fed62a137b54bb84d2b4d64cf74ffe905a4db2ca510fa8f5e705c08c31d74db8",
+    "E20/quadrature_fixtures.csv": "86830d0f9424aa23fecbad5ff579b36686374fd22c71aa8e533c02c4a1d85b1c",
+    "E20/reduced_calibration.json": "dce5a6217a45d266e50491609b24728fdc38922252cb81bdde72c89477045249",
+    "NOTEBOOK_SOURCE/E19_FRESH_INSTRUMENTED_SINGLE_SEED.ipynb": "aaf035063142262378d7dab11dacc2d4d59c1510fb27adb2c1fa6c5222a1439d",
+    "NOTEBOOK_SOURCE/E20_QUEUE_QUADRATURE_AUDIT.ipynb": "5817b63b8dc46883dbc2a2c5070554c4d7b820e279bab19beeb39510726dcd3e"
+  }
+}

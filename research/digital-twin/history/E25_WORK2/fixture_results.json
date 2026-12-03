@@ -1,0 +1,85 @@
+{
+  "scope": "synthetic structural counterexample; no native arrival replay, PPO, frozen predictor execution, or physical measurements",
+  "capacity": 51.29757046288269,
+  "equal_inputs": {
+    "history": true,
+    "edges": true,
+    "desired": true,
+    "ready": true,
+    "physical": true,
+    "last": true,
+    "mask": true
+  },
+  "anchor_backlog": {
+    "A": 48.58308890815533,
+    "B": 1770.7288611351942
+  },
+  "schedules": {
+    "hold": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "up_currency": [
+      10,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "up_currency_then_frontend": [
+      10,
+      2,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "branches": {
+    "A": {
+      "hold": {
+        "return_180s": -0.00440679546746488,
+        "terminal_backlog": 0.0,
+        "mean_backlog": 1.041105429188578,
+        "cpu_request_core_seconds": 273.59999999999997
+      },
+      "up_currency": {
+        "return_180s": -0.12482784809904361,
+        "terminal_backlog": 0.0,
+        "mean_backlog": 1.041105429188578,
+        "cpu_request_core_seconds": 300.5999999999999
+      },
+      "up_currency_then_frontend": {
+        "return_180s": -0.22551205862535964,
+        "terminal_backlog": 0.0,
+        "mean_backlog": 1.041105429188578,
+        "cpu_request_core_seconds": 323.1
+      }
+    },
+    "B": {
+      "hold": {
+        "return_180s": -5.358062464044739,
+        "terminal_backlog": 637.1661778163107,
+        "mean_backlog": 1203.9475194757524,
+        "cpu_request_core_seconds": 273.59999999999997
+      },
+      "up_currency": {
+        "return_180s": -5.244384337283124,
+        "terminal_backlog": 554.0628048135914,
+        "mean_backlog": 1165.1807081431484,
+        "cpu_request_core_seconds": 300.5999999999999
+      },
+      "up_currency_then_frontend": {
+        "return_180s": -2.5656079627762445,
+        "terminal_backlog": 0.0,
+        "mean_backlog": 519.8591809349505,
+        "cpu_request_core_seconds": 323.1
+      }
+    }
+  }
+}

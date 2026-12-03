@@ -1,0 +1,54 @@
+{
+  "schema": "thesis-dynamics-development-dataset-v1",
+  "sealed_test_accessed": false,
+  "model_fitting_performed": false,
+  "sources": {
+    "d1_panel_manifest_sha256": "4a14b773ad5af6ae00010c9cf283aa06a3b4c303baccbfba8948ff9e74c9f81e",
+    "d2_package_sha256": "f82fffb7d2549cdd60c95b7b547ad67b4c9ab9568598fa54cc5df96e24348a93",
+    "v5_archive_sha256": "f536a5a6ef58ebe55b633e381e0a3d24270f4e95842f5be54958dbe538ac8951"
+  },
+  "d1": {
+    "source_manifest": "d1_expanded_panel_manifest.json",
+    "train_executions": 11,
+    "historical_validation_executions": 8,
+    "control_executions": 3,
+    "trace_groups": 12,
+    "fit_policy": "TRAIN only; historical VALIDATION is development not independent; CONTROL excluded",
+    "panel_modification": "fit_population restricted to TRAIN; legacy_fit_population preserves original flag",
+    "source_manifest_reference_only": true
+  },
+  "d2": {
+    "windows": 252,
+    "role": "development-only reference; completion-cohort, unverified trace identity; not fit"
+  },
+  "v5": {
+    "arms": 4,
+    "transitions_30s": 56,
+    "trace_groups": 1,
+    "role": "development-only intervention; not independent validation or fit"
+  },
+  "cohorts": "D1 panel contains both start and completion p95; v5 uses start cohort; D2 uses completion cohort; select explicit columns and do not pool without raw reconciliation",
+  "uncertainty": "v5 inventory timestamps corrected controller->loadgen; Prometheus clock bound unknown",
+  "limitations": [
+    "D1 physical inventory incomplete",
+    "D2 trace identity and full physical state unverified",
+    "v5 action inside fixed window is not known at window start",
+    "v5 resource cost interpolated only over sampled inventory",
+    "request completion after window retained in start-cohort outcome",
+    "per-Pod request drain unverified",
+    "no independent validation trace"
+  ],
+  "output_sha256": {
+    "action_evidence.json": "88d16501fff13ebe446cb95589886d69484b6e085c626e21d55d69d9cacf1175",
+    "d1_execution_summary.csv": "1b30b321db816132167531e5486b538f70713f91d20224cf0323ee006692f670",
+    "d1_expanded_client_performance_30s.csv": "850a41872a4c6db7343b6339fcd1a7b57dca50d1ccc60be255b7f742acaf633e",
+    "d1_expanded_panel_manifest.json": "4a14b773ad5af6ae00010c9cf283aa06a3b4c303baccbfba8948ff9e74c9f81e",
+    "d1_expanded_state_action_10s.csv": "40884b0b16af38ea1b9aef8f3057914a5928ff0363f097eb43c9c0f26d189463",
+    "d2_action_events.csv": "ec4a36617db487f219076354ec00f254e597805d2944122cb4b0d2e0a89a78ac",
+    "d2_dataset_manifest.json": "e4833b34d8d0051dad1a25840ef76649b5bd64be1e704729779e5746b6d702e8",
+    "d2_pilot_windows_enriched.csv": "e00d0569d57aa06061d0aff0ffb9706734177f5d24d58f6a5f5c779f26cc6334",
+    "d2_run_audit.csv": "169485f334b270b1ecc42b7dfdd80098ddda846030d201603d7fa278a1332b6c",
+    "v5_action_alignment.json": "a2fba99ae680e4e8d230b647e341d22b4596602ee414dfbfe13c788cd9ae3f75",
+    "v5_transitions_30s.jsonl": "9abb48dca8a9fe034cf07e626eac419be03bebdce5746b96056530cf32742a04"
+  }
+}

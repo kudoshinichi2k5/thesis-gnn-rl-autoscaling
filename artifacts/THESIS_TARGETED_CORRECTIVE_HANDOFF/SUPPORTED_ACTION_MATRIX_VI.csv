@@ -1,0 +1,7 @@
+action,domain,evidence,status
+HOLD,D1_VALID factual replay,forecast paired and D1 replay,SUPPORTED_OFFLINE_ONLY
+UP,D1_VALID observed lifecycle intervals,readiness reconciliation,INTERVAL_CENSORED
+DOWN,D1_VALID observed lifecycle intervals,readiness reconciliation,INTERVAL_CENSORED
+INTERVENTION,D3 single matched pair,D3 archive and client records,DESCRIPTIVE_ONLY
+TRAIN_REACTIVE,none without v3 raw gate,scientific_gate_v3,BLOCKED
+TRAIN_PREDICTIVE,none without v3 raw gate,scientific_gate_v3,BLOCKED

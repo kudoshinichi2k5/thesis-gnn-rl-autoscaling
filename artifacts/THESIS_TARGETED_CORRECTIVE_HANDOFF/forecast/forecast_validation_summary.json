@@ -1,0 +1,18 @@
+{
+  "schema": "supported-channel-hybrid-forecast-validation-v1",
+  "split": "D1_VALID",
+  "execution_id": "2d98c92cf406e07a4533",
+  "aligned_bins": 209,
+  "history_windows": 192,
+  "forecast_rows": 40,
+  "checkpoint_sha256": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+  "simulator_sha256": "db36f4295214dfff26ab26b9853ca09d85d0a4d98e5454997e61dff2b60b665c",
+  "full_10x3_parity": false,
+  "method": "real/model-convention input baseline; replace only simulator-supported node channels; hold memory/network/dynamic edges fixed",
+  "limitations": [
+    "simulated stage rates are not sampled Jaeger rates",
+    "missing real entries use frozen model zero-fill convention",
+    "dynamic edges are not simulated",
+    "one correlated VALID run"
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "excludes": [
+    "dataset",
+    "notebooks",
+    "zip archives",
+    "private keys",
+    "tokens"
+  ],
+  "roles": {
+    "loadgen": [
+      {
+        "executable": false,
+        "path": "load-testing/arrival_models.py",
+        "sha256": "dd6fe9c916305c6de5dfcabac971cdc8bb62035ae43c332ca6f74ec869c13225"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/collect_metrics.py",
+        "sha256": "1917b09edfec300d76979c1b2afababce8fa96d9662f361f14d7ef80282e2f86"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/calibration.py",
+        "sha256": "df197f76fbcbd0d13935f20fc4f792ae18b35e5c9316030dd835a92e05095d02"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/locustfile.py",
+        "sha256": "03c12b8b0d7c27668df293c18021cd1feb10c4fe68ca83263609d9c358a30fd2"
+      },
+      {
+        "executable": true,
+        "path": "load-testing/run-profile-loadgen.sh",
+        "sha256": "13f04654b9ff0c68ae00bd1870fa159af61be7417bb285331881b4865b097da0"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/scenarios/nhpp.py",
+        "sha256": "9d15668c300543d640b2c49c5acb065296a3f8acb2fe5f1682b07f262c7ea77c"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/scenarios/mmpp.py",
+        "sha256": "b367822bd0e9fef0d0eefbba6a63b07022a2bd0ba4fb69d6778c4cf01724e474"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/scenarios/onoff.py",
+        "sha256": "55b9d636ed8ed8632c00e2645a13f20e1325e1b2ed1b1b71222421247bb0cd92"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/scenarios/pareto.py",
+        "sha256": "8c861ff1827e8505b5dba78787e2652c322dc22e478be779a256814c7f404346"
+      }
+    ],
+    "node_app": [
+      {
+        "executable": false,
+        "path": "load-testing/cross-scenario-intervention-v2.json",
+        "sha256": "7f3bc9ebdd17339365374fd936a76f13c1d40fa9f617d9218e91370ba7f7d59a"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/cross_scenario_intervention.py",
+        "sha256": "a6f37156f2bfa79f3c740295d21935a66a23017cfa3494324a9246fbd6e37e92"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/cross_scenario_live_executor.py",
+        "sha256": "b9a8a662f524070de524d76624075ceb9e91e7a2ad684758854596e04db3c58b"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/cross-scenario-pair-result-v2.schema.json",
+        "sha256": "25b69b6d277e7f28252f2b1da5b8c483e9b2d3899f5d8e2fa7671ca5762f2620"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/analyze_cross_scenario.py",
+        "sha256": "d2caddadf3b2ac0cf1ade8168c68f4a3402038cf74bfbbc509696292315fbc0b"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/build_cross_scenario_sync_manifest.py",
+        "sha256": "6113f36d3879802d24f061914fa6f08ce4451e89836d84a92770eec68b03157d"
+      },
+      {
+        "executable": true,
+        "path": "load-testing/sync-cross-scenario.sh",
+        "sha256": "58397c3684ced83d8945c17d8f6881c36e4050c07ad92aa2ab409c3694568daf"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/shadow_controller.py",
+        "sha256": "f9772444b697a2f5ed45257e9c4a51a6ecfdc35449a56e77979365f5bf1ce915"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/run-profiling.py",
+        "sha256": "7a6fa520bcfc2522940ca396b082706d597c8270ba17f1b07eff60052c8b7d59"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/profiling-plan.json",
+        "sha256": "99455adb1f0a8116a8b38d27ffc65bd25082d714bcf5d0f3698e1acdc6aae9da"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/arrival_models.py",
+        "sha256": "dd6fe9c916305c6de5dfcabac971cdc8bb62035ae43c332ca6f74ec869c13225"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/collect_metrics.py",
+        "sha256": "1917b09edfec300d76979c1b2afababce8fa96d9662f361f14d7ef80282e2f86"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/calibration.py",
+        "sha256": "df197f76fbcbd0d13935f20fc4f792ae18b35e5c9316030dd835a92e05095d02"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/locustfile.py",
+        "sha256": "03c12b8b0d7c27668df293c18021cd1feb10c4fe68ca83263609d9c358a30fd2"
+      },
+      {
+        "executable": true,
+        "path": "load-testing/run-profile-loadgen.sh",
+        "sha256": "13f04654b9ff0c68ae00bd1870fa159af61be7417bb285331881b4865b097da0"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/scenarios/nhpp.py",
+        "sha256": "9d15668c300543d640b2c49c5acb065296a3f8acb2fe5f1682b07f262c7ea77c"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/scenarios/mmpp.py",
+        "sha256": "b367822bd0e9fef0d0eefbba6a63b07022a2bd0ba4fb69d6778c4cf01724e474"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/scenarios/onoff.py",
+        "sha256": "55b9d636ed8ed8632c00e2645a13f20e1325e1b2ed1b1b71222421247bb0cd92"
+      },
+      {
+        "executable": false,
+        "path": "load-testing/scenarios/pareto.py",
+        "sha256": "8c861ff1827e8505b5dba78787e2652c322dc22e478be779a256814c7f404346"
+      },
+      {
+        "executable": false,
+        "path": "research/p2/cross_scenario_registry_v2_1.json",
+        "sha256": "cb7fb70eeee3052e56b4d5194ef2e2e11d4e5a76e1be1ac57e146b5d04e7ff1a"
+      }
+    ]
+  },
+  "schema": "cross-scenario-sync-manifest-v1",
+  "source_of_truth": "WSL repository"
+}

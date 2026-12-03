@@ -1,0 +1,12 @@
+service,cpu_matched,cpu_mae_cores,ready_matched,ready_mae,service_time_distribution_match,sim_10x3_available
+frontend,27,0.0907024723353935,30,0.0,,False
+adservice,27,0.00289963256708216,30,0.0,,False
+cartservice,27,0.01345842154152665,30,0.0,,False
+checkoutservice,27,0.014540444444444372,30,0.0,,False
+currencyservice,27,0.06309417976549492,30,0.0,,False
+emailservice,27,0.005638659563568346,30,0.0,,False
+paymentservice,27,0.0049110523639320685,30,0.0,,False
+productcatalogservice,27,0.09675942009029974,30,0.0,,False
+recommendationservice,27,0.02656289110130695,30,0.0,,False
+redis-cart,27,0.026777036747326764,30,0.0,,False
+shippingservice,27,0.0027323399425498514,30,0.0,,False

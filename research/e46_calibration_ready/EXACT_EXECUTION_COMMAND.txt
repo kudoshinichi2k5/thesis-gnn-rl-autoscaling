@@ -1,0 +1,12 @@
+READINESS ARTIFACT ONLY — DO NOT RUN UNTIL ALL PREFLIGHT GATES PASS AND LIVE AUTHORIZATION IS WRITTEN.
+
+cd <E46_WORKSPACE>
+python E24_PHYSICAL_PREFLIGHT_RESULTS/SOURCE/campaign_executor.py --manifest research/e46_calibration_ready/frozen_four_arm_manifest.json --preflight --out <PREFLIGHT_OUT>
+
+# After explicit authorization and a fresh thesis node-app preflight only:
+python E24_PHYSICAL_PREFLIGHT_RESULTS/SOURCE/campaign_executor.py --manifest research/e46_calibration_ready/frozen_four_arm_manifest.json --authorization <SIGNED_AUTHORIZATION_JSON> --execute --arm-id E46-A-HOLD-1 --out <RUN_OUT>
+python E24_PHYSICAL_PREFLIGHT_RESULTS/SOURCE/campaign_executor.py --manifest research/e46_calibration_ready/frozen_four_arm_manifest.json --authorization <SIGNED_AUTHORIZATION_JSON> --execute --arm-id E46-A-UP-1-2 --out <RUN_OUT>
+python E24_PHYSICAL_PREFLIGHT_RESULTS/SOURCE/campaign_executor.py --manifest research/e46_calibration_ready/frozen_four_arm_manifest.json --authorization <SIGNED_AUTHORIZATION_JSON> --execute --arm-id E46-B-UP-1-2 --out <RUN_OUT>
+python E24_PHYSICAL_PREFLIGHT_RESULTS/SOURCE/campaign_executor.py --manifest research/e46_calibration_ready/frozen_four_arm_manifest.json --authorization <SIGNED_AUTHORIZATION_JSON> --execute --arm-id E46-B-HOLD-1 --out <RUN_OUT>
+
+The four execute commands are intentionally not run by E46 readiness.

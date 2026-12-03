@@ -1,0 +1,1 @@
+Tiếp tục offline: thực thi exact ReducedCore từ source đã hash trên TRAIN allowlist, hoàn tất raw reconstruction/CPU refit/DiD và atomic regression. Không cần cấp phép cluster cho các bước này. Chỉ xin phê duyệt mutation/load sau khi protocol và preflight có bằng chứng đầy đủ.

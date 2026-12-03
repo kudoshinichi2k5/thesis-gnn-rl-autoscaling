@@ -1,0 +1,644 @@
+{
+  "schema": "d1-empirical-profile-store-v2",
+  "raw_sha256": "c0a2274dd1242f842ea7366a226ce82d7d00e2b2c5de7760fa98c67bf112b7ee",
+  "aligned_sha256": "2adc3bbd69033521d9f0527f9b7dca936429239720a4d63b8040f8e545db5dad",
+  "profiles_sha256": "fe7d198738130dd057804f0f36d8eeb5e9522ceb1a0b8187f17cdd2083e06cec",
+  "v5_sha256": "f536a5a6ef58ebe55b633e381e0a3d24270f4e95842f5be54958dbe538ac8951",
+  "v5_inventory_sha256": "d56d0c804e88032fa5e1004a36de8dc33657a352d51c0904427693da7c47d3a8",
+  "v5_inventory_observations": 743,
+  "profiles": 2092,
+  "executions": 11,
+  "trace_groups": 4,
+  "configurations": 11,
+  "predictor_complete": 0,
+  "predictor_encoded_eligible": 2092,
+  "complete_outcome": 104,
+  "completion_cohort_usable": 2092,
+  "observed_ready_above_budget": 319,
+  "washout_sec": 30,
+  "edges": [
+    {
+      "scenario": "mmpp",
+      "left": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "right": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "frontend",
+      "overlap_bounds": [
+        4.5,
+        10.5
+      ],
+      "left_trace_groups": [
+        "c111c2aa0073a5da21852d1d1c49be5304ae8d222db144af9ebbfbe6ffb3d904"
+      ],
+      "right_trace_groups": [
+        "c111c2aa0073a5da21852d1d1c49be5304ae8d222db144af9ebbfbe6ffb3d904"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    },
+    {
+      "scenario": "mmpp",
+      "left": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "frontend",
+      "overlap_bounds": [
+        4.5,
+        10.5
+      ],
+      "left_trace_groups": [
+        "c111c2aa0073a5da21852d1d1c49be5304ae8d222db144af9ebbfbe6ffb3d904"
+      ],
+      "right_trace_groups": [
+        "c111c2aa0073a5da21852d1d1c49be5304ae8d222db144af9ebbfbe6ffb3d904"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    },
+    {
+      "scenario": "mmpp",
+      "left": [
+        3,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "currencyservice",
+      "overlap_bounds": [
+        4.5,
+        24.3
+      ],
+      "left_trace_groups": [
+        "c111c2aa0073a5da21852d1d1c49be5304ae8d222db144af9ebbfbe6ffb3d904"
+      ],
+      "right_trace_groups": [
+        "c111c2aa0073a5da21852d1d1c49be5304ae8d222db144af9ebbfbe6ffb3d904"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    },
+    {
+      "scenario": "nhpp",
+      "left": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "right": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "frontend",
+      "overlap_bounds": [
+        5.954067,
+        38.43486800000001
+      ],
+      "left_trace_groups": [
+        "bc4b92706c20f2755661623ca41b8bd9e7627887e5fc7d32b6bac054accd1c64"
+      ],
+      "right_trace_groups": [
+        "bc4b92706c20f2755661623ca41b8bd9e7627887e5fc7d32b6bac054accd1c64"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    },
+    {
+      "scenario": "nhpp",
+      "left": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "frontend",
+      "overlap_bounds": [
+        5.954067,
+        38.43486800000001
+      ],
+      "left_trace_groups": [
+        "bc4b92706c20f2755661623ca41b8bd9e7627887e5fc7d32b6bac054accd1c64"
+      ],
+      "right_trace_groups": [
+        "bc4b92706c20f2755661623ca41b8bd9e7627887e5fc7d32b6bac054accd1c64"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    },
+    {
+      "scenario": "nhpp",
+      "left": [
+        3,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "currencyservice",
+      "overlap_bounds": [
+        5.936997999999999,
+        57.05249899999999
+      ],
+      "left_trace_groups": [
+        "bc4b92706c20f2755661623ca41b8bd9e7627887e5fc7d32b6bac054accd1c64"
+      ],
+      "right_trace_groups": [
+        "bc4b92706c20f2755661623ca41b8bd9e7627887e5fc7d32b6bac054accd1c64"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    },
+    {
+      "scenario": "nhpp",
+      "left": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "recommendationservice",
+      "overlap_bounds": [
+        5.954067,
+        57.05249899999999
+      ],
+      "left_trace_groups": [
+        "bc4b92706c20f2755661623ca41b8bd9e7627887e5fc7d32b6bac054accd1c64"
+      ],
+      "right_trace_groups": [
+        "bc4b92706c20f2755661623ca41b8bd9e7627887e5fc7d32b6bac054accd1c64"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    },
+    {
+      "scenario": "onoff",
+      "left": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "right": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "frontend",
+      "overlap_bounds": [
+        22.875,
+        42.9375
+      ],
+      "left_trace_groups": [
+        "69d4bffbb74fa80356054ba5873734b628d6ec1f1d5c4e529a3be88370d22f98"
+      ],
+      "right_trace_groups": [
+        "69d4bffbb74fa80356054ba5873734b628d6ec1f1d5c4e529a3be88370d22f98"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    },
+    {
+      "scenario": "onoff",
+      "left": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "frontend",
+      "overlap_bounds": [
+        22.875,
+        42.9375
+      ],
+      "left_trace_groups": [
+        "69d4bffbb74fa80356054ba5873734b628d6ec1f1d5c4e529a3be88370d22f98"
+      ],
+      "right_trace_groups": [
+        "69d4bffbb74fa80356054ba5873734b628d6ec1f1d5c4e529a3be88370d22f98"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    },
+    {
+      "scenario": "onoff",
+      "left": [
+        3,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "cartservice",
+      "overlap_bounds": [
+        20.625,
+        44.8125
+      ],
+      "left_trace_groups": [
+        "69d4bffbb74fa80356054ba5873734b628d6ec1f1d5c4e529a3be88370d22f98"
+      ],
+      "right_trace_groups": [
+        "69d4bffbb74fa80356054ba5873734b628d6ec1f1d5c4e529a3be88370d22f98"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    },
+    {
+      "scenario": "onoff",
+      "left": [
+        3,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "currencyservice",
+      "overlap_bounds": [
+        22.875,
+        44.8125
+      ],
+      "left_trace_groups": [
+        "69d4bffbb74fa80356054ba5873734b628d6ec1f1d5c4e529a3be88370d22f98"
+      ],
+      "right_trace_groups": [
+        "69d4bffbb74fa80356054ba5873734b628d6ec1f1d5c4e529a3be88370d22f98"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    },
+    {
+      "scenario": "pareto",
+      "left": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "right": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "frontend",
+      "overlap_bounds": [
+        50.0,
+        50.0
+      ],
+      "left_trace_groups": [
+        "b43421bcb83fe49dd900bc809c429bce0a208d03336a2bb916140d4ebe521cb7"
+      ],
+      "right_trace_groups": [
+        "b43421bcb83fe49dd900bc809c429bce0a208d03336a2bb916140d4ebe521cb7"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    },
+    {
+      "scenario": "pareto",
+      "left": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "frontend",
+      "overlap_bounds": [
+        50.0,
+        50.0
+      ],
+      "left_trace_groups": [
+        "b43421bcb83fe49dd900bc809c429bce0a208d03336a2bb916140d4ebe521cb7"
+      ],
+      "right_trace_groups": [
+        "b43421bcb83fe49dd900bc809c429bce0a208d03336a2bb916140d4ebe521cb7"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    },
+    {
+      "scenario": "pareto",
+      "left": [
+        3,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "currencyservice",
+      "overlap_bounds": [
+        50.0,
+        50.0
+      ],
+      "left_trace_groups": [
+        "b43421bcb83fe49dd900bc809c429bce0a208d03336a2bb916140d4ebe521cb7"
+      ],
+      "right_trace_groups": [
+        "b43421bcb83fe49dd900bc809c429bce0a208d03336a2bb916140d4ebe521cb7"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    },
+    {
+      "scenario": "pareto",
+      "left": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "right": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "service": "productcatalogservice",
+      "overlap_bounds": [
+        50.0,
+        50.0
+      ],
+      "left_trace_groups": [
+        "b43421bcb83fe49dd900bc809c429bce0a208d03336a2bb916140d4ebe521cb7"
+      ],
+      "right_trace_groups": [
+        "b43421bcb83fe49dd900bc809c429bce0a208d03336a2bb916140d4ebe521cb7"
+      ],
+      "role": "diagnostic only; overlap bounds do not establish matched interventions or drain"
+    }
+  ],
+  "autonomous_training_eligible": false,
+  "limitations": [
+    "physical inventory unverified",
+    "washout is a screen not proof of steady state",
+    "historical zero encoding is not measured zero",
+    "overlap is not causal evidence",
+    "complete within-bin start cohorts exclude longer-running requests and are selection-biased"
+  ]
+}

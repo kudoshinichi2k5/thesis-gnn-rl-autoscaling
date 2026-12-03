@@ -1,0 +1,12 @@
+service,n,utilization_p50,utilization_p95,utilization_max,throttle_p95,throttle_positive,throughput_max,modeled_capacity_per_replica,support
+frontend,1477,0.353852,0.7256732000000001,0.915812,0.11442540000000007,993,73.1,51.79242176932457,throttling observed; saturation plateau not identified
+adservice,1477,0.054778,0.12331280000000003,0.169788,0.0,5,73.1,1235.0910507294097,throttling observed; saturation plateau not identified
+cartservice,1477,0.107831,0.19001300000000002,0.307028,0.0,70,73.1,171.0845581962986,throttling observed; saturation plateau not identified
+checkoutservice,1477,0.026732,0.1728288,0.201378,0.0,2,73.1,447.92334372317214,throttling observed; saturation plateau not identified
+currencyservice,1477,0.462387,0.7847968000000001,0.989334,0.1771404,1450,73.1,51.29757046288269,throttling observed; saturation plateau not identified
+emailservice,1477,0.006981,0.0364092,0.057971,0.0,0,73.1,2069.0148638500527,throttling observed; saturation plateau not identified
+paymentservice,1477,0.00707,0.048442000000000006,0.06931,0.004472200000000002,93,73.1,1685.4589735568015,throttling observed; saturation plateau not identified
+productcatalogservice,1477,0.152027,0.3438932000000001,0.426732,0.0,40,73.1,127.76957895047138,throttling observed; saturation plateau not identified
+recommendationservice,1477,0.0716195,0.17527020000000001,0.2380035,0.0,2,73.1,210.9040531129381,throttling observed; saturation plateau not identified
+redis-cart,1477,0.124288,0.38596,0.767864,0.27745260000000005,435,73.1,210.81097280460074,throttling observed; saturation plateau not identified
+shippingservice,1477,0.025274,0.0940452,0.111658,0.0,0,73.1,703.3260508768216,throttling observed; saturation plateau not identified

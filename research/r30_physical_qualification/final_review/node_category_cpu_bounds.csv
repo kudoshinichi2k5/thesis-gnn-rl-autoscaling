@@ -1,0 +1,15 @@
+attempt,node,category,observed_container_series,bounded_container_series,cpu_core_seconds_lower_observed_cgroups,cpu_core_seconds_upper_observed_cgroups,whole_node_or_host_process_total
+first,node-app,other_pod_cgroup,4,4,18.96571700000112,19.698970999998267,unavailable
+first,node-app-worker-1,application,5,5,80.25392199999965,81.65448399999968,unavailable
+first,node-app-worker-1,istio_proxy,5,5,113.67343500000061,118.09812599999714,unavailable
+first,node-app-worker-1,other_pod_cgroup,1,1,0.0,0.0,unavailable
+first,node-app-worker-2,application,8,8,331.9300709999975,340.6093650000023,unavailable
+first,node-app-worker-2,istio_proxy,8,8,462.56588000000374,471.4259790000069,unavailable
+first,node-app-worker-2,other_pod_cgroup,1,1,0.0,0.0,unavailable
+retry,node-app,other_pod_cgroup,4,4,1.5778209999992896,2.3468350000004534,unavailable
+retry,node-app-worker-1,application,5,5,8.78428800000006,11.473398999999745,unavailable
+retry,node-app-worker-1,istio_proxy,5,5,12.394481000001178,15.688304000002972,unavailable
+retry,node-app-worker-1,other_pod_cgroup,1,1,0.0,0.0,unavailable
+retry,node-app-worker-2,application,8,8,32.343926999998075,42.082229000002826,unavailable
+retry,node-app-worker-2,istio_proxy,8,8,48.05919800000447,59.554167999996935,unavailable
+retry,node-app-worker-2,other_pod_cgroup,1,1,0.0,0.0,unavailable

@@ -15,3 +15,28 @@ scrape_configs:
   - job_name: 'kube-state-metrics'
     static_configs:
       - targets: ['kube-state-metrics:8080']
+
+  - job_name: 'istio-envoy-api-proxy'
+    scheme: https
+    tls_config:
+      ca_file: /etc/prometheus/k3s-ca.crt
+    bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    kubernetes_sd_configs:
+      - api_server: https://10.42.0.208:6443
+        role: pod
+        tls_config:
+          ca_file: /etc/prometheus/k3s-ca.crt
+        bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_namespace]
+        regex: online-boutique
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_annotation_sidecar_istio_io_status]
+        regex: .+
+        action: keep
+      - source_labels: [__meta_kubernetes_namespace, __meta_kubernetes_pod_name]
+        regex: (.+);(.+)
+        target_label: __metrics_path__
+        replacement: /api/v1/namespaces/$1/pods/$2:15020/proxy/stats/prometheus
+      - target_label: __address__
+        replacement: 10.42.0.208:6443

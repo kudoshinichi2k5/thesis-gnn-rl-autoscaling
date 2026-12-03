@@ -1,0 +1,12 @@
+{
+  "manifest_file_sha256": "7925391bd49635fa051af9217aa98abfa8797ed0871eb940daf4049201b5122b",
+  "canonical_digest": "25b7ba334edf0e45eb3ac288e10e1970dcf3e22767adc91183bbb5e55a5d0d3f",
+  "arm": "Q-NHPP-220100-0.25-HOLD-ONE",
+  "max_planned_arrival_offset_seconds": 899.9978037692764,
+  "arrival_horizon_seconds": 900,
+  "locust_runtime_seconds": 1020,
+  "controller_completion_grace_seconds": 180,
+  "completion_grace_passed_to_driver": false,
+  "safety_baseline_and_source_unchanged": true,
+  "workload_launches": 0
+}

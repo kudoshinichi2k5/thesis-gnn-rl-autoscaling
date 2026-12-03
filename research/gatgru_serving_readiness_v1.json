@@ -1,0 +1,108 @@
+{
+  "schema": "gatgru-serving-readiness-v1",
+  "status": "DA_XAC_MINH_INFERENCE_CHECKPOINT_DONG_BANG_CHI_SHADOW",
+  "checkpoint": {
+    "path": "artifacts/gatgru/d1_finetuned_candidate/final_gatgru_finetuned.pt",
+    "sha256": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+    "loading": "Nạp trọng số strict=True, suy luận CPU; không huấn luyện lại hoặc fine-tune"
+  },
+  "feature_contract": {
+    "service_count": 11,
+    "node_feature_order": [
+      "rps_in",
+      "rps_in_delta",
+      "rps_per_replica",
+      "latency_p50_ms",
+      "latency_p95_ms",
+      "cpu_cores",
+      "mem_mib",
+      "net_rx_kBps",
+      "net_tx_kBps",
+      "replicas"
+    ],
+    "edge_count": 15,
+    "edge_feature_order": [
+      "call_rate",
+      "call_ratio",
+      "edge_latency_p95_ms"
+    ],
+    "target_order": [
+      "rps_in",
+      "cpu_cores"
+    ],
+    "scaling": "Áp cầu chuyển operational sang sampled đúng một lần, sau đó dùng input scaler trong checkpoint; đảo target scaler về đơn vị gốc"
+  },
+  "sampling_and_time": {
+    "sampling_step_sec": 10,
+    "history_steps": 18,
+    "forecast_steps": 6,
+    "forecast_horizons_sec": [
+      30,
+      60
+    ],
+    "forecast_output_indices_zero_based": {
+      "30": 2,
+      "60": 5
+    },
+    "as_of_semantics": "Timestamp là thời điểm kết thúc bin 10 giây đã hoàn tất; bắt buộc đủ 18 timestamp cách đều, từ chối dữ liệu tương lai hoặc cũ hơn 20 giây",
+    "rps_training_semantics": "Số service span Jaeger được lấy mẫu mỗi giây; panel huấn luyện dùng correct_coverage=False nên target không phải operational request rate",
+    "measurement_bridge": {
+      "c_op_global": 0.12527599,
+      "p_hop": 0.1,
+      "frontend": "Chuyển operational sang sampled bằng c_op_global",
+      "other_services_and_edges": "Chuyển operational sang sampled bằng p_hop",
+      "output_conversion": "Chuyển service RPS sampled về đơn vị operational cho consumer của dự báo"
+    }
+  },
+  "physical_projection": {
+    "targets": [
+      "rps_in",
+      "cpu_cores"
+    ],
+    "rule": "Giữ nguyên output thô và áp riêng max(value, 0) theo từng phần tử, trong đơn vị gốc",
+    "serving_response_includes_raw_and_projected": true
+  },
+  "inference_check": {
+    "interpreter": "Python 3.10; CPU",
+    "input_node_shape": [
+      1,
+      18,
+      11,
+      10
+    ],
+    "input_edge_shape": [
+      1,
+      18,
+      15,
+      3
+    ],
+    "output_shape": [
+      1,
+      6,
+      11,
+      2
+    ],
+    "runs": 25,
+    "warmup_runs": 1,
+    "synthetic_input": "Telemetry tổng hợp bằng 0, replicas=1, đơn vị nguồn sampled",
+    "latency_ms": {
+      "median": 3.9548,
+      "p95_nearest_rank": 6.6559,
+      "max": 6.9779
+    },
+    "not_measured": [
+      "Độ trễ thu thập Prometheus/Jaeger",
+      "Độ trễ lắp ghép observation đầu-cuối",
+      "Mức đồng thời hoặc tranh chấp tài nguyên thiết bị khi vận hành",
+      "Độ trễ thực từ forecast qua PPO đến admission"
+    ]
+  },
+  "runtime_gates": {
+    "live_metric_name_and_population_parity": "chưa xác minh",
+    "CPU forecast population versus HPA ContainerResource server": "chưa xác minh; controller từ chối đề xuất nếu chưa được xác minh tường minh",
+    "sampled-to-operational RPS parity on live telemetry": "cần xác minh parity từng field khi chạy runtime",
+    "PPO checkpoint and frozen VecNormalize artifacts": "không thuộc phạm vi xác minh inference này",
+    "cluster_mutation": false,
+    "autonomous_scaling_authorized": false
+  }
+}

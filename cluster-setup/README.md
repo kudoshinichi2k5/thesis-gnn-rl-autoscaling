@@ -52,7 +52,16 @@ Thực hiện tuần tự; mỗi bước cần được xác nhận trước khi
 
 1. Từ repo root, nạp OpenStack credentials trong WSL/Bash, sau đó chạy Terraform `init`, `plan`, xem đủ 5 instance và đúng 3 Floating IP (control-plane, observability, loadgen), rồi mới `apply`.
 2. Chạy `bash cluster-setup/00-generate-node-ips.sh`. File `node-ips.env` được sinh tự động, gồm floating IP cho ba node public và fixed IP cho cả hai worker.
-3. Chạy `bash cluster-setup/01-install-server.sh`. Script cài K3s `v1.34.9+k3s1`, tải kubeconfig có endpoint public của control-plane, lưu `k3s-node-token.txt` với quyền `0600`, rồi label/taint node-app.
+3. Chạy `bash cluster-setup/01-install-server.sh`. Script cài K3s `v1.34.9+k3s1`, tải kubeconfig dùng endpoint `127.0.0.1:6443`, lưu `k3s-node-token.txt` với quyền `0600`, rồi label/taint node-app qua SSH.
+   Trước khi dùng `kubectl` từ WSL, mở SSH tunnel tới API và giữ terminal đó hoạt động:
+
+  ```bash
+  source cluster-setup/node-ips.env
+  ssh -i "$HOME/.ssh/kltn_autoscaling" -N \
+    -L 127.0.0.1:6443:127.0.0.1:6443 \
+    -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 \
+    "ubuntu@${NODE_APP_FLOATING_IP}"
+  ```
 4. Export kubeconfig và join từng worker qua control-plane bằng ProxyJump:
 
   ```bash
@@ -68,7 +77,7 @@ Thực hiện tuần tự; mỗi bước cần được xác nhận trước khi
 7. Xem pod/service và thử scale frontend lên 2 replicas để xác nhận preferred anti-affinity phân tán chúng giữa hai worker. Scale frontend về 1 sau phép thử.
 8. Service `frontend-external` là LoadBalancer. K3s ServiceLB dùng host port của Service (mặc định HTTP port `80`); security group Terraform có rule `frontend-http` TCP/80. Truy cập Floating IP của control-plane cần ServiceLB pod/listener hoạt động trên node đó.
 9. Chạy `bash cluster-setup/04-setup-monitoring.sh`. Script sinh file-based discovery từ fixed IP mới của control-plane và hai worker; Prometheus scrape cả ba kubelet tại TCP/10250.
-10. Chạy `bash cluster-setup/05-setup-tracing.sh` để áp Telemetry sampling 100% và restart deployment để Envoy nhận cấu hình.
+10. Chạy `bash cluster-setup/05-setup-tracing.sh` để áp Telemetry sampling 10% và restart deployment để Envoy nhận cấu hình.
 11. Chạy `bash cluster-setup/06-setup-loadgen.sh` để đồng bộ `load-testing/` lên `node-loadgen`, tạo virtual environment và cài dependency.
 12. Chạy `bash cluster-setup/07-setup-hpa.sh apply` trước khi thu dataset baseline; dùng `status` để kiểm tra và `delete` khi chuyển sang controller khác.
 
@@ -81,7 +90,7 @@ Thực hiện tuần tự; mỗi bước cần được xác nhận trước khi
 - `02-install-istio.sh`: cài Istio, cấu hình tài nguyên, scheduling Istiod và Jaeger extension provider.
 - `03-deploy-online-boutique.sh`: vendor/install Helm chart và áp patch có thể tái tạo sau `rsync --delete`.
 - `04-setup-monitoring.sh`: tạo RBAC, kubeconfig KSM, Prometheus config và file SD target list rồi triển khai Docker Compose ở node-observability.
-- `05-setup-tracing.sh`: bật Telemetry sampling 100%, restart ứng dụng và kiểm tra rollout frontend.
+- `05-setup-tracing.sh`: bật Telemetry sampling 10%, restart ứng dụng và kiểm tra rollout frontend.
 - `06-setup-loadgen.sh`: cài dependency và đồng bộ code sinh tải lên `node-loadgen`.
 - `07-setup-hpa.sh`: apply/delete/status HPA baseline cho các deployment được cấu hình.
 - `istio-tracing.yaml`: Istio Telemetry resource dùng provider `external-jaeger`.
@@ -103,7 +112,29 @@ Thực hiện tuần tự; mỗi bước cần được xác nhận trước khi
 - Istio/Envoy gửi Zipkin spans tới Jaeger trên node-observability cổng `9411`; Jaeger UI ở `16686`, Prometheus ở `9090`, Grafana ở `3000`.
 - Locust chạy trên node-loadgen riêng; không dùng loadgenerator template upstream vì script vendor xóa template đó.
 
+## Kiểm toán chỉ đọc từ một nơi
+
+Từ WSL tại repository root, chạy một entrypoint để kiểm tra K3s, monitoring và OpenStack mà không cần SSH thủ công vào từng VM:
+
+```bash
+bash cluster-setup/read-only-audit.sh
+```
+
+Script đọc IP hiện tại từ file runtime `cluster-setup/node-ips.env`, SSH tới `node-app` và `node-observability`, rồi kiểm tra cả worker qua Kubernetes API. OpenStack CLI được chạy ngay trên WSL để lấy VM/security-group inventory; cần CLI đã đăng nhập vào đúng project. Mặc định SSH dùng `~/.ssh/kltn_autoscaling`; nếu key ở nơi khác, chạy `SSH_KEY="$HOME/.ssh/<key>" bash cluster-setup/read-only-audit.sh`. Nạp key vào SSH agent trước nếu key được bảo vệ bằng passphrase; script dùng `BatchMode` và không hỏi/ghi passphrase.
+
+Entry point này chỉ gọi lệnh đọc, không lấy nội dung Secret, thay đổi tài nguyên, chạy workload hay scale replica. Mỗi mục lỗi được in rõ; script vẫn chạy tiếp các nguồn còn lại và trả exit code khác `0` nếu có kiểm tra không hoàn tất. Nếu một IP trong file runtime đã cũ, cập nhật file bằng quy trình Terraform hiện có rồi chạy lại.
+
+Phần OpenStack dùng danh sách VM/port tổng hợp thay vì truy vấn từng VM; mỗi lời gọi có timeout mặc định 10 giây và thông báo riêng nếu timeout/lỗi. Với OpenStack API phản hồi chậm, có thể tăng giới hạn, ví dụ `OPENSTACK_CALL_TIMEOUT=20 bash cluster-setup/read-only-audit.sh`.
+
 ## Bảo mật
+
+### Xoay token scrape Istio cho P2 (mã nguồn, chưa xác nhận triển khai)
+
+Các file `p2-istio-token-rotation-rbac.yaml`, `p2-istio-token-rotator.py`, `p2-istio-token-rotator.service` và `p2-istio-token-rotator.timer` là cấu hình bổ sung cho việc xoay token của job Prometheus `p2-istio-envoy`. Chúng không nằm trong luồng cài đặt `00`–`07` ở trên; sự hiện diện của file không chứng minh timer đang chạy trên VM.
+
+- Role trong namespace `online-boutique` chỉ cho ServiceAccount `kube-system/prometheus-remote` tạo TokenRequest cho `p2-istio-reader`.
+- Script chạy trên `node-observability`, đọc token xác thực và CA trong `/home/ubuntu/monitoring-stack`, yêu cầu token mới có hạn 8 giờ, thay file `p2-istio-token.txt`, tạo lại container Prometheus và chỉ báo thành công khi cả 13 target Istio của job đều UP. Nếu kiểm tra thất bại, script phục hồi file token trước đó và thử tạo lại Prometheus.
+- Timer systemd được khai báo chạy mỗi 4 giờ theo UTC, có độ trễ ngẫu nhiên tối đa 5 phút. Trước khi triển khai cần kiểm tra endpoint Kubernetes API `10.42.0.208:6443`, đường dẫn file, quyền truy cập, tên job và số target theo môi trường hiện tại. Việc áp RBAC, cài service/timer và xác nhận trạng thái thực tế cần thực hiện riêng.
 
 - Không commit hoặc chia sẻ `k3s-node-token.txt`, kubeconfig, Prometheus token, `ksm-kubeconfig`, OpenRC credentials, SSH private key hoặc Terraform state.
 - Token kubelet hiện gắn quyền `system:kubelet-api-admin`; bảo vệ/rotate nếu có dấu hiệu bị lộ.

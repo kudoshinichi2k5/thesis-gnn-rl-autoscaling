@@ -1,0 +1,8 @@
+{
+  "decision": "NO_ACTIONABLE_CORRECTION",
+  "exact_change": null,
+  "reason": "Seven-run CPU coefficients reproduce the frozen fit; CPU pressure and sparse intervention evidence do not identify saturation or validate a replacement capacity, and a deployable causal demand channel is not established.",
+  "possible_signal_for_future_study": "Past ingress or client operation starts, ends and in-flight from a causally available measurement point; validate population, clock, overhead, runtime availability and counter resets before proposing an observation change.",
+  "validation": {"seven_run_refit": "completed", "leave_one_run_out": "completed descriptive sensitivity", "trace_held_out_correction": "not applicable: no supported candidate; development trace hashes overlap fit", "scenario_decision_impact": "not executed; E13/E14 scenario artifacts not verified", "training": "not performed"},
+  "source_environment_modified": false
+}

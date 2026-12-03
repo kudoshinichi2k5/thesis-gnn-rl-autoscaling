@@ -1,0 +1,47 @@
+{
+  "namespace": "online-boutique",
+  "namespace_uid": "61d42d55-68d5-4c9b-9aaa-6ff803dd18f4",
+  "server_version": "v1.34.9+k3s1",
+  "deployments": 11,
+  "namespace_pods": 13,
+  "all_cluster_pods": 19,
+  "nodes": 3,
+  "hpas": 0,
+  "all_namespace_pods_ready_running": true,
+  "missing_requests_in_all_pods": [
+    {
+      "namespace": "kube-system",
+      "pod": "local-path-provisioner-5db9d5cbbb-7f4rd",
+      "container": "local-path-provisioner",
+      "missing": [
+        "cpu",
+        "memory"
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "pod": "svclb-frontend-external-07f60e5a-lrbnp",
+      "container": "lb-tcp-80",
+      "missing": [
+        "cpu",
+        "memory"
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "pod": "svclb-frontend-external-07f60e5a-vsbpg",
+      "container": "lb-tcp-80",
+      "missing": [
+        "cpu",
+        "memory"
+      ]
+    }
+  ],
+  "q01_replica_delta": {
+    "frontend": 0,
+    "currencyservice": 0
+  },
+  "resource_admission": "BLOCKED_INCOMPLETE because three kube-system containers lack requests; no new Q01 pod needed at (1,1), but full cluster resource proof is not closed",
+  "telemetry": "BLOCKED_NOT_COLLECTED Prometheus identity/freshness/coverage absent",
+  "physical_capacity": "NOT_IDENTIFIED"
+}

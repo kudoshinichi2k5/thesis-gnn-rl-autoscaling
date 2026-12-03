@@ -1,0 +1,10 @@
+[Unit]
+Description=Rotate P2 Istio Prometheus scrape token
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/sbin/p2-istio-token-rotator.py
+TimeoutStartSec=120

@@ -1,0 +1,38 @@
+[
+  {
+    "seed": 426001,
+    "hash": "b0b7c40652f15d29970078bfcfa7b7370cfcc8b0225c78748ccd99894eed3344",
+    "event_hash": "4e8154e21aee95964effbf2fce1ac7254d3818cd3cfdb78f82754f53e2ae93ab",
+    "events": 2899,
+    "multiplier": 0.75,
+    "config": {
+      "model": "nhpp",
+      "base": 7.0,
+      "amp1": 5.0,
+      "amp2": 1.5,
+      "floor": 0.5,
+      "period_sec": 900,
+      "random_phase": true,
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    }
+  },
+  {
+    "seed": 426002,
+    "hash": "ac35be7be509cbb6ec2b3d0b0c5d05ed7279f6154cd11da362570b0e410ad33c",
+    "event_hash": "c97cfc8d528381c137c78c7db25296402142588bb97c9bd03083ea7a8e171828",
+    "events": 2612,
+    "multiplier": 0.75,
+    "config": {
+      "model": "nhpp",
+      "base": 7.0,
+      "amp1": 5.0,
+      "amp2": 1.5,
+      "floor": 0.5,
+      "period_sec": 900,
+      "random_phase": true,
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    }
+  }
+]

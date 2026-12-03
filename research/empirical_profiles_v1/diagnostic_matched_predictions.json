@@ -1,0 +1,38 @@
+[
+  {
+    "execution_id": "f44a52f17e188be177d9",
+    "trace_group": "c111c2aa0073a5da21852d1d1c49be5304ae8d222db144af9ebbfbe6ffb3d904",
+    "scenario": "mmpp",
+    "start_epoch": 1794237160,
+    "actual_p95_ms": 250.06678600038867,
+    "donor_p95_ms": 191.57903350424021,
+    "persistence_p95_ms": 231.8361469951924
+  },
+  {
+    "execution_id": "f44a52f17e188be177d9",
+    "trace_group": "c111c2aa0073a5da21852d1d1c49be5304ae8d222db144af9ebbfbe6ffb3d904",
+    "scenario": "mmpp",
+    "start_epoch": 1794237170,
+    "actual_p95_ms": 318.1812480033841,
+    "donor_p95_ms": 191.57903350424021,
+    "persistence_p95_ms": 250.06678600038867
+  },
+  {
+    "execution_id": "2f99bf4a758a62afec6e",
+    "trace_group": "c111c2aa0073a5da21852d1d1c49be5304ae8d222db144af9ebbfbe6ffb3d904",
+    "scenario": "mmpp",
+    "start_epoch": 1794261550,
+    "actual_p95_ms": 181.47606600541621,
+    "donor_p95_ms": 297.32728500675876,
+    "persistence_p95_ms": 207.35618600156158
+  },
+  {
+    "execution_id": "2f99bf4a758a62afec6e",
+    "trace_group": "c111c2aa0073a5da21852d1d1c49be5304ae8d222db144af9ebbfbe6ffb3d904",
+    "scenario": "mmpp",
+    "start_epoch": 1794261600,
+    "actual_p95_ms": 192.58967399946414,
+    "donor_p95_ms": 297.32728500675876,
+    "persistence_p95_ms": 150.46705401618965
+  }
+]

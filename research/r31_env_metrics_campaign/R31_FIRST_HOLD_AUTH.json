@@ -1,0 +1,17 @@
+{
+  "approved": true,
+  "approved_by": "thesis_owner_2026-12-01_exact_revised_hash_reply",
+  "nonce": "aEKHxrHmoatPoQq79U88Flj2SRBQieOL",
+  "expires_utc": "2026-12-01T03:54:45.732069+00:00",
+  "manifest_sha256": "32ac2a210eebe4117839a51d02ed87f797af2375b3a8e1bd1b10a69625ab30ed",
+  "permitted_arm_ids": [
+    "R31-DEV-00-frontend-UP-low-01-HOLD"
+  ],
+  "allow_workload": true,
+  "permitted_mutations": [],
+  "approved_admission_protocol_sha256": "7e98a95d33b624bd9635be3db019e29f6688b723e72c44f3dd6830bc27cd11d9",
+  "context": "default",
+  "server": "https://127.0.0.1:6443",
+  "namespace": "online-boutique",
+  "namespace_uid": "61d42d55-68d5-4c9b-9aaa-6ff803dd18f4"
+}

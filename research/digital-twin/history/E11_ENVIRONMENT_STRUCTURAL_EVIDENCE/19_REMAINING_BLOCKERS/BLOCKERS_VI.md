@@ -1,0 +1,1 @@
+Xem từng PARTIAL/BLOCKED trong matrix. Chưa hoàn tất raw reconstruction, refit CPU, action DiD, trajectory/reward search, 225D feature map, literature matrix và verified thesis context. Không báo DONE cho toàn workstream.

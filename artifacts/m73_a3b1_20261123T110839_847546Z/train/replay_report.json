@@ -1,0 +1,157 @@
+{
+  "schema": "d1_shared_observation_factual_input_replay_v1",
+  "run_id": "294e916740b8975d3498",
+  "split": "train",
+  "source_scenario": "pareto",
+  "train_source_run_id": "294e916740b8975d3498",
+  "candidate_provenance": "V10 frozen D1 TRAIN-only approximate request-stage parameters",
+  "source_sha256": {
+    "candidate": "25a6582325e36edc0b61b1556925705e3e9ea8e3f391254aa987ed3661f5fe53",
+    "run_arrival_trace": "0ebc714e0f08cadb650edefcc87b92e21c328f6eacc98c17f09a422512e0b78b",
+    "run_meta": "c1e11cd7bd2b3534f0e0ce9ef8a250905881731981b0cd9a455e6e0deacc2cfe",
+    "train_node_metrics": "3ee74334120df90f6781f3730631c78745094cbb09f8e3f81c6960384d67d1ae"
+  },
+  "seconds_replayed": 2100,
+  "recorded_trace_count": 15577,
+  "emitted_arrival_events_by_end": 15570,
+  "operations_started_by_end": 104179,
+  "action_times_within_replay": [
+    300,
+    810,
+    1320
+  ],
+  "recorded_targets_applied_at": [
+    300,
+    810,
+    1320
+  ],
+  "action_parity": "DESIRED_VECTOR_ONLY; simulator repeated +-1 service calls at same sim timestamp",
+  "k3s_READY_parity": "UNVALIDATED; readiness dynamics from frozen nominal startup delay",
+  "time_alignment": "nearest K3s resource sample to simulated bin endpoint (<=5s); offset exported per row",
+  "paired_metrics": [
+    "CPU cores (both gauges are 40s rates only approximately aligned)",
+    "READY replicas"
+  ],
+  "service_summary": [
+    {
+      "service": "frontend",
+      "cpu_matched": 206,
+      "cpu_mae_cores": 0.10120519954282986,
+      "ready_matched": 209,
+      "ready_mae": 0.0,
+      "service_time_distribution_match": null,
+      "sim_10x3_available": false
+    },
+    {
+      "service": "adservice",
+      "cpu_matched": 206,
+      "cpu_mae_cores": 0.0034312523007491193,
+      "ready_matched": 209,
+      "ready_mae": 0.0,
+      "service_time_distribution_match": null,
+      "sim_10x3_available": false
+    },
+    {
+      "service": "cartservice",
+      "cpu_matched": 206,
+      "cpu_mae_cores": 0.013797400948674746,
+      "ready_matched": 209,
+      "ready_mae": 0.0,
+      "service_time_distribution_match": null,
+      "sim_10x3_available": false
+    },
+    {
+      "service": "checkoutservice",
+      "cpu_matched": 206,
+      "cpu_mae_cores": 0.01299073325241883,
+      "ready_matched": 209,
+      "ready_mae": 0.0,
+      "service_time_distribution_match": null,
+      "sim_10x3_available": false
+    },
+    {
+      "service": "currencyservice",
+      "cpu_matched": 206,
+      "cpu_mae_cores": 0.04156194577403371,
+      "ready_matched": 209,
+      "ready_mae": 0.0,
+      "service_time_distribution_match": null,
+      "sim_10x3_available": false
+    },
+    {
+      "service": "emailservice",
+      "cpu_matched": 206,
+      "cpu_mae_cores": 0.006249370705674819,
+      "ready_matched": 209,
+      "ready_mae": 0.0,
+      "service_time_distribution_match": null,
+      "sim_10x3_available": false
+    },
+    {
+      "service": "paymentservice",
+      "cpu_matched": 206,
+      "cpu_mae_cores": 0.005079164908704858,
+      "ready_matched": 209,
+      "ready_mae": 0.0,
+      "service_time_distribution_match": null,
+      "sim_10x3_available": false
+    },
+    {
+      "service": "productcatalogservice",
+      "cpu_matched": 206,
+      "cpu_mae_cores": 0.05795013296292706,
+      "ready_matched": 209,
+      "ready_mae": 0.009569377990430622,
+      "service_time_distribution_match": null,
+      "sim_10x3_available": false
+    },
+    {
+      "service": "recommendationservice",
+      "cpu_matched": 206,
+      "cpu_mae_cores": 0.032667218147629656,
+      "ready_matched": 209,
+      "ready_mae": 0.0,
+      "service_time_distribution_match": null,
+      "sim_10x3_available": false
+    },
+    {
+      "service": "redis-cart",
+      "cpu_matched": 206,
+      "cpu_mae_cores": 0.026072213400553962,
+      "ready_matched": 209,
+      "ready_mae": 0.0,
+      "service_time_distribution_match": null,
+      "sim_10x3_available": false
+    },
+    {
+      "service": "shippingservice",
+      "cpu_matched": 206,
+      "cpu_mae_cores": 0.0035739296027423343,
+      "ready_matched": 209,
+      "ready_mae": 0.0,
+      "service_time_distribution_match": null,
+      "sim_10x3_available": false
+    }
+  ],
+  "raw_Jaeger_columns_added_for_provenance_only": true,
+  "edge_telemetry_rows": 3150,
+  "source_guided_stage_diagnostic_enabled": true,
+  "deployed_upstream_version_independently_verified": false,
+  "source_guided_attributed_edge_bins_DIAGNOSTIC_ONLY": 3143,
+  "unsupported_metric_parity": [
+    "simulated invocation counts vs sampled Jaeger server spans",
+    "simulated stage latency vs Jaeger span latency",
+    "service memory",
+    "network RX/TX",
+    "caller-to-callee edge metrics"
+  ],
+  "dl_10x3_ready": false,
+  "ppo_105d_training_authorized": false,
+  "limitations": [
+    "One D1 execution; correlated 10s bins; no independent TEST",
+    "TRAIN-only candidate parameters are approximate, not fully calibrated K3s dynamics",
+    "SessionWorkload model and think_mean_sec=1 are approximations of observed Locust behavior",
+    "Recorded schedule uses desired replicas; actual action timing/readiness may differ",
+    "No end-to-end frozen 10+3 inference on simulated features due to unavailable channels"
+  ]
+}

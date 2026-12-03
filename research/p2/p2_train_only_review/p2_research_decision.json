@@ -1,0 +1,30 @@
+{
+  "source_p1_sha256": "97201559ab4352e8fb9bebe12149a394b312d5cc37075be4eb09f3e20784154a",
+  "purpose": "TRAIN-only DESCRIPTIVE decision diagnostic, no model fitted",
+  "train_runs": 11,
+  "train_ticks": 2320,
+  "d1_train_action_records": 33,
+  "d2_pilot_action_records": 12,
+  "ready_asof_supported_fraction": 0.9952586206896552,
+  "no_validation_test_read": true,
+  "randomized_holdout_evidence_count": 0,
+  "trust_limitations": [
+    "Run-level seed reuse: do not treat time windows as independent trials",
+    "D1 has no single-replica downscaling (minus-one) or joint action exposure",
+    "D2 is development-only and only two services under MMPP",
+    "P95 labels are Jaeger server 10s and Locust client completed 10s; not interchangeable",
+    "Capacity q99 observed is throughput support, not physical service capacity",
+    "Designed-vs-started near-equality of mean does not establish 10s dynamic parity",
+    "READY snapshot is interval censored; no measured traffic draining",
+    "Spearman lags are descriptive and not independent causal discoveries",
+    "No held-out TRAIN change is proof of ON/OFF validation or 17/17 gates"
+  ],
+  "recommended_p2_code_sequence": [
+    "Freeze workload/service-span estimand and run-grouped TRAIN CV protocol",
+    "Recompute pressure as observed load/READY with onset separate from throughput support; no invented mu",
+    "Add explicit startup pending and unknown drain limitation; preserve queue conservation",
+    "Test autoregressive ON/OFF phase features using TRAIN runs ONLY; compare against legacy fallback",
+    "Check conditional and autonomous rollouts separately",
+    "Only then consider constrained PPO simulation study and independent gate evidence"
+  ]
+}

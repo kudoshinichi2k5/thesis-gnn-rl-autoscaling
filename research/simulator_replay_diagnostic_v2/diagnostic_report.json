@@ -1,0 +1,140 @@
+{
+  "actual_physical_budget_exceedance_count": 7,
+  "classification_counts": {
+    "ACTION_REPLAY_STATE_DIVERGENCE": 3,
+    "ACTUAL_PHYSICAL_BUDGET_EXCEEDANCE_OBSERVED": 7,
+    "ALIGNED_ACTION_APPLIED": 12,
+    "ALIGNED_SIMULATOR_BLOCK_AND_ACTUAL_BUDGET_WOULD_BE_EXCEEDED": 4,
+    "OUT_OF_SUPPORT_ACTION": 3,
+    "UNSUPPORTED_MULTI_STEP_RESET": 4,
+    "UNSUPPORTED_MULTI_STEP_RESET_WITH_STATE_DIVERGENCE": 7
+  },
+  "data_policy": {
+    "commands": 33,
+    "executions": 11,
+    "model_fitting_performed": false,
+    "pod_budget_bypassed": false,
+    "simulator_executed_or_modified": false,
+    "source": "D1 TRAIN capacity_events.jsonl, node_metrics.csv, transition_commands.csv, saved run_007 simulator_actions.csv"
+  },
+  "final_state_alignments": [
+    {
+      "actual_desired_vector_after_final_reset_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 1, \"productcatalogservice\": 2, \"recommendationservice\": 2}",
+      "actual_final_physical_pods": 15,
+      "execution_id": "0be3821898ff1bf27850",
+      "final_observation_epoch": 1794223419.8881562,
+      "final_state_aligned": false,
+      "final_state_mismatches_json": "{\"frontend\": {\"recorded\": 1, \"simulator\": 3}}",
+      "pod_budget": 17,
+      "simulator_desired_vector_after_recorded_commands_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 2}"
+    },
+    {
+      "actual_desired_vector_after_final_reset_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 1, \"productcatalogservice\": 2, \"recommendationservice\": 2}",
+      "actual_final_physical_pods": 15,
+      "execution_id": "1dd565e9b789d6b6cb22",
+      "final_observation_epoch": 1794256587.2426887,
+      "final_state_aligned": false,
+      "final_state_mismatches_json": "{\"frontend\": {\"recorded\": 1, \"simulator\": 3}}",
+      "pod_budget": 17,
+      "simulator_desired_vector_after_recorded_commands_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 2}"
+    },
+    {
+      "actual_desired_vector_after_final_reset_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 3, \"productcatalogservice\": 1, \"recommendationservice\": 2}",
+      "actual_final_physical_pods": 16,
+      "execution_id": "294e916740b8975d3498",
+      "final_observation_epoch": 1794211469.3531237,
+      "final_state_aligned": true,
+      "final_state_mismatches_json": "{}",
+      "pod_budget": 17,
+      "simulator_desired_vector_after_recorded_commands_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 3, \"productcatalogservice\": 1, \"recommendationservice\": 2}"
+    },
+    {
+      "actual_desired_vector_after_final_reset_json": "{\"cartservice\": 2, \"currencyservice\": 1, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 2}",
+      "actual_final_physical_pods": 16,
+      "execution_id": "2f99bf4a758a62afec6e",
+      "final_observation_epoch": 1794262267.672802,
+      "final_state_aligned": false,
+      "final_state_mismatches_json": "{\"currencyservice\": {\"recorded\": 1, \"simulator\": 2}}",
+      "pod_budget": 17,
+      "simulator_desired_vector_after_recorded_commands_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 2}"
+    },
+    {
+      "actual_desired_vector_after_final_reset_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 1}",
+      "actual_final_physical_pods": 16,
+      "execution_id": "36a2426ee8d787dc2ae3",
+      "final_observation_epoch": 1794264887.1403298,
+      "final_state_aligned": true,
+      "final_state_mismatches_json": "{}",
+      "pod_budget": 17,
+      "simulator_desired_vector_after_recorded_commands_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 1}"
+    },
+    {
+      "actual_desired_vector_after_final_reset_json": "{\"cartservice\": 2, \"currencyservice\": 1, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 2}",
+      "actual_final_physical_pods": 16,
+      "execution_id": "37bac30acf5e38fa82af",
+      "final_observation_epoch": 1794291735.8728478,
+      "final_state_aligned": false,
+      "final_state_mismatches_json": "{\"currencyservice\": {\"recorded\": 1, \"simulator\": 2}}",
+      "pod_budget": 17,
+      "simulator_desired_vector_after_recorded_commands_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 2}"
+    },
+    {
+      "actual_desired_vector_after_final_reset_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 1, \"productcatalogservice\": 2, \"recommendationservice\": 2}",
+      "actual_final_physical_pods": 15,
+      "execution_id": "6d7faf50c2a8d157c951",
+      "final_observation_epoch": 1794228878.4187481,
+      "final_state_aligned": false,
+      "final_state_mismatches_json": "{\"frontend\": {\"recorded\": 1, \"simulator\": 3}}",
+      "pod_budget": 17,
+      "simulator_desired_vector_after_recorded_commands_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 2}"
+    },
+    {
+      "actual_desired_vector_after_final_reset_json": "{\"cartservice\": 1, \"currencyservice\": 2, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 2}",
+      "actual_final_physical_pods": 16,
+      "execution_id": "757704ff4222a6ff69c2",
+      "final_observation_epoch": 1794231966.9018493,
+      "final_state_aligned": true,
+      "final_state_mismatches_json": "{}",
+      "pod_budget": 17,
+      "simulator_desired_vector_after_recorded_commands_json": "{\"cartservice\": 1, \"currencyservice\": 2, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 2}"
+    },
+    {
+      "actual_desired_vector_after_final_reset_json": "{\"cartservice\": 2, \"currencyservice\": 1, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 2}",
+      "actual_final_physical_pods": 16,
+      "execution_id": "83a33ae482badedbf14d",
+      "final_observation_epoch": 1794251136.9137726,
+      "final_state_aligned": false,
+      "final_state_mismatches_json": "{\"currencyservice\": {\"recorded\": 1, \"simulator\": 2}}",
+      "pod_budget": 17,
+      "simulator_desired_vector_after_recorded_commands_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 2}"
+    },
+    {
+      "actual_desired_vector_after_final_reset_json": "{\"cartservice\": 2, \"currencyservice\": 1, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 2}",
+      "actual_final_physical_pods": 16,
+      "execution_id": "8928a94fc5d7b48f95e7",
+      "final_observation_epoch": 1794220597.8367,
+      "final_state_aligned": false,
+      "final_state_mismatches_json": "{\"currencyservice\": {\"recorded\": 1, \"simulator\": 2}}",
+      "pod_budget": 17,
+      "simulator_desired_vector_after_recorded_commands_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 2}"
+    },
+    {
+      "actual_desired_vector_after_final_reset_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 1, \"productcatalogservice\": 2, \"recommendationservice\": 2}",
+      "actual_final_physical_pods": 15,
+      "execution_id": "f44a52f17e188be177d9",
+      "final_observation_epoch": 1794237586.858527,
+      "final_state_aligned": false,
+      "final_state_mismatches_json": "{\"frontend\": {\"recorded\": 1, \"simulator\": 3}}",
+      "pod_budget": 17,
+      "simulator_desired_vector_after_recorded_commands_json": "{\"cartservice\": 2, \"currencyservice\": 2, \"frontend\": 3, \"productcatalogservice\": 2, \"recommendationservice\": 2}"
+    }
+  ],
+  "final_state_divergent_execution_count": 8,
+  "historical_replay_faithful": false,
+  "initial_replica_mismatches": [],
+  "initial_replica_vector_mismatch_execution_count": 0,
+  "interpretation": "Historical output is not a faithful replay: simulator state diverges after unsupported actions; multi-step resets remain unmodeled. Actual inventory above the configured budget is reported as recorded evidence and is not repaired or simulated away.",
+  "pod_budget": 17,
+  "schema": "d1-train-simulator-replay-diagnostic-v1",
+  "state_aligned_replay": false
+}

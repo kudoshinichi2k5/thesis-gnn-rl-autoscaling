@@ -1,0 +1,33 @@
+{
+  "schema": "ppo105d-next-contract-inventory-v1",
+  "as_of": "2026-11-24",
+  "sealed_test_accessed": false,
+  "training_performed": false,
+  "primary_contract": {
+    "node_shape": [18, 11, 10],
+    "edge_shape": [18, 15, 3],
+    "ppo_observation_dim": 105,
+    "node_features": ["rps_in", "rps_in_delta", "rps_per_replica", "latency_p50_ms", "latency_p95_ms", "cpu_cores", "mem_mib", "net_rx_kBps", "net_tx_kBps", "replicas"],
+    "edge_features": ["call_rate", "call_ratio", "edge_latency_p95_ms"],
+    "source": "configs/gatgru/feature_contract_v01.json",
+    "dataset_fingerprint": "b18509670bb1ca10b356da33c2c282b169fdea1103ac45fdca6e788a097977d2",
+    "split_fingerprint": "05c2ba9d78432b338f736c3c16b186b9d17c5d4614ce16607c4f9511b9851d76"
+  },
+  "branch_compatibility": {
+    "reactive_65d": {"status": "ENGINEERING_SMOKE_READY", "notebook": "notebooks/rl/train_ppo_reactive_65d_kaggle_resumable.ipynb"},
+    "predictive_89d": {"status": "ENGINEERING_SMOKE_READY_SECONDARY", "notebook": "notebooks/rl/train_ppo_predictive_89d_kaggle_final.ipynb", "not_105d": true},
+    "primary_105d": {"status": "NO_GO", "notebook": "notebooks/rl/GATGRU10X3_PPO105D_MAIN_ONE_NOTEBOOK.ipynb", "required_missing": ["certified_gatgru_history.py", "sensor_parity_evidence.npz", "sensor_parity_manifest.json"]}
+  },
+  "provenance": {
+    "d1_real_sources": "artifacts/m7_2_runtime_audit/historical_10x3_availability.json",
+    "domain_audit": "artifacts/m7_2_runtime_audit/observation_domain_audit.json",
+    "checkpoint_sensitivity": "D1_TRAIN_FROZEN_SENSITIVITY.json",
+    "simulator_status": "stage events are diagnostic and not sampled Jaeger-equivalent"
+  },
+  "missing_or_unverified": [
+    "action-conditioned sampled-Jaeger-equivalent runtime sensor",
+    "validated dynamic caller-callee edge identity and edge latency",
+    "runtime memory/network lineage equivalent to D1",
+    "independent TRAIN-fit and VALID-audited 105D parity replay"
+  ]
+}

@@ -1,0 +1,4 @@
+﻿Python 3.10.11
+numpy 2.2.6
+torch 2.11.0+cpu
+pytest 9.2.0

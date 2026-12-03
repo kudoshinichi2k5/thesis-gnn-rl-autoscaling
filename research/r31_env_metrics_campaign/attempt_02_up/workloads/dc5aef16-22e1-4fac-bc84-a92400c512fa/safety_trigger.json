@@ -1,0 +1,92 @@
+{
+  "schema": "r30-safety-trigger-v1",
+  "attempt_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa",
+  "observed_epoch": 1796093139.4844656,
+  "guard": "lag",
+  "observed": 108.79178745437912,
+  "ceiling": 100,
+  "guard_class": "trace_fidelity",
+  "raw_status": {
+    "owner_alive": true,
+    "owner": {
+      "pid": 84980,
+      "pgid": 84980,
+      "uid": 1000,
+      "start_ticks": 197644508,
+      "nonce": "SPlrEVIGguzpZWKJywb12WKBazRYMW38",
+      "argv_sha256": "891880d72fc4ac74c281ffefb356df2ae1a4a57e15f50d1c5aec762db80a92ba",
+      "started_epoch": 1796092580.980273
+    },
+    "driver_marker": {
+      "trace_start_epoch": 1796092581.7917285,
+      "scenario": "nhpp",
+      "seed": 310000,
+      "execution_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa",
+      "trace_sha256": "7baad05fb65e38993820e6eb5785853c53927f7e7fd910960b99547718be7bc2"
+    },
+    "health": {
+      "schema": "continuous-loadgen-health-v1",
+      "sequence": 558,
+      "observed_epoch": 1796093138.8150082,
+      "monotonic_sec": 557.0241323339287,
+      "status": "RUNNING",
+      "abort_category": "",
+      "abort_reason": "",
+      "abort_sample": null,
+      "sessions_started": 735,
+      "sessions_completed": 694,
+      "driver_exceptions": 0,
+      "sessions_in_flight": 41,
+      "requests_started": 4198,
+      "requests_completed": 4194,
+      "requests_in_flight": 4,
+      "http_error_responses": 0,
+      "transport_errors": 0,
+      "dropped": 0,
+      "recorder_closed": false,
+      "recorder_error": null
+    },
+    "final_exists": false,
+    "checked_epoch": 1796093139.4844656,
+    "recent_p95_ms": 764.0754841268063,
+    "recent_error_fraction": 0.0,
+    "max_scheduler_lag_ms": 108.79178745437912,
+    "lag_contract": {
+      "lag_semantics": "dispatch_monotonic_minus_scheduled_monotonic_ms",
+      "percentile_method": "sorted_floor_q_times_n_minus_1",
+      "rolling_window_seconds": 30,
+      "rolling_min_samples": 20,
+      "cumulative_count": 739,
+      "cumulative_max_ms": 108.79178745437912,
+      "cumulative_max_row": {
+        "session_id": "nhpp-310000-721",
+        "scheduled_ts": "1796093135.0354908",
+        "dispatch_ts": "1796093135.1442842",
+        "actual_start_ts": null,
+        "lag_ms": "108.79178745437912",
+        "worker_start_lag_ms": null
+      },
+      "rolling_count": 99,
+      "rolling_p99_ms": 67.35458821060547
+    }
+  },
+  "lag_contract": {
+    "lag_semantics": "dispatch_monotonic_minus_scheduled_monotonic_ms",
+    "percentile_method": "sorted_floor_q_times_n_minus_1",
+    "rolling_window_seconds": 30,
+    "rolling_min_samples": 20,
+    "cumulative_count": 739,
+    "cumulative_max_ms": 108.79178745437912,
+    "cumulative_max_row": {
+      "session_id": "nhpp-310000-721",
+      "scheduled_ts": "1796093135.0354908",
+      "dispatch_ts": "1796093135.1442842",
+      "actual_start_ts": null,
+      "lag_ms": "108.79178745437912",
+      "worker_start_lag_ms": null
+    },
+    "rolling_count": 99,
+    "rolling_p99_ms": 67.35458821060547
+  },
+  "remote_status_sequence": 41
+}

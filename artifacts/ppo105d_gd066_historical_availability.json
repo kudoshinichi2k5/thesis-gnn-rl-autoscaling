@@ -1,0 +1,151 @@
+{
+  "schema": "gatgru_10x3_historical_real_telemetry_availability_v1",
+  "scope": "one representative D1 TRAIN + one D1 VALID run; NOT all workload families",
+  "real_source_fields_only": true,
+  "not_simulator_parity": true,
+  "ppo_105d_training_authorized": false,
+  "feature_mapping": {
+    "rps_in": "service.request_count / 10s; sampled Jaeger span count, not full RPC throughput",
+    "rps_in_delta": "difference of completed sampled-span rate bins",
+    "rps_per_replica": "sampled RPS / replica; must reproduce original denominator",
+    "latency_p50_ms": "service.latency_p50_ms; sampled server spans",
+    "latency_p95_ms": "service.latency_p95_ms; sampled server spans",
+    "cpu_cores": "node.cpu_cores; verify exact 40s PromQL aggregation",
+    "mem_mib": "node.mem_bytes / (1024*1024); verify aggregator",
+    "net_rx_kBps": "node.net_rx_bps / 1024; verified forecast_data.py build_run_arrays",
+    "net_tx_kBps": "node.net_tx_bps / 1024; verified forecast_data.py build_run_arrays",
+    "replicas": "node.replicas = kube_deployment_status_replicas_available, NOT readyReplicas (collect_metrics.py)",
+    "call_rate": "edge.call_count / 10s from observed sampled spans",
+    "call_ratio": "edge.call_count / source sampled service request_count in same bin, or 0 when source count=0 (forecast_data.py)",
+    "edge_latency_p95_ms": "edge.latency_p95_ms; sampled edge spans"
+  },
+  "historical_missing_grid_policy": "forecast_data.py reindexes all service/edge bins, then fills missing Jaeger values with zero; this is a recorded training preprocessing convention, not proof of a zero RPC rate.",
+  "runs": {
+    "train": {
+      "node": {
+        "rows": 2321,
+        "columns_covered": {
+          "cpu_cores": 2321,
+          "mem_bytes": 2321,
+          "net_rx_bps": 2321,
+          "net_tx_bps": 2321,
+          "replicas": 2321
+        },
+        "fraction_present": {
+          "cpu_cores": 1.0,
+          "mem_bytes": 1.0,
+          "net_rx_bps": 1.0,
+          "net_tx_bps": 1.0,
+          "replicas": 1.0
+        },
+        "zero_value_rows": {},
+        "distinct_sources": 11,
+        "sha256": "3ee74334120df90f6781f3730631c78745094cbb09f8e3f81c6960384d67d1ae"
+      },
+      "service": {
+        "rows": 2107,
+        "columns_covered": {
+          "request_count": 2107,
+          "latency_p50_ms": 2107,
+          "latency_p95_ms": 2107
+        },
+        "fraction_present": {
+          "request_count": 1.0,
+          "latency_p50_ms": 1.0,
+          "latency_p95_ms": 1.0
+        },
+        "zero_value_rows": {},
+        "distinct_sources": 10,
+        "sha256": "2bd4b6afce1e57920554dcb4093099bbb2d1907edf3b23e9a47c5b56051d2081"
+      },
+      "edge": {
+        "rows": 2947,
+        "columns_covered": {
+          "call_count": 2947,
+          "latency_p95_ms": 2947
+        },
+        "fraction_present": {
+          "call_count": 1.0,
+          "latency_p95_ms": 1.0
+        },
+        "zero_value_rows": {},
+        "distinct_sources": 3,
+        "sha256": "175bd9e05b11f1c28b9df0c026cecc08885db48e6a82c19327c7d656f4346d41"
+      },
+      "grid_coverage": {
+        "timestamp_bins": 211,
+        "expected_service_rows": 2321,
+        "observed_service_rows": 2107,
+        "service_grid_fraction": 0.9077983627746661,
+        "expected_edge_rows": 3165,
+        "observed_edge_rows": 2947,
+        "edge_grid_fraction": 0.9311216429699842,
+        "redis_cart_server_span_row_count": 0,
+        "cart_to_redis_span_edge_row_count": 0
+      }
+    },
+    "valid": {
+      "node": {
+        "rows": 2321,
+        "columns_covered": {
+          "cpu_cores": 2321,
+          "mem_bytes": 2321,
+          "net_rx_bps": 2321,
+          "net_tx_bps": 2321,
+          "replicas": 2321
+        },
+        "fraction_present": {
+          "cpu_cores": 1.0,
+          "mem_bytes": 1.0,
+          "net_rx_bps": 1.0,
+          "net_tx_bps": 1.0,
+          "replicas": 1.0
+        },
+        "zero_value_rows": {},
+        "distinct_sources": 11,
+        "sha256": "185fb3755b33fe47cad119e908aa3c2fc0bfbea8eaab5318d55fa1c0eb65d2cb"
+      },
+      "service": {
+        "rows": 2076,
+        "columns_covered": {
+          "request_count": 2076,
+          "latency_p50_ms": 2076,
+          "latency_p95_ms": 2076
+        },
+        "fraction_present": {
+          "request_count": 1.0,
+          "latency_p50_ms": 1.0,
+          "latency_p95_ms": 1.0
+        },
+        "zero_value_rows": {},
+        "distinct_sources": 10,
+        "sha256": "dfe99761809bfd8f7a9564b642f15f2d9058bcb88a03810ee156682b7da708a8"
+      },
+      "edge": {
+        "rows": 2916,
+        "columns_covered": {
+          "call_count": 2916,
+          "latency_p95_ms": 2916
+        },
+        "fraction_present": {
+          "call_count": 1.0,
+          "latency_p95_ms": 1.0
+        },
+        "zero_value_rows": {},
+        "distinct_sources": 3,
+        "sha256": "06b72b60df2efa1e65b7927de66ae2b0875602e395dfa52b9fdcca6d3526b133"
+      },
+      "grid_coverage": {
+        "timestamp_bins": 211,
+        "expected_service_rows": 2321,
+        "observed_service_rows": 2076,
+        "service_grid_fraction": 0.8944420508401552,
+        "expected_edge_rows": 3165,
+        "observed_edge_rows": 2916,
+        "edge_grid_fraction": 0.9213270142180094,
+        "redis_cart_server_span_row_count": 0,
+        "cart_to_redis_span_edge_row_count": 0
+      }
+    }
+  }
+}

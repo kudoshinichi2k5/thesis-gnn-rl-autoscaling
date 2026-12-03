@@ -1,0 +1,58 @@
+{
+  "receipt": {
+    "status": "SAFETY_CENSORED",
+    "start_epoch": 1796086108.138871,
+    "end_epoch": 1796086404.9693947,
+    "drain_seconds": 0,
+    "planned_duration_seconds": 900,
+    "source": "driver_started.json and stop_receipt.json",
+    "not_a_clean_Q_result": true
+  },
+  "e24_ingest": {
+    "quality_pass": false,
+    "violations": [
+      "censoring",
+      "scheduler_lag"
+    ],
+    "metrics": {
+      "throughput": 14.850224783552228,
+      "p95_ms": 227.78668394312263,
+      "error_fraction": 0.0
+    },
+    "http_starts": 4408,
+    "window_completions": 4408,
+    "window_successful_completions": 4408,
+    "completions": 4408,
+    "successful_completions": 4408,
+    "http_error_count": 0,
+    "timeout_count": 0,
+    "censored_count": 0,
+    "planned_sessions": 698,
+    "actual_session_starts": 698,
+    "missed_arrivals": 0,
+    "unfinished_sessions": 15,
+    "max_scheduler_lag_ms": 135.81165478689172,
+    "max_concurrent_sessions": 41.0,
+    "endpoint_composition": {
+      "GET /": 2375,
+      "GET /cart": 392,
+      "GET /product/[id]": 949,
+      "POST /cart": 508,
+      "POST /setCurrency": 131,
+      "POST /cart/checkout": 53
+    },
+    "window": {
+      "warmup_end": 1796086108.138871,
+      "measurement_start": 1796086108.138871,
+      "measurement_end": 1796086404.9693947,
+      "arrival_stop": 1796086404.9693947,
+      "drain_end": 1796086404.9693947,
+      "completion_population": "throughput: completion window only; latency/error: start cohort observed through drain"
+    },
+    "unit": "HTTP operations/s"
+  },
+  "bins": 10,
+  "operation_rows": 4408,
+  "session_rows": 698,
+  "note": "Pod UID state samples produce lower/upper CPU and memory request occupancy bounds; unobserved lifetimes are not imputed"
+}

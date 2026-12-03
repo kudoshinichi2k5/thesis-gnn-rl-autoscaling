@@ -1,0 +1,274 @@
+{
+  "schema": "independent-synthetic-v1",
+  "status": "LOCKED_BEFORE_POLICY_EVALUATION",
+  "notebook_sha256": "86b97108213a08ec47a61d127cf2d8efb13b915dca3f6ae4e728eed63fdfbdec",
+  "calibration_sha256": "c319a5798bb72d539a33a492946a3efa1e6d441715b924919ee44f26736c6160",
+  "vendor_sha256": {
+    "gatgru_inference.py": "6171c6020fbb5cdf43f311a450d7ef8619caee1f75cd7bc246c2f8e17e278df6",
+    "forecast_data.py": "3ecd638da1cd508789a1f2ed8194d3f71acf819cbaada47a1471e4dc5b244175",
+    "forecast_torch.py": "a844ae21d7a54f50db0b1ff0a2897b61166ef71ca133721867cfa87ad2961abb",
+    "arrival_models.py": "dd6fe9c916305c6de5dfcabac971cdc8bb62035ae43c332ca6f74ec869c13225",
+    "mmpp.py": "b367822bd0e9fef0d0eefbba6a63b07022a2bd0ba4fb69d6778c4cf01724e474",
+    "nhpp.py": "9d15668c300543d640b2c49c5acb065296a3f8acb2fe5f1682b07f262c7ea77c",
+    "onoff.py": "55b9d636ed8ed8632c00e2645a13f20e1325e1b2ed1b1b71222421247bb0cd92",
+    "pareto.py": "8c861ff1827e8505b5dba78787e2652c322dc22e478be779a256814c7f404346"
+  },
+  "support": {
+    "mmpp": [
+      {
+        "id": "2f99bf4a758a62afec6e",
+        "multiplier": 0.5,
+        "seed": 7600,
+        "initial": {
+          "adservice": 1,
+          "cartservice": 2,
+          "currencyservice": 1,
+          "emailservice": 1,
+          "paymentservice": 1,
+          "productcatalogservice": 2,
+          "recommendationservice": 2,
+          "shippingservice": 1,
+          "frontend": 3,
+          "checkoutservice": 1,
+          "redis-cart": 1
+        },
+        "meta_sha256": "86f51c3182e772ba6c4ed3e3e7d11eeb4f57ee9fed1a077ae069e19f841338c2"
+      },
+      {
+        "id": "f44a52f17e188be177d9",
+        "multiplier": 0.5,
+        "seed": 7600,
+        "initial": {
+          "adservice": 1,
+          "cartservice": 2,
+          "currencyservice": 2,
+          "emailservice": 1,
+          "paymentservice": 1,
+          "productcatalogservice": 2,
+          "recommendationservice": 2,
+          "shippingservice": 1,
+          "frontend": 1,
+          "checkoutservice": 1,
+          "redis-cart": 1
+        },
+        "meta_sha256": "bd94cb0096f75dfd959a0278395d48784c6ed6214f37059769497ee9b7a54f35"
+      }
+    ],
+    "nhpp": [
+      {
+        "id": "1dd565e9b789d6b6cb22",
+        "multiplier": 0.75,
+        "seed": 7600,
+        "initial": {
+          "adservice": 1,
+          "cartservice": 2,
+          "currencyservice": 2,
+          "emailservice": 1,
+          "paymentservice": 1,
+          "productcatalogservice": 2,
+          "recommendationservice": 2,
+          "shippingservice": 1,
+          "frontend": 1,
+          "checkoutservice": 1,
+          "redis-cart": 1
+        },
+        "meta_sha256": "153d9ff6cd53d3bbefa0c05da8a38bacf2a8575c1984b67fcccfd2f36599bea6"
+      },
+      {
+        "id": "36a2426ee8d787dc2ae3",
+        "multiplier": 0.75,
+        "seed": 7600,
+        "initial": {
+          "adservice": 1,
+          "cartservice": 2,
+          "currencyservice": 2,
+          "emailservice": 1,
+          "paymentservice": 1,
+          "productcatalogservice": 2,
+          "recommendationservice": 1,
+          "shippingservice": 1,
+          "frontend": 3,
+          "checkoutservice": 1,
+          "redis-cart": 1
+        },
+        "meta_sha256": "5ecc21ee40adfb1a15b6a2a4728c87e690200a29e7b0e04f7d6cff54a14edcef"
+      },
+      {
+        "id": "83a33ae482badedbf14d",
+        "multiplier": 0.75,
+        "seed": 7600,
+        "initial": {
+          "adservice": 1,
+          "cartservice": 2,
+          "currencyservice": 1,
+          "emailservice": 1,
+          "paymentservice": 1,
+          "productcatalogservice": 2,
+          "recommendationservice": 2,
+          "shippingservice": 1,
+          "frontend": 3,
+          "checkoutservice": 1,
+          "redis-cart": 1
+        },
+        "meta_sha256": "aca563716afd24edf7c53eadbb13d69ded050a8697caaa425df61b1d36121c8d"
+      }
+    ],
+    "onoff": [
+      {
+        "id": "0be3821898ff1bf27850",
+        "multiplier": 1.25,
+        "seed": 7600,
+        "initial": {
+          "adservice": 1,
+          "cartservice": 2,
+          "currencyservice": 2,
+          "emailservice": 1,
+          "paymentservice": 1,
+          "productcatalogservice": 2,
+          "recommendationservice": 2,
+          "shippingservice": 1,
+          "frontend": 1,
+          "checkoutservice": 1,
+          "redis-cart": 1
+        },
+        "meta_sha256": "3b6844ae5c5acc7d9871987de4044b60307fea375d91890951dd66844d99a303"
+      },
+      {
+        "id": "757704ff4222a6ff69c2",
+        "multiplier": 1.25,
+        "seed": 7600,
+        "initial": {
+          "adservice": 1,
+          "cartservice": 1,
+          "currencyservice": 2,
+          "emailservice": 1,
+          "paymentservice": 1,
+          "productcatalogservice": 2,
+          "recommendationservice": 2,
+          "shippingservice": 1,
+          "frontend": 3,
+          "checkoutservice": 1,
+          "redis-cart": 1
+        },
+        "meta_sha256": "c50fbb964c0cee447c77984011b0531e199e392ffc26923e28ebc1369dd0df56"
+      },
+      {
+        "id": "8928a94fc5d7b48f95e7",
+        "multiplier": 1.25,
+        "seed": 7600,
+        "initial": {
+          "adservice": 1,
+          "cartservice": 2,
+          "currencyservice": 1,
+          "emailservice": 1,
+          "paymentservice": 1,
+          "productcatalogservice": 2,
+          "recommendationservice": 2,
+          "shippingservice": 1,
+          "frontend": 3,
+          "checkoutservice": 1,
+          "redis-cart": 1
+        },
+        "meta_sha256": "dd993ca0ffe594403cde2455e9095442dfd4e97138561623943d5f092e612016"
+      }
+    ],
+    "pareto": [
+      {
+        "id": "294e916740b8975d3498",
+        "multiplier": 2.4649420542587386,
+        "seed": 7600,
+        "initial": {
+          "adservice": 1,
+          "cartservice": 2,
+          "currencyservice": 2,
+          "emailservice": 1,
+          "paymentservice": 1,
+          "productcatalogservice": 1,
+          "recommendationservice": 2,
+          "shippingservice": 1,
+          "frontend": 3,
+          "checkoutservice": 1,
+          "redis-cart": 1
+        },
+        "meta_sha256": "c1e11cd7bd2b3534f0e0ce9ef8a250905881731981b0cd9a455e6e0deacc2cfe"
+      },
+      {
+        "id": "37bac30acf5e38fa82af",
+        "multiplier": 2.4649420542587386,
+        "seed": 7600,
+        "initial": {
+          "adservice": 1,
+          "cartservice": 2,
+          "currencyservice": 1,
+          "emailservice": 1,
+          "paymentservice": 1,
+          "productcatalogservice": 2,
+          "recommendationservice": 2,
+          "shippingservice": 1,
+          "frontend": 3,
+          "checkoutservice": 1,
+          "redis-cart": 1
+        },
+        "meta_sha256": "0ad12f5fa2f6010c5799bff6383de1fd600b8e2a6938f2ebef892f737ddb9518"
+      },
+      {
+        "id": "6d7faf50c2a8d157c951",
+        "multiplier": 2.4649420542587386,
+        "seed": 7600,
+        "initial": {
+          "adservice": 1,
+          "cartservice": 2,
+          "currencyservice": 2,
+          "emailservice": 1,
+          "paymentservice": 1,
+          "productcatalogservice": 2,
+          "recommendationservice": 2,
+          "shippingservice": 1,
+          "frontend": 1,
+          "checkoutservice": 1,
+          "redis-cart": 1
+        },
+        "meta_sha256": "2ba6ad48406752008f2c2473386f074eb405f23894fb66a67be014211dc3e3d7"
+      }
+    ]
+  },
+  "trace_seeds": [
+    910001,
+    910002,
+    910003,
+    910004,
+    910005,
+    910006,
+    910007,
+    910008,
+    910009,
+    910010
+  ],
+  "duration_seconds": 2100,
+  "episode_steps": 60,
+  "warmup_seconds": 180,
+  "control_seconds": 30,
+  "policy_seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "policies": [
+    "PREDICTIVE_PPO",
+    "PERSISTENCE_PPO",
+    "REACTIVE_PPO"
+  ],
+  "initial_modes": [
+    "recorded",
+    "minimum"
+  ],
+  "scenarios": [
+    "nominal",
+    "frontend_capacity_stress_1p194"
+  ],
+  "primary": "nominal PREDICTIVE_PPO minus PERSISTENCE_PPO",
+  "frozen_predictor_sha256": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+  "target_timesteps": 32768,
+  "sealed_test_accessed": false,
+  "scientific_go": false
+}

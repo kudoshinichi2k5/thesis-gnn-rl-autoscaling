@@ -1,0 +1,10 @@
+{
+  "status": "PARTIAL_ALIGNED",
+  "bins": 10,
+  "operation_rows": 4408,
+  "session_rows": 698,
+  "telemetry_missing": {
+    "node_cpu": "no series",
+    "node_memory": "no series"
+  }
+}

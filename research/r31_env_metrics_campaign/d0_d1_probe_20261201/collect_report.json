@@ -1,0 +1,45 @@
+{
+  "start": 1796089140,
+  "end": 1796089264,
+  "step": 10,
+  "prometheus_series": {
+    "cpu_cores": 13,
+    "cpu_sidecar_cores": 13,
+    "cpu_throttled_periods": 13,
+    "cpu_total_periods": 13,
+    "mem_bytes": 13,
+    "net_rx_bps": 13,
+    "net_tx_bps": 13,
+    "cpu_request_cores": 13,
+    "cpu_limit_cores": 13,
+    "restarts_total": 13,
+    "replicas": 11,
+    "replicas_desired": 11
+  },
+  "jaeger_truncated_windows": 0,
+  "jaeger_failed_queries": [],
+  "prometheus_query_failures": [],
+  "cluster_metric_series": {
+    "node_cpu_seconds": 0,
+    "node_cpu_capacity": 3,
+    "node_cpu_allocatable": 3,
+    "node_memory_capacity": 3,
+    "node_memory_allocatable": 3,
+    "pod_info": 13
+  },
+  "cluster_metric_rows": 325,
+  "cluster_metrics_available": [
+    "node_cpu_allocatable",
+    "node_cpu_capacity",
+    "node_memory_allocatable",
+    "node_memory_capacity",
+    "pod_info"
+  ],
+  "jaeger_services": {},
+  "edge_rows": 0,
+  "service_rows": 0,
+  "service_empty_windows": {},
+  "raw_server_spans": 0,
+  "node_rows": 143,
+  "elapsed_sec": 21.7
+}

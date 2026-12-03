@@ -1,0 +1,7 @@
+{
+  "attempt_id": "63a3e441-c53e-45ea-8e9b-e985d09b2b45",
+  "arm_id": "Q-NHPP-220100-0.5-HOLD",
+  "status": "FAILED",
+  "primary_error": "ValueError(\"could not convert string to float: '476650u'\")",
+  "cleanup_errors": []
+}

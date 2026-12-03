@@ -1,0 +1,9 @@
+{
+  "predeclared": [
+    "reproduce fixture exactly (all reported scalars within 1e-12)",
+    "no feature may use backlog, future arrivals, scenario ID or optimal labels",
+    "native replay must have complete arrival/start/completion semantics",
+    "candidate must reduce aliasing/conflict without changing reward, masks or Discrete(21)",
+    "all retained features must be available from the same train/serve sensor contract"
+  ]
+}

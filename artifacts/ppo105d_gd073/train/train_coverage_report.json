@@ -1,0 +1,346 @@
+{
+  "schema": "gd073-d1-train-v2-coverage-v1",
+  "split": "D1 TRAIN",
+  "runs": [
+    {
+      "run_id": "0be3821898ff1bf27850",
+      "time_bins": 211,
+      "expected_node_rows": 2321,
+      "observed_node_rows": 2321,
+      "node_grid_coverage": 1.0,
+      "expected_edge_rows": 3165,
+      "observed_edge_rows": 2650,
+      "edge_grid_coverage": 0.8372827804107424,
+      "service_feature_support_rows": {
+        "rps_in": 1888,
+        "latency_p50_ms": 1888,
+        "latency_p95_ms": 1888
+      },
+      "node_feature_support_rows": {
+        "cpu_cores": 2321,
+        "mem_mib": 2321,
+        "net_rx_kBps": 2321,
+        "net_tx_kBps": 2321,
+        "replicas": 2321
+      },
+      "edge_feature_support_rows": {
+        "call_rate": 2650,
+        "call_ratio": 2650,
+        "edge_latency_p95_ms": 2650
+      },
+      "redis_cart_service_rows": 0,
+      "cart_to_redis_edge_rows": 0,
+      "historical_zero_fill_is_physical_observation": false
+    },
+    {
+      "run_id": "1dd565e9b789d6b6cb22",
+      "time_bins": 211,
+      "expected_node_rows": 2321,
+      "observed_node_rows": 2321,
+      "node_grid_coverage": 1.0,
+      "expected_edge_rows": 3165,
+      "observed_edge_rows": 2010,
+      "edge_grid_coverage": 0.6350710900473934,
+      "service_feature_support_rows": {
+        "rps_in": 1651,
+        "latency_p50_ms": 1651,
+        "latency_p95_ms": 1651
+      },
+      "node_feature_support_rows": {
+        "cpu_cores": 2321,
+        "mem_mib": 2321,
+        "net_rx_kBps": 2321,
+        "net_tx_kBps": 2321,
+        "replicas": 2321
+      },
+      "edge_feature_support_rows": {
+        "call_rate": 2010,
+        "call_ratio": 2010,
+        "edge_latency_p95_ms": 2010
+      },
+      "redis_cart_service_rows": 0,
+      "cart_to_redis_edge_rows": 0,
+      "historical_zero_fill_is_physical_observation": false
+    },
+    {
+      "run_id": "294e916740b8975d3498",
+      "time_bins": 211,
+      "expected_node_rows": 2321,
+      "observed_node_rows": 2321,
+      "node_grid_coverage": 1.0,
+      "expected_edge_rows": 3165,
+      "observed_edge_rows": 2947,
+      "edge_grid_coverage": 0.9311216429699842,
+      "service_feature_support_rows": {
+        "rps_in": 2107,
+        "latency_p50_ms": 2107,
+        "latency_p95_ms": 2107
+      },
+      "node_feature_support_rows": {
+        "cpu_cores": 2321,
+        "mem_mib": 2321,
+        "net_rx_kBps": 2321,
+        "net_tx_kBps": 2321,
+        "replicas": 2321
+      },
+      "edge_feature_support_rows": {
+        "call_rate": 2947,
+        "call_ratio": 2947,
+        "edge_latency_p95_ms": 2947
+      },
+      "redis_cart_service_rows": 0,
+      "cart_to_redis_edge_rows": 0,
+      "historical_zero_fill_is_physical_observation": false
+    },
+    {
+      "run_id": "2f99bf4a758a62afec6e",
+      "time_bins": 211,
+      "expected_node_rows": 2321,
+      "observed_node_rows": 2321,
+      "node_grid_coverage": 1.0,
+      "expected_edge_rows": 3165,
+      "observed_edge_rows": 1749,
+      "edge_grid_coverage": 0.5526066350710901,
+      "service_feature_support_rows": {
+        "rps_in": 1539,
+        "latency_p50_ms": 1539,
+        "latency_p95_ms": 1539
+      },
+      "node_feature_support_rows": {
+        "cpu_cores": 2321,
+        "mem_mib": 2321,
+        "net_rx_kBps": 2321,
+        "net_tx_kBps": 2321,
+        "replicas": 2321
+      },
+      "edge_feature_support_rows": {
+        "call_rate": 1749,
+        "call_ratio": 1749,
+        "edge_latency_p95_ms": 1749
+      },
+      "redis_cart_service_rows": 0,
+      "cart_to_redis_edge_rows": 0,
+      "historical_zero_fill_is_physical_observation": false
+    },
+    {
+      "run_id": "36a2426ee8d787dc2ae3",
+      "time_bins": 211,
+      "expected_node_rows": 2321,
+      "observed_node_rows": 2321,
+      "node_grid_coverage": 1.0,
+      "expected_edge_rows": 3165,
+      "observed_edge_rows": 2044,
+      "edge_grid_coverage": 0.6458135860979463,
+      "service_feature_support_rows": {
+        "rps_in": 1647,
+        "latency_p50_ms": 1647,
+        "latency_p95_ms": 1647
+      },
+      "node_feature_support_rows": {
+        "cpu_cores": 2321,
+        "mem_mib": 2321,
+        "net_rx_kBps": 2321,
+        "net_tx_kBps": 2321,
+        "replicas": 2321
+      },
+      "edge_feature_support_rows": {
+        "call_rate": 2044,
+        "call_ratio": 2044,
+        "edge_latency_p95_ms": 2044
+      },
+      "redis_cart_service_rows": 0,
+      "cart_to_redis_edge_rows": 0,
+      "historical_zero_fill_is_physical_observation": false
+    },
+    {
+      "run_id": "37bac30acf5e38fa82af",
+      "time_bins": 211,
+      "expected_node_rows": 2321,
+      "observed_node_rows": 2321,
+      "node_grid_coverage": 1.0,
+      "expected_edge_rows": 3165,
+      "observed_edge_rows": 2943,
+      "edge_grid_coverage": 0.9298578199052133,
+      "service_feature_support_rows": {
+        "rps_in": 2104,
+        "latency_p50_ms": 2104,
+        "latency_p95_ms": 2104
+      },
+      "node_feature_support_rows": {
+        "cpu_cores": 2321,
+        "mem_mib": 2321,
+        "net_rx_kBps": 2321,
+        "net_tx_kBps": 2321,
+        "replicas": 2321
+      },
+      "edge_feature_support_rows": {
+        "call_rate": 2943,
+        "call_ratio": 2943,
+        "edge_latency_p95_ms": 2943
+      },
+      "redis_cart_service_rows": 0,
+      "cart_to_redis_edge_rows": 0,
+      "historical_zero_fill_is_physical_observation": false
+    },
+    {
+      "run_id": "6d7faf50c2a8d157c951",
+      "time_bins": 211,
+      "expected_node_rows": 2321,
+      "observed_node_rows": 2321,
+      "node_grid_coverage": 1.0,
+      "expected_edge_rows": 3165,
+      "observed_edge_rows": 2946,
+      "edge_grid_coverage": 0.9308056872037914,
+      "service_feature_support_rows": {
+        "rps_in": 2106,
+        "latency_p50_ms": 2106,
+        "latency_p95_ms": 2106
+      },
+      "node_feature_support_rows": {
+        "cpu_cores": 2321,
+        "mem_mib": 2321,
+        "net_rx_kBps": 2321,
+        "net_tx_kBps": 2321,
+        "replicas": 2321
+      },
+      "edge_feature_support_rows": {
+        "call_rate": 2946,
+        "call_ratio": 2946,
+        "edge_latency_p95_ms": 2946
+      },
+      "redis_cart_service_rows": 0,
+      "cart_to_redis_edge_rows": 0,
+      "historical_zero_fill_is_physical_observation": false
+    },
+    {
+      "run_id": "757704ff4222a6ff69c2",
+      "time_bins": 211,
+      "expected_node_rows": 2321,
+      "observed_node_rows": 2321,
+      "node_grid_coverage": 1.0,
+      "expected_edge_rows": 3165,
+      "observed_edge_rows": 2625,
+      "edge_grid_coverage": 0.8293838862559242,
+      "service_feature_support_rows": {
+        "rps_in": 1864,
+        "latency_p50_ms": 1864,
+        "latency_p95_ms": 1864
+      },
+      "node_feature_support_rows": {
+        "cpu_cores": 2321,
+        "mem_mib": 2321,
+        "net_rx_kBps": 2321,
+        "net_tx_kBps": 2321,
+        "replicas": 2321
+      },
+      "edge_feature_support_rows": {
+        "call_rate": 2625,
+        "call_ratio": 2625,
+        "edge_latency_p95_ms": 2625
+      },
+      "redis_cart_service_rows": 0,
+      "cart_to_redis_edge_rows": 0,
+      "historical_zero_fill_is_physical_observation": false
+    },
+    {
+      "run_id": "83a33ae482badedbf14d",
+      "time_bins": 211,
+      "expected_node_rows": 2321,
+      "observed_node_rows": 2321,
+      "node_grid_coverage": 1.0,
+      "expected_edge_rows": 3165,
+      "observed_edge_rows": 2013,
+      "edge_grid_coverage": 0.6360189573459716,
+      "service_feature_support_rows": {
+        "rps_in": 1643,
+        "latency_p50_ms": 1643,
+        "latency_p95_ms": 1643
+      },
+      "node_feature_support_rows": {
+        "cpu_cores": 2321,
+        "mem_mib": 2321,
+        "net_rx_kBps": 2321,
+        "net_tx_kBps": 2321,
+        "replicas": 2321
+      },
+      "edge_feature_support_rows": {
+        "call_rate": 2013,
+        "call_ratio": 2013,
+        "edge_latency_p95_ms": 2013
+      },
+      "redis_cart_service_rows": 0,
+      "cart_to_redis_edge_rows": 0,
+      "historical_zero_fill_is_physical_observation": false
+    },
+    {
+      "run_id": "8928a94fc5d7b48f95e7",
+      "time_bins": 211,
+      "expected_node_rows": 2321,
+      "observed_node_rows": 2321,
+      "node_grid_coverage": 1.0,
+      "expected_edge_rows": 3165,
+      "observed_edge_rows": 2652,
+      "edge_grid_coverage": 0.837914691943128,
+      "service_feature_support_rows": {
+        "rps_in": 1900,
+        "latency_p50_ms": 1900,
+        "latency_p95_ms": 1900
+      },
+      "node_feature_support_rows": {
+        "cpu_cores": 2321,
+        "mem_mib": 2321,
+        "net_rx_kBps": 2321,
+        "net_tx_kBps": 2321,
+        "replicas": 2321
+      },
+      "edge_feature_support_rows": {
+        "call_rate": 2652,
+        "call_ratio": 2652,
+        "edge_latency_p95_ms": 2652
+      },
+      "redis_cart_service_rows": 0,
+      "cart_to_redis_edge_rows": 0,
+      "historical_zero_fill_is_physical_observation": false
+    },
+    {
+      "run_id": "f44a52f17e188be177d9",
+      "time_bins": 211,
+      "expected_node_rows": 2321,
+      "observed_node_rows": 2321,
+      "node_grid_coverage": 1.0,
+      "expected_edge_rows": 3165,
+      "observed_edge_rows": 1756,
+      "edge_grid_coverage": 0.5548183254344392,
+      "service_feature_support_rows": {
+        "rps_in": 1543,
+        "latency_p50_ms": 1543,
+        "latency_p95_ms": 1543
+      },
+      "node_feature_support_rows": {
+        "cpu_cores": 2321,
+        "mem_mib": 2321,
+        "net_rx_kBps": 2321,
+        "net_tx_kBps": 2321,
+        "replicas": 2321
+      },
+      "edge_feature_support_rows": {
+        "call_rate": 1756,
+        "call_ratio": 1756,
+        "edge_latency_p95_ms": 1756
+      },
+      "redis_cart_service_rows": 0,
+      "cart_to_redis_edge_rows": 0,
+      "historical_zero_fill_is_physical_observation": false
+    }
+  ],
+  "aggregate": {
+    "run_count": 11,
+    "node_rows": 25531,
+    "expected_node_rows": 25531,
+    "edge_rows": 26335,
+    "expected_edge_rows": 34815,
+    "redis_cart_service_rows": 0,
+    "cart_to_redis_edge_rows": 0,
+    "historical_zero_fill_is_physical_observation": false
+  }
+}

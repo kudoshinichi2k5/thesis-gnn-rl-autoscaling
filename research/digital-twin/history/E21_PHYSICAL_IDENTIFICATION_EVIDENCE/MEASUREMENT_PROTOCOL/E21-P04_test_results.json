@@ -1,0 +1,25 @@
+{
+  "preparation": {
+    "status": "PASS",
+    "arms": 32,
+    "blocks": 8,
+    "trace_identity_within_block": "PASS",
+    "factorial_coverage": "PASS"
+  },
+  "analysis_synthetic_fixture": {
+    "status": "PASS",
+    "expected_interaction": 1,
+    "constant_metric_interaction": 0
+  },
+  "live_runner": "NOT_IMPLEMENTED",
+  "live_execution": false,
+  "source_sha256": {
+    "source\\arrival_models.py": "dd6fe9c916305c6de5dfcabac971cdc8bb62035ae43c332ca6f74ec869c13225",
+    "source\\d3_locust_adapter.py": "59b771eaf3542531dcb6d376256a3bc60fae0d4b666d811790e81397218abb0e",
+    "source\\scenarios\\mmpp.py": "b367822bd0e9fef0d0eefbba6a63b07022a2bd0ba4fb69d6778c4cf01724e474",
+    "source\\scenarios\\nhpp.py": "9d15668c300543d640b2c49c5acb065296a3f8acb2fe5f1682b07f262c7ea77c",
+    "source\\scenarios\\onoff.py": "55b9d636ed8ed8632c00e2645a13f20e1325e1b2ed1b1b71222421247bb0cd92",
+    "source\\scenarios\\pareto.py": "8c861ff1827e8505b5dba78787e2652c322dc22e478be779a256814c7f404346",
+    "source\\scenarios\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "attempt_id": "95c4b222-9b0a-4eb3-a0b7-ecd1f407931b",
+  "arm_id": "Q-NHPP-220100-0.25-HOLD-ONE",
+  "status": "FAILED",
+  "primary_error": "GateError('remote_safety_lag')",
+  "cleanup_errors": []
+}

@@ -1,0 +1,1177 @@
+{
+  "available_without_future_measurements": [
+    "Định danh graph service tĩnh",
+    "Giá trị workload ngoại sinh được cung cấp",
+    "Inventory desired/ready/starting/terminating được mô phỏng",
+    "Số Pod vật lý và resource ledger request/limit",
+    "Trạng thái accept/block action xác định"
+  ],
+  "not_available_from_current_simulator": [
+    "Client p95, server p95 hoặc error có điều kiện theo action",
+    "CPU consumption hoặc throttling phản thực",
+    "Memory động và telemetry từng cạnh",
+    "Drain traffic và hoàn tất request khi scale-down",
+    "LOF/anomaly score tương đương online",
+    "Downscale và reversal được áp dụng khi thiếu bằng chứng drain",
+    "Rollout action tự trị đã được xác thực"
+  ],
+  "observation": {
+    "block_dimensions": {
+      "current": 35,
+      "future": 20,
+      "graph": 45
+    },
+    "dimension": 100,
+    "field_count": 100,
+    "fields": [
+      {
+        "future_measured_telemetry_required": false,
+        "index": 0,
+        "name": "current.frontend.rps",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "workload.service_rates_rps[service] chỉ dùng khi rate_unit tương thích; simulator không suy ra service traffic từ frontend operation",
+        "simulator_status": "CONDITIONAL_EXOGENOUS_INPUT",
+        "source": "Rate service được cung cấp từ workload; không suy ra từ frontend operation",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 1,
+        "name": "current.frontend.cpu",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "CPU service theo định nghĩa observation PPO hiện có",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 2,
+        "name": "current.frontend.mem_mib",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "Bộ nhớ service theo định nghĩa observation PPO hiện có",
+        "unit": "MiB"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 3,
+        "name": "current.frontend.p95",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "P95 span theo định nghĩa observation PPO hiện có",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 4,
+        "name": "current.frontend.ready",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator.state: READY; pending chỉ ánh xạ replica đang khởi động, chưa mô phỏng đầy đủ Kubernetes Pending",
+        "simulator_status": "SIMULATED_LIFECYCLE",
+        "source": "Số replica READY",
+        "unit": "replicas"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 5,
+        "name": "current.frontend.pending",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator.state: READY; pending chỉ ánh xạ replica đang khởi động, chưa mô phỏng đầy đủ Kubernetes Pending",
+        "simulator_status": "SIMULATED_LIFECYCLE",
+        "source": "Số replica đang chờ khởi động",
+        "unit": "replicas"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 6,
+        "name": "current.frontend.cooldown",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "action_history.cooldown_ticks; 10 giây/tick; phải cấu hình cooldown_ticks=6 để khớp PPO, mặc định 0 giữ hành vi cũ",
+        "simulator_status": "SIMULATED_CONFIGURED_COOLDOWN",
+        "source": "Số tick cooldown còn lại",
+        "unit": "10-second ticks"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 7,
+        "name": "current.cartservice.rps",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "workload.service_rates_rps[service] chỉ dùng khi rate_unit tương thích; simulator không suy ra service traffic từ frontend operation",
+        "simulator_status": "CONDITIONAL_EXOGENOUS_INPUT",
+        "source": "Rate service được cung cấp từ workload; không suy ra từ frontend operation",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 8,
+        "name": "current.cartservice.cpu",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "CPU service theo định nghĩa observation PPO hiện có",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 9,
+        "name": "current.cartservice.mem_mib",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "Bộ nhớ service theo định nghĩa observation PPO hiện có",
+        "unit": "MiB"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 10,
+        "name": "current.cartservice.p95",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "P95 span theo định nghĩa observation PPO hiện có",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 11,
+        "name": "current.cartservice.ready",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator.state: READY; pending chỉ ánh xạ replica đang khởi động, chưa mô phỏng đầy đủ Kubernetes Pending",
+        "simulator_status": "SIMULATED_LIFECYCLE",
+        "source": "Số replica READY",
+        "unit": "replicas"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 12,
+        "name": "current.cartservice.pending",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator.state: READY; pending chỉ ánh xạ replica đang khởi động, chưa mô phỏng đầy đủ Kubernetes Pending",
+        "simulator_status": "SIMULATED_LIFECYCLE",
+        "source": "Số replica đang chờ khởi động",
+        "unit": "replicas"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 13,
+        "name": "current.cartservice.cooldown",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "action_history.cooldown_ticks; 10 giây/tick; phải cấu hình cooldown_ticks=6 để khớp PPO, mặc định 0 giữ hành vi cũ",
+        "simulator_status": "SIMULATED_CONFIGURED_COOLDOWN",
+        "source": "Số tick cooldown còn lại",
+        "unit": "10-second ticks"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 14,
+        "name": "current.currencyservice.rps",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "workload.service_rates_rps[service] chỉ dùng khi rate_unit tương thích; simulator không suy ra service traffic từ frontend operation",
+        "simulator_status": "CONDITIONAL_EXOGENOUS_INPUT",
+        "source": "Rate service được cung cấp từ workload; không suy ra từ frontend operation",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 15,
+        "name": "current.currencyservice.cpu",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "CPU service theo định nghĩa observation PPO hiện có",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 16,
+        "name": "current.currencyservice.mem_mib",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "Bộ nhớ service theo định nghĩa observation PPO hiện có",
+        "unit": "MiB"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 17,
+        "name": "current.currencyservice.p95",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "P95 span theo định nghĩa observation PPO hiện có",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 18,
+        "name": "current.currencyservice.ready",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator.state: READY; pending chỉ ánh xạ replica đang khởi động, chưa mô phỏng đầy đủ Kubernetes Pending",
+        "simulator_status": "SIMULATED_LIFECYCLE",
+        "source": "Số replica READY",
+        "unit": "replicas"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 19,
+        "name": "current.currencyservice.pending",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator.state: READY; pending chỉ ánh xạ replica đang khởi động, chưa mô phỏng đầy đủ Kubernetes Pending",
+        "simulator_status": "SIMULATED_LIFECYCLE",
+        "source": "Số replica đang chờ khởi động",
+        "unit": "replicas"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 20,
+        "name": "current.currencyservice.cooldown",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "action_history.cooldown_ticks; 10 giây/tick; phải cấu hình cooldown_ticks=6 để khớp PPO, mặc định 0 giữ hành vi cũ",
+        "simulator_status": "SIMULATED_CONFIGURED_COOLDOWN",
+        "source": "Số tick cooldown còn lại",
+        "unit": "10-second ticks"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 21,
+        "name": "current.productcatalogservice.rps",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "workload.service_rates_rps[service] chỉ dùng khi rate_unit tương thích; simulator không suy ra service traffic từ frontend operation",
+        "simulator_status": "CONDITIONAL_EXOGENOUS_INPUT",
+        "source": "Rate service được cung cấp từ workload; không suy ra từ frontend operation",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 22,
+        "name": "current.productcatalogservice.cpu",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "CPU service theo định nghĩa observation PPO hiện có",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 23,
+        "name": "current.productcatalogservice.mem_mib",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "Bộ nhớ service theo định nghĩa observation PPO hiện có",
+        "unit": "MiB"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 24,
+        "name": "current.productcatalogservice.p95",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "P95 span theo định nghĩa observation PPO hiện có",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 25,
+        "name": "current.productcatalogservice.ready",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator.state: READY; pending chỉ ánh xạ replica đang khởi động, chưa mô phỏng đầy đủ Kubernetes Pending",
+        "simulator_status": "SIMULATED_LIFECYCLE",
+        "source": "Số replica READY",
+        "unit": "replicas"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 26,
+        "name": "current.productcatalogservice.pending",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator.state: READY; pending chỉ ánh xạ replica đang khởi động, chưa mô phỏng đầy đủ Kubernetes Pending",
+        "simulator_status": "SIMULATED_LIFECYCLE",
+        "source": "Số replica đang chờ khởi động",
+        "unit": "replicas"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 27,
+        "name": "current.productcatalogservice.cooldown",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "action_history.cooldown_ticks; 10 giây/tick; phải cấu hình cooldown_ticks=6 để khớp PPO, mặc định 0 giữ hành vi cũ",
+        "simulator_status": "SIMULATED_CONFIGURED_COOLDOWN",
+        "source": "Số tick cooldown còn lại",
+        "unit": "10-second ticks"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 28,
+        "name": "current.recommendationservice.rps",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "workload.service_rates_rps[service] chỉ dùng khi rate_unit tương thích; simulator không suy ra service traffic từ frontend operation",
+        "simulator_status": "CONDITIONAL_EXOGENOUS_INPUT",
+        "source": "Rate service được cung cấp từ workload; không suy ra từ frontend operation",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 29,
+        "name": "current.recommendationservice.cpu",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "CPU service theo định nghĩa observation PPO hiện có",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 30,
+        "name": "current.recommendationservice.mem_mib",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "Bộ nhớ service theo định nghĩa observation PPO hiện có",
+        "unit": "MiB"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 31,
+        "name": "current.recommendationservice.p95",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator không tạo field này; có thể phát lại telemetry factual nhưng đó không phải outcome theo action",
+        "simulator_status": "UNSUPPORTED_COUNTERFACTUAL",
+        "source": "P95 span theo định nghĩa observation PPO hiện có",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 32,
+        "name": "current.recommendationservice.ready",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator.state: READY; pending chỉ ánh xạ replica đang khởi động, chưa mô phỏng đầy đủ Kubernetes Pending",
+        "simulator_status": "SIMULATED_LIFECYCLE",
+        "source": "Số replica READY",
+        "unit": "replicas"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 33,
+        "name": "current.recommendationservice.pending",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "ControlOrientedSimulator.state: READY; pending chỉ ánh xạ replica đang khởi động, chưa mô phỏng đầy đủ Kubernetes Pending",
+        "simulator_status": "SIMULATED_LIFECYCLE",
+        "source": "Số replica đang chờ khởi động",
+        "unit": "replicas"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 34,
+        "name": "current.recommendationservice.cooldown",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "action_history.cooldown_ticks; 10 giây/tick; phải cấu hình cooldown_ticks=6 để khớp PPO, mặc định 0 giữ hành vi cũ",
+        "simulator_status": "SIMULATED_CONFIGURED_COOLDOWN",
+        "source": "Số tick cooldown còn lại",
+        "unit": "10-second ticks"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 35,
+        "name": "forecast.30s.frontend.rps_in",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_MODEL_INFERENCE_ONLY",
+        "source": "Forecast rps_in từ checkpoint GAT-GRU đóng băng",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 36,
+        "name": "forecast.30s.frontend.cpu_cores",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_INFERENCE_POPULATION_MAPPING_UNVERIFIED",
+        "source": "Forecast cpu_cores từ checkpoint GAT-GRU đóng băng",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 37,
+        "name": "forecast.30s.cartservice.rps_in",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_MODEL_INFERENCE_ONLY",
+        "source": "Forecast rps_in từ checkpoint GAT-GRU đóng băng",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 38,
+        "name": "forecast.30s.cartservice.cpu_cores",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_INFERENCE_POPULATION_MAPPING_UNVERIFIED",
+        "source": "Forecast cpu_cores từ checkpoint GAT-GRU đóng băng",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 39,
+        "name": "forecast.30s.currencyservice.rps_in",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_MODEL_INFERENCE_ONLY",
+        "source": "Forecast rps_in từ checkpoint GAT-GRU đóng băng",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 40,
+        "name": "forecast.30s.currencyservice.cpu_cores",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_INFERENCE_POPULATION_MAPPING_UNVERIFIED",
+        "source": "Forecast cpu_cores từ checkpoint GAT-GRU đóng băng",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 41,
+        "name": "forecast.30s.productcatalogservice.rps_in",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_MODEL_INFERENCE_ONLY",
+        "source": "Forecast rps_in từ checkpoint GAT-GRU đóng băng",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 42,
+        "name": "forecast.30s.productcatalogservice.cpu_cores",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_INFERENCE_POPULATION_MAPPING_UNVERIFIED",
+        "source": "Forecast cpu_cores từ checkpoint GAT-GRU đóng băng",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 43,
+        "name": "forecast.30s.recommendationservice.rps_in",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_MODEL_INFERENCE_ONLY",
+        "source": "Forecast rps_in từ checkpoint GAT-GRU đóng băng",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 44,
+        "name": "forecast.30s.recommendationservice.cpu_cores",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_INFERENCE_POPULATION_MAPPING_UNVERIFIED",
+        "source": "Forecast cpu_cores từ checkpoint GAT-GRU đóng băng",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 45,
+        "name": "forecast.60s.frontend.rps_in",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_MODEL_INFERENCE_ONLY",
+        "source": "Forecast rps_in từ checkpoint GAT-GRU đóng băng",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 46,
+        "name": "forecast.60s.frontend.cpu_cores",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_INFERENCE_POPULATION_MAPPING_UNVERIFIED",
+        "source": "Forecast cpu_cores từ checkpoint GAT-GRU đóng băng",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 47,
+        "name": "forecast.60s.cartservice.rps_in",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_MODEL_INFERENCE_ONLY",
+        "source": "Forecast rps_in từ checkpoint GAT-GRU đóng băng",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 48,
+        "name": "forecast.60s.cartservice.cpu_cores",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_INFERENCE_POPULATION_MAPPING_UNVERIFIED",
+        "source": "Forecast cpu_cores từ checkpoint GAT-GRU đóng băng",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 49,
+        "name": "forecast.60s.currencyservice.rps_in",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_MODEL_INFERENCE_ONLY",
+        "source": "Forecast rps_in từ checkpoint GAT-GRU đóng băng",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 50,
+        "name": "forecast.60s.currencyservice.cpu_cores",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_INFERENCE_POPULATION_MAPPING_UNVERIFIED",
+        "source": "Forecast cpu_cores từ checkpoint GAT-GRU đóng băng",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 51,
+        "name": "forecast.60s.productcatalogservice.rps_in",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_MODEL_INFERENCE_ONLY",
+        "source": "Forecast rps_in từ checkpoint GAT-GRU đóng băng",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 52,
+        "name": "forecast.60s.productcatalogservice.cpu_cores",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_INFERENCE_POPULATION_MAPPING_UNVERIFIED",
+        "source": "Forecast cpu_cores từ checkpoint GAT-GRU đóng băng",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 53,
+        "name": "forecast.60s.recommendationservice.rps_in",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_MODEL_INFERENCE_ONLY",
+        "source": "Forecast rps_in từ checkpoint GAT-GRU đóng băng",
+        "unit": "requests/s"
+      },
+      {
+        "future_measured_telemetry_required": true,
+        "index": 54,
+        "name": "forecast.60s.recommendationservice.cpu_cores",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Output GAT-GRU đóng băng qua serving bridge; simulator không tạo field này và không dùng forecast để chuyển trạng thái",
+        "simulator_status": "EXTERNAL_INFERENCE_POPULATION_MAPPING_UNVERIFIED",
+        "source": "Forecast cpu_cores từ checkpoint GAT-GRU đóng băng",
+        "unit": "cores"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 55,
+        "name": "edge.frontend->productcatalogservice.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 56,
+        "name": "edge.frontend->productcatalogservice.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 57,
+        "name": "edge.frontend->productcatalogservice.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 58,
+        "name": "edge.frontend->currencyservice.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 59,
+        "name": "edge.frontend->currencyservice.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 60,
+        "name": "edge.frontend->currencyservice.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 61,
+        "name": "edge.frontend->cartservice.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 62,
+        "name": "edge.frontend->cartservice.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 63,
+        "name": "edge.frontend->cartservice.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 64,
+        "name": "edge.frontend->recommendationservice.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 65,
+        "name": "edge.frontend->recommendationservice.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 66,
+        "name": "edge.frontend->recommendationservice.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 67,
+        "name": "edge.frontend->shippingservice.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 68,
+        "name": "edge.frontend->shippingservice.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 69,
+        "name": "edge.frontend->shippingservice.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 70,
+        "name": "edge.frontend->checkoutservice.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 71,
+        "name": "edge.frontend->checkoutservice.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 72,
+        "name": "edge.frontend->checkoutservice.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 73,
+        "name": "edge.frontend->adservice.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 74,
+        "name": "edge.frontend->adservice.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 75,
+        "name": "edge.frontend->adservice.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 76,
+        "name": "edge.recommendationservice->productcatalogservice.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 77,
+        "name": "edge.recommendationservice->productcatalogservice.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 78,
+        "name": "edge.recommendationservice->productcatalogservice.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 79,
+        "name": "edge.checkoutservice->paymentservice.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 80,
+        "name": "edge.checkoutservice->paymentservice.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 81,
+        "name": "edge.checkoutservice->paymentservice.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 82,
+        "name": "edge.checkoutservice->productcatalogservice.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 83,
+        "name": "edge.checkoutservice->productcatalogservice.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 84,
+        "name": "edge.checkoutservice->productcatalogservice.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 85,
+        "name": "edge.checkoutservice->shippingservice.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 86,
+        "name": "edge.checkoutservice->shippingservice.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 87,
+        "name": "edge.checkoutservice->shippingservice.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 88,
+        "name": "edge.checkoutservice->emailservice.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 89,
+        "name": "edge.checkoutservice->emailservice.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 90,
+        "name": "edge.checkoutservice->emailservice.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 91,
+        "name": "edge.checkoutservice->currencyservice.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 92,
+        "name": "edge.checkoutservice->currencyservice.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 93,
+        "name": "edge.checkoutservice->currencyservice.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 94,
+        "name": "edge.checkoutservice->cartservice.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 95,
+        "name": "edge.checkoutservice->cartservice.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 96,
+        "name": "edge.checkoutservice->cartservice.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 97,
+        "name": "edge.cartservice->redis-cart.call_rate",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "calls/s"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 98,
+        "name": "edge.cartservice->redis-cart.call_ratio",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "dimensionless"
+      },
+      {
+        "future_measured_telemetry_required": false,
+        "index": 99,
+        "name": "edge.cartservice->redis-cart.edge_latency_p95_ms",
+        "runtime_parity": "Cần adapter runtime tường minh, khớp đơn vị, thứ tự, sampling và freshness",
+        "simulator_source": "Chỉ có định danh cạnh tĩnh; simulator không tạo edge call rate, ratio hoặc latency biến thiên theo thời gian",
+        "simulator_status": "UNSUPPORTED_DYNAMIC_GRAPH_TELEMETRY",
+        "source": "Telemetry động trên cạnh dịch vụ theo feature order của checkpoint",
+        "unit": "ms"
+      }
+    ],
+    "normalization": "Observation thô; chỉ áp dụng thống kê VecNormalize PPO đã đóng băng",
+    "schema": "ppo-observation-contract-v2"
+  },
+  "required_before_policy_training_or_live_evaluation": [
+    "Xác thực phản hồi client latency/error phản thực theo population factual ghép cặp",
+    "Xác minh ánh xạ CPU forecast/container population theo HPA ContainerResource server",
+    "Ánh xạ nguồn và freshness runtime cho từng observation field",
+    "Cung cấp reward term không dùng telemetry tương lai hoặc outcome tổng hợp không được hỗ trợ",
+    "Artifact policy đã huấn luyện và VecNormalize đóng băng cho reactive/predictive arm",
+    "Dùng chung admission ledger cứng 17 Pod vật lý, gồm Pod starting và terminating"
+  ],
+  "reward": {
+    "derived_terms": [
+      {
+        "name": "SLA quadratic penalty",
+        "source": "Cần frontend client/server p95 khớp estimand dự kiến",
+        "status": "UNSUPPORTED_COUNTERFACTUAL"
+      },
+      {
+        "name": "error penalty",
+        "source": "Cần error outcome có điều kiện theo action",
+        "status": "UNSUPPORTED_COUNTERFACTUAL"
+      },
+      {
+        "name": "Pod and action penalties",
+        "source": "Có READY count và action bounded; semantics physical transition/reversal chưa khớp đầy đủ",
+        "status": "PARTIAL"
+      },
+      {
+        "name": "thrashing penalty",
+        "source": "Dùng tổng READY, không phải tổng Pod vật lý READY+starting+terminating",
+        "status": "PARTIAL"
+      },
+      {
+        "name": "epistemic penalty",
+        "source": "Cần anomaly/uncertainty signal tương đương runtime",
+        "status": "UNSUPPORTED_COUNTERFACTUAL"
+      }
+    ],
+    "fields": [
+      {
+        "name": "frontend_p95_ms",
+        "source": "simulator.performance.client_operation_p95_ms hiện là None",
+        "status": "UNSUPPORTED_COUNTERFACTUAL"
+      },
+      {
+        "name": "frontend_error_rate",
+        "source": "simulator.performance.error_rate hiện là None",
+        "status": "UNSUPPORTED_COUNTERFACTUAL"
+      },
+      {
+        "name": "ready_replicas",
+        "source": "state.ready theo service tại từng bước simulator",
+        "status": "SIMULATED_LIFECYCLE"
+      },
+      {
+        "name": "action_result.changes",
+        "source": "action_result.changes đếm số service đã áp dụng",
+        "status": "SIMULATED_ACTION_ACCOUNTING"
+      },
+      {
+        "name": "action_result.reversals",
+        "source": "action_result.reversals đếm đảo chiều action được áp dụng; downscale hiện bị block do thiếu drain",
+        "status": "SIMULATED_APPLIED_ACTION_HISTORY"
+      },
+      {
+        "name": "action_result.blocked",
+        "source": "action_result.blocked đếm mọi chiều nonzero bị từ chối trong action atomic",
+        "status": "SIMULATED_ATOMIC_BLOCK_ACCOUNTING"
+      },
+      {
+        "name": "anomaly_score",
+        "source": "Không được simulator lifecycle/resource tạo",
+        "status": "UNSUPPORTED_RUNTIME_SIGNAL"
+      },
+      {
+        "name": "slo_ms",
+        "source": "Cấu hình môi trường tường minh; phải khớp client SLO contract",
+        "status": "CONFIGURATION_ONLY"
+      },
+      {
+        "name": "reward_sla",
+        "source": "Cấu hình reward tường minh",
+        "status": "CONFIGURATION_ONLY"
+      },
+      {
+        "name": "reward_error",
+        "source": "Cấu hình reward tường minh; error outcome chưa được hỗ trợ",
+        "status": "CONFIGURATION_ONLY"
+      },
+      {
+        "name": "reward_pods",
+        "source": "Cấu hình reward tường minh",
+        "status": "CONFIGURATION_ONLY"
+      },
+      {
+        "name": "reward_scale",
+        "source": "Cấu hình reward tường minh; số lần thay đổi cần adapter",
+        "status": "CONFIGURATION_ONLY"
+      },
+      {
+        "name": "reward_reversal",
+        "source": "Trọng số reversal; action_result chỉ đếm action được áp dụng",
+        "status": "CONFIGURATION_ONLY"
+      },
+      {
+        "name": "reward_blocked",
+        "source": "Trọng số block; số block theo action atomic phải được đánh giá tương thích PPO",
+        "status": "CONFIGURATION_ONLY"
+      },
+      {
+        "name": "total_replicas",
+        "source": "Tổng replica READY; khác số Pod vật lý khi đang chuyển trạng thái",
+        "status": "SIMULATED_READY_COUNT"
+      },
+      {
+        "name": "max_total_app_pods",
+        "source": "Cấu hình reward; cần xác minh Redis có được tính trước khi diễn giải saturation",
+        "status": "CONFIGURATION_ONLY_BUDGET_BASIS_UNVERIFIED"
+      },
+      {
+        "name": "saturation_limit_pct",
+        "source": "Cấu hình reward tường minh",
+        "status": "CONFIGURATION_ONLY"
+      },
+      {
+        "name": "lambda_uncertainty",
+        "source": "Đã cấu hình trọng số; anomaly_score chưa có trong phản thực",
+        "status": "CONFIGURATION_ONLY_BUT_SIGNAL_UNSUPPORTED"
+      },
+      {
+        "name": "lof_anomaly_threshold",
+        "source": "Đã cấu hình threshold; simulator không tạo LOF score tương ứng",
+        "status": "CONFIGURATION_ONLY_BUT_SIGNAL_UNSUPPORTED"
+      }
+    ],
+    "function": "compute_twin_reward"
+  },
+  "schema": "ppo-simulator-closure-contract-v1",
+  "status": "DESIGN_ONLY_NOT_AUTHORIZED_FOR_POLICY_TRAINING",
+  "use_boundaries": {
+    "PPO_training": false,
+    "autonomous_action_rollout": "Chưa hỗ trợ hoặc cấp quyền",
+    "conditional_rollout": "Chỉ hạch toán lifecycle/resource; không có performance response",
+    "factual_replay": "Chỉ hỗ trợ phát lại observation đã ghi nhận",
+    "historical_budget_violations": "Giữ làm bằng chứng lịch sử; từ chối như trạng thái/action khả thi trong simulator",
+    "physical_budget": 17,
+    "sealed_TEST_opened": false
+  }
+}

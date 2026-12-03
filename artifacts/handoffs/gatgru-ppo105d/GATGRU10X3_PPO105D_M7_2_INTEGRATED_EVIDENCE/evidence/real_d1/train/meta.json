@@ -1,0 +1,197 @@
+{
+  "scenario": "pareto",
+  "run_id": "294e916740b8975d3498",
+  "pipeline": "digital_twin_calibration_v2",
+  "collection_protocol_version": "collection_v6_2",
+  "collection_code_sha256": {
+    "run-profiling.py": "0fbf2e7bf823a50d253659e05458b1a3f2e5a70f1fd8bfcdc6f4202e505439cf",
+    "locustfile.py": "c541a872e902487c9886d9e5fbb9d92b1fe62ecf3eb44709c1b1bf2c6d692270",
+    "collect_metrics.py": "7b1a183215d2b4057b7186ec4aea166daae890db271f8f4518ca128b24e739a2",
+    "profiling-plan.json": "18cf705c73fdc5307df9b0c19febff98ab62727e2ec744fc3f0809f26c332acd"
+  },
+  "collection_lock_sha256": "d3242b3634d0000ae3c209dc131445fe837023dbf60356395877f6f8180664bb",
+  "arrival_model": "partly_open_session",
+  "execution_schema_version": 1,
+  "calibration_schema_version": 2,
+  "execution_artifacts": [
+    "sessions.csv",
+    "client_requests.csv",
+    "in_flight.csv",
+    "loadgen_resources.csv"
+  ],
+  "request_count_unit": "top-level HTTP operation including automatic redirect chain",
+  "seed": 7600,
+  "repeat": 9,
+  "start": 1794210117,
+  "end": 1794212218,
+  "duration_sec": 2100,
+  "drain_sec": 120,
+  "wall_start": 1794210117,
+  "wall_end": 1794212342,
+  "step_sec": 10,
+  "frontend_url": "http://192.168.120.242:32058",
+  "namespace": "online-boutique",
+  "max_concurrent": 2000,
+  "loadgen_nofile_soft": "2256",
+  "autoscaler": "disabled",
+  "hpa_disabled": true,
+  "trace_sampling_percentage": "10",
+  "trace_sampling_note": "Sampling fixed at 10%; Jaeger provides sampled latency, Prometheus provides resources/capacity.",
+  "baseline_replica_policy": "initial full K in profiling.replicas; redis-cart=1",
+  "replica_schedule": [
+    {
+      "at_sec": 300,
+      "replicas": {
+        "adservice": 1,
+        "cartservice": 2,
+        "currencyservice": 2,
+        "emailservice": 1,
+        "paymentservice": 1,
+        "productcatalogservice": 2,
+        "recommendationservice": 2,
+        "shippingservice": 1,
+        "frontend": 3,
+        "checkoutservice": 1
+      }
+    },
+    {
+      "at_sec": 810,
+      "replicas": {
+        "adservice": 1,
+        "cartservice": 2,
+        "currencyservice": 2,
+        "emailservice": 1,
+        "paymentservice": 1,
+        "productcatalogservice": 3,
+        "recommendationservice": 2,
+        "shippingservice": 1,
+        "frontend": 3,
+        "checkoutservice": 1
+      }
+    },
+    {
+      "at_sec": 1320,
+      "replicas": {
+        "adservice": 1,
+        "cartservice": 2,
+        "currencyservice": 2,
+        "emailservice": 1,
+        "paymentservice": 1,
+        "productcatalogservice": 1,
+        "recommendationservice": 2,
+        "shippingservice": 1,
+        "frontend": 3,
+        "checkoutservice": 1
+      }
+    }
+  ],
+  "trace_sha256": "0ebc714e0f08cadb650edefcc87b92e21c328f6eacc98c17f09a422512e0b78b",
+  "code_sha256": {
+    "locustfile.py": "c541a872e902487c9886d9e5fbb9d92b1fe62ecf3eb44709c1b1bf2c6d692270",
+    "arrival_models.py": "d3bfb8bd33c39fce9a04fd92e5969731feab3fa1aa7a8d368c48e9a5dc204aa9",
+    "collect_metrics.py": "7b1a183215d2b4057b7186ec4aea166daae890db271f8f4518ca128b24e739a2",
+    "run-profile-loadgen.sh": "13f04654b9ff0c68ae00bd1870fa159af61be7417bb285331881b4865b097da0",
+    "pareto.py": "8c861ff1827e8505b5dba78787e2652c322dc22e478be779a256814c7f404346"
+  },
+  "locust_exit_code": 0,
+  "load_multiplier": 2.4649420542587386,
+  "profiling": {
+    "protocol": "digital_twin_calibration_v2",
+    "plan_sha256": "da15609f454d0db44678dd26ab080a5ea28279165a84eecfe779863bc58fef27",
+    "split": "train",
+    "scenario": "pareto",
+    "load_multiplier": 2.4649420542587386,
+    "seed": 7600,
+    "repeat": 9,
+    "replicas": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 1,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1
+    },
+    "config_id": "bbfb95cbaaca",
+    "arm": "calibrate",
+    "focus_service": "productcatalogservice",
+    "transition_design": "isolating_focus",
+    "schedule": [
+      {
+        "at_sec": 300,
+        "replicas": {
+          "adservice": 1,
+          "cartservice": 2,
+          "currencyservice": 2,
+          "emailservice": 1,
+          "paymentservice": 1,
+          "productcatalogservice": 2,
+          "recommendationservice": 2,
+          "shippingservice": 1,
+          "frontend": 3,
+          "checkoutservice": 1
+        }
+      },
+      {
+        "at_sec": 810,
+        "replicas": {
+          "adservice": 1,
+          "cartservice": 2,
+          "currencyservice": 2,
+          "emailservice": 1,
+          "paymentservice": 1,
+          "productcatalogservice": 3,
+          "recommendationservice": 2,
+          "shippingservice": 1,
+          "frontend": 3,
+          "checkoutservice": 1
+        }
+      },
+      {
+        "at_sec": 1320,
+        "replicas": {
+          "adservice": 1,
+          "cartservice": 2,
+          "currencyservice": 2,
+          "emailservice": 1,
+          "paymentservice": 1,
+          "productcatalogservice": 1,
+          "recommendationservice": 2,
+          "shippingservice": 1,
+          "frontend": 3,
+          "checkoutservice": 1
+        }
+      }
+    ],
+    "warmup_sec": 300,
+    "window_sec": 30,
+    "min_frontend_spans": 40,
+    "max_empty_frontend_window_fraction": 0.1,
+    "drain_sec": 120,
+    "collection_timeout_sec": 1800,
+    "duration_sec": 2100,
+    "post_ready_warmup_sec": 30,
+    "execution_schema_version": 3,
+    "abort_rules": {
+      "max_dropped": 0,
+      "window_sec": 30,
+      "min_requests": 100,
+      "max_http_error_fraction": 0.3,
+      "max_client_p95_ms": 10000,
+      "min_lag_samples": 20,
+      "max_scheduling_p99_ms": 1000,
+      "min_loadgen_available_mib": 256,
+      "max_sampler_gap_sec": 5
+    },
+    "role": "study",
+    "max_action_lateness_sec": 10,
+    "safety_canary": true,
+    "cell_id": "294e916740b8975d3498",
+    "cluster_context_sha256": "9f4c6eea6b35c7f81c94969f762085d939bbedf3636fcf65fac129d476b4a498",
+    "collection_protocol_version": "collection_v6_2",
+    "collection_lock_sha256": "d3242b3634d0000ae3c209dc131445fe837023dbf60356395877f6f8180664bb"
+  }
+}

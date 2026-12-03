@@ -1,0 +1,13 @@
+component,status,evidence_or_source,observed_or_derived,units,domain,impact,remaining_action
+transition conservation,RESOLVED,cell13 ReducedCore assertions,derived,work/bin,D1 TRAIN development traces,implementation invariant,reuse existing regression checks
+backlog nonnegativity,RESOLVED,cell13 backlog_next=max(0,...),derived,work,D1 TRAIN,structural only,none
+replica lifecycle,PARTIAL,cell13 apply/finish_due and prior audit,derived,replicas and seconds,simulator domain,delay semantics are modeled but not cluster-certified,compare with authorized D3 evidence if available
+action mask,RESOLVED,cell13 build_action_mask and prior replay evidence,observed,boolean,simulator domain,feasible actions are constrained; QoS direction is not selected by mask,retain Discrete(21)
+capacity mapping,PARTIAL,cell13 mu bottleneck equation and calibration,derived,work/s,calibration domain,unsupported capacity extrapolation can change action effects,report uncertainty; no redesign
+backlog latency coupling,PARTIAL,cell13 queue/latency proxy,derived,ms and penalty units,simulator domain,possible overlap and non-request-level semantics,keep limitation and audit reward residual
+HTTP errors,UNIDENTIFIABLE,http_error_rate=None in current code,observed,None,all,failed requests are not an implemented environment signal,do not claim HTTP error fidelity
+observation contract,PARTIAL,cell13 build_raw_observation and cell15 wrappers,derived,65D/105D,training source,forecast/telemetry parity must remain hash-locked,verify loader and shapes offline
+reward accounting,RESOLVED,cell13 step residual checks and prior replay,observed,reward units,D1 TRAIN development traces,no semantic change
+causal action response,PARTIAL,D1/D3 intervention evidence and frontend protocol,observed plus structural,replicas/work/seconds,limited matched interventions,due bounded prospective validation when infrastructure is available
+Discrete(21) scope,BLOCKING FOR ORIGINAL MULTI-SERVICE CLAIM,cell13 action space,observed,21 actions,10-service one-step scope,not equivalent to MultiDiscrete([3]*10),explicitly accept scope or revise before final claim
+live cluster compatibility,EXTERNALLY BLOCKED,preflight context/DNS/SSH diagnostics,observed,None,external cluster,not evidence of simulator correctness,obtain authorized read-only access only

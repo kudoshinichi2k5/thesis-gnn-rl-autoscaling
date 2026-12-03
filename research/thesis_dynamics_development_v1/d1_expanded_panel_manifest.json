@@ -1,0 +1,1117 @@
+{
+  "action_and_budget_contract": {
+    "budget_eligibility_policy": "historical transitions remain factual evidence; missing Redis/terminating inventory prevents claiming policy-valid support",
+    "command_timestamps_preserved": [
+      "action_epoch",
+      "command_epoch",
+      "command_started_epoch",
+      "command_completed_epoch"
+    ],
+    "complete_10_deployment_vectors_preserved": true,
+    "definite_observed_lower_bound_budget_violations": 0,
+    "inventory_source_json_preserved_per_panel_row": true,
+    "joint_actions_preserved_as_grouped_service_commands": true,
+    "pod_budget": 17,
+    "snapshot_inventory_missing_redis_cart_and_terminating_pods": true
+  },
+  "action_trace_overlap": {
+    "groups_shared_across_train_and_validation": [],
+    "trace_group_count_all_splits": 13,
+    "trace_group_execution_ids": {
+      "0c4d64a53690b9ecfa77c55a206c25925f2437a199bd12fba1708648a17a5f0c": [
+        "1e6be7d18e1ca892b159"
+      ],
+      "353a1c533097126b0b26dcfc73d17d2feeddb343615a766ba17233ca09ef9da5": [
+        "8a8586d310d5159184dd",
+        "9e640bc0c8d1566eefa1",
+        "dabc8dea927e4cf3afe1"
+      ],
+      "58ec2599f6de851bd860abb7888a42cabcdc49597fadc3b34917e4cf3d77b431": [
+        "44a64f877559add0fc7b"
+      ],
+      "69d4bffbb74fa80356054ba5873734b628d6ec1f1d5c4e529a3be88370d22f98": [
+        "0be3821898ff1bf27850",
+        "757704ff4222a6ff69c2",
+        "8928a94fc5d7b48f95e7"
+      ],
+      "6d83086377a60b945dfa86a6f6bb470c72a29adba944ca8186ac1b51dbb676bf": [
+        "018bab0ad9ee59461c78"
+      ],
+      "81eb294d089102ce15796ce4ff18177acc235da3f4e52656e11e693734a76893": [
+        "30e6810df142dd5efc2a"
+      ],
+      "8f2526f48fd90163fd3f1dd513cac0226d08a71f3b80f88d0476366ac2fd82eb": [
+        "7bfa2e184fc1406cb3d2"
+      ],
+      "a0e40498aec7e6f3af4a52555d6bb682c57861145aad4716a0eafe65a7d8381b": [
+        "036158ee7a06d7842c86"
+      ],
+      "b43421bcb83fe49dd900bc809c429bce0a208d03336a2bb916140d4ebe521cb7": [
+        "294e916740b8975d3498",
+        "37bac30acf5e38fa82af",
+        "6d7faf50c2a8d157c951"
+      ],
+      "bc4b92706c20f2755661623ca41b8bd9e7627887e5fc7d32b6bac054accd1c64": [
+        "1dd565e9b789d6b6cb22",
+        "36a2426ee8d787dc2ae3",
+        "83a33ae482badedbf14d"
+      ],
+      "c111c2aa0073a5da21852d1d1c49be5304ae8d222db144af9ebbfbe6ffb3d904": [
+        "2f99bf4a758a62afec6e",
+        "f44a52f17e188be177d9"
+      ],
+      "c19c7ab756189b6674036f2813ccc45e8e3f68e70a276e1e4b49d9f7bfe5b022": [
+        "2d98c92cf406e07a4533"
+      ],
+      "ffc795ec42fecac28481644050d4d9a0353c11ed50b96f45d41e85d3a6fc8f5c": [
+        "38f4b6c084f1fd91baad"
+      ]
+    }
+  },
+  "campaign_order_sha256": "db925e368ee45f504b4b9d483824b4bcefc799178c4259be18526a294021c274",
+  "command_accounting": {
+    "action_group_audit": [
+      {
+        "action_groups_recorded": 3,
+        "action_groups_usable": 3,
+        "command_events_recorded": 3,
+        "command_events_usable": 3,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "294e916740b8975d3498",
+        "role": "study",
+        "split": "train",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 3,
+        "action_groups_usable": 3,
+        "command_events_recorded": 3,
+        "command_events_usable": 3,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "9e640bc0c8d1566eefa1",
+        "role": "drift_control",
+        "split": "control",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 4,
+        "action_groups_usable": 4,
+        "command_events_recorded": 17,
+        "command_events_usable": 17,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "2d98c92cf406e07a4533",
+        "role": "study",
+        "split": "validation",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 3,
+        "action_groups_usable": 3,
+        "command_events_recorded": 3,
+        "command_events_usable": 3,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "8928a94fc5d7b48f95e7",
+        "role": "study",
+        "split": "train",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 3,
+        "action_groups_usable": 3,
+        "command_events_recorded": 3,
+        "command_events_usable": 3,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "0be3821898ff1bf27850",
+        "role": "study",
+        "split": "train",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 3,
+        "action_groups_usable": 3,
+        "command_events_recorded": 3,
+        "command_events_usable": 3,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "6d7faf50c2a8d157c951",
+        "role": "study",
+        "split": "train",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 3,
+        "action_groups_usable": 3,
+        "command_events_recorded": 3,
+        "command_events_usable": 3,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "757704ff4222a6ff69c2",
+        "role": "study",
+        "split": "train",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 4,
+        "action_groups_usable": 4,
+        "command_events_recorded": 17,
+        "command_events_usable": 17,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "7bfa2e184fc1406cb3d2",
+        "role": "study",
+        "split": "validation",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 3,
+        "action_groups_usable": 3,
+        "command_events_recorded": 3,
+        "command_events_usable": 3,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "f44a52f17e188be177d9",
+        "role": "study",
+        "split": "train",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 4,
+        "action_groups_usable": 4,
+        "command_events_recorded": 17,
+        "command_events_usable": 17,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "018bab0ad9ee59461c78",
+        "role": "study",
+        "split": "validation",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 4,
+        "action_groups_usable": 4,
+        "command_events_recorded": 17,
+        "command_events_usable": 17,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "38f4b6c084f1fd91baad",
+        "role": "study",
+        "split": "validation",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 4,
+        "action_groups_usable": 4,
+        "command_events_recorded": 17,
+        "command_events_usable": 17,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "036158ee7a06d7842c86",
+        "role": "study",
+        "split": "validation",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 3,
+        "action_groups_usable": 3,
+        "command_events_recorded": 3,
+        "command_events_usable": 3,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "83a33ae482badedbf14d",
+        "role": "study",
+        "split": "train",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 3,
+        "action_groups_usable": 3,
+        "command_events_recorded": 3,
+        "command_events_usable": 3,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "8a8586d310d5159184dd",
+        "role": "drift_control",
+        "split": "control",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 3,
+        "action_groups_usable": 3,
+        "command_events_recorded": 3,
+        "command_events_usable": 3,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "1dd565e9b789d6b6cb22",
+        "role": "study",
+        "split": "train",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 3,
+        "action_groups_usable": 3,
+        "command_events_recorded": 3,
+        "command_events_usable": 3,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "2f99bf4a758a62afec6e",
+        "role": "study",
+        "split": "train",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 3,
+        "action_groups_usable": 3,
+        "command_events_recorded": 3,
+        "command_events_usable": 3,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "36a2426ee8d787dc2ae3",
+        "role": "study",
+        "split": "train",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 4,
+        "action_groups_usable": 4,
+        "command_events_recorded": 17,
+        "command_events_usable": 17,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "30e6810df142dd5efc2a",
+        "role": "study",
+        "split": "validation",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 4,
+        "action_groups_usable": 4,
+        "command_events_recorded": 17,
+        "command_events_usable": 17,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "1e6be7d18e1ca892b159",
+        "role": "study",
+        "split": "validation",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 4,
+        "action_groups_usable": 4,
+        "command_events_recorded": 17,
+        "command_events_usable": 17,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "44a64f877559add0fc7b",
+        "role": "study",
+        "split": "validation",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 3,
+        "action_groups_usable": 3,
+        "command_events_recorded": 3,
+        "command_events_usable": 3,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "37bac30acf5e38fa82af",
+        "role": "study",
+        "split": "train",
+        "unpaired_command_events_excluded": 0
+      },
+      {
+        "action_groups_recorded": 3,
+        "action_groups_usable": 3,
+        "command_events_recorded": 3,
+        "command_events_usable": 3,
+        "excluded_action_groups_by_reason": {},
+        "execution_id": "dabc8dea927e4cf3afe1",
+        "role": "drift_control",
+        "split": "control",
+        "unpaired_command_events_excluded": 0
+      }
+    ],
+    "action_groups_usable": 74,
+    "by_population": {
+      "control_reference": {
+        "action_groups": 9,
+        "execution_count": 3,
+        "service_command_events": 9
+      },
+      "primary_fit": {
+        "action_groups": 65,
+        "execution_count": 19,
+        "service_command_events": 169
+      }
+    },
+    "service_command_events_usable": 178,
+    "these_counts_are_not_independent_intervention_counts": true
+  },
+  "data_policy": {
+    "control_execution_count": 3,
+    "execution_counts_by_split": {
+      "control": 3,
+      "train": 11,
+      "validation": 8
+    },
+    "fold_count": 5,
+    "grouping_unit": "SHA-256 of exact arrival_trace.csv + designed_rate.csv; all repeated executions sharing a trace stay in one fold",
+    "primary_execution_count": 19,
+    "primary_execution_ids": [
+      "018bab0ad9ee59461c78",
+      "036158ee7a06d7842c86",
+      "0be3821898ff1bf27850",
+      "1dd565e9b789d6b6cb22",
+      "1e6be7d18e1ca892b159",
+      "294e916740b8975d3498",
+      "2d98c92cf406e07a4533",
+      "2f99bf4a758a62afec6e",
+      "30e6810df142dd5efc2a",
+      "36a2426ee8d787dc2ae3",
+      "37bac30acf5e38fa82af",
+      "38f4b6c084f1fd91baad",
+      "44a64f877559add0fc7b",
+      "6d7faf50c2a8d157c951",
+      "757704ff4222a6ff69c2",
+      "7bfa2e184fc1406cb3d2",
+      "83a33ae482badedbf14d",
+      "8928a94fc5d7b48f95e7",
+      "f44a52f17e188be177d9"
+    ],
+    "primary_trace_group_count": 12,
+    "test_raw_payloads_opened": false,
+    "validation_is_independent_confirmation": false
+  },
+  "execution_provenance": [
+    {
+      "execution_id": "294e916740b8975d3498",
+      "load_multiplier": 2.4649420542587386,
+      "raw_sha256": {
+        "arrival_trace.csv": "0ebc714e0f08cadb650edefcc87b92e21c328f6eacc98c17f09a422512e0b78b",
+        "capacity_events.jsonl": "a3bf30dfff13a6de448b01b1966c314a7f8cfdbe18f40773ac2b8506e825b672",
+        "client_requests.csv": "960698b9e6a799debd467e3f30bf037dde9be6841691a2d723d9877faac8fb60",
+        "client_windows_30s.csv": "09da0547d0cb11a66f706bb340e4056f29e8130a601027e8775a48ba8d0705cf",
+        "collect_report.json": "41a500afebd8e77d83cf3508a11653d9b7fecec5f98e1c6605a69cefc763b56f",
+        "cpu_counter_10s.csv": "c85b6e663d665cbf30755b233d9b53aea862e56c82820728ee501a18566bb07a",
+        "designed_rate.csv": "afa13532dba03f7a39a855997c66b15da76dc0e266d6f749cb504d6572796be6",
+        "driver_report.json": "f1e402600cc822b050c67f77a323b825119d84cd444ebd97bf9d1289dec4035e",
+        "edge_metrics.csv": "175bd9e05b11f1c28b9df0c026cecc08885db48e6a82c19327c7d656f4346d41",
+        "in_flight.csv": "cbc49bb689e8701ae224a54dfe324472451c71339ca5b1752adf6ba7ec0490c9",
+        "locust_stats_history.csv": "39d8126571723a46c4e1ba32a31127d3a02e36c2ba06737dbc24de9e15506e95",
+        "meta.json": "c1e11cd7bd2b3534f0e0ce9ef8a250905881731981b0cd9a455e6e0deacc2cfe",
+        "node_metrics.csv": "3ee74334120df90f6781f3730631c78745094cbb09f8e3f81c6960384d67d1ae",
+        "node_windows_30s.csv": "7c12ef61d624c250e20a69c0d1a9ce399eab5a438ed71a11921767a39824c17b",
+        "service_metrics.csv": "2bd4b6afce1e57920554dcb4093099bbb2d1907edf3b23e9a47c5b56051d2081",
+        "service_windows_30s.csv": "8427f255ff1ddb329abf0569649fa06c0423b015b31343568a463350a1963076",
+        "sessions.csv": "e44e4478a406390d5cd46b67e72fd6859a3ad07509e5a8bbfbffcb5b3fe952ae"
+      },
+      "role": "study",
+      "scenario": "pareto",
+      "seed": 7600,
+      "split": "train",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "0ebc714e0f08cadb650edefcc87b92e21c328f6eacc98c17f09a422512e0b78b",
+        "designed_rate.csv": "afa13532dba03f7a39a855997c66b15da76dc0e266d6f749cb504d6572796be6"
+      },
+      "workload_trace_group": "b43421bcb83fe49dd900bc809c429bce0a208d03336a2bb916140d4ebe521cb7"
+    },
+    {
+      "execution_id": "9e640bc0c8d1566eefa1",
+      "load_multiplier": 0.5,
+      "raw_sha256": {
+        "arrival_trace.csv": "f1b83218f1c2e5a48f4d35c038d33f911e368291e56830d209363ce095a19038",
+        "capacity_events.jsonl": "0e2b74f46b4b0f942fa08ccff3e7e43632e3fbfbd28f23890f5bf99b471d5d5a",
+        "client_requests.csv": "1c4b87162d7200f4d053ce026b18188917c4d0cd613b90ccdd1f2e13ee9c2905",
+        "client_windows_30s.csv": "69676f6638c908050a7f4f4b0d3b03d75cd1f4edf81c7b1d3889d54a6dffd944",
+        "collect_report.json": "ff7aca8e780dfdf3f84a56d8f05141ccbc447a7033f2581e4f75a249995f62c8",
+        "cpu_counter_10s.csv": "efd8d8ff3045c5d4025b277fb1c3bfe954cf331eef61b26e61c53e1d3b1aa95f",
+        "designed_rate.csv": "a92998498ba88f6424c072d612c7cdfc140cc1fd78a5e42c829d4e30452d57a2",
+        "driver_report.json": "1fa550377748a6def88199b95a75cc11dd1ddf84d2f32864170a5aa55aecc697",
+        "edge_metrics.csv": "edffc8cceb55166ecf3f390c499519822731742eb0c4a2383910e62c3fe9a006",
+        "in_flight.csv": "8a55e9d2c89ff0093e377ae03a41971bc76757fa964b41f07dbd9f173e86f94b",
+        "locust_stats_history.csv": "2d69d422ea12946afde52508902b8219896b23b5e171c6a7f35fd36c10481748",
+        "meta.json": "735ba5b058325b3b46f2dd9bd8a84fb7f7a73ff18c9105d45e49b19e251887f0",
+        "node_metrics.csv": "434a2154413cde920adc0965af346aad600d90407efb01eccf08734cfdcc6391",
+        "node_windows_30s.csv": "bf74675eb2bf841399917297d27c61c932d3743e44bcbd675ca63d5684f323ea",
+        "service_metrics.csv": "e631eee62d2881724860fe262c8a4ad720aca76cd902d06a3d667af0b0c95dde",
+        "service_windows_30s.csv": "f8e48b716c4f04c0720654456c30d3c125557c7541d6360390b38d20f765c2a5",
+        "sessions.csv": "bb97641fa41f2e2be4784feb168738b6c5e475f79f6c4303b935c20d4d95261c"
+      },
+      "role": "drift_control",
+      "scenario": "mmpp",
+      "seed": 8600,
+      "split": "control",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "f1b83218f1c2e5a48f4d35c038d33f911e368291e56830d209363ce095a19038",
+        "designed_rate.csv": "a92998498ba88f6424c072d612c7cdfc140cc1fd78a5e42c829d4e30452d57a2"
+      },
+      "workload_trace_group": "353a1c533097126b0b26dcfc73d17d2feeddb343615a766ba17233ca09ef9da5"
+    },
+    {
+      "execution_id": "2d98c92cf406e07a4533",
+      "load_multiplier": 1.2324710271293693,
+      "raw_sha256": {
+        "arrival_trace.csv": "01cce72d23c78bda2bf9f38405caefcbbc7ea3338959f5978db9d53208769afd",
+        "capacity_events.jsonl": "aff1f2be18de41771b0a2426a5088c64dd9875797801234a20cd56e6fc6eb0c3",
+        "client_requests.csv": "aae6d7b4b996c4b24fc5e4eeb3bbce2ff153b964fedd855c27c5a82e00637cd3",
+        "client_windows_30s.csv": "a84aa1dd8a655748202ed7509105f9a41ef3fc505a6e5bf1fb4a64f7ac1c7804",
+        "collect_report.json": "490bc561a19bde9a8ec05e8dafbd3f163a8d46d1cf29f196862cb8e5fd59ba97",
+        "cpu_counter_10s.csv": "a7b4f608f6541404c09cc3370fb5ce6bede345133e7169b4ba96b2cb24124178",
+        "designed_rate.csv": "cb8382b686a3d0d55f450060891118673cd293ae0eab7d13ceabeff16662b212",
+        "driver_report.json": "f7f0c6773b2c0eeaaba869409c58274df76191aca8de7c40cd2739c6b76a6b96",
+        "edge_metrics.csv": "06b72b60df2efa1e65b7927de66ae2b0875602e395dfa52b9fdcca6d3526b133",
+        "in_flight.csv": "15351a7ee3cd0c142b9e6aab8f63c7b955989e9f70943473f4d1d4526c11905a",
+        "locust_stats_history.csv": "9a0915d9b587c836c9ec38c2065cfa4b3cb6ae4b46b7b513b70a44e9ca0dfb0a",
+        "meta.json": "7601e0350a575646cf5d66cd14f0a17b623ce70d46c25c21054131d489357dcf",
+        "node_metrics.csv": "185fb3755b33fe47cad119e908aa3c2fc0bfbea8eaab5318d55fa1c0eb65d2cb",
+        "node_windows_30s.csv": "ee57140c2171cdc3deb13dce359cba9878bdcf9f77aa744954f7ea8ad4b0433e",
+        "service_metrics.csv": "dfe99761809bfd8f7a9564b642f15f2d9058bcb88a03810ee156682b7da708a8",
+        "service_windows_30s.csv": "e14de1dc921778710cb19974c39fd8414321f0853f8a676cc790cf2d279972c2",
+        "sessions.csv": "e734b8672a7c3fda138a41efb90b01f3322355db5c05a88b58789ad249a2de9b"
+      },
+      "role": "study",
+      "scenario": "pareto",
+      "seed": 7601,
+      "split": "validation",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "01cce72d23c78bda2bf9f38405caefcbbc7ea3338959f5978db9d53208769afd",
+        "designed_rate.csv": "cb8382b686a3d0d55f450060891118673cd293ae0eab7d13ceabeff16662b212"
+      },
+      "workload_trace_group": "c19c7ab756189b6674036f2813ccc45e8e3f68e70a276e1e4b49d9f7bfe5b022"
+    },
+    {
+      "execution_id": "8928a94fc5d7b48f95e7",
+      "load_multiplier": 1.25,
+      "raw_sha256": {
+        "arrival_trace.csv": "5b5d8585f6ce049b6887a3bc2b49e52f573212f81132a81cdb20c1eb979ea601",
+        "capacity_events.jsonl": "3e98029f8a015bb7365bc92b76ea44c819ffdad4eca2ee133fa34eb0de430c37",
+        "client_requests.csv": "6d1e26cbc58db2a9bf70b1dc9eb903491053ef940b33cca81277cda915281ee7",
+        "client_windows_30s.csv": "4c10d6eb0acc3803b5f5032ff6535a0e41c1db692874c6fbdd21247e9e865002",
+        "collect_report.json": "d33860fb45c197cc7054a2e3af97277d85debc2cf962f8079b3552a4be380039",
+        "cpu_counter_10s.csv": "7a3b612ae84bb94d8b14eccff90905d3484d3377d9065ade279d3c85586b3018",
+        "designed_rate.csv": "26b75f86a08942f2b7e6611e6af66916e6596c25dbeca97f37c4da688ec5556a",
+        "driver_report.json": "2d39f6791a30110f41b4e90a7e07d6b88a7571b3e9d9e98c87699eb031c7e1a1",
+        "edge_metrics.csv": "b0a9b05550e1e899e43e7f641b7f68a5173eb9f0bed14e421a3037cea3f785c0",
+        "in_flight.csv": "7cf62093f496014f1ac1627d4e40a8bb2eda553a396faa292d51ee3a865d486e",
+        "locust_stats_history.csv": "721789922e464033bb60a1b5ccce034c8d49a323af6571307855473ae47fc0ea",
+        "meta.json": "dd993ca0ffe594403cde2455e9095442dfd4e97138561623943d5f092e612016",
+        "node_metrics.csv": "0aada941e741029c1c9ed08aec7f8a9c7c5a1cc83d6d877d41df0c164079cc26",
+        "node_windows_30s.csv": "6ddc9d94c1ee22c25d0127b8212c55ffe84448ff892adb1cbf2a9986141af5ff",
+        "service_metrics.csv": "eabd5b7154d39c161b5475cf0d1b6bca1c0788ffe6950ce5b35160e0616b6769",
+        "service_windows_30s.csv": "186e64bfe6275079ad2a31ae84cca2cdd10a0903ff679a3f4e39f39b5a2948dd",
+        "sessions.csv": "c94776ca855ed279e8e05d743d8481eaede69c0168b4eeddabe540ff6fbb0a38"
+      },
+      "role": "study",
+      "scenario": "onoff",
+      "seed": 7600,
+      "split": "train",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "5b5d8585f6ce049b6887a3bc2b49e52f573212f81132a81cdb20c1eb979ea601",
+        "designed_rate.csv": "26b75f86a08942f2b7e6611e6af66916e6596c25dbeca97f37c4da688ec5556a"
+      },
+      "workload_trace_group": "69d4bffbb74fa80356054ba5873734b628d6ec1f1d5c4e529a3be88370d22f98"
+    },
+    {
+      "execution_id": "0be3821898ff1bf27850",
+      "load_multiplier": 1.25,
+      "raw_sha256": {
+        "arrival_trace.csv": "5b5d8585f6ce049b6887a3bc2b49e52f573212f81132a81cdb20c1eb979ea601",
+        "capacity_events.jsonl": "7a058a7fb11a0006ac2524964fc999bb687e7e7c1b128a3d66a757b75fdae3f7",
+        "client_requests.csv": "c82cc799ea13814436b5c4ebb72343116109e9a40d9786d8c22c3378fe69acb3",
+        "client_windows_30s.csv": "776af739f83e2b4ae4e03c9d61eb3f3ad3669a206f4ff767721d02305e130e1b",
+        "collect_report.json": "05c150509a8b8823055a692b6a636b45a0f6ec1384e4fae01a966913619eb63a",
+        "cpu_counter_10s.csv": "2f9f97d54cab98d58f35a43c86c179bfe900006d69191aa3d91435f9b826ec2b",
+        "designed_rate.csv": "26b75f86a08942f2b7e6611e6af66916e6596c25dbeca97f37c4da688ec5556a",
+        "driver_report.json": "ef5219011574cf8817d9ce1a6c92177b3cec8ad89eecb30f9aacb5853441d4df",
+        "edge_metrics.csv": "653dfa94bbafaa3654a032e0c1f38ac3a80500198c1cc5bc3b5548cc31a4bbba",
+        "in_flight.csv": "6d035af7bf8af3a856d6b823c6aff60f3bb2a70a636d4513fff5ccdb18929ee6",
+        "locust_stats_history.csv": "15215d7f28bf0500d0c3fa81a1904d7327a99f15b9d43c504efcf6e233cfa54f",
+        "meta.json": "3b6844ae5c5acc7d9871987de4044b60307fea375d91890951dd66844d99a303",
+        "node_metrics.csv": "744810203e0e498e877bcfc24141d7ce945aea8bf23adb70b2c355b71ea380b9",
+        "node_windows_30s.csv": "b11d6a9ee8e5a8e4e589f86a3b125cb66d3f3e590698754685e23a9672093dc1",
+        "service_metrics.csv": "a982125b6ae4579ea80fa7295f2328e7a3835472a97d3310fb71e640705bbf97",
+        "service_windows_30s.csv": "91e961babd5c06196539c2c448e8dcb9a244d7a745863877464d68d39d291a9d",
+        "sessions.csv": "f41fa7dae06cd708e9755c3a039c6c42110171094429354cc3ddb24a0cd6bf61"
+      },
+      "role": "study",
+      "scenario": "onoff",
+      "seed": 7600,
+      "split": "train",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "5b5d8585f6ce049b6887a3bc2b49e52f573212f81132a81cdb20c1eb979ea601",
+        "designed_rate.csv": "26b75f86a08942f2b7e6611e6af66916e6596c25dbeca97f37c4da688ec5556a"
+      },
+      "workload_trace_group": "69d4bffbb74fa80356054ba5873734b628d6ec1f1d5c4e529a3be88370d22f98"
+    },
+    {
+      "execution_id": "6d7faf50c2a8d157c951",
+      "load_multiplier": 2.4649420542587386,
+      "raw_sha256": {
+        "arrival_trace.csv": "0ebc714e0f08cadb650edefcc87b92e21c328f6eacc98c17f09a422512e0b78b",
+        "capacity_events.jsonl": "750377a95af25e16e3393a117135868c732ec534e67e1b7da0299da3b6b7beb4",
+        "client_requests.csv": "d636ef14507f2360eee005146d9b4c6a0a9be5e5460a9300c2087b3bf341013c",
+        "client_windows_30s.csv": "420c5308115fe0158c7b7c97799a2b96f2cc582091bd3096757b6ff60980daf9",
+        "collect_report.json": "e9a22765a6362302cb1308e86ac2bd2739c4d0770ed11921658a7a9521a4ee34",
+        "cpu_counter_10s.csv": "4feb914a4af6253eab25d94c1e41fe77fa583ea4fc06cbc1def35ed34cc2f7e9",
+        "designed_rate.csv": "afa13532dba03f7a39a855997c66b15da76dc0e266d6f749cb504d6572796be6",
+        "driver_report.json": "2ef632175774af7251c895277a22a922f49034dd10885694e1da6f16337128a4",
+        "edge_metrics.csv": "310d6f0cf542b2fec4a5dd05830fa26e4ef200970e01ca68f59cf672f60d454f",
+        "in_flight.csv": "9ade2301464bb59895ef98b21fb595ccc79b45fc6ec30587bc01241b58f247f6",
+        "locust_stats_history.csv": "42b69301b8593668b5325812a47bee85a830af6b2685283a27c03608df72dc80",
+        "meta.json": "2ba6ad48406752008f2c2473386f074eb405f23894fb66a67be014211dc3e3d7",
+        "node_metrics.csv": "da560a7105890511ad8363edbfd64b97d3630e45f2133da1f7e45df817faf3c2",
+        "node_windows_30s.csv": "e860462de1943525c96c8ca1fb3a612fd59f29fdd2d4cee413aeca870a086cbe",
+        "service_metrics.csv": "7cfc4c963417993431d5345810c3770af50b8894c6c3924a4d13beab325d20ac",
+        "service_windows_30s.csv": "dc2e28fe8b89b2d07e5e94590524d68f1d982ab04d2ca15ca0c3fc5ee0c8cf61",
+        "sessions.csv": "d06cb56ad5c0cbee7db299638f9c3c779a7bb4e9050e95151afc5c4d56d0cc8a"
+      },
+      "role": "study",
+      "scenario": "pareto",
+      "seed": 7600,
+      "split": "train",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "0ebc714e0f08cadb650edefcc87b92e21c328f6eacc98c17f09a422512e0b78b",
+        "designed_rate.csv": "afa13532dba03f7a39a855997c66b15da76dc0e266d6f749cb504d6572796be6"
+      },
+      "workload_trace_group": "b43421bcb83fe49dd900bc809c429bce0a208d03336a2bb916140d4ebe521cb7"
+    },
+    {
+      "execution_id": "757704ff4222a6ff69c2",
+      "load_multiplier": 1.25,
+      "raw_sha256": {
+        "arrival_trace.csv": "5b5d8585f6ce049b6887a3bc2b49e52f573212f81132a81cdb20c1eb979ea601",
+        "capacity_events.jsonl": "10563996b773665b7d2d0a0f4d575ec9447d6deaad2efe2a02a952d3357f4fc9",
+        "client_requests.csv": "376199e18b23c7773a82adfb3c8b289bc3ac3c619d373dd2e439f9ee813c5e1f",
+        "client_windows_30s.csv": "8948778199f9123a2763f35a60245ac14c06baeb946cce4de3e25f73c7f1cc16",
+        "collect_report.json": "0b6256c4dc4398652968232ce637c2785dd53385b3ff65821301d6bb006119ea",
+        "cpu_counter_10s.csv": "360376e09233fc8e0539518c39eba54cc6aba039e02c4a616aa399f38ff1b097",
+        "designed_rate.csv": "26b75f86a08942f2b7e6611e6af66916e6596c25dbeca97f37c4da688ec5556a",
+        "driver_report.json": "bc84f4c5a71e9d98840966fa12af835a710e989e6132cac07fbe116a60f538f7",
+        "edge_metrics.csv": "283e14d15a9c7534f894d0fd7acabcd37a02b3b53d4d6b61eea9a957ef8a470f",
+        "in_flight.csv": "3b25d001454284b05948d826cae5fb370f00c54b18eb24fbe5e91dc4df64db15",
+        "locust_stats_history.csv": "a4fabd52bf52672f3001b7e1df08c2d8f431ed00e37a5ebed5afaccd0c110b75",
+        "meta.json": "c50fbb964c0cee447c77984011b0531e199e392ffc26923e28ebc1369dd0df56",
+        "node_metrics.csv": "3164256d78ce5cdfb93405188af6a16c4d78b07a4c3afca5f23c8dde2bd7b99d",
+        "node_windows_30s.csv": "5f701d07a80d01bbb5e595cabcf802e0320cadd25efad664afeba7f9c2caf7a1",
+        "service_metrics.csv": "425a93ba8ec54c13b0e02954b0e2aad38e77180edf3552a61ee589df389af7f6",
+        "service_windows_30s.csv": "be687551b217185f39bab89a8a0abc166e42949e989c8a4a6cb1883d42218477",
+        "sessions.csv": "8bf35582091368543c839bb57b3192e7f5a33bc9b883b409aff368b949b751c0"
+      },
+      "role": "study",
+      "scenario": "onoff",
+      "seed": 7600,
+      "split": "train",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "5b5d8585f6ce049b6887a3bc2b49e52f573212f81132a81cdb20c1eb979ea601",
+        "designed_rate.csv": "26b75f86a08942f2b7e6611e6af66916e6596c25dbeca97f37c4da688ec5556a"
+      },
+      "workload_trace_group": "69d4bffbb74fa80356054ba5873734b628d6ec1f1d5c4e529a3be88370d22f98"
+    },
+    {
+      "execution_id": "7bfa2e184fc1406cb3d2",
+      "load_multiplier": 0.75,
+      "raw_sha256": {
+        "arrival_trace.csv": "9de2069448e82fee58194413927c647737b8635fa2870bfaea16a537b83303f3",
+        "capacity_events.jsonl": "cfc576538a915db0aaab6d051608c57a375e52845ad039232cc52a832e04a852",
+        "client_requests.csv": "33aa5f267d205d9cc6f6d7e3e4c6efd69c7e23de8fa5b44cbd874b2675f1cde4",
+        "client_windows_30s.csv": "2e2470acf30ec5d7d1d5a46f7791412fcbdac430c2fda74256477cab19c46aff",
+        "collect_report.json": "852e3ca72f19ae293fd7c45e131195e4edef5a2063acad466adc6feda70a408b",
+        "cpu_counter_10s.csv": "49a139c03203797a76019f94fa0c651201f0339b344b8243e4bc3a89fa496a08",
+        "designed_rate.csv": "cca15171aa9f14df6de2644735e62207edeb22635446ca1f7f977bdc26de71c9",
+        "driver_report.json": "ca7d42ebc5e1b299602ea1f7eb0ef21666b88eecfbc9f373aeb933aeeaf05a4f",
+        "edge_metrics.csv": "4bcec24edd0751cb00c4a23ed84fba83354d4ab12868cfec2ee4f38e3641c2e1",
+        "in_flight.csv": "1228c832ee6c54a48122b6a3302cdb47047368c4cace91177d74d60d8917c5ad",
+        "locust_stats_history.csv": "160d70d71074ffa67d7a7e280f61ae7a75c97103acf855588b16e59b6dc204c2",
+        "meta.json": "50d313915fa9ff3030ee20027f3dbe2e76bf2a074d0028c091dc4bfdfcebb4bb",
+        "node_metrics.csv": "e48c15a791739dccfcd0c66bd52388b8efa7102b73359ad699f033c1ba0b7501",
+        "node_windows_30s.csv": "e13b51d389c34c48a4c84e1674a4bc1eb6e4a7627a09eebc40ccbd9ac2dbbc65",
+        "service_metrics.csv": "a64c21f07fdfc2e9d43e464acd23618470e3245be82bf738adec04db3827f01b",
+        "service_windows_30s.csv": "d40ae82eca44a41fe5e08ce3b55f756817a286186c1fac9c2483d98e61522c6e",
+        "sessions.csv": "ccffee23de9831151dec5b24354159b943fedf982ba4b37dfec583f5969b13d8"
+      },
+      "role": "study",
+      "scenario": "nhpp",
+      "seed": 7601,
+      "split": "validation",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "9de2069448e82fee58194413927c647737b8635fa2870bfaea16a537b83303f3",
+        "designed_rate.csv": "cca15171aa9f14df6de2644735e62207edeb22635446ca1f7f977bdc26de71c9"
+      },
+      "workload_trace_group": "8f2526f48fd90163fd3f1dd513cac0226d08a71f3b80f88d0476366ac2fd82eb"
+    },
+    {
+      "execution_id": "f44a52f17e188be177d9",
+      "load_multiplier": 0.5,
+      "raw_sha256": {
+        "arrival_trace.csv": "ad7bad900ae90986c3f455d4cc22398413f785c7faec40517c373f59e2c6cea4",
+        "capacity_events.jsonl": "5d07104248c837e6a230a56d6148afb61f6802d357cd87794d4fbe28f527caf0",
+        "client_requests.csv": "e0f8dca944bc2e181022ed20d962b5c98e2def7fe757aace3fa70c6bf0892344",
+        "client_windows_30s.csv": "c982bbdfcbb14524b5d54cfda7c41ac3334f47b0661fa46e4c1a2a43c20f29b1",
+        "collect_report.json": "0ca5aa5e7475843f94c20ce3cfd12e73a0112203c3c558dcd0bd9a68941de4cd",
+        "cpu_counter_10s.csv": "1a425f9ac3a1533c8062cb3956c1a828ae9bb62644c320071d762a1cce4559f1",
+        "designed_rate.csv": "5ec1883fcbbc20d7016b3d77b5230429cf3a6cdee92e8a468459b954bdd2b9d8",
+        "driver_report.json": "70b8e2172e0dd7a7bc396778ab00ace70234375220923216673fd55a94822565",
+        "edge_metrics.csv": "98fd707c253051b6dfb481d3eaaa88b8d08343d9faf4deafdcebf1286915eaf6",
+        "in_flight.csv": "d3817c17b560e36cbf8cd27aba393843eda7bcdec7a77529ee34235a6061eb16",
+        "locust_stats_history.csv": "7f842a91bfdf9e40702e5ad9a2a923314364fbef2601b9ed12b42432ab366f98",
+        "meta.json": "bd94cb0096f75dfd959a0278395d48784c6ed6214f37059769497ee9b7a54f35",
+        "node_metrics.csv": "e5a18cd225d47d1e2195149cb07f971f8f3c2b36d9cbea8296f6300a0a4c2abd",
+        "node_windows_30s.csv": "c23d19313cbc401e55c91eab5f35ac15ba838d8152a165f511797ffe7335baf5",
+        "service_metrics.csv": "5c3fef6f5fc956b799eb87e616d2dd6daf529ecf9c3156e2876a3e91bd97ba81",
+        "service_windows_30s.csv": "852fe39505ff725abc33b6dd3dcb6bfd3631f66f1baec8fefc01f216f3eca0cf",
+        "sessions.csv": "556916d3075005c18c13cd2bd09abe8070ecfb4235410edaba755a0e5b99bfac"
+      },
+      "role": "study",
+      "scenario": "mmpp",
+      "seed": 7600,
+      "split": "train",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "ad7bad900ae90986c3f455d4cc22398413f785c7faec40517c373f59e2c6cea4",
+        "designed_rate.csv": "5ec1883fcbbc20d7016b3d77b5230429cf3a6cdee92e8a468459b954bdd2b9d8"
+      },
+      "workload_trace_group": "c111c2aa0073a5da21852d1d1c49be5304ae8d222db144af9ebbfbe6ffb3d904"
+    },
+    {
+      "execution_id": "018bab0ad9ee59461c78",
+      "load_multiplier": 2.4649420542587386,
+      "raw_sha256": {
+        "arrival_trace.csv": "d3f3ca6694ccbf09ef3e91aae5645ef54ac83cb8b8d2e8c87c8beecc1823d5c5",
+        "capacity_events.jsonl": "427ed04f34ccb8afecbce3d3843759d9ade3bcaae4e744faae100de3900a96c2",
+        "client_requests.csv": "7b724fd8de1a16056f2f0a368112e16a1c5e6a636a2130c547918c08b9d9b4f3",
+        "client_windows_30s.csv": "e57e15bc1367054ac1598837059d0b510d448630fbbfa0c949c8d678167937cd",
+        "collect_report.json": "d40a3a103502d1b78328bdc883e623b55157fabebc664ebfc6f1822c500b41cc",
+        "cpu_counter_10s.csv": "77dd5b8456d1e0e3e8485b6f6ed85bb1bfc90fef0b3623a0c42679057e2843d1",
+        "designed_rate.csv": "afa13532dba03f7a39a855997c66b15da76dc0e266d6f749cb504d6572796be6",
+        "driver_report.json": "8a6631e2413803027bcf6c8bce64bfbe65e3806b7e566ee717ce4e9ba1fc4665",
+        "edge_metrics.csv": "f2936d8b112d76b677b212bbb3c73df66bb87ba3590944148a5802a07dae201c",
+        "in_flight.csv": "661090ac4a13ca833cc344a9eb6b3825805c3b51d18fead81305364b6bfe4a9f",
+        "locust_stats_history.csv": "bbef62ba919ee3b75a768d12326b64aefb887996e5b0cfeaf37f09655831245d",
+        "meta.json": "a8a575c3dc02e876f3fd368c0eaa37266ffaea0b3fb35bd39faea07799578adb",
+        "node_metrics.csv": "f8038703e18ea5f7bbe135463e6209fb04358cf299fae086374d5019ae49ec2d",
+        "node_windows_30s.csv": "c20780b6ed7a9b007f7b332aefc98119c251732a1f54089a648f8badf3887254",
+        "service_metrics.csv": "2157bbc8f2313a89df33638272864800f59eaa28a9ac51f7675d05479aac1d50",
+        "service_windows_30s.csv": "3cfe2209227fe535b2e448812ab6886879289bfa313b442bdf37fc8a6b3321fd",
+        "sessions.csv": "67c0e5d0bab24059f0585730d5eddcdf3759f6eb4a8e4c1f3e6897cdd9952428"
+      },
+      "role": "study",
+      "scenario": "pareto",
+      "seed": 7601,
+      "split": "validation",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "d3f3ca6694ccbf09ef3e91aae5645ef54ac83cb8b8d2e8c87c8beecc1823d5c5",
+        "designed_rate.csv": "afa13532dba03f7a39a855997c66b15da76dc0e266d6f749cb504d6572796be6"
+      },
+      "workload_trace_group": "6d83086377a60b945dfa86a6f6bb470c72a29adba944ca8186ac1b51dbb676bf"
+    },
+    {
+      "execution_id": "38f4b6c084f1fd91baad",
+      "load_multiplier": 0.5,
+      "raw_sha256": {
+        "arrival_trace.csv": "851bb32376b29c82050dd331405cc4af544c8719baa43787333e257f7192109e",
+        "capacity_events.jsonl": "a595900dc2e48d7cf776c65602c3b07f9dec07a6affa1d1b877267810471f7b8",
+        "client_requests.csv": "a215614d49497018ac04b27c387ffe1297445b410268ed75e69c675338829682",
+        "client_windows_30s.csv": "a469f2421970109122daf51cde2180262ffd4d9dc8c22ab477a19c875d64e82a",
+        "collect_report.json": "0bf6ccb80393f22aa280edd7a60cdd79a4e5a7166af42a3741cb46f081024f67",
+        "cpu_counter_10s.csv": "3af44178f437c9413288b1281f65d1884acec3cfb6b5d455c037b0da4fb63571",
+        "designed_rate.csv": "95129064bac9dbbdda5bfb575759ed249b1d4b1ebe2eebd6301339cbb4f03bea",
+        "driver_report.json": "bcb8e55f558a7819f0fee0e050b01b30f37c89e75ae919f1373f46de520507a3",
+        "edge_metrics.csv": "fe034edfa3f986cdeacb5f3a6707247037909dceabc9e99a1b0961c7573eaafb",
+        "in_flight.csv": "665a63cdd242e9d9c880f1ed97fcc0b37325dee255a9e5eab7477c50b2cb98ed",
+        "locust_stats_history.csv": "2e04145ed95d406a2745d2e85c40ed17ddc42953a0732e71f227c99a18e36f9f",
+        "meta.json": "f95a7393ae95ecffb599f4f996522429fcb1f726b155050cf0f8c9994ea3cdbf",
+        "node_metrics.csv": "a4aa14bd7ca193682057b1459c701b74a8ee7085842969e2a10e9a304f430acb",
+        "node_windows_30s.csv": "763ec622b280ba580a75a668d3f5b225e5e0758a60b378f6920a2c17b15372c0",
+        "service_metrics.csv": "06b317a350c341696da3526872836c58bee287e0aa0d14c8432fb540f1701b24",
+        "service_windows_30s.csv": "72fa6672f2274d4a3a58b3ae9d45e380a1d3fd8f162c30190b6f7915ea03387e",
+        "sessions.csv": "75d7d163a25244a19956d1f601191424b24ad5d7cc7948aec639c34df4528372"
+      },
+      "role": "study",
+      "scenario": "mmpp",
+      "seed": 7601,
+      "split": "validation",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "851bb32376b29c82050dd331405cc4af544c8719baa43787333e257f7192109e",
+        "designed_rate.csv": "95129064bac9dbbdda5bfb575759ed249b1d4b1ebe2eebd6301339cbb4f03bea"
+      },
+      "workload_trace_group": "ffc795ec42fecac28481644050d4d9a0353c11ed50b96f45d41e85d3a6fc8f5c"
+    },
+    {
+      "execution_id": "036158ee7a06d7842c86",
+      "load_multiplier": 0.625,
+      "raw_sha256": {
+        "arrival_trace.csv": "d154ad59ad6ec44813648f8c391c0a9ff7b58c252f2f4e5976e308ec02a23c5b",
+        "capacity_events.jsonl": "a0b367738374fa225a4876abcbc33f48d896d2dcaf204a0c73f46e8ee80a3425",
+        "client_requests.csv": "7c83e43ddb64d1fa4785337a97319a0ff14f0def7791282e48eb37784d073e15",
+        "client_windows_30s.csv": "5741837a85082a66daf365a14a951affff4e0e57cf1c4c2c4c3a429615b3fc3b",
+        "collect_report.json": "8e4809a4d501768ff4b12f65f83fd93185c2fc200ed3dd9ce1cc0833198df0fd",
+        "cpu_counter_10s.csv": "798c19f7c828ee2b8dd8ea6191917f4d83985b07a985e1d216c32f4940a4824b",
+        "designed_rate.csv": "89d3cfc23c163a5713b6dd973b250846fe0ffd9efd417ab7adcda0898b7674fc",
+        "driver_report.json": "08df573e4aaaf6311aee69fd533a919b0601d984579adace1e77a6fd3dd60e4b",
+        "edge_metrics.csv": "ecfac34aab26e2584cb81ae331f22ca1ed0b42de53046a0792486dc86ddc5c65",
+        "in_flight.csv": "d2673e717cfaf825cdcc0bfacb34ee7deababbde26c5affa2fa684f35988c72a",
+        "locust_stats_history.csv": "263bd2f0629229c83f51a0b76888f3528f2b250a4e67730ed9d3a42ced97d27e",
+        "meta.json": "8db4f2be7f55b0599ee56c971104a7415bd04cf57f3a45d65951b26928bd15ca",
+        "node_metrics.csv": "1bfc270e84b5b43a2775453d5b9197e3e8ec8076ba94a744c8c0cd08602f8e2b",
+        "node_windows_30s.csv": "93487d5e1b4df4001baf13ce9bfaa5c204fd6f8bcc29b74eedebf7e1376dac90",
+        "service_metrics.csv": "d2c2527ba561fc98cb9fa119416cb4bddbfa74fdf54fad03b2da3a00dbbe2b4b",
+        "service_windows_30s.csv": "5d68963d543eedb46c1173c86dfd566acf422ae334315de7b11c52eb1bc3f30f",
+        "sessions.csv": "4b8d1be0380d7ede01b7337a1b3a43a6529565ef6072f1def8b00959e0800b5e"
+      },
+      "role": "study",
+      "scenario": "onoff",
+      "seed": 7601,
+      "split": "validation",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "d154ad59ad6ec44813648f8c391c0a9ff7b58c252f2f4e5976e308ec02a23c5b",
+        "designed_rate.csv": "89d3cfc23c163a5713b6dd973b250846fe0ffd9efd417ab7adcda0898b7674fc"
+      },
+      "workload_trace_group": "a0e40498aec7e6f3af4a52555d6bb682c57861145aad4716a0eafe65a7d8381b"
+    },
+    {
+      "execution_id": "83a33ae482badedbf14d",
+      "load_multiplier": 0.75,
+      "raw_sha256": {
+        "arrival_trace.csv": "9bf4a51524be97fc88abc9e37157f314c710e751174461ddd5b2a026e3fca2ec",
+        "capacity_events.jsonl": "ef099d5ebfabf0a414bd283ee6c834ec860a483877b1cb3cbc83199eadcbafe9",
+        "client_requests.csv": "b79500e0a5e5b344d9755fc91bf6a4abfdb1e4c53dacc41f833db299d31bc23b",
+        "client_windows_30s.csv": "55daeef33af51ae7f8acbec4d3c7ae36d07967d8c1974fa221a27114bc649d49",
+        "collect_report.json": "ceb7c09e7403450efb5696194e752b52eba7c82b1fec7dd2295e27e30ddf1e59",
+        "cpu_counter_10s.csv": "384336970e34f3480ce0d1afdbb44dcc0f733bd1d8a9663cb2ee2273481a3f8f",
+        "designed_rate.csv": "eb5212f71ed6dbbaf982495cd92886ab00ab54b15dc6ab52a0c2b40987f933c3",
+        "driver_report.json": "4ea65ba8cca269f3fbb9e86e896cf7037b7e34b2113bb7574d2cb7ba053bf9e5",
+        "edge_metrics.csv": "79855a19f525ffd90bee268cc0b93c273a0126cf240521be10d7a97ae85bf7a8",
+        "in_flight.csv": "35313ac236c104a0a86f932b25ec07a7ce78f409549a188c58bbca040f11c9e4",
+        "locust_stats_history.csv": "1ed22e78485aaee4a9118aaa0326c8e2c45bb9abee156abfbee4ff398a89db39",
+        "meta.json": "aca563716afd24edf7c53eadbb13d69ded050a8697caaa425df61b1d36121c8d",
+        "node_metrics.csv": "11706bbf040bc60ebdfdb73ddca22045cfc4192abf25fb14bf9703f38b10c7aa",
+        "node_windows_30s.csv": "99be3d0d630c8fcbd24cb4e56aee25bb588bce4ee8e61f1fc15e3f63518ece78",
+        "service_metrics.csv": "ee8bff94bcafd866fd83f7f032f4a72525ebfd334eb61996dda21ef5a3ae63a6",
+        "service_windows_30s.csv": "683852caf1b03224d2b53e4dc3b95e8f55e587698e1aa02a4841d46b791718d7",
+        "sessions.csv": "1de68e1b7fe8511056159531d27b5aefe4115359dd1c6cad279e4cba05f73e27"
+      },
+      "role": "study",
+      "scenario": "nhpp",
+      "seed": 7600,
+      "split": "train",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "9bf4a51524be97fc88abc9e37157f314c710e751174461ddd5b2a026e3fca2ec",
+        "designed_rate.csv": "eb5212f71ed6dbbaf982495cd92886ab00ab54b15dc6ab52a0c2b40987f933c3"
+      },
+      "workload_trace_group": "bc4b92706c20f2755661623ca41b8bd9e7627887e5fc7d32b6bac054accd1c64"
+    },
+    {
+      "execution_id": "8a8586d310d5159184dd",
+      "load_multiplier": 0.5,
+      "raw_sha256": {
+        "arrival_trace.csv": "f1b83218f1c2e5a48f4d35c038d33f911e368291e56830d209363ce095a19038",
+        "capacity_events.jsonl": "0492dad0338ed5080deb3164e3e1c512d8f4cd9432af3cf21d17ffc7623227ca",
+        "client_requests.csv": "a1193a31ba8be3db363a111b1e6426cabe0ba82495155dde1963ee1d5c2157f8",
+        "client_windows_30s.csv": "ac1a6f1490fff1d9fd13f6a4de9b1f129169cd12536ce8668bdc458c6dda0ecf",
+        "collect_report.json": "c976812f38bb3ea38be64e07d1e9fb23d41a3d0b79bcbda0f3a5443a561cefb4",
+        "cpu_counter_10s.csv": "914d73a266aa5728b95a04eeb9d9f23f90ceae2b79487bce19ed52e2da6e165c",
+        "designed_rate.csv": "a92998498ba88f6424c072d612c7cdfc140cc1fd78a5e42c829d4e30452d57a2",
+        "driver_report.json": "fe1ffc0c62373fbc04da524cb9acc09f87616a0e1c3d74cd771e4abb1515085e",
+        "edge_metrics.csv": "91d49eb05142ae03a353a5f7754a44600c30a24209edbe2eb392656279b133d0",
+        "in_flight.csv": "56781bcaa1f96bb2844c55e6fafcaa8f59b9fec5133e5706b9e12e0d3ee4bf70",
+        "locust_stats_history.csv": "40ae52a540091fee9fd34523cf96cfbac9dc3d7d30eadc1a38855c28eec2e27f",
+        "meta.json": "1f6e6d0fa843a7cb226e6a871b8bf1de3f63030486343a61fc6b57ad70de0fe9",
+        "node_metrics.csv": "1a783df708dce7598261a310fd97a7b1184ca8fa628386ef13f227c07457bd64",
+        "node_windows_30s.csv": "d8851933ab375b8da8968f39df45dd57dac0c7756fd25a27d80947a1db2e3e52",
+        "service_metrics.csv": "be43ce31437d9a02a27d8f289db5b4dc76402089e447c9780282db659696c560",
+        "service_windows_30s.csv": "c41048aaea0889ba0d957d65f46b9ee54f858dc517c130e78c4546b5bc9700ce",
+        "sessions.csv": "e4a592248ce0b4a9db1a82ee51d48dcf6b970f1adc4c855bf46d142191fe37cc"
+      },
+      "role": "drift_control",
+      "scenario": "mmpp",
+      "seed": 8600,
+      "split": "control",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "f1b83218f1c2e5a48f4d35c038d33f911e368291e56830d209363ce095a19038",
+        "designed_rate.csv": "a92998498ba88f6424c072d612c7cdfc140cc1fd78a5e42c829d4e30452d57a2"
+      },
+      "workload_trace_group": "353a1c533097126b0b26dcfc73d17d2feeddb343615a766ba17233ca09ef9da5"
+    },
+    {
+      "execution_id": "1dd565e9b789d6b6cb22",
+      "load_multiplier": 0.75,
+      "raw_sha256": {
+        "arrival_trace.csv": "9bf4a51524be97fc88abc9e37157f314c710e751174461ddd5b2a026e3fca2ec",
+        "capacity_events.jsonl": "ab92e56f439e4d8d405d23e518e600d9aaaf459cabcffb5ceb9b01c3a33f022e",
+        "client_requests.csv": "2e36cc6d549a863c115911e07217f459b9f86e3bfd76d2ae88f15e168009c3c8",
+        "client_windows_30s.csv": "ba6fd7008834292aebc53e6b1b5bc59bdd72faf308730853b744c7e459755089",
+        "collect_report.json": "b6263df4f0baf9ce7e8b9ebe46f9ba403e8537935122bbb51bdff74325dc86b2",
+        "cpu_counter_10s.csv": "8c1b0e9bfafe40be6489cde6f569edf505b0342c32675b5f9fe2a73f4546def1",
+        "designed_rate.csv": "eb5212f71ed6dbbaf982495cd92886ab00ab54b15dc6ab52a0c2b40987f933c3",
+        "driver_report.json": "e6010d86a4e46b0a0e7b847d7c95d2be84201a0e0b9f9b2e420d69396e5c5794",
+        "edge_metrics.csv": "605c14ee666e8fa4d76c48b4342cc1e242f141147027d634bebb7c513ca29a77",
+        "in_flight.csv": "3b3cddbf24475a4b855d3fd779a811fff4b284dc5180c19815c1216cb978582c",
+        "locust_stats_history.csv": "2f7b269bffbb255ed4dd4a461f601504382913c7e3aded93a046e625545302f1",
+        "meta.json": "153d9ff6cd53d3bbefa0c05da8a38bacf2a8575c1984b67fcccfd2f36599bea6",
+        "node_metrics.csv": "e4685034f5c803b4db9d1a5a00d8c777515e6e74d8634281d5edfa48f0dd9337",
+        "node_windows_30s.csv": "a65a9c2489a2291c6cb9079d536a20512148172a1b57b83c30321d012d5edaae",
+        "service_metrics.csv": "2eeaa083770cd522f00905a9a66cc5a5abde0a241ea85a87de446a89a893b2d4",
+        "service_windows_30s.csv": "bf4cba9e4e0290ca36e76715b90df3d3b951db5cd3cadd8f510b695560c747e3",
+        "sessions.csv": "3f024aeaf84b25ec85af5f9ec15c639e02e62cba897840752d83373a3d249244"
+      },
+      "role": "study",
+      "scenario": "nhpp",
+      "seed": 7600,
+      "split": "train",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "9bf4a51524be97fc88abc9e37157f314c710e751174461ddd5b2a026e3fca2ec",
+        "designed_rate.csv": "eb5212f71ed6dbbaf982495cd92886ab00ab54b15dc6ab52a0c2b40987f933c3"
+      },
+      "workload_trace_group": "bc4b92706c20f2755661623ca41b8bd9e7627887e5fc7d32b6bac054accd1c64"
+    },
+    {
+      "execution_id": "2f99bf4a758a62afec6e",
+      "load_multiplier": 0.5,
+      "raw_sha256": {
+        "arrival_trace.csv": "ad7bad900ae90986c3f455d4cc22398413f785c7faec40517c373f59e2c6cea4",
+        "capacity_events.jsonl": "249a9d34c773bad17b15d0e7d89d0414ef5c4891cd00a202c11e2ff0399ed42f",
+        "client_requests.csv": "6d6dc63672577caa27fbc5c5c49318b6276c7c531c0130c3cc331712562cad26",
+        "client_windows_30s.csv": "2ebc2736314c7050c6a2bbbbfa8a5df58c37912b703e3b1ccfefcdd72db2a0fe",
+        "collect_report.json": "ff999b7b8cf69a2d9211d260901f9ce553a59cf00c7dab320d0e013fd6744211",
+        "cpu_counter_10s.csv": "b3c31c9d1d65a13dd00a9b64d003eb2d22d821be0f3440327a52333b413ec582",
+        "designed_rate.csv": "5ec1883fcbbc20d7016b3d77b5230429cf3a6cdee92e8a468459b954bdd2b9d8",
+        "driver_report.json": "9f500ad979075f288a4d5414baecf2a56a2d944f47221615531d4b013ff1fd14",
+        "edge_metrics.csv": "10a67bdcde350c7c3151e9bb7fda640a3db77b194e7ab8653eeb12185fe8b04b",
+        "in_flight.csv": "34062d542c9ef25b0198fc73eda776543cd255c0c683b210a0742ed74cd02dcb",
+        "locust_stats_history.csv": "c63516df760ee9710ce5911e4b809bc92860d59cea10e80cb8c95711d4566d2a",
+        "meta.json": "86f51c3182e772ba6c4ed3e3e7d11eeb4f57ee9fed1a077ae069e19f841338c2",
+        "node_metrics.csv": "f7e593ce6f6ea920c1fd4be0d0919f2790ca5db80a7f8c78e3ec300de08cc794",
+        "node_windows_30s.csv": "cd0140045374effc67cc50550945cb293d0b99a52d6033c148035c8a958212f4",
+        "service_metrics.csv": "677535bf86f2270aa5aa7f4b4d2623e2151bac674b1a9ceb59d2d0759c10cff5",
+        "service_windows_30s.csv": "ec5ded8bb23d8d3e7b6c6141fe162faf53897f5b6a4c92aed19df35361f63d80",
+        "sessions.csv": "8859a37252eda9ee28bb37a8e3b4ca0334025f21ec44fdb44719dbdc2f910d7d"
+      },
+      "role": "study",
+      "scenario": "mmpp",
+      "seed": 7600,
+      "split": "train",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "ad7bad900ae90986c3f455d4cc22398413f785c7faec40517c373f59e2c6cea4",
+        "designed_rate.csv": "5ec1883fcbbc20d7016b3d77b5230429cf3a6cdee92e8a468459b954bdd2b9d8"
+      },
+      "workload_trace_group": "c111c2aa0073a5da21852d1d1c49be5304ae8d222db144af9ebbfbe6ffb3d904"
+    },
+    {
+      "execution_id": "36a2426ee8d787dc2ae3",
+      "load_multiplier": 0.75,
+      "raw_sha256": {
+        "arrival_trace.csv": "9bf4a51524be97fc88abc9e37157f314c710e751174461ddd5b2a026e3fca2ec",
+        "capacity_events.jsonl": "3bc412ee41c2a33cb356fbf0790711f818a95faa994baa9db01239ed5d7b8be6",
+        "client_requests.csv": "69e947e66706ad62c89bccaec58c8a9d37d93149427d885717930d9a316db224",
+        "client_windows_30s.csv": "8c6700122721571d28b984e15ee6f89f3de9640676047dadfa205b213ce42db7",
+        "collect_report.json": "4470e13b506e9bb9375ede5411c98a2801e18f99bd738396ec281aa3f66c1ff7",
+        "cpu_counter_10s.csv": "8eb188e37038a65d308cfc9503b28c28f9ccdb4ebd36bc95ece8f4cd0b034928",
+        "designed_rate.csv": "eb5212f71ed6dbbaf982495cd92886ab00ab54b15dc6ab52a0c2b40987f933c3",
+        "driver_report.json": "428515fe14fd716b12cf071ca6ebb969a8c5ba8677f1d3c64056d3ff23be9d86",
+        "edge_metrics.csv": "124031a7eb79f8c03024379816b693601a32e07a520a2beee65ad4200eeb7383",
+        "in_flight.csv": "8f7b6a65ed07d9a1a6addfd52fdebc9ca70fb87ac139a1b6f6e2dcde8372cc65",
+        "locust_stats_history.csv": "3b992f556023a443e56e0adf070298084618fcd68fd2543190ddbb6a1407d0ee",
+        "meta.json": "5ecc21ee40adfb1a15b6a2a4728c87e690200a29e7b0e04f7d6cff54a14edcef",
+        "node_metrics.csv": "538255971dd53841559703352e82bb70a45caedd292124fb2d97bff7f8841c19",
+        "node_windows_30s.csv": "8ea116cebcf5d658c34ff9639e9591a52615989b7997405c14b4708609c65463",
+        "service_metrics.csv": "83a7a812bcc7931a36139f236358e86c0f2227e01944f12a73351f4d25108a52",
+        "service_windows_30s.csv": "3b916363530e8b6e8c2847429b6748715833c3f1f6c7bc7c6635b867e73a798e",
+        "sessions.csv": "80ffb39737ab18dd1d21ca85dd1f18d4b54004227492d939543a033280b7b95b"
+      },
+      "role": "study",
+      "scenario": "nhpp",
+      "seed": 7600,
+      "split": "train",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "9bf4a51524be97fc88abc9e37157f314c710e751174461ddd5b2a026e3fca2ec",
+        "designed_rate.csv": "eb5212f71ed6dbbaf982495cd92886ab00ab54b15dc6ab52a0c2b40987f933c3"
+      },
+      "workload_trace_group": "bc4b92706c20f2755661623ca41b8bd9e7627887e5fc7d32b6bac054accd1c64"
+    },
+    {
+      "execution_id": "30e6810df142dd5efc2a",
+      "load_multiplier": 1.25,
+      "raw_sha256": {
+        "arrival_trace.csv": "e3fef3ef1c3a4cfd7346f37b52f82684cd2126cc7ee64ecb053ada9b65b7b28f",
+        "capacity_events.jsonl": "458db875708d62c2e437e69f3221e9c1ad559cac1bd205a5f2f7a35f8e325ae8",
+        "client_requests.csv": "405de0ceca1dc57d110a6bef2d93f83cc718173f6b8bc92042be961ab374c45a",
+        "client_windows_30s.csv": "32d42943a8c70d7ed05f17dc6eed0d92ef965576685b6070f9398a7a35815e29",
+        "collect_report.json": "f6839bbfe755a9eccbcf165922cb8463eb4f04fe9d62f6daed04881899a96308",
+        "cpu_counter_10s.csv": "6f05c8039a50d00e3f11ac56cd8ce29af22055682194f37dbadbc8f3bb740940",
+        "designed_rate.csv": "7aa7ee47981fd691245d9f163a956e2112cd9118a5f2063b87cdebc73f7dbe8f",
+        "driver_report.json": "c8c6599bfb83cb37a3ce54927e97077545678f0245ce4cad85e42e3ada062887",
+        "edge_metrics.csv": "6b538e4ea750ae9b745289b9feb6d3e55d0cc2630bc73bdffb154799f6878d8b",
+        "in_flight.csv": "e5cbe6c1285d96ebaa6c0a7429cf389b24980fa238ceebd64d16151706ec0152",
+        "locust_stats_history.csv": "58cbfe8e70249e0d4bdde240552480c2b664dc088cf3d8d802c2b602df0f8ad3",
+        "meta.json": "330e0431b892bbd9646d9b2ca232d3f621fd4ba62822d78877daf1f38f0bf5f6",
+        "node_metrics.csv": "1d332a8ec84ce6989f58a54d1a0a8ca18b1f730e9d495f48361c2f211b574691",
+        "node_windows_30s.csv": "e32b5f79a8882133cf943937806eef565d471f587847ef8178e5101038b1831a",
+        "service_metrics.csv": "6423e4e35a25697b20a6a59b404a80b799ca82f7723a6c2c0e966d592589b0e3",
+        "service_windows_30s.csv": "0820e10572d56d483155b994e8e9e64f818061485400b26361fa5644d54e24d1",
+        "sessions.csv": "76a552cfe46ea7ea943ab55b9c2ac8f5393ee5823260816c1060c13dac7e9145"
+      },
+      "role": "study",
+      "scenario": "onoff",
+      "seed": 7601,
+      "split": "validation",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "e3fef3ef1c3a4cfd7346f37b52f82684cd2126cc7ee64ecb053ada9b65b7b28f",
+        "designed_rate.csv": "7aa7ee47981fd691245d9f163a956e2112cd9118a5f2063b87cdebc73f7dbe8f"
+      },
+      "workload_trace_group": "81eb294d089102ce15796ce4ff18177acc235da3f4e52656e11e693734a76893"
+    },
+    {
+      "execution_id": "1e6be7d18e1ca892b159",
+      "load_multiplier": 0.25,
+      "raw_sha256": {
+        "arrival_trace.csv": "36b2e6e731996522935a06bb6f447aacf8c1ddd58d3e3eed0c62b021051de895",
+        "capacity_events.jsonl": "11ac8872a8a6fd26184dc6bfefd4a611467fd4946c20fdc18a765ea2f45b1d0f",
+        "client_requests.csv": "1e454766755ba996ee1bf60974bc23af69b1a2a17471c621e9de960663a5a8ef",
+        "client_windows_30s.csv": "4653899952adc1202a4fb4618fc1d0967345e2f00101116ece9173054cde085c",
+        "collect_report.json": "e02ceb1626b68d63558aefc319106708bcf42729874cde584d17a47c7a85cfbf",
+        "cpu_counter_10s.csv": "9ba3a0baba7f13143676740e3b900ea63c65da1f319f4d14b95406fbe701a6a3",
+        "designed_rate.csv": "f6c7f0b31562ba34fe9814d3dd4e55e0682795216a5c13372f4a1e8e8a396064",
+        "driver_report.json": "23928ceafabcbd6693edf31026e72d4ba377e95966c778f7864f2dd3274b0c73",
+        "edge_metrics.csv": "232abaabc3cf29668c665d2f6d8491b2f6271444f0f556384490fd947f00a5fc",
+        "in_flight.csv": "6eb98a6adea3215bfee93d5944ac08ce275809b7ee27c34afb221c2075a302f7",
+        "locust_stats_history.csv": "c0bf68fefc3ea4b40b868311d65eeacb93dc1bf175e4d62ec8e98c98af8210d9",
+        "meta.json": "649af9150c2f3a25abac4f921e25150bdbd654e5c876af0f65ea7eda8064d67c",
+        "node_metrics.csv": "d52e1de38364b5468a133fc0138f5751f667c8eca0fdebfd5bb8debd5b56d921",
+        "node_windows_30s.csv": "7a7f2c8a0ce1ec87b1bff874878902e37de32427af529ac76f081a598149c28c",
+        "service_metrics.csv": "4b06fe6418f73681a33b9a52af08d62b8b5e5ef8e7b6beb382eaaf0483416573",
+        "service_windows_30s.csv": "ac93cd9579afc4074468cc900207ecb177e4d6215643122567bd9c2a606b939e",
+        "sessions.csv": "7ca742189521d50800f211696c15915bb7f3e751a2f2743abb7c7626d3147cdb"
+      },
+      "role": "study",
+      "scenario": "mmpp",
+      "seed": 7601,
+      "split": "validation",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "36b2e6e731996522935a06bb6f447aacf8c1ddd58d3e3eed0c62b021051de895",
+        "designed_rate.csv": "f6c7f0b31562ba34fe9814d3dd4e55e0682795216a5c13372f4a1e8e8a396064"
+      },
+      "workload_trace_group": "0c4d64a53690b9ecfa77c55a206c25925f2437a199bd12fba1708648a17a5f0c"
+    },
+    {
+      "execution_id": "44a64f877559add0fc7b",
+      "load_multiplier": 0.375,
+      "raw_sha256": {
+        "arrival_trace.csv": "579ee3acc7fd3a9dd230d166935552414e469aefe8266ff66ad682bc0b4edf85",
+        "capacity_events.jsonl": "f5f5ca8a737acb47a75a7bcd34ea29d33399bd81aae83410527d469d18dec800",
+        "client_requests.csv": "b2180abae89c8436919fa9a5f908ec50e517515c9e40b3d9e0c955555946c406",
+        "client_windows_30s.csv": "5bd58400452c1d1eedd1126a01f646451425eb8dd3f1594db2f61f9fd72627f4",
+        "collect_report.json": "f70268e8110d84c3f617c3cc69812687dd429ecd8de8fcdd9ea8d7db8c0160b8",
+        "cpu_counter_10s.csv": "77cc8acea94921b5a9b8b1a1d9f0522e3c7e743866539ed0517bd82820112200",
+        "designed_rate.csv": "fb030d603e193d924e563162873418dbf46e5bd8610844fa922b8732fcea7ca0",
+        "driver_report.json": "882749b1139b91f0aec1465373bdeede9daa9a1d2a2fda609719f3dfe823f352",
+        "edge_metrics.csv": "80d25c3da7acaf972f314456bf1c3be09c43aec63d90cbd93123529db577940d",
+        "in_flight.csv": "f7cfcb8dc3dbaa19852949ab1ce3be9f46edc0cc5aa67498815d5ba411b2498a",
+        "locust_stats_history.csv": "051be640cc37613ea43626987efff261530df52f326f54ed1c3de2eab1fa2924",
+        "meta.json": "77deb25ff0d14870d5e4c1c666e163a6286e880e46f6321781b11c4c740d3e46",
+        "node_metrics.csv": "e0c341805237bdac9277adf994444781c5de2ebbbc5aae5cc2c76854ad05cb3d",
+        "node_windows_30s.csv": "e9d70a3f2b74469eecf2347588e5f8dc0adf9ee635b94fb059a329ba32e1cfdb",
+        "service_metrics.csv": "835c47ec91e0b8c77175e67355597ae1ecd30b4b6d7e6285d52ab385c5e87e3e",
+        "service_windows_30s.csv": "ab3d2c01f1a6a5f9030005471d4cc6b8a17390f2b0e712b919b270f38b971fd5",
+        "sessions.csv": "cd65f263fd27c48da31b73862369144a66209a57fc8d5c2c7f7bd9d56ed5dca9"
+      },
+      "role": "study",
+      "scenario": "nhpp",
+      "seed": 7601,
+      "split": "validation",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "579ee3acc7fd3a9dd230d166935552414e469aefe8266ff66ad682bc0b4edf85",
+        "designed_rate.csv": "fb030d603e193d924e563162873418dbf46e5bd8610844fa922b8732fcea7ca0"
+      },
+      "workload_trace_group": "58ec2599f6de851bd860abb7888a42cabcdc49597fadc3b34917e4cf3d77b431"
+    },
+    {
+      "execution_id": "37bac30acf5e38fa82af",
+      "load_multiplier": 2.4649420542587386,
+      "raw_sha256": {
+        "arrival_trace.csv": "0ebc714e0f08cadb650edefcc87b92e21c328f6eacc98c17f09a422512e0b78b",
+        "capacity_events.jsonl": "bd0e059d6b6e2f99af59ee0d7dba66ce84f9362ca08e57002b94cecfa96d944d",
+        "client_requests.csv": "e97ac2d0c6819979705fadb7990a6171ea9663b73c33e018e4233dd26b4a072a",
+        "client_windows_30s.csv": "0c02aabd38a08cbef93a737c239fe2a75cde7d4e63da8b5ff5b92c28dc6ecd7d",
+        "collect_report.json": "d75d633bd373370155a9158bc7e9bd1f515d707615e69ab84261aa956c55c2ce",
+        "cpu_counter_10s.csv": "ed13cc0461385be8a5823041d31206020437f086353336349fc0f7fb966a9480",
+        "designed_rate.csv": "afa13532dba03f7a39a855997c66b15da76dc0e266d6f749cb504d6572796be6",
+        "driver_report.json": "8b30a438bd81980b0515e6d1ebcbd0ab9563dc5275c12ba13a893e0cb71f5d69",
+        "edge_metrics.csv": "d7d740f1dde1ec361135f51ad32bf5778ba6cd4f6a69b082d0882f972e66ab60",
+        "in_flight.csv": "2d3fc49c75b7e3197f0cca4d1b0ccaa21d13cd84423673dae88882210fff62be",
+        "locust_stats_history.csv": "d4a753590c0ea5298af2fd8301f414abc5a1394f8fae763211c10a56b59af5f9",
+        "meta.json": "0ad12f5fa2f6010c5799bff6383de1fd600b8e2a6938f2ebef892f737ddb9518",
+        "node_metrics.csv": "e923a0ba0faeff276fa7dfcccde24c07bf13e8811605670ba66e3126e65019f5",
+        "node_windows_30s.csv": "1265f102b8f8e0b7d53383b6537ac271cf75c762e4c86e78f53dc650439b46c8",
+        "service_metrics.csv": "dffece7ffaa923005eac10b43b7c89ac55f0e00bc5c1a95cbb61a09046b79950",
+        "service_windows_30s.csv": "368def94c17af5eff3e4a863801740495c901e5b5fc0f712f072bf53e65bbd52",
+        "sessions.csv": "1633e01777a7a52a725f3b91f52c1b2186193c118d3b3994ab04ba7b77722477"
+      },
+      "role": "study",
+      "scenario": "pareto",
+      "seed": 7600,
+      "split": "train",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "0ebc714e0f08cadb650edefcc87b92e21c328f6eacc98c17f09a422512e0b78b",
+        "designed_rate.csv": "afa13532dba03f7a39a855997c66b15da76dc0e266d6f749cb504d6572796be6"
+      },
+      "workload_trace_group": "b43421bcb83fe49dd900bc809c429bce0a208d03336a2bb916140d4ebe521cb7"
+    },
+    {
+      "execution_id": "dabc8dea927e4cf3afe1",
+      "load_multiplier": 0.5,
+      "raw_sha256": {
+        "arrival_trace.csv": "f1b83218f1c2e5a48f4d35c038d33f911e368291e56830d209363ce095a19038",
+        "capacity_events.jsonl": "acbab99466a0ad13a94550cb783a49d2bbaefbb4faf3bd3524ab5e63156150f0",
+        "client_requests.csv": "5f6ea4de6f7ab9d807b5e81275ad0089077543dc89807f1c5c9f5913d99b27d0",
+        "client_windows_30s.csv": "4de662f3b52dc53608c87283a5727bcab16386ccf621faef6c3267dc025c59c8",
+        "collect_report.json": "a89e7ee1e69b80bd51d7420603731f3a9043a84a28c3143d071ab5fa713e63ff",
+        "cpu_counter_10s.csv": "731d119d1df7bb48b3822347a4d95aa756eb0f4fde985f0854e6b31e7e5eb75f",
+        "designed_rate.csv": "a92998498ba88f6424c072d612c7cdfc140cc1fd78a5e42c829d4e30452d57a2",
+        "driver_report.json": "4777addfa974cbce21bf413bbf80eeafbeb7872f83c7a6650a9e25305dc502f2",
+        "edge_metrics.csv": "248425c8755f13790ff7a9e98c89083b5a47950ecd31da29349271997f71d039",
+        "in_flight.csv": "ebbf03591e9652bdcf93babe704f2d93c75241bdafba2a8ee88bbf9577851af7",
+        "locust_stats_history.csv": "9d726560437195a53f0d429b252a67acdf901fcba19feca36da7c8675b521789",
+        "meta.json": "0c4ed81bffcc27cec8424505650d4fbe611de9778a7eee96489a40dd86a5fdd9",
+        "node_metrics.csv": "4570f484bd5f97439e06c6762eae0a9513ddf84bf4e4f9ae5c4e6823a6f8e262",
+        "node_windows_30s.csv": "4dfe476ba181eac5c90c0809e888f5bcff6964e1c9e52a94c5045bb0238f1327",
+        "service_metrics.csv": "62d852ea77e57dc5e5fcbd4b52ff93585977f19a22ec15c2230bef3a3a2393a3",
+        "service_windows_30s.csv": "2f9f37a1cd68de789432f7933494687bb706b0d785c13471904ea3bef7504e70",
+        "sessions.csv": "49f6c4a1bb343fb5dd56396d61732ed0ed1da69b9c0e9e6f4d00e7d287f5e732"
+      },
+      "role": "drift_control",
+      "scenario": "mmpp",
+      "seed": 8600,
+      "split": "control",
+      "trace_file_sha256": {
+        "arrival_trace.csv": "f1b83218f1c2e5a48f4d35c038d33f911e368291e56830d209363ce095a19038",
+        "designed_rate.csv": "a92998498ba88f6424c072d612c7cdfc140cc1fd78a5e42c829d4e30452d57a2"
+      },
+      "workload_trace_group": "353a1c533097126b0b26dcfc73d17d2feeddb343615a766ba17233ca09ef9da5"
+    }
+  ],
+  "feature_policy": {
+    "client_p95_missing_below_sample_rule": true,
+    "client_starts_are_not_service_throughput": true,
+    "future_oracle_workload_excluded_from_deployable_features": true,
+    "next_state_columns_are_outcomes_only": true,
+    "terminating_and_pod_uids_observable": false
+  },
+  "files": {
+    "action_event_audit.csv": 22,
+    "execution_summary.csv": 22,
+    "expanded_action_support.csv": 25,
+    "expanded_client_performance_30s.csv": 1540,
+    "expanded_state_action_10s.csv": 4620
+  },
+  "generated_file_sha256": {
+    "action_event_audit.csv": "2f4dfc1881289babf64b2c7ee3c292226ccd277a82f3a362045f9ce771b4cb5f",
+    "execution_summary.csv": "01065f64e0f0daab23fdecd982ddfe87e4018aedb1dbfd79ef323ab4a03f64e5",
+    "expanded_action_support.csv": "716b953372d9f863735c962d28d97b4c4f4af01211de0bdeaf269004eb106c85",
+    "expanded_client_performance_30s.csv": "1ea456dd9a9ce46c7b633f519b35123364aaff1323d904362a59c0a0e685bcb6",
+    "expanded_state_action_10s.csv": "15edfe65778c04b876f6c74ae2eb4e545c63098fad5b328c8e7a94e786e05335"
+  },
+  "protocol": {
+    "D2_and_smoke_role": "separate compatibility/support diagnostics; not concatenated into primary fit",
+    "PPO_modified_or_trained": false,
+    "control_population": "D1 CONTROL drift_control; separate descriptive diagnostics only",
+    "historical_validation_role": "eligible for fitting after repeated development use; not independent confirmation",
+    "model_fitting_performed": false,
+    "p2_registry_modified": false,
+    "primary_fit_population": "D1 TRAIN study + historical D1 VALIDATION study",
+    "sealed_TEST_opened": false
+  },
+  "schema": "expanded-fixed-step-development-v1",
+  "time_contract": {
+    "client_completion_cohort_p95_available": 1540,
+    "client_p95_minimum_sample_rule": 20,
+    "client_performance_30s_rows": 1540,
+    "client_performance_window_sec": 30,
+    "duration_sec": 2100,
+    "measurement_rows_are_not_independent_units": true,
+    "resource_lifecycle_step_sec": 10,
+    "state_action_10s_rows": 4620,
+    "trace_clock": "driver_report.trace_start_epoch"
+  }
+}

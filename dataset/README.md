@@ -1,6 +1,8 @@
 # Dataset dùng chung
 
-Repository chỉ có một bộ dataset canonical. GAT-GRU, GAT-LSTM, LSTM, GRU và RL đều đọc cùng raw runs trong `dataset/raw/` và cùng frozen split trong `dataset/splits.json`.
+**Giới hạn lineage D0/D1/R31:** D0 `raw/` có 32 run và aggregate Locust/Jaeger nhưng không có log HTTP operation start/end hay `in_flight.csv` từng run. D1 TRAIN/VALID/CONTROL có contract và provenance riêng; [R35 source map](../research/r35_env_targeted_gap_handoff/SOURCE_MAP.md) ghi 178 command D1, còn [bảng coverage](../research/r35_env_targeted_gap_handoff/COVERAGE.csv) chỉ trình bày UP+1/DOWN-1 cho 10 service. Collector lịch sử chỉ đọc Deployment, không ghi Pod termination. R31 raw evidence nằm trong [thư mục campaign](../research/r31_env_metrics_campaign/CAMPAIGN_STATUS.md) và giữ nguyên trạng thái FAILED. Xem [R34](../research/r34_observability_contract/MEASUREMENT_CONTRACT.md) trước khi dùng sampled Jaeger throughput như demand quan sát được.
+
+Tài liệu này mô tả bộ dữ liệu D0 trong `dataset/raw/` và frozen split `dataset/splits.json` dùng cho các thí nghiệm forecast ban đầu. Các campaign D1/D3 có provenance và phân chia riêng; không giả định chúng dùng chung split D0. Xem [research](../research/README.md) và manifest của từng campaign.
 
 ```text
 dataset/

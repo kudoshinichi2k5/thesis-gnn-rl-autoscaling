@@ -1,0 +1,66 @@
+{
+  "cpu_demand_core_seconds_per_invocation": {
+    "adservice": 0.0015530714285714284,
+    "cartservice": 0.0021040222222222225,
+    "checkoutservice": 0.009313000000000002,
+    "currencyservice": 0.0018674783950617284,
+    "emailservice": 0.003891375,
+    "frontend": 0.008715795918367348,
+    "paymentservice": 0.002414222222222222,
+    "productcatalogservice": 0.0007032233502538071,
+    "recommendationservice": 0.007120723404255321,
+    "redis-cart": 0.0005,
+    "shippingservice": 0.000889413043478261
+  },
+  "effective_capacity_cores_per_ready_replica": {
+    "adservice": 0.4,
+    "cartservice": 0.8,
+    "checkoutservice": 0.4,
+    "currencyservice": 0.8,
+    "emailservice": 0.8,
+    "frontend": 1.2000000000000002,
+    "paymentservice": 0.4,
+    "productcatalogservice": 0.8,
+    "recommendationservice": 1.6,
+    "redis-cart": 0.1,
+    "shippingservice": 0.4
+  },
+  "fit_population": "D1_TRAIN_ONLY",
+  "limitations": [
+    "Jaeger service_metrics request_count is sampled; sampling fraction is assumed, not verified per service.",
+    "Aggregate CPU cannot identify per-invocation demand and idle/sidecar overhead uniquely.",
+    "Reported CPU limit may not be a per-pod limit; capacity coefficient is an assumption.",
+    "D1 TRAIN time windows are correlated; count of matched rows is not independent sample size.",
+    "Client p95 and action-conditioned QoS not calibrated in this step.",
+    "No factual simulation replay has been performed by the CPU-proxy fit."
+  ],
+  "sampled_span_fraction_assumption": 0.1,
+  "schema": "simulation-calibration-candidate-v2",
+  "sealed_test_accessed": false,
+  "startup_seconds": {
+    "adservice": 25.0,
+    "cartservice": 25.0,
+    "checkoutservice": 25.0,
+    "currencyservice": 25.0,
+    "emailservice": 25.0,
+    "frontend": 25.0,
+    "paymentservice": 25.0,
+    "productcatalogservice": 25.0,
+    "recommendationservice": 25.0,
+    "redis-cart": 25.0,
+    "shippingservice": 25.0
+  },
+  "termination_drain_seconds": {
+    "adservice": 5.0,
+    "cartservice": 5.0,
+    "checkoutservice": 5.0,
+    "currencyservice": 5.0,
+    "emailservice": 5.0,
+    "frontend": 5.0,
+    "paymentservice": 5.0,
+    "productcatalogservice": 5.0,
+    "recommendationservice": 5.0,
+    "redis-cart": 5.0,
+    "shippingservice": 5.0
+  }
+}

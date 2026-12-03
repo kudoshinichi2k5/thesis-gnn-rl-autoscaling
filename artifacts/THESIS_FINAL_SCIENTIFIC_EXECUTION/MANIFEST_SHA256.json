@@ -1,0 +1,246 @@
+{
+  "schema": "thesis-final-scientific-execution-manifest-v1",
+  "file_count": 48,
+  "files": [
+    {
+      "path": "action_response/d3_action_response_recomputed.json",
+      "sha256": "59de28f618458f1bbf2226a407ff1035eade81fa2feb852c1d8a99e015a97848",
+      "size": 2605
+    },
+    {
+      "path": "corrected_source/frozen_v6/configs/gatgru/graph_metadata.json",
+      "sha256": "96ee6e42ceb792606230ee6fe759279d5eeabb6b37bcdfa2e9ccaed51a838780",
+      "size": 1421
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/boutique_request_paths.py",
+      "sha256": "5b32307e649ec94021668d6d69d766c86dae4c97f979b251864e753705d858cf",
+      "size": 3574
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/calibration_pipeline.py",
+      "sha256": "5c940734e79405040742e40a61939ec3876922c243a3cdd36f67b581c6dc62d7",
+      "size": 11828
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/control_oriented_simulator.py",
+      "sha256": "7f89a75f62cb0ade9e1360ba7c9f5eceac0b53d9c91fa59cc47619b466f221c1",
+      "size": 23923
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/factual_replay_validation.py",
+      "sha256": "41b3b0cc927a4b6f9a1f68aebfb01b1db6f4e9342b6ab262772059b1edf03158",
+      "size": 26999
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/forecast_data.py",
+      "sha256": "3ecd638da1cd508789a1f2ed8194d3f71acf819cbaada47a1471e4dc5b244175",
+      "size": 34901
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/forecast_torch.py",
+      "sha256": "8130421930513c0967b0f7b760e70891b450353cd3792255c58d3a35f8820084",
+      "size": 25174
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/gatgru_inference.py",
+      "sha256": "e6805cacded095a5284e943d6974a1e39af059c5bcd488c1c1b8cefafff4e541",
+      "size": 8820
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/gatgru_inference_projection.py",
+      "sha256": "31ade2912cc19d1f58f425401ca5599ebaa9e7212c8a6d900963bdc4385b7272",
+      "size": 1213
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/gatgru_measurement_adapter.py",
+      "sha256": "4ed90a680d456c621c0a280ee6359011c9d8065af20777f8ba303c19aeb40c94",
+      "size": 10117
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/request_queue_gym.py",
+      "sha256": "94754324cf6930ada1960d861465f79405dab2b70c78abbbf1f613cf49eb04a8",
+      "size": 8307
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/request_queue_simulator.py",
+      "sha256": "db36f4295214dfff26ab26b9853ca09d85d0a4d98e5454997e61dff2b60b665c",
+      "size": 22718
+    },
+    {
+      "path": "corrected_source/frozen_v6/modeling-common/session_workload.py",
+      "sha256": "1d5d814f5f3930cba38234908c69aa95b57760cb8dfe6cc117756aad7890859b",
+      "size": 5842
+    },
+    {
+      "path": "corrected_source/frozen_v6/package_manifest.json",
+      "sha256": "bfb951f3ecd210becee38bac615ee4c35cf77c1645e08cd89ba7a7992955489a",
+      "size": 41721
+    },
+    {
+      "path": "corrected_source/frozen_v6/research_ppo105d_v2/action_support.py",
+      "sha256": "c754b382620c3d30309717355a8ba16ff0f04acc6edd1ce8c357c39f879e7eff",
+      "size": 3613
+    },
+    {
+      "path": "corrected_source/frozen_v6/research_ppo105d_v2/scientific_gate.py",
+      "sha256": "a1bfefacda863745e9b5748e1cd600b8313be67fa9ca9ccde719462df03bcd2c",
+      "size": 14446
+    },
+    {
+      "path": "EXACT_NEXT_EXTERNAL_ACTION_VI.md",
+      "sha256": "e65045c594649c120d231483d58f2108648d120d8fed9c07afccb99c42d6f3e5",
+      "size": 938
+    },
+    {
+      "path": "execution_summary.json",
+      "sha256": "efdfb5b0220562b5dce1d04815e32b3539f5a073f0f0557e210e94cae66eea31",
+      "size": 5873
+    },
+    {
+      "path": "factual_replay/d1_v6_factual_replay.json",
+      "sha256": "df00a2b8fee04f79bcad867685f3809dab4def4dd9b96e68f06326b182aa6ddb",
+      "size": 185031201
+    },
+    {
+      "path": "factual_replay/d1_v6_factual_replay_summary.csv",
+      "sha256": "8ae3c14458c4556754ee30449c60564cdf6f55165f54171f0c7c93829c977554",
+      "size": 1244
+    },
+    {
+      "path": "factual_replay/d1_v6_factual_replay_summary.json",
+      "sha256": "985b7fa939205d9ef78e8861e703c03e409a8ce421c63b321c7a1dca0b06eb76",
+      "size": 5181
+    },
+    {
+      "path": "forecast/channel_group_occlusion.json",
+      "sha256": "c52da0c1cf2ff968e24ab9aaecdf86a521a958687da6f971f85d4f34625c7da7",
+      "size": 888
+    },
+    {
+      "path": "forecast/forecast_output_fidelity.csv",
+      "sha256": "5fefdb28406c8cb242a931e7633dcf250afb284c9a3c49c0349497c55358b458",
+      "size": 3628
+    },
+    {
+      "path": "forecast/forecast_validation_summary.json",
+      "sha256": "a07279c20006f8d3f09ca268ef3256a6eccaa6c7c15f47cc23c2abfdb74c0401",
+      "size": 790
+    },
+    {
+      "path": "forecast/paired_forecasts_supported_channel_hybrid.npz",
+      "sha256": "1dd74e4c261b431b59d09306286dc1d665c9ab26e9c21be0679eaa7f9e48f10c",
+      "size": 188030
+    },
+    {
+      "path": "gate/adversarial_regression_tests.log",
+      "sha256": "05e14d317dd33733d92c418f07c5cbed7a35b989303f53b60486f3f02e931c54",
+      "size": 1274
+    },
+    {
+      "path": "gate/gate_execution.log",
+      "sha256": "09aa64a1db839ef32f4a38c5abc3dca05147a50da5e78ff5df70f6bcea84934b",
+      "size": 84
+    },
+    {
+      "path": "gate/scientific_gate_result.json",
+      "sha256": "8e369fbf948dc95eb0f903985075750c328e7f62733ffb2f2b6a97dcf2b2889f",
+      "size": 1357
+    },
+    {
+      "path": "KAGGLE_READY_REACTIVE_PREDICTIVE_NOTEBOOK.ipynb",
+      "sha256": "6494f9a183f9f99fd1592ce1932886341c2a8e2359c8de0b03b6834612ee338e",
+      "size": 148016
+    },
+    {
+      "path": "observation_fidelity/node_channel_fidelity.csv",
+      "sha256": "37488b4753c77639943108558af81b2f16cf5e584614d04afb9e0913b6e918e1",
+      "size": 2704
+    },
+    {
+      "path": "packaging_verification.log",
+      "sha256": "68dfc17e37f0a2fc7b6223316483e1b90b77b310b36a6ea0f96e69bf1ea6867c",
+      "size": 160
+    },
+    {
+      "path": "raw_evidence/d1_v6_factual_replay.json",
+      "sha256": "df00a2b8fee04f79bcad867685f3809dab4def4dd9b96e68f06326b182aa6ddb",
+      "size": 185031201
+    },
+    {
+      "path": "raw_evidence/d3_action_response_recomputed.json",
+      "sha256": "59de28f618458f1bbf2226a407ff1035eade81fa2feb852c1d8a99e015a97848",
+      "size": 2605
+    },
+    {
+      "path": "raw_evidence/forecast_output_fidelity.csv",
+      "sha256": "5fefdb28406c8cb242a931e7633dcf250afb284c9a3c49c0349497c55358b458",
+      "size": 3628
+    },
+    {
+      "path": "raw_evidence/node_channel_fidelity.csv",
+      "sha256": "37488b4753c77639943108558af81b2f16cf5e584614d04afb9e0913b6e918e1",
+      "size": 2704
+    },
+    {
+      "path": "raw_evidence/paired_forecasts_supported_channel_hybrid.npz",
+      "sha256": "1dd74e4c261b431b59d09306286dc1d665c9ab26e9c21be0679eaa7f9e48f10c",
+      "size": 188030
+    },
+    {
+      "path": "raw_evidence/readiness_events_recomputed.csv",
+      "sha256": "651f4aacafc215bace0f074d86dab885154d379ace3dc8f4a80f9e253af3ada3",
+      "size": 2975
+    },
+    {
+      "path": "raw_evidence_hashes.json",
+      "sha256": "ea3c28ea0cd0127d02409e66dda2955cc013e6d0e71fcd1cc9191704407ce2d1",
+      "size": 719
+    },
+    {
+      "path": "raw_evidence_manifest.json",
+      "sha256": "117b42bb9d33a265324ffe8c5986e13b5596733a440bb7374e19af30d6d80c1c",
+      "size": 2179
+    },
+    {
+      "path": "readiness/readiness_events_recomputed.csv",
+      "sha256": "651f4aacafc215bace0f074d86dab885154d379ace3dc8f4a80f9e253af3ada3",
+      "size": 2975
+    },
+    {
+      "path": "readiness/readiness_reconciliation.json",
+      "sha256": "5bf174e79300e4e88bc0cbff2d95778c8da7aba510b4df31bd04550402354cd5",
+      "size": 845
+    },
+    {
+      "path": "REPRODUCIBILITY_VI.md",
+      "sha256": "372018583ae29fb61e0e51c184906e0f37a385fdba0f9182d382c84d6017b705",
+      "size": 1506
+    },
+    {
+      "path": "SCIENTIFIC_REPORT_VI.md",
+      "sha256": "a693f47982bccd819124c2cae2193719eecdc80877014ed9b74115c74342f64a",
+      "size": 4488
+    },
+    {
+      "path": "source_fingerprints/frozen_v6_source.json",
+      "sha256": "28c221886cabfcfe22cc1b710709fceeb00dcbc9dd99d30c594b0355106348a2",
+      "size": 707
+    },
+    {
+      "path": "source_fingerprints/request_queue_simulator_repo_vs_v6.diff",
+      "sha256": "ace8bb9704d8c2e3c274dfaae4caa052ba5904b3c9447821209bdf40e390409a",
+      "size": 4711
+    },
+    {
+      "path": "source_fingerprints/simulator_source_comparison.json",
+      "sha256": "7c7f052ab18f9273db3f14af2402c99b4b2d3450c8a41eb6809519fce8737e78",
+      "size": 545
+    },
+    {
+      "path": "SUPPORTED_ACTION_MATRIX_VI.csv",
+      "sha256": "9801418db87514ee694bc775aabe30a23436c0edddc1c5707ca9218a55bbff52",
+      "size": 537
+    }
+  ]
+}

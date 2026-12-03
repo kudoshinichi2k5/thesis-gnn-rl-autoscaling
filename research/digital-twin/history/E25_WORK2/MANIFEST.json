@@ -1,0 +1,12 @@
+{
+  "files": {
+    "run_fixture.py": "6611a59f8b8130b6477d9bd9a0c9ad1773926d30a52ab6fb42a7807343085339",
+    "corrected_core_exact.py": "3e00df99d7876e1ecb9681020e6bf88eeb6a25e91e3b9e3bb0ade30df1f8bd65",
+    "fixture_results.json": "08e34b6f24f08e06c24be56246b940f5d4f933d0b27660fae1a0dee4b36d10d9",
+    "reduced_calibration.json": "dce5a6217a45d266e50491609b24728fdc38922252cb81bdde72c89477045249",
+    "capacity_ensemble_contract.json": "4825a6d17f1419ef2cb1feccb80c75723587d52444ed27c1d8bb42d62289deaa",
+    "README_VI.md": "a9cf1008aee3369f824c2d0fcab21c1519d99e1566f0eedde399b32400336ee0"
+  },
+  "source_E24_sha256": "28b7cdd5e13ad5b47852e6ac03f3aa4dad1ff898121878ddc92d33d3998095c3",
+  "source_E19_results_sha256": "0f31c70265caad014d567f6b22b1a17ad2541079a490d033bf58b89e9a69fb64"
+}

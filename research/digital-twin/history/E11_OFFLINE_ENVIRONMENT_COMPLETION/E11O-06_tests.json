@@ -1,0 +1,7 @@
+{
+  "episodes": 80,
+  "decisions": 4800,
+  "queue_capacity_resource_unchanged": true,
+  "analytic_fixtures": 4,
+  "scope": "Correction numerical wait integration; not real fidelity"
+}

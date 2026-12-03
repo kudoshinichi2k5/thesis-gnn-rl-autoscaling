@@ -1,0 +1,107 @@
+{
+  "schema": "d3-raw-archive-inventory-v1",
+  "archive_sha256": "b6c0f87930db17f411afb8caa2515e52139fce22f4096d493cf22dc1729a3e44",
+  "entry_count": 20,
+  "entries": [
+    {
+      "path": "attempt_20261124T034209Z_1271373/",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3-B7_11001-INTERVENTION-0119f58b0435/",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3-B7_11001-INTERVENTION-0119f58b0435/client_requests.csv",
+      "size": 2324079,
+      "sha256": "f549ba992be5ce95d60e8e99dc6c9b120d1e2b1dcafac2ca0d1120229783f283"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3-B7_11001-INTERVENTION-0119f58b0435/clock_bound.json",
+      "size": 300,
+      "sha256": "f9af6289748b7c0b26f361f8c406347dfa0d75cc71ad33379e7fb7c335e899b0"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3-B7_11001-INTERVENTION-0119f58b0435/final_receipt.json",
+      "size": 925,
+      "sha256": "f17455432117827cc0835d21b39f763d7a2bb6822f0eb3eeff71794c93fce84a"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3-B7_11001-INTERVENTION-0119f58b0435/run.json",
+      "size": 88052687,
+      "sha256": "115ed77b712ce70ba1e2d6b8444091d81ab5397ba08a1aa24356e69dbe0302fd"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3-B7_11001-INTERVENTION-0119f58b0435/start_receipt.json",
+      "size": 690,
+      "sha256": "998bd48682caadc645de63ba74c76352584f5d3786e5fb89ee01f3d58dd5e515"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3-B7_11001-INTERVENTION-0119f58b0435/telemetry.jsonl",
+      "size": 41308374,
+      "sha256": "df5e5b828c187b9f6fc333fb46ffef4606a29673bafc4c8162b2948697397644"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3-B7_11001-MATCHED_HOLD-993f769e2117/",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3-B7_11001-MATCHED_HOLD-993f769e2117/client_requests.csv",
+      "size": 2323900,
+      "sha256": "be1b6d66d61f4bb3d771cb8e452f86eaf0a4c7c38d225e3a6d21857f0028cafc"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3-B7_11001-MATCHED_HOLD-993f769e2117/clock_bound.json",
+      "size": 300,
+      "sha256": "ebc6ed2c254c32a6776f36e42735ced2ff04506ca6be4a6a32535920b2952b16"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3-B7_11001-MATCHED_HOLD-993f769e2117/final_receipt.json",
+      "size": 925,
+      "sha256": "7bae5b6de97751cef59fffdfebae6e8e76fa409f0d07e0e11e77515d2a15524d"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3-B7_11001-MATCHED_HOLD-993f769e2117/run.json",
+      "size": 91807407,
+      "sha256": "a05d072e531935a321f3ffe802d088ee952a16ed2fa25b5db5757b2552ba00bd"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3-B7_11001-MATCHED_HOLD-993f769e2117/start_receipt.json",
+      "size": 690,
+      "sha256": "e44def2d530ccaf853ff7089310bb0be6cf7b49bada3e5c3a1285974efc593ef"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3-B7_11001-MATCHED_HOLD-993f769e2117/telemetry.jsonl",
+      "size": 43626473,
+      "sha256": "68902691cbf232957bd10350fcad9f8b3b244cf9e44103bd6d76976dc3ba3ccb"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3_ACTION_RESPONSE_ANALYSIS.json",
+      "size": 5924,
+      "sha256": "c82b93b30907fbefe623435f2665da395f80d1c16f63cfff00ae18ce80cfc98b"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/D3_AUDIT_REPORT.json",
+      "size": 4166,
+      "sha256": "efeb0c918f2e37988aac6d5f597828fc54636a58f3acde76dad12ff05f075781"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/mutation_journal.jsonl",
+      "size": 882,
+      "sha256": "edfd8b8862c2e74949094cade060ea9e9971d390f7cde86458d39bbee131786b"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/pair_B7_11001_summary.json",
+      "size": 1100,
+      "sha256": "243e5f1f4ebe1028640b8786dbf4ab570827374c4cfc3cb527bee5a31071d856"
+    },
+    {
+      "path": "attempt_20261124T034209Z_1271373/pilot.log",
+      "size": 437,
+      "sha256": "0047f84758afc777dbcad64e8aaefe095c180813a913468c3a95257a9183e702"
+    }
+  ]
+}

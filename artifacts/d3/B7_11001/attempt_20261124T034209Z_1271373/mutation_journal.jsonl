@@ -1,0 +1,4 @@
+{"executed_utc": "2026-11-24T03:46:21.245199+00:00", "from_replicas": 1, "generation": 383, "reason": "INTENT_intervention", "service": "recommendationservice", "to_replicas": 2, "uid": "eb3d783d-b008-4ea1-8ce9-59e0b5dcb888"}
+{"executed_utc": "2026-11-24T03:46:21.569066+00:00", "from_replicas": 1, "generation": 383, "reason": "intervention", "service": "recommendationservice", "to_replicas": 2, "uid": "eb3d783d-b008-4ea1-8ce9-59e0b5dcb888"}
+{"executed_utc": "2026-11-24T03:52:38.903390+00:00", "from_replicas": 2, "generation": 384, "reason": "INTENT_rollback", "service": "recommendationservice", "to_replicas": 1, "uid": "eb3d783d-b008-4ea1-8ce9-59e0b5dcb888"}
+{"executed_utc": "2026-11-24T03:52:39.223763+00:00", "from_replicas": 2, "generation": 384, "reason": "rollback", "service": "recommendationservice", "to_replicas": 1, "uid": "eb3d783d-b008-4ea1-8ce9-59e0b5dcb888"}

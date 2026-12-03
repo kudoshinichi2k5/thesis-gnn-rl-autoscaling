@@ -1,0 +1,13 @@
+# E24 — kết quả preflight và production-path
+
+E24 integrated the supplied supervisor candidate after verifying it against the E23 source tree. The receipt path now owns the active arm and propagates registered steady/measurement/arrival-stop/drain windows into ingestion. The measurement path separates completion-window throughput from request-start latency/error cohorts and preserves legitimate delayed completions through drain. E24 production contract tests cover the actual `SubprocessBackend.receipt` interface, not only a manually returned success dictionary.
+
+All 41 tests pass: 36 E22/E23 tests, 3 supervisor regressions and 2 E24 production-contract tests. The first arm followed by a second arm succeeds with evolving resourceVersion; replication before qualification is rejected before mutation; inconsistent raw population is rejected; KeyError receipt regression is fixed; delayed completion and window population regression is fixed. These are offline synthetic/fixture results.
+
+Read-only preflight initially found only unrelated AKS/EKS kubeconfig contexts and SSH timeout. After VPN/SSH access was restored by the operator, a sanitized node snapshot was supplied and checked offline. It contains namespace `online-boutique` UID `61d42d55-68d5-4c9b-9aaa-6ff803dd18f4`, K3s `v1.34.9+k3s1`, all 11 application Deployments, 13 namespace Pods, 19 cluster Pods, 3 Ready nodes and no HPA. All 13 application Pods were Running/Ready with no deletion timestamp. The snapshot shows preferred per-service pod anti-affinity and a control-plane taint; workload selectors and readiness probes are present.
+
+Admission is still incomplete: three kube-system containers (`local-path-provisioner` and two `svclb-frontend-external` containers) lack CPU/memory requests, so the executor correctly refuses to claim complete cluster resource proof. Prometheus identity, timestamp freshness, per-pod/per-service coverage, throttled/total counters, HTTP counters, latency histograms, workload endpoint, loadgen host and clock alignment are not in the supplied snapshot. `PREFLIGHT/snapshot.json` is therefore marked partial and not finalize-compatible.
+
+The repository provides the expected thesis namespace `online-boutique`, node names, OpenStack/K3s topology, loadgen and observability addresses, but declared infrastructure is not live verification. Exact read-only remediation commands and required output schema are in `PREFLIGHT/preflight_commands_VI.md`.
+
+Q01 is prepared as a single NHPP qualification arm at seed 220100, multiplier 0.5, `(1,1)`, 900 s duration, 300 s warmup, 120 s drain. The authorization template is explicitly unapproved and limited to that arm. No remaining 31 arms are authorized or launched.

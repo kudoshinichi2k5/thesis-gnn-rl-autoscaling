@@ -1,0 +1,7 @@
+﻿id,claim,classification,artifact,limitation
+E21-C01,Nine-label reconstruction,derived model,CAPACITY_AUDIT/E21-C07_nine_reconstructed_parameters.csv,E19 exact registry unverified
+E21-C02,Complementarity,sim analytical,CAPACITY_AUDIT/E21-C03_complementarity.csv,not measured physical interaction
+E21-S01,Nominal action cliff,sim analytical,STRUCTURAL_AUDIT/E21-S02_tests.json,3 analytic tests only
+E21-P01,Campaign preparation,unexecuted plan,MEASUREMENT_PROTOCOL/E21-P02_dry_run.json,live adapter incomplete
+E21-X01,E17-E20 findings,external supplied,external_evidence.json,not reexecuted
+E21-H01,Prior real evidence,derived real,SOURCE_SNAPSHOT/prior/E16_saturation_evidence.csv,not plateau identification

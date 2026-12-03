@@ -1,0 +1,73 @@
+{
+  "schema": "d1-train-checkpoint-feature-sensitivity-v1",
+  "run_id": "294e916740b8975d3498",
+  "scenario": "pareto",
+  "scientific_status": "TRAIN_DOMAIN_INPUT_PERTURBATION_ONLY_NOT_VALIDATION",
+  "checkpoint_sha256": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+  "windows": 61,
+  "input_shapes": {
+    "node": [
+      61,
+      18,
+      11,
+      10
+    ],
+    "edge": [
+      61,
+      18,
+      15,
+      3
+    ]
+  },
+  "output_shape": [
+    61,
+    6,
+    11,
+    2
+  ],
+  "feature_selected": {
+    "node": [
+      "rps_in",
+      "rps_in_delta",
+      "rps_per_replica",
+      "latency_p50_ms",
+      "latency_p95_ms",
+      "cpu_cores",
+      "mem_mib",
+      "net_rx_kBps",
+      "net_tx_kBps",
+      "replicas"
+    ],
+    "edge": [
+      "call_rate",
+      "call_ratio",
+      "edge_latency_p95_ms"
+    ]
+  },
+  "perturbation": "set exactly mem_mib/net_rx_kBps/net_tx_kBps to zero on D1 TRAIN history",
+  "changed_input_fraction": 1.0,
+  "mean_abs_prediction_shift": {
+    "rps_in": 6.359342098236084,
+    "cpu_cores": 0.046022675931453705
+  },
+  "p95_abs_prediction_shift": {
+    "rps_in": 29.115604400634766,
+    "cpu_cores": 0.15765172243118286
+  },
+  "mean_baseline_prediction": {
+    "rps_in": 8.64410400390625,
+    "cpu_cores": 0.18429303169250488
+  },
+  "original_selected_feature_means": {
+    "mem_mib": 53.989967346191406,
+    "net_rx_kBps": 53.78129577636719,
+    "net_tx_kBps": 145.2562713623047
+  },
+  "no_training_performed": true,
+  "limitations": [
+    "Only one representative D1 TRAIN run",
+    "Does not assess forecast accuracy or generalize to simulator",
+    "Other simulator features remain synthetic/unverified",
+    "No assumption on effective trace sampling probability"
+  ]
+}

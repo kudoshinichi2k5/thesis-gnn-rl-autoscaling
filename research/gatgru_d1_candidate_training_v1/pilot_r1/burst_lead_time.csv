@@ -1,0 +1,14 @@
+model,burst_event_count,detected_event_count,event_recall,median_lead_sec,mean_lead_sec,lead_definition
+ewma,249,35,0.14056224899598393,50.0,43.42857142857143,largest horizon <=60s whose forecast for the event-onset tick crosses the training-fold 95th-percentile threshold
+finetuned_projected,249,1,0.004016064257028112,10.0,10.0,largest horizon <=60s whose forecast for the event-onset tick crosses the training-fold 95th-percentile threshold
+finetuned_raw,249,1,0.004016064257028112,10.0,10.0,largest horizon <=60s whose forecast for the event-onset tick crosses the training-fold 95th-percentile threshold
+frozen_projected,249,62,0.24899598393574296,10.0,13.064516129032258,largest horizon <=60s whose forecast for the event-onset tick crosses the training-fold 95th-percentile threshold
+frozen_raw,249,62,0.24899598393574296,10.0,13.064516129032258,largest horizon <=60s whose forecast for the event-onset tick crosses the training-fold 95th-percentile threshold
+ols_calibrated,249,51,0.20481927710843373,40.0,42.549019607843135,largest horizon <=60s whose forecast for the event-onset tick crosses the training-fold 95th-percentile threshold
+ols_calibrated_projected,249,51,0.20481927710843373,40.0,42.549019607843135,largest horizon <=60s whose forecast for the event-onset tick crosses the training-fold 95th-percentile threshold
+persistence,249,162,0.6506024096385542,50.0,45.30864197530864,largest horizon <=60s whose forecast for the event-onset tick crosses the training-fold 95th-percentile threshold
+residual_projected,249,165,0.6626506024096386,50.0,44.90909090909091,largest horizon <=60s whose forecast for the event-onset tick crosses the training-fold 95th-percentile threshold
+residual_raw,249,165,0.6626506024096386,50.0,44.90909090909091,largest horizon <=60s whose forecast for the event-onset tick crosses the training-fold 95th-percentile threshold
+scratch_projected,249,65,0.26104417670682734,40.0,38.30769230769231,largest horizon <=60s whose forecast for the event-onset tick crosses the training-fold 95th-percentile threshold
+scratch_raw,249,65,0.26104417670682734,40.0,38.30769230769231,largest horizon <=60s whose forecast for the event-onset tick crosses the training-fold 95th-percentile threshold
+trend,249,195,0.7831325301204819,50.0,47.43589743589744,largest horizon <=60s whose forecast for the event-onset tick crosses the training-fold 95th-percentile threshold

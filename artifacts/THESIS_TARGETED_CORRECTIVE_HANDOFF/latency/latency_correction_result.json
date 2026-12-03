@@ -1,0 +1,28 @@
+{
+  "schema": "latency-cadence-isolation-v1",
+  "hypothesis": "arrival/readiness tick quantization is the sole source of D1 client-p95 residual",
+  "cases": [
+    {
+      "tick_seconds": 1.0,
+      "offered": 100,
+      "completed": 100,
+      "unfinished": 0,
+      "conserved": true,
+      "p50_ms": 600.0000000000014,
+      "p95_ms": 990.0000000000002,
+      "mean_ms": 588.5000000000002
+    },
+    {
+      "tick_seconds": 0.1,
+      "offered": 100,
+      "completed": 100,
+      "unfinished": 0,
+      "conserved": true,
+      "p50_ms": 100.00000000000054,
+      "p95_ms": 140.00000000016755,
+      "mean_ms": 99.00000000005356
+    }
+  ],
+  "interpretation": "A small cadence delta does not identify missing RPC/network wall time, concurrency, topology, or cohort semantics.",
+  "decision": "tick cadence alone is not an evidence-backed latency correction"
+}

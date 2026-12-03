@@ -1,0 +1,15 @@
+{
+  "attempt_status": "FAILED_REMOTE_SAFETY_LAG",
+  "not_reclassified": true,
+  "registered_end_epoch": 1796093481.7917285,
+  "observed_cut_epoch": 1796093139.4844656,
+  "stop_epoch": 1796093145.7933166,
+  "raw_source_path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r31_env_metrics_campaign\\attempt_02_up\\workloads\\dc5aef16-22e1-4fac-bc84-a92400c512fa",
+  "telemetry_source": "telemetry_raw_partial_posthoc.json",
+  "meaning": "Partial action-conditioned dynamics only; no full-window matched effect estimate.",
+  "rows": {
+    "bins": 19,
+    "operation_rows": 4356,
+    "session_rows": 766
+  }
+}

@@ -1,0 +1,3 @@
+# Hành động kế tiếp duy nhất
+
+Supervisor review package E22, then provide a verified read-only thesis K3s context/namespace snapshot and operator configuration. The snapshot must contain server/context/namespace UID, all ten controlled services plus fixed Redis, Deployment UID/resourceVersion/template resources, node allocatable CPU/memory, placement/taints, controller/HPA state, readiness and Prometheus endpoint/metric availability. Do not authorize load or mutation yet. After this snapshot passes `finalize_registration.py` and the mock suite remains green, decide separately whether to authorize one qualification arm.

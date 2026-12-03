@@ -1,0 +1,13 @@
+{
+  "repo_sha256": "66c1777a2d415205c71be774d53509dbcaedeec27108f65b398c8211f9abdc73",
+  "frozen_v6_sha256": "db36f4295214dfff26ab26b9853ca09d85d0a4d98e5454997e61dff2b60b665c",
+  "same_source": false,
+  "diff_lines": 73,
+  "v6_features_detected": {
+    "optional_unbounded_max_replicas": false,
+    "atomic_joint_cpu_request_envelope": false,
+    "rejected_request_accounting": true,
+    "desired_ready_terminating_state": true
+  },
+  "decision": "use frozen v6 db36f4 for every corrective replay; repo 66c177 is not substituted"
+}

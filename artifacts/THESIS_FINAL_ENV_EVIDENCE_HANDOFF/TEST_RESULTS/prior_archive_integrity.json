@@ -1,0 +1,267 @@
+[
+  {
+    "path": "evidence/BAO_CAO_TONG_HOP_KLTN_25-11-2026_SAU_PERSISTENCE.md",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "evidence/D3/B7_11001_EVIDENCE_20261124.tar.gz",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "evidence/D3/B7_11001_EVIDENCE_20261124.tar.gz.sha256",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "evidence/D3/D3_ACTION_RESPONSE_ANALYSIS.json",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "evidence/D3/D3_AUDIT_REPORT.json",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "evidence/D3/pair_B7_11001_summary.json",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "FINAL_REPORT_VI.md",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/acceptance_criteria.json",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/action_preferences_by_service.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/action_reward_step_ledger.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/audit_assertions.json",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook/autonomous_forecast_validation.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook/autonomous_replay_rows.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook/autonomous_replay_summary.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook/conditional_validation.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook/forecast_validation.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook/policy_representation.json",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook/qos_replay_before_after.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook/readiness_development.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook/readiness_fit.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook/recorded_telemetry_observation_checks.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook/reduced_behavioral_checks.json",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook/reduced_calibration.json",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook_replay/autonomous_forecast_validation.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook_replay/autonomous_replay_rows.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook_replay/autonomous_replay_summary.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook_replay/conditional_validation.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook_replay/forecast_validation.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook_replay/policy_representation.json",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook_replay/qos_replay_before_after.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook_replay/readiness_development.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook_replay/readiness_fit.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook_replay/recorded_telemetry_observation_checks.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook_replay/reduced_behavioral_checks.json",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/notebook_replay/reduced_calibration.json",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/policy_comparison.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/policy_development_episodes.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/policy_sensitivity.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/queue_latency_run_bootstrap.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/queue_latency_uncertainty.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/reward_component_totals.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/source_manifest.json",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "raw/startup_fit_intervals_d1_train.csv",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "run_v42_control_audit.py",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "source/d1_train_only_v5_replay.zip",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "source/GATGRU10X3_PPO_V42_MIXED_INITIAL_SINGLE_SEED.ipynb",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "source/models/final_gatgru_finetuned.pt",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "source/models/PERSISTENCE_PPO.zip",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "source/models/PREDICTIVE_PPO.zip",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "source/models/REACTIVE_PPO.zip",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "source/policy_representation.json",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "source/reduced_calibration.json",
+    "size_match": true,
+    "sha_match": true
+  },
+  {
+    "path": "source/sha256.json",
+    "size_match": true,
+    "sha_match": true
+  }
+]

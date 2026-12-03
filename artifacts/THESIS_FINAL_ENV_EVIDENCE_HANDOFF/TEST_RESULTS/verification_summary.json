@@ -1,0 +1,17 @@
+{
+  "status": "PASS_WITH_LIMITATIONS",
+  "notebook_json_parse": "PASS",
+  "notebook_sha256": "86b97108213a08ec47a61d127cf2d8efb13b915dca3f6ae4e728eed63fdfbdec",
+  "python_compile": "PASS",
+  "protocol_lock_source_match": "PASS",
+  "test_payload_accessed": false,
+  "training_executed": false,
+  "cluster_mutation": false,
+  "live_frontend_experiment": "NOT_EXECUTED_EXTERNAL_PREFLIGHT_BLOCK",
+  "limitations": [
+    "capacity and latency are reduced-order calibration-domain proxies",
+    "HTTP error model is unavailable",
+    "Discrete(21) is not equivalent to MultiDiscrete([3]*10)",
+    "causal frontend action-response evidence remains incomplete"
+  ]
+}

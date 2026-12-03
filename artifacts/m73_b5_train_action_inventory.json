@@ -1,0 +1,604 @@
+{
+  "schema": "m73_b5_train_action_inventory_v1",
+  "purpose": "TRAIN-only intervention-support audit (metadata, not simulation accuracy)",
+  "training_authorized": false,
+  "n_metadata_entries_inspected_for_split_label_only": 30,
+  "n_train_runs_found": 11,
+  "expected_d1_train_runs_from_historical_campaign": 11,
+  "train_campaign_complete_in_scanned_root": true,
+  "actions_across_discovered_train_runs": 33,
+  "per_service_action_counts": {
+    "cartservice": 3,
+    "currencyservice": 12,
+    "frontend": 12,
+    "productcatalogservice": 3,
+    "recommendationservice": 3
+  },
+  "per_service_direction_counts": {
+    "cartservice:DOWN": 1,
+    "cartservice:UP": 2,
+    "currencyservice:DOWN": 4,
+    "currencyservice:UP": 8,
+    "frontend:DOWN": 4,
+    "frontend:UP": 8,
+    "productcatalogservice:DOWN": 1,
+    "productcatalogservice:UP": 2,
+    "recommendationservice:DOWN": 1,
+    "recommendationservice:UP": 2
+  },
+  "concurrent_changed_services_histogram": {
+    "1": 33
+  },
+  "bulk_replica_jumps_not_single_ppo_actions": [
+    {
+      "run_id": "0be3821898ff1bf27850",
+      "time": 1320,
+      "service": "frontend",
+      "delta": -2
+    },
+    {
+      "run_id": "1dd565e9b789d6b6cb22",
+      "time": 1320,
+      "service": "frontend",
+      "delta": -2
+    },
+    {
+      "run_id": "294e916740b8975d3498",
+      "time": 1320,
+      "service": "productcatalogservice",
+      "delta": -2
+    },
+    {
+      "run_id": "2f99bf4a758a62afec6e",
+      "time": 1320,
+      "service": "currencyservice",
+      "delta": -2
+    },
+    {
+      "run_id": "36a2426ee8d787dc2ae3",
+      "time": 1320,
+      "service": "recommendationservice",
+      "delta": -2
+    },
+    {
+      "run_id": "37bac30acf5e38fa82af",
+      "time": 1320,
+      "service": "currencyservice",
+      "delta": -2
+    },
+    {
+      "run_id": "6d7faf50c2a8d157c951",
+      "time": 1320,
+      "service": "frontend",
+      "delta": -2
+    },
+    {
+      "run_id": "757704ff4222a6ff69c2",
+      "time": 1320,
+      "service": "cartservice",
+      "delta": -2
+    },
+    {
+      "run_id": "83a33ae482badedbf14d",
+      "time": 1320,
+      "service": "currencyservice",
+      "delta": -2
+    },
+    {
+      "run_id": "8928a94fc5d7b48f95e7",
+      "time": 1320,
+      "service": "currencyservice",
+      "delta": -2
+    },
+    {
+      "run_id": "f44a52f17e188be177d9",
+      "time": 1320,
+      "service": "frontend",
+      "delta": -2
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "0be3821898ff1bf27850",
+      "scenario": "onoff",
+      "relative_metadata_path": "0be3821898ff1bf27850/meta.json",
+      "n_scheduled_actions": 3,
+      "services_changed": [
+        "frontend"
+      ],
+      "max_concurrent_changed_services": 1,
+      "actions": [
+        {
+          "at_sec": 300,
+          "changes": {
+            "frontend": {
+              "before": 1,
+              "after": 2,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 810,
+          "changes": {
+            "frontend": {
+              "before": 2,
+              "after": 3,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 1320,
+          "changes": {
+            "frontend": {
+              "before": 3,
+              "after": 1,
+              "delta": -2
+            }
+          },
+          "concurrent_changed_services": 1
+        }
+      ]
+    },
+    {
+      "run_id": "1dd565e9b789d6b6cb22",
+      "scenario": "nhpp",
+      "relative_metadata_path": "1dd565e9b789d6b6cb22/meta.json",
+      "n_scheduled_actions": 3,
+      "services_changed": [
+        "frontend"
+      ],
+      "max_concurrent_changed_services": 1,
+      "actions": [
+        {
+          "at_sec": 300,
+          "changes": {
+            "frontend": {
+              "before": 1,
+              "after": 2,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 810,
+          "changes": {
+            "frontend": {
+              "before": 2,
+              "after": 3,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 1320,
+          "changes": {
+            "frontend": {
+              "before": 3,
+              "after": 1,
+              "delta": -2
+            }
+          },
+          "concurrent_changed_services": 1
+        }
+      ]
+    },
+    {
+      "run_id": "294e916740b8975d3498",
+      "scenario": "pareto",
+      "relative_metadata_path": "294e916740b8975d3498/meta.json",
+      "n_scheduled_actions": 3,
+      "services_changed": [
+        "productcatalogservice"
+      ],
+      "max_concurrent_changed_services": 1,
+      "actions": [
+        {
+          "at_sec": 300,
+          "changes": {
+            "productcatalogservice": {
+              "before": 1,
+              "after": 2,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 810,
+          "changes": {
+            "productcatalogservice": {
+              "before": 2,
+              "after": 3,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 1320,
+          "changes": {
+            "productcatalogservice": {
+              "before": 3,
+              "after": 1,
+              "delta": -2
+            }
+          },
+          "concurrent_changed_services": 1
+        }
+      ]
+    },
+    {
+      "run_id": "2f99bf4a758a62afec6e",
+      "scenario": "mmpp",
+      "relative_metadata_path": "2f99bf4a758a62afec6e/meta.json",
+      "n_scheduled_actions": 3,
+      "services_changed": [
+        "currencyservice"
+      ],
+      "max_concurrent_changed_services": 1,
+      "actions": [
+        {
+          "at_sec": 300,
+          "changes": {
+            "currencyservice": {
+              "before": 1,
+              "after": 2,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 810,
+          "changes": {
+            "currencyservice": {
+              "before": 2,
+              "after": 3,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 1320,
+          "changes": {
+            "currencyservice": {
+              "before": 3,
+              "after": 1,
+              "delta": -2
+            }
+          },
+          "concurrent_changed_services": 1
+        }
+      ]
+    },
+    {
+      "run_id": "36a2426ee8d787dc2ae3",
+      "scenario": "nhpp",
+      "relative_metadata_path": "36a2426ee8d787dc2ae3/meta.json",
+      "n_scheduled_actions": 3,
+      "services_changed": [
+        "recommendationservice"
+      ],
+      "max_concurrent_changed_services": 1,
+      "actions": [
+        {
+          "at_sec": 300,
+          "changes": {
+            "recommendationservice": {
+              "before": 1,
+              "after": 2,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 810,
+          "changes": {
+            "recommendationservice": {
+              "before": 2,
+              "after": 3,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 1320,
+          "changes": {
+            "recommendationservice": {
+              "before": 3,
+              "after": 1,
+              "delta": -2
+            }
+          },
+          "concurrent_changed_services": 1
+        }
+      ]
+    },
+    {
+      "run_id": "37bac30acf5e38fa82af",
+      "scenario": "pareto",
+      "relative_metadata_path": "37bac30acf5e38fa82af/meta.json",
+      "n_scheduled_actions": 3,
+      "services_changed": [
+        "currencyservice"
+      ],
+      "max_concurrent_changed_services": 1,
+      "actions": [
+        {
+          "at_sec": 300,
+          "changes": {
+            "currencyservice": {
+              "before": 1,
+              "after": 2,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 810,
+          "changes": {
+            "currencyservice": {
+              "before": 2,
+              "after": 3,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 1320,
+          "changes": {
+            "currencyservice": {
+              "before": 3,
+              "after": 1,
+              "delta": -2
+            }
+          },
+          "concurrent_changed_services": 1
+        }
+      ]
+    },
+    {
+      "run_id": "6d7faf50c2a8d157c951",
+      "scenario": "pareto",
+      "relative_metadata_path": "6d7faf50c2a8d157c951/meta.json",
+      "n_scheduled_actions": 3,
+      "services_changed": [
+        "frontend"
+      ],
+      "max_concurrent_changed_services": 1,
+      "actions": [
+        {
+          "at_sec": 300,
+          "changes": {
+            "frontend": {
+              "before": 1,
+              "after": 2,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 810,
+          "changes": {
+            "frontend": {
+              "before": 2,
+              "after": 3,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 1320,
+          "changes": {
+            "frontend": {
+              "before": 3,
+              "after": 1,
+              "delta": -2
+            }
+          },
+          "concurrent_changed_services": 1
+        }
+      ]
+    },
+    {
+      "run_id": "757704ff4222a6ff69c2",
+      "scenario": "onoff",
+      "relative_metadata_path": "757704ff4222a6ff69c2/meta.json",
+      "n_scheduled_actions": 3,
+      "services_changed": [
+        "cartservice"
+      ],
+      "max_concurrent_changed_services": 1,
+      "actions": [
+        {
+          "at_sec": 300,
+          "changes": {
+            "cartservice": {
+              "before": 1,
+              "after": 2,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 810,
+          "changes": {
+            "cartservice": {
+              "before": 2,
+              "after": 3,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 1320,
+          "changes": {
+            "cartservice": {
+              "before": 3,
+              "after": 1,
+              "delta": -2
+            }
+          },
+          "concurrent_changed_services": 1
+        }
+      ]
+    },
+    {
+      "run_id": "83a33ae482badedbf14d",
+      "scenario": "nhpp",
+      "relative_metadata_path": "83a33ae482badedbf14d/meta.json",
+      "n_scheduled_actions": 3,
+      "services_changed": [
+        "currencyservice"
+      ],
+      "max_concurrent_changed_services": 1,
+      "actions": [
+        {
+          "at_sec": 300,
+          "changes": {
+            "currencyservice": {
+              "before": 1,
+              "after": 2,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 810,
+          "changes": {
+            "currencyservice": {
+              "before": 2,
+              "after": 3,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 1320,
+          "changes": {
+            "currencyservice": {
+              "before": 3,
+              "after": 1,
+              "delta": -2
+            }
+          },
+          "concurrent_changed_services": 1
+        }
+      ]
+    },
+    {
+      "run_id": "8928a94fc5d7b48f95e7",
+      "scenario": "onoff",
+      "relative_metadata_path": "8928a94fc5d7b48f95e7/meta.json",
+      "n_scheduled_actions": 3,
+      "services_changed": [
+        "currencyservice"
+      ],
+      "max_concurrent_changed_services": 1,
+      "actions": [
+        {
+          "at_sec": 300,
+          "changes": {
+            "currencyservice": {
+              "before": 1,
+              "after": 2,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 810,
+          "changes": {
+            "currencyservice": {
+              "before": 2,
+              "after": 3,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 1320,
+          "changes": {
+            "currencyservice": {
+              "before": 3,
+              "after": 1,
+              "delta": -2
+            }
+          },
+          "concurrent_changed_services": 1
+        }
+      ]
+    },
+    {
+      "run_id": "f44a52f17e188be177d9",
+      "scenario": "mmpp",
+      "relative_metadata_path": "f44a52f17e188be177d9/meta.json",
+      "n_scheduled_actions": 3,
+      "services_changed": [
+        "frontend"
+      ],
+      "max_concurrent_changed_services": 1,
+      "actions": [
+        {
+          "at_sec": 300,
+          "changes": {
+            "frontend": {
+              "before": 1,
+              "after": 2,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 810,
+          "changes": {
+            "frontend": {
+              "before": 2,
+              "after": 3,
+              "delta": 1
+            }
+          },
+          "concurrent_changed_services": 1
+        },
+        {
+          "at_sec": 1320,
+          "changes": {
+            "frontend": {
+              "before": 3,
+              "after": 1,
+              "delta": -2
+            }
+          },
+          "concurrent_changed_services": 1
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No TEST payload or outcome metric was read",
+    "Split identification used the minimum necessary metadata field",
+    "Schedule metadata is not an API-event timing source",
+    "Action coverage is not evidence of counterfactual identification",
+    "This report cannot authorize PPO 105D training"
+  ]
+}

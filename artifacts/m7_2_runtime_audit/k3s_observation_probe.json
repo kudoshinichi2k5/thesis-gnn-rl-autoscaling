@@ -1,0 +1,77 @@
+{
+  "schema": "gatgru_10x3_k3s_source_probe_v1",
+  "runtime_utc": "2026-11-23T09:24:17.343968+00:00",
+  "prometheus": "http://127.0.0.1:9090",
+  "jaeger": "http://127.0.0.1:16686",
+  "metrics": {
+    "istio_requests_total": {
+      "metric": "istio_requests_total",
+      "semantics": "full-metric RPC counter (NOT Jaeger sampled spans)",
+      "present": false,
+      "n_series": 0
+    },
+    "istio_request_duration_milliseconds_bucket": {
+      "metric": "istio_request_duration_milliseconds_bucket",
+      "semantics": "destination/server latency histogram, NOT Jaeger sampled span p95",
+      "present": false,
+      "n_series": 0
+    },
+    "container_cpu_usage_seconds_total": {
+      "metric": "container_cpu_usage_seconds_total",
+      "semantics": "pod/container CPU cumulative seconds",
+      "present": true,
+      "n_series": 89
+    },
+    "container_memory_working_set_bytes": {
+      "metric": "container_memory_working_set_bytes",
+      "semantics": "pod/container working-set bytes; verify original training memory formula",
+      "present": true,
+      "n_series": 89
+    },
+    "container_network_receive_bytes_total": {
+      "metric": "container_network_receive_bytes_total",
+      "semantics": "container network RX bytes; aggregation/sidecar mapping required",
+      "present": true,
+      "n_series": 29
+    },
+    "container_network_transmit_bytes_total": {
+      "metric": "container_network_transmit_bytes_total",
+      "semantics": "container network TX bytes; aggregation/sidecar mapping required",
+      "present": true,
+      "n_series": 29
+    },
+    "kube_deployment_status_replicas_ready": {
+      "metric": "kube_deployment_status_replicas_ready",
+      "semantics": "Deployment READY count (requires kube-state-metrics)",
+      "present": true,
+      "n_series": 15
+    },
+    "kube_deployment_status_replicas_available": {
+      "metric": "kube_deployment_status_replicas_available",
+      "semantics": "Deployment AVAILABLE count (different semantic from READY)",
+      "present": true,
+      "n_series": 15
+    },
+    "kube_pod_status_ready": {
+      "metric": "kube_pod_status_ready",
+      "semantics": "Pod condition Ready (requires kube-state-metrics)",
+      "present": true,
+      "n_series": 60
+    }
+  },
+  "not_a_parity_certificate": true,
+  "ppo_105d_training_authorized": false,
+  "jaeger_discovery": {
+    "reachable": true,
+    "n_services": 0,
+    "required_service_coverage_not_verified": true
+  },
+  "next_steps": [
+    "Map which Istio metric labels identify true source/destination and reporter; avoid double counting",
+    "Check Prometheus 40-second CPU rate, resource unit alignment, sidecar and service aggregation",
+    "Check K3s desired/ready/available and Pod readiness event timing separately",
+    "Reproduce the original Jaeger sampling/aggregation definition; Istio counters are not interchangeable",
+    "Collect real caller-callee edges only from explicit identified spans/metrics",
+    "Validate action-conditioned simulator observation model using TRAIN, then VALID"
+  ]
+}

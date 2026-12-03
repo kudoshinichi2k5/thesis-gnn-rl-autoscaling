@@ -1,0 +1,21 @@
+{
+  "command": "python -X utf8 -m unittest discover -s E22_MEASUREMENT_EXECUTION_READY/TESTS -v",
+  "tests": 36,
+  "passed": 36,
+  "failed": 0,
+  "classification": "offline mock and analytical tests",
+  "live_cluster_access": false,
+  "load_generation": false,
+  "ppo_training": false,
+  "sealed_test_access": false,
+  "coverage": [
+    "duplicate and retry custody",
+    "registry and trace hash binding",
+    "nonfinite, missing, censored and failed measurements",
+    "wrong context, namespace, HPA, resource, UID and readiness failures",
+    "partial mutation, interruption, timeout, workload failure and restoration",
+    "raw client/session/inflight ingestion",
+    "four-arm raw-to-factorial mock pipeline",
+    "exact E19 simulator comparison and E20 analytical fixtures"
+  ]
+}

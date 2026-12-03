@@ -1,0 +1,17 @@
+{
+  "e22_original_tests": 36,
+  "e23_supervisor_regressions": 3,
+  "total_tests_run_in_e23_tree": 39,
+  "passed": 39,
+  "failed": 0,
+  "regressions_fixed": [
+    "second arm after owned restore with evolving Deployment resourceVersion",
+    "replication before qualification",
+    "orphan request, driver exception and inconsistent terminal counters"
+  ],
+  "classification": "offline mock and raw-ingestion tests; no physical validation",
+  "live_cluster_access": false,
+  "load_generation": false,
+  "ppo_training": false,
+  "sealed_test_access": false
+}

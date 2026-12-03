@@ -1,0 +1,880 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-10-01T02:30:33Z",
+                "labels": {
+                    "component": "apiserver",
+                    "provider": "kubernetes"
+                },
+                "name": "kubernetes",
+                "namespace": "default",
+                "resourceVersion": "33",
+                "uid": "efc6454f-3f0d-4dff-9398-5b0e63a6edbd"
+            },
+            "spec": {
+                "clusterIP": "10.96.0.1",
+                "clusterIPs": [
+                    "10.96.0.1"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "https",
+                        "port": 443,
+                        "protocol": "TCP",
+                        "targetPort": 6443
+                    }
+                ],
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-10-01T02:58:42Z",
+                "labels": {
+                    "app": "istiod",
+                    "app.kubernetes.io/instance": "istio",
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "app.kubernetes.io/name": "istiod",
+                    "app.kubernetes.io/part-of": "istio",
+                    "app.kubernetes.io/version": "1.31.0",
+                    "helm.sh/chart": "istiod-1.31.0",
+                    "install.operator.istio.io/owning-resource": "unknown",
+                    "install.operator.istio.io/owning-resource-namespace": "istio-system",
+                    "istio": "pilot",
+                    "istio.io/rev": "default",
+                    "operator.istio.io/component": "Pilot",
+                    "operator.istio.io/managed": "Reconcile",
+                    "operator.istio.io/version": "1.31.0",
+                    "release": "istio"
+                },
+                "name": "istiod",
+                "namespace": "istio-system",
+                "resourceVersion": "1233",
+                "uid": "0b456db8-995a-4a84-ae62-925365735762"
+            },
+            "spec": {
+                "clusterIP": "10.96.219.60",
+                "clusterIPs": [
+                    "10.96.219.60"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "grpc-xds",
+                        "port": 15010,
+                        "protocol": "TCP",
+                        "targetPort": 15010
+                    },
+                    {
+                        "name": "https-dns",
+                        "port": 15012,
+                        "protocol": "TCP",
+                        "targetPort": 15012
+                    },
+                    {
+                        "name": "https-webhook",
+                        "port": 443,
+                        "protocol": "TCP",
+                        "targetPort": 15017
+                    },
+                    {
+                        "name": "http-monitoring",
+                        "port": 15014,
+                        "protocol": "TCP",
+                        "targetPort": 15014
+                    }
+                ],
+                "selector": {
+                    "app": "istiod",
+                    "istio": "pilot"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-10-01T02:59:24Z",
+                "labels": {
+                    "app": "istiod",
+                    "app.kubernetes.io/instance": "istio",
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "app.kubernetes.io/name": "istiod",
+                    "app.kubernetes.io/part-of": "istio",
+                    "app.kubernetes.io/version": "1.31.0",
+                    "helm.sh/chart": "istiod-1.31.0",
+                    "install.operator.istio.io/owning-resource": "unknown",
+                    "install.operator.istio.io/owning-resource-namespace": "istio-system",
+                    "install.operator.istio.io/owning-resource-not-pruned": "true",
+                    "istio": "pilot",
+                    "istio.io/rev": "default",
+                    "istio.io/tag": "default",
+                    "operator.istio.io/component": "Pilot",
+                    "operator.istio.io/managed": "Reconcile",
+                    "operator.istio.io/version": "1.31.0",
+                    "release": "istio"
+                },
+                "name": "istiod-revision-tag-default",
+                "namespace": "istio-system",
+                "resourceVersion": "1309",
+                "uid": "fcdc9f7d-98f4-49d8-9846-b169bf5ea902"
+            },
+            "spec": {
+                "clusterIP": "10.96.204.78",
+                "clusterIPs": [
+                    "10.96.204.78"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "grpc-xds",
+                        "port": 15010,
+                        "protocol": "TCP",
+                        "targetPort": 15010
+                    },
+                    {
+                        "name": "https-dns",
+                        "port": 15012,
+                        "protocol": "TCP",
+                        "targetPort": 15012
+                    },
+                    {
+                        "name": "https-webhook",
+                        "port": 443,
+                        "protocol": "TCP",
+                        "targetPort": 15017
+                    },
+                    {
+                        "name": "http-monitoring",
+                        "port": 15014,
+                        "protocol": "TCP",
+                        "targetPort": 15014
+                    }
+                ],
+                "selector": {
+                    "app": "istiod",
+                    "istio.io/rev": "default"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/4yST4vbMBDFv0qZs+zacf44gh7KLoVSKIG0vZQ9yPJko1qWhGaSEoK/e1HiZdMGt73ZvDc/3rzRGVQw3zCS8Q4kHEsQ0BnXgoQtxqPRCAJ6ZNUqViDPoJzzrNh4R+nXNz9QMyHn0fhcK2aLufFvTSKAmNT9T4cxez52IKGr6EY5luLNJ+Pad+/b1rt/IpzqESRoH7F19F92Ckqnme7QYEYnYuxBQIi+R97jgZI7+MggYV0uqjuNdFQhATgeEAYBVjVoL3V0NWUqhBf4NVH6jA4ZL9PaHogxZjTWO2L+tI17PfiIj5+3f9lrr2gPEhqNs7qareu6LFfzShVVvVTNoix2s91yhbvVfDYv9GKV8o7sm4hTtQwCKKBOq425P25AQlnk62Ve5GUB4lUgkN9vpScBJnxQvbGnjbdGn9KjMu7Z4paV7lKvPnKaOr9Euqa5lr+oLsWz196ChK+PGxjErTNjHabcXx5+c/fI0ehXdrrrvf9JAKFFzT5OHHMYhl8BAAD//3v9WGsyAwAA",
+                    "objectset.rio.cattle.io/id": "",
+                    "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+                    "objectset.rio.cattle.io/owner-name": "coredns",
+                    "objectset.rio.cattle.io/owner-namespace": "kube-system",
+                    "prometheus.io/port": "9153",
+                    "prometheus.io/scrape": "true"
+                },
+                "creationTimestamp": "2026-10-01T02:30:40Z",
+                "labels": {
+                    "k8s-app": "kube-dns",
+                    "kubernetes.io/cluster-service": "true",
+                    "kubernetes.io/name": "CoreDNS",
+                    "objectset.rio.cattle.io/hash": "bce283298811743a0386ab510f2f67ef74240c57"
+                },
+                "name": "kube-dns",
+                "namespace": "kube-system",
+                "resourceVersion": "289",
+                "uid": "ec01e00b-bcfc-4fa2-a424-1080bd5f0475"
+            },
+            "spec": {
+                "clusterIP": "10.96.0.10",
+                "clusterIPs": [
+                    "10.96.0.10"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "dns",
+                        "port": 53,
+                        "protocol": "UDP",
+                        "targetPort": 53
+                    },
+                    {
+                        "name": "dns-tcp",
+                        "port": 53,
+                        "protocol": "TCP",
+                        "targetPort": 53
+                    },
+                    {
+                        "name": "metrics",
+                        "port": 9153,
+                        "protocol": "TCP",
+                        "targetPort": 9153
+                    }
+                ],
+                "selector": {
+                    "k8s-app": "kube-dns"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/4SQQWsbMRCF/0p5Z9nNep04FfRQWnopBUNKL6WHWe04VleWhGa8xZj970UbFxLaJCchvZn3vqczKPvvXMSnCIuxgcHgYw+LOy6jdwyDAyv1pAR7BsWYlNSnKPWaul/sVFiXxaelI9XAS5/e+uoA86yefkcui/txgMXQyiNlbMybLz727z/0fYqvWkQ6MGxFLN7JQriMXObjgf31bcnkqsVw7HghJ1E+YDII1HGYO1ahRFaWuujCUfRRhIWWY016Onbh+vqE6wWePckeFnTdt527uWrc7abhZtXuqF11q83uev2uu2HabK46t1tTJfxvdTy8P1NKMrtayefPdPDhtE3BuxMstoV3XD4dKdwpuQEGORUV2B/nvzl71SwXAXa9bg1ySZpcCrD49nELA6Vyz7qdJy4L008D4cBOU5l/81YWlPO/4NM0/QkAAP//sKxN444CAAA",
+                    "objectset.rio.cattle.io/id": "",
+                    "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+                    "objectset.rio.cattle.io/owner-name": "metrics-server-service",
+                    "objectset.rio.cattle.io/owner-namespace": "kube-system"
+                },
+                "creationTimestamp": "2026-10-01T02:30:43Z",
+                "labels": {
+                    "kubernetes.io/cluster-service": "true",
+                    "kubernetes.io/name": "Metrics-server",
+                    "objectset.rio.cattle.io/hash": "a5d3bc601c871e123fa32b27f549b6ea770bcf4a"
+                },
+                "name": "metrics-server",
+                "namespace": "kube-system",
+                "resourceVersion": "408",
+                "uid": "2c67ac97-a668-4020-bc24-72d06334d26a"
+            },
+            "spec": {
+                "clusterIP": "10.96.176.195",
+                "clusterIPs": [
+                    "10.96.176.195"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "PreferDualStack",
+                "ports": [
+                    {
+                        "name": "https",
+                        "port": 443,
+                        "protocol": "TCP",
+                        "targetPort": "https"
+                    }
+                ],
+                "selector": {
+                    "k8s-app": "metrics-server"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "online-boutique",
+                    "meta.helm.sh/release-namespace": "online-boutique"
+                },
+                "creationTimestamp": "2026-10-01T03:00:43Z",
+                "labels": {
+                    "app": "adservice",
+                    "app.kubernetes.io/managed-by": "Helm"
+                },
+                "name": "adservice",
+                "namespace": "online-boutique",
+                "resourceVersion": "1449",
+                "uid": "c275558d-7770-489d-9ec8-de9d9529b14d"
+            },
+            "spec": {
+                "clusterIP": "10.96.156.0",
+                "clusterIPs": [
+                    "10.96.156.0"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "grpc",
+                        "port": 9555,
+                        "protocol": "TCP",
+                        "targetPort": 9555
+                    }
+                ],
+                "selector": {
+                    "app": "adservice"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "online-boutique",
+                    "meta.helm.sh/release-namespace": "online-boutique"
+                },
+                "creationTimestamp": "2026-10-01T03:00:43Z",
+                "labels": {
+                    "app": "cartservice",
+                    "app.kubernetes.io/managed-by": "Helm"
+                },
+                "name": "cartservice",
+                "namespace": "online-boutique",
+                "resourceVersion": "1439",
+                "uid": "f6dbc242-44d1-4241-a324-6444483c7dc9"
+            },
+            "spec": {
+                "clusterIP": "10.96.48.141",
+                "clusterIPs": [
+                    "10.96.48.141"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "grpc",
+                        "port": 7070,
+                        "protocol": "TCP",
+                        "targetPort": 7070
+                    }
+                ],
+                "selector": {
+                    "app": "cartservice"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "online-boutique",
+                    "meta.helm.sh/release-namespace": "online-boutique"
+                },
+                "creationTimestamp": "2026-10-01T03:00:43Z",
+                "labels": {
+                    "app": "checkoutservice",
+                    "app.kubernetes.io/managed-by": "Helm"
+                },
+                "name": "checkoutservice",
+                "namespace": "online-boutique",
+                "resourceVersion": "1443",
+                "uid": "d5979bd3-a0b7-4212-90a5-2fc260ecd28d"
+            },
+            "spec": {
+                "clusterIP": "10.96.124.227",
+                "clusterIPs": [
+                    "10.96.124.227"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "grpc",
+                        "port": 5050,
+                        "protocol": "TCP",
+                        "targetPort": 5050
+                    }
+                ],
+                "selector": {
+                    "app": "checkoutservice"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "online-boutique",
+                    "meta.helm.sh/release-namespace": "online-boutique"
+                },
+                "creationTimestamp": "2026-10-01T03:00:43Z",
+                "labels": {
+                    "app": "currencyservice",
+                    "app.kubernetes.io/managed-by": "Helm"
+                },
+                "name": "currencyservice",
+                "namespace": "online-boutique",
+                "resourceVersion": "1445",
+                "uid": "b55eb5dc-737f-4d02-b745-61fe5707237a"
+            },
+            "spec": {
+                "clusterIP": "10.96.161.11",
+                "clusterIPs": [
+                    "10.96.161.11"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "grpc",
+                        "port": 7000,
+                        "protocol": "TCP",
+                        "targetPort": 7000
+                    }
+                ],
+                "selector": {
+                    "app": "currencyservice"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "online-boutique",
+                    "meta.helm.sh/release-namespace": "online-boutique"
+                },
+                "creationTimestamp": "2026-10-01T03:00:43Z",
+                "labels": {
+                    "app": "emailservice",
+                    "app.kubernetes.io/managed-by": "Helm"
+                },
+                "name": "emailservice",
+                "namespace": "online-boutique",
+                "resourceVersion": "1454",
+                "uid": "dbfb2975-9a8e-44b0-bf88-4ba65b783e9c"
+            },
+            "spec": {
+                "clusterIP": "10.96.202.196",
+                "clusterIPs": [
+                    "10.96.202.196"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "grpc",
+                        "port": 5000,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "app": "emailservice"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "online-boutique",
+                    "meta.helm.sh/release-namespace": "online-boutique"
+                },
+                "creationTimestamp": "2026-10-01T03:00:43Z",
+                "labels": {
+                    "app": "frontend",
+                    "app.kubernetes.io/managed-by": "Helm"
+                },
+                "name": "frontend",
+                "namespace": "online-boutique",
+                "resourceVersion": "1457",
+                "uid": "1aa5db38-d5fb-4856-aa2b-dfb3491c0a16"
+            },
+            "spec": {
+                "clusterIP": "10.96.194.234",
+                "clusterIPs": [
+                    "10.96.194.234"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "app": "frontend"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "online-boutique",
+                    "meta.helm.sh/release-namespace": "online-boutique"
+                },
+                "creationTimestamp": "2026-10-01T03:00:43Z",
+                "finalizers": [
+                    "service.kubernetes.io/load-balancer-cleanup"
+                ],
+                "labels": {
+                    "app.kubernetes.io/managed-by": "Helm"
+                },
+                "name": "frontend-external",
+                "namespace": "online-boutique",
+                "resourceVersion": "3799303",
+                "uid": "07f60e5a-41fc-4eae-b3bc-e85939b65390"
+            },
+            "spec": {
+                "allocateLoadBalancerNodePorts": true,
+                "clusterIP": "10.96.53.145",
+                "clusterIPs": [
+                    "10.96.53.145"
+                ],
+                "externalTrafficPolicy": "Cluster",
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "nodePort": 32058,
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "app": "frontend"
+                },
+                "sessionAffinity": "None",
+                "type": "LoadBalancer"
+            },
+            "status": {
+                "loadBalancer": {
+                    "ingress": [
+                        {
+                            "ip": "10.42.0.29",
+                            "ipMode": "VIP"
+                        },
+                        {
+                            "ip": "10.42.0.67",
+                            "ipMode": "VIP"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "online-boutique",
+                    "meta.helm.sh/release-namespace": "online-boutique"
+                },
+                "creationTimestamp": "2026-10-01T03:00:43Z",
+                "labels": {
+                    "app": "paymentservice",
+                    "app.kubernetes.io/managed-by": "Helm"
+                },
+                "name": "paymentservice",
+                "namespace": "online-boutique",
+                "resourceVersion": "1466",
+                "uid": "cb6451a8-daa9-4266-918d-0e2a0fd75ccd"
+            },
+            "spec": {
+                "clusterIP": "10.96.222.43",
+                "clusterIPs": [
+                    "10.96.222.43"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "grpc",
+                        "port": 50051,
+                        "protocol": "TCP",
+                        "targetPort": 50051
+                    }
+                ],
+                "selector": {
+                    "app": "paymentservice"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "online-boutique",
+                    "meta.helm.sh/release-namespace": "online-boutique"
+                },
+                "creationTimestamp": "2026-10-01T03:00:43Z",
+                "labels": {
+                    "app": "productcatalogservice",
+                    "app.kubernetes.io/managed-by": "Helm"
+                },
+                "name": "productcatalogservice",
+                "namespace": "online-boutique",
+                "resourceVersion": "1469",
+                "uid": "f2dbe4ef-f575-4a28-be05-19886b697258"
+            },
+            "spec": {
+                "clusterIP": "10.96.230.71",
+                "clusterIPs": [
+                    "10.96.230.71"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "grpc",
+                        "port": 3550,
+                        "protocol": "TCP",
+                        "targetPort": 3550
+                    }
+                ],
+                "selector": {
+                    "app": "productcatalogservice"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "online-boutique",
+                    "meta.helm.sh/release-namespace": "online-boutique"
+                },
+                "creationTimestamp": "2026-10-01T03:00:43Z",
+                "labels": {
+                    "app": "recommendationservice",
+                    "app.kubernetes.io/managed-by": "Helm"
+                },
+                "name": "recommendationservice",
+                "namespace": "online-boutique",
+                "resourceVersion": "1476",
+                "uid": "38b1990f-75f5-472e-b79e-33d2a5ab7ec3"
+            },
+            "spec": {
+                "clusterIP": "10.96.147.252",
+                "clusterIPs": [
+                    "10.96.147.252"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "grpc",
+                        "port": 8080,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "app": "recommendationservice"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "online-boutique",
+                    "meta.helm.sh/release-namespace": "online-boutique"
+                },
+                "creationTimestamp": "2026-10-01T03:00:43Z",
+                "labels": {
+                    "app.kubernetes.io/managed-by": "Helm"
+                },
+                "name": "redis-cart",
+                "namespace": "online-boutique",
+                "resourceVersion": "1481",
+                "uid": "b835e180-bcc5-4aa0-b5fd-61f9e3f159bb"
+            },
+            "spec": {
+                "clusterIP": "10.96.93.201",
+                "clusterIPs": [
+                    "10.96.93.201"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "tcp-redis",
+                        "port": 6379,
+                        "protocol": "TCP",
+                        "targetPort": 6379
+                    }
+                ],
+                "selector": {
+                    "app": "redis-cart"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "online-boutique",
+                    "meta.helm.sh/release-namespace": "online-boutique"
+                },
+                "creationTimestamp": "2026-10-01T03:00:43Z",
+                "labels": {
+                    "app": "shippingservice",
+                    "app.kubernetes.io/managed-by": "Helm"
+                },
+                "name": "shippingservice",
+                "namespace": "online-boutique",
+                "resourceVersion": "1435",
+                "uid": "56d3ee0d-7837-4aa0-b606-8bf22ec4afe3"
+            },
+            "spec": {
+                "clusterIP": "10.96.123.95",
+                "clusterIPs": [
+                    "10.96.123.95"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "grpc",
+                        "port": 50051,
+                        "protocol": "TCP",
+                        "targetPort": 50051
+                    }
+                ],
+                "selector": {
+                    "app": "shippingservice"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

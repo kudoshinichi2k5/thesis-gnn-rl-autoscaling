@@ -1,0 +1,262 @@
+{
+  "schema": "r34-offline-coverage-evidence-v1",
+  "scope": "repository sources and historical artifacts; no fresh live query",
+  "D0": {
+    "run_count": 32,
+    "families": {
+      "mmpp": 8,
+      "nhpp": 8,
+      "onoff": 8,
+      "pareto": 8
+    },
+    "files_present_in_runs": {
+      "arrival_trace.csv": 32,
+      "designed_rate.csv": 32,
+      "locust_stats_history.csv": 32,
+      "service_metrics.csv": 32,
+      "edge_metrics.csv": 32,
+      "node_metrics.csv": 32,
+      "client_requests.csv": 0,
+      "in_flight.csv": 0
+    },
+    "example_collect_report": {
+      "start": 1791358980,
+      "end": 1791360792,
+      "step": 10,
+      "prometheus_series": {
+        "cpu_cores": 34,
+        "cpu_sidecar_cores": 34,
+        "cpu_throttled_periods": 34,
+        "cpu_total_periods": 34,
+        "mem_bytes": 39,
+        "net_rx_bps": 34,
+        "net_tx_bps": 34,
+        "cpu_request_cores": 37,
+        "cpu_limit_cores": 37,
+        "restarts_total": 35,
+        "replicas": 11,
+        "replicas_desired": 11
+      },
+      "jaeger_truncated_windows": 0,
+      "jaeger_services": {
+        "adservice": "adservice.online-boutique",
+        "cartservice": "cartservice.online-boutique",
+        "checkoutservice": "checkoutservice.online-boutique",
+        "currencyservice": "currencyservice.online-boutique",
+        "emailservice": "emailservice.online-boutique",
+        "frontend": "frontend.online-boutique",
+        "paymentservice": "paymentservice.online-boutique",
+        "productcatalogservice": "productcatalogservice.online-boutique",
+        "recommendationservice": "recommendationservice.online-boutique",
+        "shippingservice": "shippingservice.online-boutique"
+      },
+      "edge_rows": 1794,
+      "service_rows": 1439,
+      "node_rows": 2002,
+      "elapsed_sec": 209.7
+    }
+  },
+  "D1": {
+    "integrity_rows": 22,
+    "split_counts": {
+      "train": 11,
+      "control": 3,
+      "validation": 8
+    },
+    "inflight_window_rows": 770,
+    "integrity_columns": [
+      "source",
+      "split",
+      "run_id",
+      "scenario",
+      "load_multiplier",
+      "focus_service",
+      "historical_collect_metrics_sha256",
+      "request_interval_conservation",
+      "session_interval_conservation",
+      "driver_counter_conservation",
+      "driver_counter_equalities",
+      "driver_inflight_vs_client_interval_reconstruction",
+      "driver_session_inflight_vs_session_intervals",
+      "frontend_sampled_spans",
+      "cpu_counter_container_rows",
+      "action_command_count",
+      "action_stage_count"
+    ],
+    "window_columns": [
+      "source",
+      "split",
+      "run_id",
+      "scenario",
+      "window_index",
+      "window_start_epoch",
+      "window_duration_sec",
+      "client_operation_starts",
+      "client_starts_per_sec",
+      "client_start_cohort_p95_ms",
+      "client_interval_mean_concurrency",
+      "driver_requests_in_flight_mean",
+      "frontend_cpu_cores_mean",
+      "frontend_cpu_throttle_ratio_mean",
+      "sampled_frontend_span_mean_concurrency",
+      "in_flight_source",
+      "target_service",
+      "target_cpu_cores_mean"
+    ],
+    "raw_archive_included": false
+  },
+  "R31": {
+    "preflight_epoch": 1796089248.6905549,
+    "raw_prometheus_range_path": "research/r31_env_metrics_campaign/telemetry_preflight_20261201/prometheus_range_raw.json",
+    "raw_prometheus_range_sha256": "b91671be6d1b11f7a6d3285441fa5fba7c9752af449f6a1a832ea8844d8a9c8b",
+    "http_counter_example_labels": {
+      "__name__": "istio_requests_total",
+      "connection_security_policy": "mutual_tls",
+      "destination_app": "adservice",
+      "destination_canonical_revision": "latest",
+      "destination_canonical_service": "adservice",
+      "destination_cluster": "Kubernetes",
+      "destination_principal": "spiffe://cluster.local/ns/online-boutique/sa/adservice",
+      "destination_service": "adservice.online-boutique.svc.cluster.local",
+      "destination_service_name": "adservice",
+      "destination_service_namespace": "online-boutique",
+      "destination_workload": "adservice",
+      "destination_workload_namespace": "online-boutique",
+      "grpc_response_status": "0",
+      "instance": "10.42.0.208:6443",
+      "job": "p2-istio-envoy",
+      "pod": "adservice-5dd65d64d8-b8n8j",
+      "reporter": "destination",
+      "request_protocol": "grpc",
+      "response_code": "200",
+      "response_flags": "-",
+      "service": "adservice",
+      "source_app": "frontend",
+      "source_canonical_revision": "latest",
+      "source_canonical_service": "frontend",
+      "source_cluster": "Kubernetes",
+      "source_principal": "spiffe://cluster.local/ns/online-boutique/sa/frontend",
+      "source_version": "unknown",
+      "source_workload": "frontend",
+      "source_workload_namespace": "online-boutique"
+    },
+    "http_counter_example_source_timestamps": [
+      1796089188.691,
+      1796089198.691
+    ],
+    "scrape_source_sample_age_seconds": {
+      "http_counter": 8.86090612411499,
+      "latency_bucket": 9.752846479415894,
+      "throttled_periods_raw": 20.0366792678833,
+      "total_periods_raw": 20.11993408203125,
+      "node_cpu": null,
+      "node_memory": null
+    },
+    "series_count": {
+      "http_counter": 75,
+      "latency_bucket": 1500,
+      "throttled_periods_raw": 26,
+      "total_periods_raw": 26,
+      "node_cpu": 0,
+      "node_memory": 0
+    },
+    "http_counter_reporters": {
+      "destination": 42,
+      "source": 33
+    },
+    "destination_workloads": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "shippingservice"
+    ],
+    "attempts": {
+      "HOLD": {
+        "result": {
+          "attempt_id": "42ce1bc9-825d-4a46-8f14-a69a3eb1d3e9",
+          "arm_id": "R31-DEV-00-frontend-UP-low-01-HOLD",
+          "status": "FAILED",
+          "primary_error": "GateError('remote_health_abort')",
+          "cleanup_errors": []
+        },
+        "raw_file_presence": {
+          "client_requests.csv": true,
+          "sessions.csv": true,
+          "dispatch_events.csv": true,
+          "in_flight.csv": true,
+          "d0_d1_telemetry/node_metrics.csv": true,
+          "d0_d1_telemetry/edge_metrics.csv": true,
+          "d0_d1_telemetry/service_metrics.csv": true
+        },
+        "collector": {
+          "step": 10,
+          "node_rows": 1133,
+          "edge_rows": 707,
+          "service_rows": 642,
+          "raw_server_spans": 14209,
+          "prometheus_query_failures": [],
+          "jaeger_failed_queries": [],
+          "jaeger_truncated_windows": 0,
+          "service_empty_windows": {
+            "adservice": 14,
+            "cartservice": 12,
+            "checkoutservice": 94,
+            "currencyservice": 9,
+            "emailservice": 94,
+            "frontend": 11,
+            "paymentservice": 95,
+            "productcatalogservice": 10,
+            "recommendationservice": 19,
+            "shippingservice": 30
+          }
+        }
+      },
+      "UP": {
+        "result": {
+          "attempt_id": "dc5aef16-22e1-4fac-bc84-a92400c512fa",
+          "arm_id": "R31-DEV-00-frontend-UP-low-02-UP",
+          "status": "FAILED",
+          "primary_error": "GateError('remote_safety_lag')",
+          "cleanup_errors": []
+        },
+        "raw_file_presence": {
+          "client_requests.csv": true,
+          "sessions.csv": true,
+          "dispatch_events.csv": true,
+          "in_flight.csv": true,
+          "d0_d1_telemetry/node_metrics.csv": true,
+          "d0_d1_telemetry/edge_metrics.csv": true,
+          "d0_d1_telemetry/service_metrics.csv": true
+        },
+        "collector": {
+          "step": 10,
+          "node_rows": 671,
+          "edge_rows": 396,
+          "service_rows": 385,
+          "raw_server_spans": 6140,
+          "prometheus_query_failures": [],
+          "jaeger_failed_queries": [],
+          "jaeger_truncated_windows": 0,
+          "service_empty_windows": {
+            "adservice": 6,
+            "cartservice": 4,
+            "checkoutservice": 58,
+            "currencyservice": 4,
+            "emailservice": 55,
+            "frontend": 5,
+            "paymentservice": 58,
+            "productcatalogservice": 5,
+            "recommendationservice": 11,
+            "shippingservice": 19
+          }
+        }
+      }
+    }
+  }
+}

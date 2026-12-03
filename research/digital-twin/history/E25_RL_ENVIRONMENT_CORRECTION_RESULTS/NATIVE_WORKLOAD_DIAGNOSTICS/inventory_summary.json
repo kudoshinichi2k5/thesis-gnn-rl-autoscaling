@@ -1,0 +1,35 @@
+{
+  "inventory_rows": 160,
+  "families": {
+    "mmpp": 40,
+    "nhpp": 40,
+    "onoff": 40,
+    "pareto": 40
+  },
+  "family_stats": {
+    "mmpp": {
+      "mean_bin_mean": 140.97261306532664,
+      "p95_bin_mean": 430.62749999999994,
+      "max_bin_max": 667.0
+    },
+    "nhpp": {
+      "mean_bin_mean": 313.9247487437186,
+      "p95_bin_mean": 596.0899999999999,
+      "max_bin_max": 859.0
+    },
+    "onoff": {
+      "mean_bin_mean": 334.1891959798995,
+      "p95_bin_mean": 426.89750000000004,
+      "max_bin_max": 576.0
+    },
+    "pareto": {
+      "mean_bin_mean": 499.53040201005024,
+      "p95_bin_mean": 612.6524999999999,
+      "max_bin_max": 776.0
+    }
+  },
+  "capacity_scenarios": 9,
+  "initial_replica_modes": 2,
+  "native_event_payload_available": false,
+  "limitation": "Inventory contains planned_counts summaries and hashes, not replayable event/session completion rows; native counterfactual returns cannot be recomputed without fabricating arrivals."
+}

@@ -1,0 +1,10 @@
+{
+  "package_path": "C:\\Users\\pc\\Downloads\\d1_train_only_v6_replay.zip",
+  "package_sha256": "2d7dff7c56f57f3a6d8ea3d890d2d305ef81e5f91a14e9f50391c5131853456b",
+  "schema": "kaggle-d1-train-only-package-v6-replay",
+  "manifest_file_count": 234,
+  "simulator_path": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\artifacts\\THESIS_TARGETED_CORRECTIVE_HANDOFF\\corrected_source\\frozen_v6\\modeling-common\\request_queue_simulator.py",
+  "simulator_sha256": "db36f4295214dfff26ab26b9853ca09d85d0a4d98e5454997e61dff2b60b665c",
+  "sealed_test_included": false,
+  "source_root": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\artifacts\\THESIS_TARGETED_CORRECTIVE_HANDOFF\\corrected_source\\frozen_v6"
+}

@@ -1,0 +1,255 @@
+{
+  "schema": "r30-integrated-v1",
+  "status": "REGISTERED",
+  "cluster_ssh_host": "node-app",
+  "cluster_ssh_ip": "192.168.120.242",
+  "node_app_ip": "192.168.120.242",
+  "loadgen_ip": "192.168.120.235",
+  "remote_bundle_dir": "/home/ubuntu/load-testing/r30-q-v2",
+  "remote_out_base": "/home/ubuntu/r31-metrics-runs",
+  "remote_source_manifest_sha256": "7d14d4ff585029efba70fb240a4858aec12ba5b3df5ff5e4d3fa444dd1d668be",
+  "campaign_id": "R31-ENV-METRICS-20261201",
+  "max_budget_runs": 96,
+  "context": "default",
+  "server": "https://127.0.0.1:6443",
+  "namespace": "online-boutique",
+  "namespace_uid": "61d42d55-68d5-4c9b-9aaa-6ff803dd18f4",
+  "services": [
+    "frontend",
+    "adservice",
+    "cartservice",
+    "checkoutservice",
+    "currencyservice",
+    "emailservice",
+    "paymentservice",
+    "productcatalogservice",
+    "recommendationservice",
+    "shippingservice"
+  ],
+  "baseline": {
+    "frontend": 1,
+    "adservice": 1,
+    "cartservice": 2,
+    "checkoutservice": 1,
+    "currencyservice": 1,
+    "emailservice": 1,
+    "paymentservice": 1,
+    "productcatalogservice": 2,
+    "recommendationservice": 1,
+    "shippingservice": 1
+  },
+  "fixed_replicas": {
+    "redis-cart": 1
+  },
+  "deployment_uids": {
+    "frontend": "4a1b67f7-23e3-40ad-b84c-4781157e59d1",
+    "adservice": "2a96f439-f9b7-4ff9-ae43-f2602de288c3",
+    "cartservice": "a580ba93-2410-46d7-a032-f406adb38698",
+    "checkoutservice": "d5dc13d7-3f02-48eb-9935-8febac4414b0",
+    "currencyservice": "983f3f37-c894-4723-9fd6-73c2c0f69b6a",
+    "emailservice": "91105b91-f86e-48fd-a622-b4cb0bc92765",
+    "paymentservice": "d79de385-f5c5-499f-9f77-c0d5ed34abbe",
+    "productcatalogservice": "0b5a5a9f-5c1a-44f0-97cd-4512540e520c",
+    "recommendationservice": "eb3d783d-b008-4ea1-8ce9-59e0b5dcb888",
+    "shippingservice": "6b5c4303-e49d-48e1-9690-bbcf1c57e9a5",
+    "redis-cart": "25b224e8-181e-42d5-ab14-87b81bd5cd1e"
+  },
+  "deployment_resource_versions": {
+    "frontend": "5083201",
+    "adservice": "3799527",
+    "cartservice": "4031823",
+    "checkoutservice": "3799035",
+    "currencyservice": "4337323",
+    "emailservice": "3799554",
+    "paymentservice": "3799455",
+    "productcatalogservice": "4031775",
+    "recommendationservice": "5494132",
+    "shippingservice": "3799023"
+  },
+  "template_fingerprint": "4fef94462f71a4fde58e4633775274e99ce8382a05e4e60fe0699e344d7736f1",
+  "node_occupancy": {
+    "node-app": {
+      "allocatable": {
+        "cpu": "2",
+        "ephemeral-storage": "19586931083",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "2010692Ki",
+        "pods": "110"
+      },
+      "known_cpu_requests_cores": 0.4,
+      "known_memory_requests_bytes": 415236096.0,
+      "active_pod_count": 4,
+      "complete": false
+    },
+    "node-app-worker-1": {
+      "allocatable": {
+        "cpu": "4",
+        "ephemeral-storage": "39358207765",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "4005176Ki",
+        "pods": "110"
+      },
+      "known_cpu_requests_cores": 1.25,
+      "known_memory_requests_bytes": 1610612736.0,
+      "active_pod_count": 6,
+      "complete": false
+    },
+    "node-app-worker-2": {
+      "allocatable": {
+        "cpu": "4",
+        "ephemeral-storage": "39358207765",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "4005180Ki",
+        "pods": "110"
+      },
+      "known_cpu_requests_cores": 1.8699999999999999,
+      "known_memory_requests_bytes": 2625634304.0,
+      "active_pod_count": 9,
+      "complete": false
+    }
+  },
+  "unknown_resource_requests": [
+    {
+      "namespace": "kube-system",
+      "pod": "local-path-provisioner-5db9d5cbbb-7f4rd",
+      "node": "node-app",
+      "reason": "missing_request_cpu"
+    },
+    {
+      "namespace": "kube-system",
+      "pod": "svclb-frontend-external-07f60e5a-lrbnp",
+      "node": "node-app-worker-2",
+      "reason": "missing_request_cpu"
+    },
+    {
+      "namespace": "kube-system",
+      "pod": "svclb-frontend-external-07f60e5a-vsbpg",
+      "node": "node-app-worker-1",
+      "reason": "missing_request_cpu"
+    }
+  ],
+  "resource_admission": "BLOCKED",
+  "readiness_timeout_seconds": 300,
+  "completion_grace_seconds": 180,
+  "origin_receipt_timeout_seconds": 60,
+  "poll_seconds": 5,
+  "safety": {
+    "max_error_fraction": 0.05,
+    "max_p95_ms": 5000,
+    "max_scheduler_lag_ms": 100,
+    "max_concurrency": 400,
+    "max_progress_age_seconds": 15,
+    "max_metric_age_seconds": 30,
+    "progress_start_grace_seconds": 60
+  },
+  "workload_argv": [
+    "python3",
+    "/home/ubuntu/load-testing/r30-q-v2/r30_remote_runner.py"
+  ],
+  "workload_host": "http://192.168.120.242:32058",
+  "workload_source_sha256": {
+    "remote_source_manifest_sha256": "7d14d4ff585029efba70fb240a4858aec12ba5b3df5ff5e4d3fa444dd1d668be"
+  },
+  "native_abort_rules": {
+    "window_sec": 30,
+    "min_requests": 100,
+    "max_http_error_fraction": 0.05,
+    "max_client_p95_ms": 5000,
+    "min_lag_samples": 20,
+    "max_scheduling_p99_ms": 100,
+    "max_dropped": 0,
+    "min_loadgen_available_mib": 512,
+    "max_sampler_gap_sec": 15
+  },
+  "required_metrics": [
+    "cpu_seconds_raw",
+    "throttled_periods_raw",
+    "total_periods_raw",
+    "requests",
+    "pod_ready",
+    "desired",
+    "ready",
+    "available",
+    "http_counter",
+    "latency_bucket"
+  ],
+  "deferred_traffic_metrics": [
+    "http_counter",
+    "latency_bucket"
+  ],
+  "metric_warmup_seconds": 60,
+  "lock_path": "/tmp/r31-env-metrics-execution.lock",
+  "prometheus": "http://192.168.120.137:9090",
+  "freshness_poll_seconds": 10,
+  "q_node_safety": {
+    "max_cpu_usage_fraction": 0.7,
+    "max_memory_usage_fraction": 0.8,
+    "max_node_metric_age_seconds": 30
+  },
+  "pod_budget": 17,
+  "max_replicas": 3,
+  "clock_error_bound_seconds": 2,
+  "washout_seconds": null,
+  "arms": [
+    {
+      "arm_id": "R31-DEV-00-frontend-UP-low-01-HOLD",
+      "stage": "I",
+      "block_id": "R31-DEV-00-frontend-UP-low",
+      "block_role": "MATCHED_HOLD",
+      "action": "HOLD",
+      "service": "frontend",
+      "target_replicas": 1,
+      "trace_path": "research/r31_env_metrics_campaign/traces/nhpp-310000-0.25.json",
+      "trace_hash": "29a409d3951e12e10383b3af580351748860f9f4575e12cee8726be608844a2c",
+      "event_hash": "024c7524de10d15d15420bf52818fd87f05a1fba984899b2ca931272d68bb739",
+      "trace_identity": "7baad05fb65e38993820e6eb5785853c53927f7e7fd910960b99547718be7bc2",
+      "frozen_trace_identity": "f5d4e14abea30c4f6ba091d72d506de7dd919858b496bc4e896d7d3b1f366dd7",
+      "family": "nhpp",
+      "seed": 310000,
+      "load_level": 0.25,
+      "duration_seconds": 900,
+      "steady_start_seconds": 300,
+      "drain_seconds": 120,
+      "anchor_seconds": 300,
+      "action_tolerance_seconds": 15,
+      "planned_session_events": 1614,
+      "regime_label": "low_candidate_pending_matched_control"
+    }
+  ],
+  "progression": "One owner-authorized arm at a time; stop on any abort; no automatic retry",
+  "owner_approval": null,
+  "restore_timeout_seconds": 300,
+  "restore_settle_seconds": 5,
+  "r31_campaign": {
+    "schema": "r31-metrics-v1",
+    "plan_sha256": "2f0c0a29434fccb39a089f2e341a449c54f21fa9de6171da782fec6a43decec6",
+    "block_id": "R31-DEV-00-frontend-UP-low",
+    "position": 1,
+    "split": "development",
+    "run_budget": 96,
+    "admission_mode": "EXACT_UID_SCHEDULER_ZERO_PROPOSED",
+    "admission_protocol_sha256": "7e98a95d33b624bd9635be3db019e29f6688b723e72c44f3dd6830bc27cd11d9",
+    "missing_request_pod_uids": [
+      "a81311b2-1dcd-4ef1-a393-316771021cfc",
+      "226aac30-2fc6-4014-854f-a407104454c4",
+      "bc20063a-49d8-4056-b96c-5cbe09520242"
+    ],
+    "collector_sha256": "1917b09edfec300d76979c1b2afababce8fa96d9662f361f14d7ef80282e2f86",
+    "jaeger": "http://192.168.120.137:16686",
+    "historical_q_partial_paths": [
+      "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\first_partial_aligned",
+      "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q_execution\\retry_partial_aligned",
+      "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\research\\r30_physical_qualification\\q025_execution\\partial_aligned"
+    ]
+  },
+  "controller_source_sha256": {
+    "research/r30_physical_qualification/integrated_pipeline.py": "69b7b32d94e4f4f4747a86c8f995899a8249013d3930f818750a85ac5f51a250",
+    "research/r30_physical_qualification/r30_remote_backend.py": "1cef99367f21b5166f06c02672583ff0e349d6b91f2ab556fd141958a6e5b417",
+    "E24_PHYSICAL_PREFLIGHT_RESULTS/SOURCE/measurement.py": "d3b290b2246c4ce584b79bf8534de66b12f1fdf8c27dd541a4eaefce88209374",
+    "E24_PHYSICAL_PREFLIGHT_RESULTS/SOURCE/campaign_executor.py": "f5c73617287fa618d73ecdb95d11884c8e89f7b6ab3f237088caae751de94169",
+    "load-testing/collect_metrics.py": "1917b09edfec300d76979c1b2afababce8fa96d9662f361f14d7ef80282e2f86"
+  }
+}

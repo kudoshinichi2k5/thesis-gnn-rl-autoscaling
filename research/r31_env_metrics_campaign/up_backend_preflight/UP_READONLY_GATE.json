@@ -1,0 +1,62 @@
+{
+  "schema": "r31-up-readonly-gate-v1",
+  "captured_epoch": 1796092533.2797563,
+  "workload_launches": 0,
+  "scale_writes": 0,
+  "checks": {
+    "registered_source_trace_reference": "PASS",
+    "cluster_node_safety": "PASS",
+    "resource_versions": "PASS",
+    "scheduler_full_pod_admission": "PASS",
+    "actual_usage_plus_full_pod_headroom": "PASS",
+    "remote_source_and_idle": "PASS",
+    "prelaunch_telemetry": "PASS",
+    "remote_native_trace": "PASS",
+    "loadgen_memory": "PASS"
+  },
+  "placements": [
+    {
+      "service": "frontend",
+      "node": "node-app-worker-1",
+      "reservation": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      }
+    }
+  ],
+  "operational_headroom": [
+    {
+      "node": "node-app-worker-1",
+      "node_metric_timestamp": "2026-12-01T02:35:33Z",
+      "actual": {
+        "cpu": 0.128914362,
+        "memory": 1749045248.0
+      },
+      "full_pod_request_reservation": {
+        "cpu": 0.15,
+        "memory": 134217728.0
+      },
+      "allocatable": {
+        "cpu": 4.0,
+        "memory": 4101300224.0
+      },
+      "projected_fraction": {
+        "cpu": 0.06972859049999999,
+        "memory": 0.4591868122649292
+      },
+      "unchanged_limits": {
+        "max_cpu_usage_fraction": 0.7,
+        "max_memory_usage_fraction": 0.8,
+        "max_node_metric_age_seconds": 30
+      }
+    }
+  ],
+  "remote_trace_receipt": {
+    "status": "TRACE_PASS",
+    "trace_identity": "7baad05fb65e38993820e6eb5785853c53927f7e7fd910960b99547718be7bc2",
+    "event_hash": "024c7524de10d15d15420bf52818fd87f05a1fba984899b2ca931272d68bb739",
+    "event_count": 1614
+  },
+  "loadgen_available_mib": 1568.890625,
+  "status": "PASS_AT_CAPTURE"
+}

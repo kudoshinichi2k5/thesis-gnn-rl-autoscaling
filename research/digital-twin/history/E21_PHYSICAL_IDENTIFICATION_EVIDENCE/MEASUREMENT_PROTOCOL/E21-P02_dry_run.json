@@ -1,0 +1,14 @@
+{
+  "arms": 32,
+  "independent_seeds_per_family": 2,
+  "blocks": 8,
+  "trace_files": 8,
+  "within_block_trace_match": true,
+  "live_execution": false,
+  "seconds_excluding_initialization": 28800,
+  "limitations": [
+    "Thiết kế tối thiểu khởi đầu; chưa đủ CI tin cậy hoặc chứng minh plateau",
+    "Load 0.5/1.0 là mức thiết kế, không chứng minh saturation",
+    "Cần capacity proof và authorization trước thực thi"
+  ]
+}

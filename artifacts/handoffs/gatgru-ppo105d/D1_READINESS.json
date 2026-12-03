@@ -1,0 +1,7 @@
+{
+  "schema": "D1_READINESS_SINGLE_PASS_v1",
+  "training_performed": false,
+  "sealed_test_opened": false,
+  "status": "BLOCKED_RUNTIME_DEPENDENCY",
+  "error": "ModuleNotFoundError(\"No module named 'numpy'\")"
+}

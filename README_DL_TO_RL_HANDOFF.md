@@ -1,6 +1,15 @@
 # Bàn giao GAT-GRU cho pha phát triển Reinforcement Learning
 
-> Trạng thái kiểm tra: 29/10/2026. Tài liệu này mô tả pipeline GAT-GRU `v05_selected_features_final` đã hoàn tất training, validation và testing. RL sẽ được phát triển mới; notebook DL-RL cũ chỉ được dùng để xác định loại thông tin mà một consumer RL cần nhận từ mô hình dự báo.
+> Trạng thái kiểm tra: 14/11/2026. Tài liệu này mô tả pipeline GAT-GRU
+> `v05_selected_features_final` theo artifact bàn giao. Đây là handoff forecast, không
+> phải authorization cho PPO hoặc triển khai K3s; xem [pre-PPO gate](docs/pre_ppo_gate.md).
+>
+> **Cập nhật V10 (lịch sử):** notebook `notebooks/rl/train_ppo_kaggle.ipynb` không còn trong worktree; xem [danh mục notebook hiện có](notebooks/README.md). Bản V10 từng dùng
+> `artifacts/gatgru/d1_finetuned_candidate/final_gatgru_finetuned.pt`
+> (SHA-256 `7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c`)
+> cho diagnostic-only preflight. Đây là fine-tune từ v05 seed 4 trên D1 TRAIN, chưa
+> có đánh giá độc lập và **chưa được promote thay cho v05**. Hiện NO-GO cho PPO do
+> feature/sampling contract mismatch; xem [báo cáo V10](docs/V10_ENV_REPAIR_REPORT_VI.md).
 
 ## Phạm vi sử dụng
 
@@ -867,7 +876,8 @@ Prediction test hiện có không đủ để train RL và không nên dùng tra
 
 ### 10.3 Forecast fields cho RL
 
-Không có một observation schema RL mới nào được triển khai trong repo. Consumer nên giữ đầy đủ forecast trước khi quyết định aggregate:
+Notebook Digital Twin hiện giữ output đầy đủ của wrapper rồi đưa hai horizon +30s và
++60s của năm service điều khiển vào observation PPO:
 
 ```text
 forecast_rps     [6,11]
@@ -875,7 +885,8 @@ forecast_cpu     [6,11]
 horizon_seconds  [10,20,30,40,50,60]
 ```
 
-Các lựa chọn như chỉ dùng +60s, dùng max/mean qua horizon, hoặc đưa cả sáu horizon vào state phải được coi là hyperparameter của RL và đánh giá riêng. Không sửa output của pretrained GAT-GRU để phù hợp một observation shape tùy ý.
+Đây là quyết định của RL v1, không thay đổi output contract của pretrained GAT-GRU.
+Các cách aggregate/horizon khác phải được đánh giá như ablation của RL.
 
 ### 10.4 `error_rate` trong RL mới
 
@@ -885,7 +896,8 @@ Các lựa chọn như chỉ dùng +60s, dùng max/mean qua horizon, hoặc đư
 - `e2e_error_rate` và `slo_violation` từ graph features `G`;
 - forecast RPS/CPU từ GAT-GRU.
 
-Không giả lập `error_rate=0` chỉ vì model không dự báo metric này. Nếu RL reward có error-SLA, error phải đến từ telemetry hoặc environment transition được định nghĩa và kiểm chứng riêng.
+Digital Twin v1 fit error rate không âm theo overload từ calibration train và kiểm tra
+trên validation; không gán `error_rate=0` chỉ vì GAT-GRU không dự báo metric này.
 
 ### 10.5 State, action và reward phải tách khỏi DL contract
 

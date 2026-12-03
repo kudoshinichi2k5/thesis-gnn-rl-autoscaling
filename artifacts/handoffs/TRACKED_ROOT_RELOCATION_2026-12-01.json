@@ -1,0 +1,88 @@
+{
+  "state": "VERIFIED",
+  "head": "6b193b9c5f30d84be3463cd2fa65621ee00ff659",
+  "moves": [
+    {
+      "source": "D1_GATGRU_CONTRACT_HANDOFF.zip",
+      "destination": "artifacts/handoffs/gatgru-ppo105d/D1_GATGRU_CONTRACT_HANDOFF.zip",
+      "from": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\D1_GATGRU_CONTRACT_HANDOFF.zip",
+      "to": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\artifacts\\handoffs\\gatgru-ppo105d\\D1_GATGRU_CONTRACT_HANDOFF.zip",
+      "bytes": 14984234,
+      "sha256": "69D03504B774BC571A2C7D4C856BACE5C0D2508CD1CCF80811C6844822B775BB",
+      "git_index_before": "100644 01619d920a028f66344782430cdd317c73ab2f7f 0\tD1_GATGRU_CONTRACT_HANDOFF.zip"
+    },
+    {
+      "source": "D1_GATGRU_RATE_BRIDGE_SAFE_PATCH_ONLY.zip",
+      "destination": "artifacts/handoffs/gatgru-ppo105d/D1_GATGRU_RATE_BRIDGE_SAFE_PATCH_ONLY.zip",
+      "from": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\D1_GATGRU_RATE_BRIDGE_SAFE_PATCH_ONLY.zip",
+      "to": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\artifacts\\handoffs\\gatgru-ppo105d\\D1_GATGRU_RATE_BRIDGE_SAFE_PATCH_ONLY.zip",
+      "bytes": 15453,
+      "sha256": "57A182FED55131897C32CB642C34F39702601A6CEE1AC16F059E33189033F8D9",
+      "git_index_before": "100644 9a9a2f3d035da438d946666642022e3fda5656e4 0\tD1_GATGRU_RATE_BRIDGE_SAFE_PATCH_ONLY.zip"
+    },
+    {
+      "source": "RL_ENV_SOURCE_HANDOFF.zip",
+      "destination": "artifacts/handoffs/gatgru-ppo105d/RL_ENV_SOURCE_HANDOFF.zip",
+      "from": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\RL_ENV_SOURCE_HANDOFF.zip",
+      "to": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\artifacts\\handoffs\\gatgru-ppo105d\\RL_ENV_SOURCE_HANDOFF.zip",
+      "bytes": 780450,
+      "sha256": "5AC80151F48576748029DC7EF83FF9355C3037C812C125B50E70D6AB603188E8",
+      "git_index_before": "100644 854229852e4bed38dc0bae200a576557f2566213 0\tRL_ENV_SOURCE_HANDOFF.zip"
+    },
+    {
+      "source": "SHARED_DL_RL_CONTRACT_CAUSAL_FIX_ONLY.zip",
+      "destination": "artifacts/handoffs/gatgru-ppo105d/SHARED_DL_RL_CONTRACT_CAUSAL_FIX_ONLY.zip",
+      "from": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\SHARED_DL_RL_CONTRACT_CAUSAL_FIX_ONLY.zip",
+      "to": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\artifacts\\handoffs\\gatgru-ppo105d\\SHARED_DL_RL_CONTRACT_CAUSAL_FIX_ONLY.zip",
+      "bytes": 12635,
+      "sha256": "C561D1A8BB5E369C1399E5B29C512A9EB2DD7231F5439392F7D67E0CADEFFE95",
+      "git_index_before": "100644 5af30a34496c43e0d1b1758659a4bda3e6bf56b8 0\tSHARED_DL_RL_CONTRACT_CAUSAL_FIX_ONLY.zip"
+    },
+    {
+      "source": "results (11).zip",
+      "destination": "artifacts/handoffs/digital-twin/results (11).zip",
+      "from": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\results (11).zip",
+      "to": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\artifacts\\handoffs\\digital-twin\\results (11).zip",
+      "bytes": 9239740,
+      "sha256": "EE9AAC8F0FBA456B1FD58F3B87B982A284B961452B93844B1A3A8A51CD0BEB11",
+      "git_index_before": "100644 e779aab3c8c0dac05139abbdbc854a56fe4580d7 0\tresults (11).zip"
+    },
+    {
+      "source": "results (12).zip",
+      "destination": "artifacts/handoffs/digital-twin/results (12).zip",
+      "from": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\results (12).zip",
+      "to": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\artifacts\\handoffs\\digital-twin\\results (12).zip",
+      "bytes": 1206072,
+      "sha256": "9A4F533AD8E9A36E7BB2E70566448CD19C3264A67E83420A4A32ADB537295FB6",
+      "git_index_before": "100644 47be04fc86c921155612a1d0dfbe9ce5fa3bc8ca 0\tresults (12).zip"
+    },
+    {
+      "source": "request_queue_patch_v1.zip",
+      "destination": "artifacts/handoffs/digital-twin/request_queue_patch_v1.zip",
+      "from": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\request_queue_patch_v1.zip",
+      "to": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\artifacts\\handoffs\\digital-twin\\request_queue_patch_v1.zip",
+      "bytes": 26958,
+      "sha256": "446639588B7EF37D64937FE2BB5EF93122BB230E6AF7C7C4EDB4712FE32D1844",
+      "git_index_before": "100644 12734c1b9b7bcc7997958a7556cd57a606c7b54a 0\trequest_queue_patch_v1.zip"
+    },
+    {
+      "source": "thesis_queue_inputs.zip",
+      "destination": "artifacts/handoffs/digital-twin/thesis_queue_inputs.zip",
+      "from": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\thesis_queue_inputs.zip",
+      "to": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\artifacts\\handoffs\\digital-twin\\thesis_queue_inputs.zip",
+      "bytes": 40726068,
+      "sha256": "A703D9D59A7A2D38E999153C400A969178359537EB21B0762DDE00087CC6470B",
+      "git_index_before": "100644 fa7baad473f28ff1fc777943a5788393faf852d1 0\tthesis_queue_inputs.zip"
+    },
+    {
+      "source": "V11_INTEGRATION_COMPLETE.txt",
+      "destination": "docs/research-history/ppo105d/V11_INTEGRATION_COMPLETE.txt",
+      "from": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\V11_INTEGRATION_COMPLETE.txt",
+      "to": "D:\\School\\HK7\\thesis-gnn-rl-autoscaling\\docs\\research-history\\ppo105d\\V11_INTEGRATION_COMPLETE.txt",
+      "bytes": 7299,
+      "sha256": "E3C282F27756C982FC7871721F9E6C7776B80BD3B0E6F4E5D8A1D456A1852E31",
+      "git_index_before": "100644 774cb1e15752050b0477b2dc4295322c4fa23310 0\tV11_INTEGRATION_COMPLETE.txt"
+    }
+  ],
+  "staged": false
+}

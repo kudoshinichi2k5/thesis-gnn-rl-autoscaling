@@ -1,0 +1,15 @@
+{
+  "authoritative_core_checks_passed": true,
+  "evaluated_episodes": 504,
+  "step_rows": 30240,
+  "all_masked_policy_actions_valid": true,
+  "step_count_matches_episodes": true,
+  "reward_equation_max_abs_residual": 0.0,
+  "reward_equation_passed_1e_10": true,
+  "minimum_same_service_gap_seconds_nominal": 90.0,
+  "same_service_gap_respects_90s_cooldown": true,
+  "same_service_direction_reversals_nominal": 338,
+  "sealed_test_accessed": false,
+  "training_performed": false,
+  "environment_modified": false
+}

@@ -1,0 +1,16 @@
+service,from_replicas,to_replicas,command_count,execution_count,scenarios
+cartservice,1,2,1,1,onoff
+cartservice,2,3,1,1,onoff
+cartservice,3,1,1,1,onoff
+currencyservice,1,2,4,4,"mmpp,nhpp,onoff,pareto"
+currencyservice,2,3,4,4,"mmpp,nhpp,onoff,pareto"
+currencyservice,3,1,4,4,"mmpp,nhpp,onoff,pareto"
+frontend,1,2,4,4,"mmpp,nhpp,onoff,pareto"
+frontend,2,3,4,4,"mmpp,nhpp,onoff,pareto"
+frontend,3,1,4,4,"mmpp,nhpp,onoff,pareto"
+productcatalogservice,1,2,1,1,pareto
+productcatalogservice,2,3,1,1,pareto
+productcatalogservice,3,1,1,1,pareto
+recommendationservice,1,2,1,1,nhpp
+recommendationservice,2,3,1,1,nhpp
+recommendationservice,3,1,1,1,nhpp

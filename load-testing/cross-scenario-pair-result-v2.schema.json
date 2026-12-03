@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cross-scenario-pair-result-v2.schema.json",
+  "title": "Cross-scenario pair result v2",
+  "type": "object",
+  "required": ["schema", "study_id", "pair_id", "pair_identity_sha256", "status", "execution_id", "execution", "source_hashes", "plan_sha256", "periods", "pre_inventory", "restore_evidence", "artifacts", "accounting"],
+  "properties": {
+    "schema": {"const": "cross-scenario-pair-result-v2"},
+    "status": {"const": "COMPLETE_RESTORED"},
+    "periods": {"type": "array", "minItems": 2, "maxItems": 2},
+    "artifacts": {"type": "array", "minItems": 1},
+    "restore_evidence": {
+      "type": "object",
+      "required": ["authoritative", "fresh_ready_verified", "post_inventory"]
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,285 @@
+{
+  "schema": "m73_b4_action_support_workflow_v1",
+  "training_authorized": false,
+  "analysis_type": "READ_ONLY_NO_FITTING",
+  "sources": {
+    "b3_sha256": "97090d426d43a26a3c96ec87604e1ca85846f08cb39fa5513a87f1dc06aea47a",
+    "evidence_sha256": "eec5e1ddd55134bd7b030dc39a255945c345df31a67f247e1365da13aca435db"
+  },
+  "splits": {
+    "train": {
+      "run_id": "294e916740b8975d3498",
+      "expected_split": "train",
+      "scenario": "pareto",
+      "actions": [
+        {
+          "t_sec": 300,
+          "changes": {
+            "productcatalogservice": {
+              "from": 1,
+              "to": 2,
+              "delta": 1
+            }
+          }
+        },
+        {
+          "t_sec": 810,
+          "changes": {
+            "productcatalogservice": {
+              "from": 2,
+              "to": 3,
+              "delta": 1
+            }
+          }
+        },
+        {
+          "t_sec": 1320,
+          "changes": {
+            "productcatalogservice": {
+              "from": 3,
+              "to": 1,
+              "delta": -2
+            }
+          }
+        }
+      ],
+      "distinct_changed_services": [
+        "productcatalogservice"
+      ],
+      "changed_services_per_action": [
+        1,
+        1,
+        1
+      ],
+      "ready_mismatches_in_b3": 2,
+      "replica_action_comparison": {
+        "desired_rows": 24,
+        "desired_mismatch": 4,
+        "comparable_available_vs_sim": 21,
+        "available_vs_sim_mismatch": 2
+      },
+      "arrival_trace": {
+        "available": true,
+        "rows": 15577,
+        "kinds": {
+          "session": 15577
+        },
+        "first_t": 0.0048,
+        "last_t": 2099.9653,
+        "invalid_time_rows": 0
+      },
+      "client_requests": {
+        "available": true,
+        "rows": 105163,
+        "headers": [
+          "session_id",
+          "endpoint",
+          "t_start",
+          "t_end",
+          "status",
+          "latency_ms",
+          "redirect_count",
+          "error",
+          "request_id",
+          "method",
+          "redirect_chain",
+          "censored_at"
+        ],
+        "valid_t_start_rows": 105163,
+        "invalid_t_start_rows": 0,
+        "valid_t_end_rows": 105163,
+        "min_t_start": 1794210117.9198353,
+        "max_t_start": 1794212276.0955591,
+        "start_time_semantics_hypothesis": "EPOCH_SECONDS_LIKELY_REQUIRES_SCHEMA_CONFIRMATION",
+        "top_endpoints": [
+          [
+            "POST /cart",
+            58432
+          ],
+          [
+            "GET /",
+            15577
+          ],
+          [
+            "GET /cart",
+            15577
+          ],
+          [
+            "POST /cart/checkout",
+            15577
+          ]
+        ],
+        "statuses": {
+          "200": 105163
+        },
+        "note": "Client operations are response-dependent observations, NOT exogenous arrivals or legal PPO future input"
+      },
+      "raw_fields": {
+        "real_replicas": "Deployment availableReplicas",
+        "real_replicas_desired": "recorded desired count",
+        "sim_ready": "simulator ready replicas (not K3s availableReplicas)"
+      }
+    },
+    "valid": {
+      "run_id": "2d98c92cf406e07a4533",
+      "expected_split": "validation",
+      "scenario": "pareto",
+      "actions": [
+        {
+          "t_sec": 300,
+          "changes": {
+            "currencyservice": {
+              "from": 1,
+              "to": 2,
+              "delta": 1
+            },
+            "productcatalogservice": {
+              "from": 1,
+              "to": 2,
+              "delta": 1
+            },
+            "recommendationservice": {
+              "from": 1,
+              "to": 2,
+              "delta": 1
+            },
+            "frontend": {
+              "from": 1,
+              "to": 2,
+              "delta": 1
+            }
+          }
+        },
+        {
+          "t_sec": 810,
+          "changes": {
+            "cartservice": {
+              "from": 1,
+              "to": 2,
+              "delta": 1
+            },
+            "currencyservice": {
+              "from": 2,
+              "to": 1,
+              "delta": -1
+            },
+            "productcatalogservice": {
+              "from": 2,
+              "to": 1,
+              "delta": -1
+            },
+            "recommendationservice": {
+              "from": 2,
+              "to": 3,
+              "delta": 1
+            },
+            "frontend": {
+              "from": 2,
+              "to": 1,
+              "delta": -1
+            }
+          }
+        },
+        {
+          "t_sec": 1320,
+          "changes": {
+            "cartservice": {
+              "from": 2,
+              "to": 3,
+              "delta": 1
+            },
+            "currencyservice": {
+              "from": 1,
+              "to": 2,
+              "delta": 1
+            },
+            "productcatalogservice": {
+              "from": 1,
+              "to": 2,
+              "delta": 1
+            },
+            "recommendationservice": {
+              "from": 3,
+              "to": 2,
+              "delta": -1
+            }
+          }
+        },
+        {
+          "t_sec": 1830,
+          "changes": {
+            "cartservice": {
+              "from": 3,
+              "to": 1,
+              "delta": -2
+            },
+            "currencyservice": {
+              "from": 2,
+              "to": 1,
+              "delta": -1
+            },
+            "productcatalogservice": {
+              "from": 2,
+              "to": 1,
+              "delta": -1
+            },
+            "recommendationservice": {
+              "from": 2,
+              "to": 1,
+              "delta": -1
+            }
+          }
+        }
+      ],
+      "distinct_changed_services": [
+        "cartservice",
+        "currencyservice",
+        "frontend",
+        "productcatalogservice",
+        "recommendationservice"
+      ],
+      "changed_services_per_action": [
+        4,
+        5,
+        4,
+        4
+      ],
+      "ready_mismatches_in_b3": 26,
+      "replica_action_comparison": {
+        "desired_rows": 136,
+        "desired_mismatch": 33,
+        "comparable_available_vs_sim": 119,
+        "available_vs_sim_mismatch": 22
+      },
+      "arrival_trace": {
+        "available": true,
+        "rows": 7751,
+        "kinds": {
+          "session": 7751
+        },
+        "first_t": 0.4023,
+        "last_t": 2099.8034,
+        "invalid_time_rows": 0
+      },
+      "client_requests": {
+        "available": false,
+        "rows": 0,
+        "limitation": "No client-operation file in this selected run"
+      },
+      "raw_fields": {
+        "real_replicas": "Deployment availableReplicas",
+        "real_replicas_desired": "recorded desired count",
+        "sim_ready": "simulator ready replicas (not K3s availableReplicas)"
+      }
+    }
+  },
+  "additional_train_support": [],
+  "warnings": [
+    "Real replicas represent Deployment availableReplicas, NOT Pod Ready",
+    "Desired-vector schedule is not a timestamped K3s scale API audit",
+    "Simulator ready is not automatically equivalent to availableReplicas",
+    "Sampling p~0.1 from rate ratios is NOT demonstrated",
+    "20s shift remains diagnostic; do not modify any timestamps",
+    "Do not train 105D or adapt missing 10+3 fields until sensor parity is certified"
+  ]
+}

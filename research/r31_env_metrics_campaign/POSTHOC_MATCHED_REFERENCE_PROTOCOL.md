@@ -1,0 +1,11 @@
+﻿# R31 posthoc HOLD reference protocol — prospective use only
+
+The first R31 HOLD attempt remains `FAILED / SAFETY_CENSORED / NO-GO`. Its controller terminal-state error and all raw evidence are immutable. The owner has explicitly asked to avoid repeating HOLD solely to obtain PASS.
+
+The completed HOLD may be linked to the next frontend UP +1 as a **descriptive matched reference** because the frozen exogenous trace, seed, initial 11-service allocation, 300-second anchor, 900-second arrival horizon, 120-second drain and 300–900-second measurement window can be held identical. The reference review `POSTHOC_REFERENCE_REVIEW.json` pins 13 checks and the SHA-256 of raw/client/telemetry/postflight inputs. Those checks are evaluated before the UP manifest is approved; a future failed UP does not change them.
+
+The choice to reuse this HOLD was made after its terminal outcome was observed. Therefore the pair is excluded from the primary randomized action-effect estimator and from claims that the original HOLD passed qualification. It can show a descriptive paired difference and a sensitivity comparison only. Later HOLD controls may be run as already planned matched blocks for replication and counterbalancing, but never merely to change the first attempt's label.
+
+Matching concerns the exogenous arrival schedule, not identical realized HTTP operation sequences: changing replicas can alter timing, overlap and downstream calls. Compare client operation start cohorts, completion windows, censoring, endpoint composition and server spans with their own raw timestamps and missingness. Do not turn absent samples into zeros or average nonadditive p95 values. Preserve full-Pod app/sidecar request occupancy separately from observed CPU and memory use.
+
+Before any UP write, repeat live source/trace, identity, resourceVersion, scheduler full-Pod placement, actual-node-usage-plus-full-Pod-request headroom, pressure, HPA, loadgen and telemetry freshness gates. Use one atomic UID/resourceVersion/replica compare-and-swap at the registered anchor. Stop on unchanged client, lag and node ceilings. Restore baseline independently with fresh ownership checks even if the new Pod is Pending; require bounded stable convergence. No automatic retry or next block after an unresolved failure.

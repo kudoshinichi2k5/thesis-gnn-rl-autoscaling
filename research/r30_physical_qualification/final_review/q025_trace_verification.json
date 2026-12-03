@@ -1,0 +1,16 @@
+{
+  "local_trace_sha256": "bc1c39a3349bb82c157163e5c938d7d0e19c6383c97f6f89a8b0f282356d9efe",
+  "local_trace_identity": "5418376d55e247067b0fcf2292feafb53d1a5e39b876abdd4b5e8826c749832f",
+  "remote_trace_identity": "5f8294c9b776867c3badaf3a76064484571fc281d477f232edc156d4e8be9a6d",
+  "event_hash": "cfd5d22ff50f5ef370f798a561136b03b3043cf762e2ed3e4ff8feaf53287f33",
+  "event_count": 1565,
+  "native_session_work": 7781,
+  "registration_sha256": "12cbc1270f84a769623f3412c3cb95a20ff22955ec5d1638f6fdd86f1ba75a9f",
+  "registration_canonical_digest": "a8487a2194730fdb77a96a7ae9d53c1057748d7c1d387e529f89e3644fd1bd6a",
+  "source_manifest_sha256": "e8512882a5efdfb760d41c3919d9aa11ef509314d8a0a407d686f579901ebf98",
+  "protected_registration_fields_unchanged": true,
+  "remote_generation": "read_only",
+  "staged_runner_verify_trace": "TRACE_PASS",
+  "workload_launches": 0,
+  "cluster_mutations": 0
+}

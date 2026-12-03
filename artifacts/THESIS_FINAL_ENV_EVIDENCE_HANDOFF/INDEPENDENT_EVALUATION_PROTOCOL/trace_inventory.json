@@ -1,0 +1,1712 @@
+[
+  {
+    "id": "mmpp_910001_41076004c809",
+    "family": "mmpp",
+    "seed": 910001,
+    "multiplier": 0.5,
+    "initial_source_train_id": "2f99bf4a758a62afec6e",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 1,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "mmpp",
+      "states": {
+        "idle": {
+          "rate": 0.75,
+          "mean_sojourn": 120.0
+        },
+        "normal": {
+          "rate": 1.75,
+          "mean_sojourn": 180.0
+        },
+        "high": {
+          "rate": 7.5,
+          "mean_sojourn": 60.0
+        }
+      },
+      "transitions": {
+        "idle": {
+          "normal": 0.8,
+          "high": 0.2
+        },
+        "normal": {
+          "idle": 0.4,
+          "high": 0.6
+        },
+        "high": {
+          "normal": 0.9,
+          "idle": 0.1
+        }
+      },
+      "initial": "normal",
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "41076004c8093d154c94bb852366563b0d10e38aaa1fa9e1ee669a749d3b1a05",
+    "trace_sha256": "6a0e4776b9b60e482ccef3ad84757c14d60d1971024b349dda0ccfe57f33a8e2",
+    "event_count": 4398,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 12.780714285714286
+  },
+  {
+    "id": "mmpp_910002_f749057f234f",
+    "family": "mmpp",
+    "seed": 910002,
+    "multiplier": 0.5,
+    "initial_source_train_id": "2f99bf4a758a62afec6e",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 1,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "mmpp",
+      "states": {
+        "idle": {
+          "rate": 0.75,
+          "mean_sojourn": 120.0
+        },
+        "normal": {
+          "rate": 1.75,
+          "mean_sojourn": 180.0
+        },
+        "high": {
+          "rate": 7.5,
+          "mean_sojourn": 60.0
+        }
+      },
+      "transitions": {
+        "idle": {
+          "normal": 0.8,
+          "high": 0.2
+        },
+        "normal": {
+          "idle": 0.4,
+          "high": 0.6
+        },
+        "high": {
+          "normal": 0.9,
+          "idle": 0.1
+        }
+      },
+      "initial": "normal",
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "f749057f234f215ab9d68a23ae37dda315db60581b8aadd69ecd359505312057",
+    "trace_sha256": "0c0f0748cc3429c8b1a64672d05d3fd539d9d7a6c7432c4c377743c95eb42b07",
+    "event_count": 6274,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 17.826428571428572
+  },
+  {
+    "id": "mmpp_910003_12cf8f66d91a",
+    "family": "mmpp",
+    "seed": 910003,
+    "multiplier": 0.5,
+    "initial_source_train_id": "2f99bf4a758a62afec6e",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 1,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "mmpp",
+      "states": {
+        "idle": {
+          "rate": 0.75,
+          "mean_sojourn": 120.0
+        },
+        "normal": {
+          "rate": 1.75,
+          "mean_sojourn": 180.0
+        },
+        "high": {
+          "rate": 7.5,
+          "mean_sojourn": 60.0
+        }
+      },
+      "transitions": {
+        "idle": {
+          "normal": 0.8,
+          "high": 0.2
+        },
+        "normal": {
+          "idle": 0.4,
+          "high": 0.6
+        },
+        "high": {
+          "normal": 0.9,
+          "idle": 0.1
+        }
+      },
+      "initial": "normal",
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "12cf8f66d91ac23371bfee7df524acbff9139131498300c6a58c1ddb819ee825",
+    "trace_sha256": "005b9eabc1d1ad102f42d062a317483e2fde347ff4ce291d6765bc1bd3ee40bc",
+    "event_count": 6921,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 20.017857142857142
+  },
+  {
+    "id": "mmpp_910004_e50734ded3eb",
+    "family": "mmpp",
+    "seed": 910004,
+    "multiplier": 0.5,
+    "initial_source_train_id": "2f99bf4a758a62afec6e",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 1,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "mmpp",
+      "states": {
+        "idle": {
+          "rate": 0.75,
+          "mean_sojourn": 120.0
+        },
+        "normal": {
+          "rate": 1.75,
+          "mean_sojourn": 180.0
+        },
+        "high": {
+          "rate": 7.5,
+          "mean_sojourn": 60.0
+        }
+      },
+      "transitions": {
+        "idle": {
+          "normal": 0.8,
+          "high": 0.2
+        },
+        "normal": {
+          "idle": 0.4,
+          "high": 0.6
+        },
+        "high": {
+          "normal": 0.9,
+          "idle": 0.1
+        }
+      },
+      "initial": "normal",
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "e50734ded3eb56c8029b5402baa0eac3a87c88fe88dba50bb1e42905a4ab5ca3",
+    "trace_sha256": "749a7c253a4520131b82c3bfda7f772a1c07c48a1ac72b39f7c4496b104a5d95",
+    "event_count": 5508,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 15.507857142857143
+  },
+  {
+    "id": "mmpp_910005_6d8ca3fe5f97",
+    "family": "mmpp",
+    "seed": 910005,
+    "multiplier": 0.5,
+    "initial_source_train_id": "2f99bf4a758a62afec6e",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 1,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "mmpp",
+      "states": {
+        "idle": {
+          "rate": 0.75,
+          "mean_sojourn": 120.0
+        },
+        "normal": {
+          "rate": 1.75,
+          "mean_sojourn": 180.0
+        },
+        "high": {
+          "rate": 7.5,
+          "mean_sojourn": 60.0
+        }
+      },
+      "transitions": {
+        "idle": {
+          "normal": 0.8,
+          "high": 0.2
+        },
+        "normal": {
+          "idle": 0.4,
+          "high": 0.6
+        },
+        "high": {
+          "normal": 0.9,
+          "idle": 0.1
+        }
+      },
+      "initial": "normal",
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "6d8ca3fe5f973425533a11444d1b5ac8fdd78e0bd964d6e16285833ca65e5bce",
+    "trace_sha256": "ec37c4470ccf4b2b9ecddb5ac8902dac6fe70c482ba191e27b0d181fbac5c8b5",
+    "event_count": 4826,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 13.826428571428572
+  },
+  {
+    "id": "mmpp_910006_d333661e005a",
+    "family": "mmpp",
+    "seed": 910006,
+    "multiplier": 0.5,
+    "initial_source_train_id": "2f99bf4a758a62afec6e",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 1,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "mmpp",
+      "states": {
+        "idle": {
+          "rate": 0.75,
+          "mean_sojourn": 120.0
+        },
+        "normal": {
+          "rate": 1.75,
+          "mean_sojourn": 180.0
+        },
+        "high": {
+          "rate": 7.5,
+          "mean_sojourn": 60.0
+        }
+      },
+      "transitions": {
+        "idle": {
+          "normal": 0.8,
+          "high": 0.2
+        },
+        "normal": {
+          "idle": 0.4,
+          "high": 0.6
+        },
+        "high": {
+          "normal": 0.9,
+          "idle": 0.1
+        }
+      },
+      "initial": "normal",
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "d333661e005abeac7be40cec6f5bbfa392cf40d4b7b2bf8341ffd71dafd88ef7",
+    "trace_sha256": "8f90e4d27d7b05a47bc1f67396acd9dd6695fe1c6b9688297f66db0d2db3fd35",
+    "event_count": 5321,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 15.18
+  },
+  {
+    "id": "mmpp_910007_3c314e32ba44",
+    "family": "mmpp",
+    "seed": 910007,
+    "multiplier": 0.5,
+    "initial_source_train_id": "2f99bf4a758a62afec6e",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 1,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "mmpp",
+      "states": {
+        "idle": {
+          "rate": 0.75,
+          "mean_sojourn": 120.0
+        },
+        "normal": {
+          "rate": 1.75,
+          "mean_sojourn": 180.0
+        },
+        "high": {
+          "rate": 7.5,
+          "mean_sojourn": 60.0
+        }
+      },
+      "transitions": {
+        "idle": {
+          "normal": 0.8,
+          "high": 0.2
+        },
+        "normal": {
+          "idle": 0.4,
+          "high": 0.6
+        },
+        "high": {
+          "normal": 0.9,
+          "idle": 0.1
+        }
+      },
+      "initial": "normal",
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "3c314e32ba44108fa84be4ec97282b1781b2a651b5b5c37cee931912be7b9ad8",
+    "trace_sha256": "c68590e643ce8e51c468220167ee07c255f890699e4a9e6d2d6ebee63127b020",
+    "event_count": 4547,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 12.572142857142858
+  },
+  {
+    "id": "mmpp_910008_382cb5eb477d",
+    "family": "mmpp",
+    "seed": 910008,
+    "multiplier": 0.5,
+    "initial_source_train_id": "2f99bf4a758a62afec6e",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 1,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "mmpp",
+      "states": {
+        "idle": {
+          "rate": 0.75,
+          "mean_sojourn": 120.0
+        },
+        "normal": {
+          "rate": 1.75,
+          "mean_sojourn": 180.0
+        },
+        "high": {
+          "rate": 7.5,
+          "mean_sojourn": 60.0
+        }
+      },
+      "transitions": {
+        "idle": {
+          "normal": 0.8,
+          "high": 0.2
+        },
+        "normal": {
+          "idle": 0.4,
+          "high": 0.6
+        },
+        "high": {
+          "normal": 0.9,
+          "idle": 0.1
+        }
+      },
+      "initial": "normal",
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "382cb5eb477d26faa0a075e56bd9995e2d5432f27cf6c680497f88cfdea60f2f",
+    "trace_sha256": "7659296c789e4a9beec7a4acba6a8975d61bef5e77392059d0719817f7b1231f",
+    "event_count": 3196,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 9.015
+  },
+  {
+    "id": "mmpp_910009_843dae121701",
+    "family": "mmpp",
+    "seed": 910009,
+    "multiplier": 0.5,
+    "initial_source_train_id": "2f99bf4a758a62afec6e",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 1,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "mmpp",
+      "states": {
+        "idle": {
+          "rate": 0.75,
+          "mean_sojourn": 120.0
+        },
+        "normal": {
+          "rate": 1.75,
+          "mean_sojourn": 180.0
+        },
+        "high": {
+          "rate": 7.5,
+          "mean_sojourn": 60.0
+        }
+      },
+      "transitions": {
+        "idle": {
+          "normal": 0.8,
+          "high": 0.2
+        },
+        "normal": {
+          "idle": 0.4,
+          "high": 0.6
+        },
+        "high": {
+          "normal": 0.9,
+          "idle": 0.1
+        }
+      },
+      "initial": "normal",
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "843dae121701c310e7fb5c36586681985050f67e5f9de64bd81406949e5b5ac3",
+    "trace_sha256": "d4620588dd21bf99004cd7a700a6bdd541496a9269bfaa1216b1c0d504495aaa",
+    "event_count": 4681,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 13.407857142857143
+  },
+  {
+    "id": "mmpp_910010_12d993157fec",
+    "family": "mmpp",
+    "seed": 910010,
+    "multiplier": 0.5,
+    "initial_source_train_id": "2f99bf4a758a62afec6e",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 1,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "mmpp",
+      "states": {
+        "idle": {
+          "rate": 0.75,
+          "mean_sojourn": 120.0
+        },
+        "normal": {
+          "rate": 1.75,
+          "mean_sojourn": 180.0
+        },
+        "high": {
+          "rate": 7.5,
+          "mean_sojourn": 60.0
+        }
+      },
+      "transitions": {
+        "idle": {
+          "normal": 0.8,
+          "high": 0.2
+        },
+        "normal": {
+          "idle": 0.4,
+          "high": 0.6
+        },
+        "high": {
+          "normal": 0.9,
+          "idle": 0.1
+        }
+      },
+      "initial": "normal",
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "12d993157feca86e9b0ad088806e3ba19db7d80dd52aab856d04926e5d122777",
+    "trace_sha256": "7e535804b2d0e1fa510b9f814a1e35ef261a0a642896bea8ea3edd8198ca979c",
+    "event_count": 5835,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 17.06714285714286
+  },
+  {
+    "id": "nhpp_910001_281a068ec316",
+    "family": "nhpp",
+    "seed": 910001,
+    "multiplier": 0.75,
+    "initial_source_train_id": "1dd565e9b789d6b6cb22",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "nhpp",
+      "base": 5.25,
+      "amp1": 3.75,
+      "amp2": 1.125,
+      "floor": 0.375,
+      "period_sec": 900,
+      "random_phase": true,
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "281a068ec3163f8af902ac0c7019ad95e8ceed0bbe0113dabe74a8495c6d2b3a",
+    "trace_sha256": "74ca575cfbc9297a2233c5f7b48a9e5b587a825ecee552c53dd8071feb92aedb",
+    "event_count": 11556,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 32.77418611847941
+  },
+  {
+    "id": "nhpp_910002_86786e80e6ff",
+    "family": "nhpp",
+    "seed": 910002,
+    "multiplier": 0.75,
+    "initial_source_train_id": "1dd565e9b789d6b6cb22",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "nhpp",
+      "base": 5.25,
+      "amp1": 3.75,
+      "amp2": 1.125,
+      "floor": 0.375,
+      "period_sec": 900,
+      "random_phase": true,
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "86786e80e6ff1f5d2af29160b077f1b61dd54fd83f04184da32389bf336cbcd0",
+    "trace_sha256": "b140221f82f309d29c711a0a046f9d7aef38ea4cc4a7eb5519bcb7a7abe64c41",
+    "event_count": 10969,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 31.254716245771483
+  },
+  {
+    "id": "nhpp_910003_030a1781101e",
+    "family": "nhpp",
+    "seed": 910003,
+    "multiplier": 0.75,
+    "initial_source_train_id": "1dd565e9b789d6b6cb22",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "nhpp",
+      "base": 5.25,
+      "amp1": 3.75,
+      "amp2": 1.125,
+      "floor": 0.375,
+      "period_sec": 900,
+      "random_phase": true,
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "030a1781101eb366c71ed5cc3b937f83d1c15f91bd4e8e0781e2ffa212d2c4fc",
+    "trace_sha256": "dfefc3b4011e48158e39cae17e5b71c1e7939bc180ce937b3b0c1f809705c9aa",
+    "event_count": 11250,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 32.52087224719636
+  },
+  {
+    "id": "nhpp_910004_62199981ca21",
+    "family": "nhpp",
+    "seed": 910004,
+    "multiplier": 0.75,
+    "initial_source_train_id": "1dd565e9b789d6b6cb22",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "nhpp",
+      "base": 5.25,
+      "amp1": 3.75,
+      "amp2": 1.125,
+      "floor": 0.375,
+      "period_sec": 900,
+      "random_phase": true,
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "62199981ca2143585b078a24abcb5046eae4eb27d597b8f3785c80de21e31d18",
+    "trace_sha256": "c0267c7e9d9a8da031401b903e3e2db5e2bbc28577814c36aebdec82293e2e27",
+    "event_count": 11031,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 31.159183834335444
+  },
+  {
+    "id": "nhpp_910005_ec47f679c9c8",
+    "family": "nhpp",
+    "seed": 910005,
+    "multiplier": 0.75,
+    "initial_source_train_id": "1dd565e9b789d6b6cb22",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "nhpp",
+      "base": 5.25,
+      "amp1": 3.75,
+      "amp2": 1.125,
+      "floor": 0.375,
+      "period_sec": 900,
+      "random_phase": true,
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "ec47f679c9c8ea50aa7a11b06f85e5086c3e82a698100cb7cd663beea9f5b9e5",
+    "trace_sha256": "aaeeeb2a3c1dff77da83034581259978d960b3b92db02e3137643908170a340b",
+    "event_count": 11754,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 33.60898131584231
+  },
+  {
+    "id": "nhpp_910006_1e429cb41b76",
+    "family": "nhpp",
+    "seed": 910006,
+    "multiplier": 0.75,
+    "initial_source_train_id": "1dd565e9b789d6b6cb22",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "nhpp",
+      "base": 5.25,
+      "amp1": 3.75,
+      "amp2": 1.125,
+      "floor": 0.375,
+      "period_sec": 900,
+      "random_phase": true,
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "1e429cb41b76586515044898a856870e7f2865e2d79f27de1409217892a764aa",
+    "trace_sha256": "8d29d268e3b7f2cfbfd62ab22ba20317022f8f8180eea94411cf8e9fee893f4f",
+    "event_count": 11711,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 33.46125050289142
+  },
+  {
+    "id": "nhpp_910007_7803f06e88e1",
+    "family": "nhpp",
+    "seed": 910007,
+    "multiplier": 0.75,
+    "initial_source_train_id": "1dd565e9b789d6b6cb22",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "nhpp",
+      "base": 5.25,
+      "amp1": 3.75,
+      "amp2": 1.125,
+      "floor": 0.375,
+      "period_sec": 900,
+      "random_phase": true,
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "7803f06e88e179185f03889ba861dd8abe6a2795d2368d3bab2f71da9be5ad8c",
+    "trace_sha256": "ea375dfb64212a496324db8d77b41e8230f3bea7728b344c3669d9152ea76ae8",
+    "event_count": 10941,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 31.371303803925564
+  },
+  {
+    "id": "nhpp_910008_1548ce30b6de",
+    "family": "nhpp",
+    "seed": 910008,
+    "multiplier": 0.75,
+    "initial_source_train_id": "1dd565e9b789d6b6cb22",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "nhpp",
+      "base": 5.25,
+      "amp1": 3.75,
+      "amp2": 1.125,
+      "floor": 0.375,
+      "period_sec": 900,
+      "random_phase": true,
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "1548ce30b6def03fbe7b8f4eb434df5a2d6779defc2baed34b46f4c3c3a9fc88",
+    "trace_sha256": "18bbe5c063ef6bb40480b62bde5780d14b4464094a4d14150d438d046f2a5a95",
+    "event_count": 11664,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 33.175190896905185
+  },
+  {
+    "id": "nhpp_910009_5c3154b11071",
+    "family": "nhpp",
+    "seed": 910009,
+    "multiplier": 0.75,
+    "initial_source_train_id": "1dd565e9b789d6b6cb22",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "nhpp",
+      "base": 5.25,
+      "amp1": 3.75,
+      "amp2": 1.125,
+      "floor": 0.375,
+      "period_sec": 900,
+      "random_phase": true,
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "5c3154b110719b45786af640f74c225673d34e4d27faebbc6e47b7c689a08745",
+    "trace_sha256": "268c24cb422e601d99768889990f2ac447e9578b1bbf464ef891647dc109d8b0",
+    "event_count": 11519,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 32.93552857658433
+  },
+  {
+    "id": "nhpp_910010_06e64fee91a9",
+    "family": "nhpp",
+    "seed": 910010,
+    "multiplier": 0.75,
+    "initial_source_train_id": "1dd565e9b789d6b6cb22",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "nhpp",
+      "base": 5.25,
+      "amp1": 3.75,
+      "amp2": 1.125,
+      "floor": 0.375,
+      "period_sec": 900,
+      "random_phase": true,
+      "mean_actions": 5,
+      "think_mean_sec": 2.0
+    },
+    "events_sha256": "06e64fee91a9f54cbfba01bb3bbbf0d48cb1035549b43624804d629358338e9c",
+    "trace_sha256": "3e5a762f2be49050e3ebe1277eed0456d45750f4bb5469574db98725ecc2494f",
+    "event_count": 10345,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 29.297435432138233
+  },
+  {
+    "id": "onoff_910001_96074a500a90",
+    "family": "onoff",
+    "seed": 910001,
+    "multiplier": 1.25,
+    "initial_source_train_id": "0be3821898ff1bf27850",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "onoff",
+      "n_sources": 60,
+      "rate_on": 1.875,
+      "on": {
+        "alpha": 1.5,
+        "low": 5.0,
+        "high": 300.0
+      },
+      "off": {
+        "alpha": 1.3,
+        "low": 10.0,
+        "high": 600.0
+      },
+      "warmup_sec": 600
+    },
+    "events_sha256": "96074a500a90e69687046b1b49bd81613aed4307150bc95fbf535e0a7cf13c0f",
+    "trace_sha256": "6d4cb6b2b70178badbf2f2463fac8b84b16cb7eb00510eb8abe38d64bbeea547",
+    "event_count": 69504,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 33.14642857142857
+  },
+  {
+    "id": "onoff_910002_f9f0f524aa1f",
+    "family": "onoff",
+    "seed": 910002,
+    "multiplier": 1.25,
+    "initial_source_train_id": "0be3821898ff1bf27850",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "onoff",
+      "n_sources": 60,
+      "rate_on": 1.875,
+      "on": {
+        "alpha": 1.5,
+        "low": 5.0,
+        "high": 300.0
+      },
+      "off": {
+        "alpha": 1.3,
+        "low": 10.0,
+        "high": 600.0
+      },
+      "warmup_sec": 600
+    },
+    "events_sha256": "f9f0f524aa1f7134fe530d8ed74f5fe5aa796f04f6dcf58c3f089969dd8813b1",
+    "trace_sha256": "b137bbc7bf9da8daa7eaaa0caff5d5546015750aefc8c5e4e6ff65e89a46cd99",
+    "event_count": 72114,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 34.340178571428574
+  },
+  {
+    "id": "onoff_910003_8cc42e0253ab",
+    "family": "onoff",
+    "seed": 910003,
+    "multiplier": 1.25,
+    "initial_source_train_id": "0be3821898ff1bf27850",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "onoff",
+      "n_sources": 60,
+      "rate_on": 1.875,
+      "on": {
+        "alpha": 1.5,
+        "low": 5.0,
+        "high": 300.0
+      },
+      "off": {
+        "alpha": 1.3,
+        "low": 10.0,
+        "high": 600.0
+      },
+      "warmup_sec": 600
+    },
+    "events_sha256": "8cc42e0253ab52c88063e8ad4a23473c25c9603481826e8404c476b79172ddce",
+    "trace_sha256": "0bd617ac703087814cb28a9fc80368ff5c47ae84de220da55da6e5943888100f",
+    "event_count": 68567,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 32.799107142857146
+  },
+  {
+    "id": "onoff_910004_18a8f0b278c2",
+    "family": "onoff",
+    "seed": 910004,
+    "multiplier": 1.25,
+    "initial_source_train_id": "0be3821898ff1bf27850",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "onoff",
+      "n_sources": 60,
+      "rate_on": 1.875,
+      "on": {
+        "alpha": 1.5,
+        "low": 5.0,
+        "high": 300.0
+      },
+      "off": {
+        "alpha": 1.3,
+        "low": 10.0,
+        "high": 600.0
+      },
+      "warmup_sec": 600
+    },
+    "events_sha256": "18a8f0b278c2de96c30ed355b25c2d8f34027b812b8bc189b10c306cfb16f35e",
+    "trace_sha256": "47b4222bbda274096c25c040e83b07edfa22fcfe040bf8f7f30c4f56c30a94ee",
+    "event_count": 67863,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 32.175
+  },
+  {
+    "id": "onoff_910005_9bc52ad20463",
+    "family": "onoff",
+    "seed": 910005,
+    "multiplier": 1.25,
+    "initial_source_train_id": "0be3821898ff1bf27850",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "onoff",
+      "n_sources": 60,
+      "rate_on": 1.875,
+      "on": {
+        "alpha": 1.5,
+        "low": 5.0,
+        "high": 300.0
+      },
+      "off": {
+        "alpha": 1.3,
+        "low": 10.0,
+        "high": 600.0
+      },
+      "warmup_sec": 600
+    },
+    "events_sha256": "9bc52ad20463d31a11977fd9ccbaac043fe65feed9738601b1c2810ac60f0142",
+    "trace_sha256": "49d9101f7c3187646a020dc0ec748c964b00c0d3e749c3ce1619f1236e52021d",
+    "event_count": 72204,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 34.361607142857146
+  },
+  {
+    "id": "onoff_910006_cf24dcffadf7",
+    "family": "onoff",
+    "seed": 910006,
+    "multiplier": 1.25,
+    "initial_source_train_id": "0be3821898ff1bf27850",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "onoff",
+      "n_sources": 60,
+      "rate_on": 1.875,
+      "on": {
+        "alpha": 1.5,
+        "low": 5.0,
+        "high": 300.0
+      },
+      "off": {
+        "alpha": 1.3,
+        "low": 10.0,
+        "high": 600.0
+      },
+      "warmup_sec": 600
+    },
+    "events_sha256": "cf24dcffadf7e0cf870cd65aaed228a7314f0399b9e9c2385815a75ea69b880c",
+    "trace_sha256": "0034a3ed3e330217099b6e953a8b31632754311255df3192c6bed2d4dd3c430e",
+    "event_count": 72338,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 34.18839285714286
+  },
+  {
+    "id": "onoff_910007_5f7f0b3436c9",
+    "family": "onoff",
+    "seed": 910007,
+    "multiplier": 1.25,
+    "initial_source_train_id": "0be3821898ff1bf27850",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "onoff",
+      "n_sources": 60,
+      "rate_on": 1.875,
+      "on": {
+        "alpha": 1.5,
+        "low": 5.0,
+        "high": 300.0
+      },
+      "off": {
+        "alpha": 1.3,
+        "low": 10.0,
+        "high": 600.0
+      },
+      "warmup_sec": 600
+    },
+    "events_sha256": "5f7f0b3436c99671a7278d2dbd1948a37c6f127435162f48af1340a5fbe92c97",
+    "trace_sha256": "1e044c9de5e3483faf26143e02d9ea9d52a1be44bfaf78251046deb78597ca37",
+    "event_count": 68746,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 32.830357142857146
+  },
+  {
+    "id": "onoff_910008_abf5460a969b",
+    "family": "onoff",
+    "seed": 910008,
+    "multiplier": 1.25,
+    "initial_source_train_id": "0be3821898ff1bf27850",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "onoff",
+      "n_sources": 60,
+      "rate_on": 1.875,
+      "on": {
+        "alpha": 1.5,
+        "low": 5.0,
+        "high": 300.0
+      },
+      "off": {
+        "alpha": 1.3,
+        "low": 10.0,
+        "high": 600.0
+      },
+      "warmup_sec": 600
+    },
+    "events_sha256": "abf5460a969b8e80f101d8cb81c49fab65bd243464f7c87b0008c94a58a4ca82",
+    "trace_sha256": "8cc201f9756844094ee76e380f35eaaf035bbd833f395f987a724334cfd003e8",
+    "event_count": 68534,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 32.48571428571429
+  },
+  {
+    "id": "onoff_910009_7a8ed15b4157",
+    "family": "onoff",
+    "seed": 910009,
+    "multiplier": 1.25,
+    "initial_source_train_id": "0be3821898ff1bf27850",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "onoff",
+      "n_sources": 60,
+      "rate_on": 1.875,
+      "on": {
+        "alpha": 1.5,
+        "low": 5.0,
+        "high": 300.0
+      },
+      "off": {
+        "alpha": 1.3,
+        "low": 10.0,
+        "high": 600.0
+      },
+      "warmup_sec": 600
+    },
+    "events_sha256": "7a8ed15b415796b52cc28feb2c806223e3232447390fd8f645c41f92d25a09ff",
+    "trace_sha256": "e41a5de590a550a2bda653fcb7bc01c595b185b0b10d5168716e7dbc5b47fa77",
+    "event_count": 72084,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 34.43660714285714
+  },
+  {
+    "id": "onoff_910010_9af747e47a6f",
+    "family": "onoff",
+    "seed": 910010,
+    "multiplier": 1.25,
+    "initial_source_train_id": "0be3821898ff1bf27850",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 2,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 1,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "onoff",
+      "n_sources": 60,
+      "rate_on": 1.875,
+      "on": {
+        "alpha": 1.5,
+        "low": 5.0,
+        "high": 300.0
+      },
+      "off": {
+        "alpha": 1.3,
+        "low": 10.0,
+        "high": 600.0
+      },
+      "warmup_sec": 600
+    },
+    "events_sha256": "9af747e47a6f28c161624446ccb7b181e21aa3023e632f5b02b50915865609c6",
+    "trace_sha256": "22c925ed084f25c00bf6234f252ecf2cf3647659219efd973dc5708d8d7ca769",
+    "event_count": 74243,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 35.167857142857144
+  },
+  {
+    "id": "pareto_910001_e8675f944a57",
+    "family": "pareto",
+    "seed": 910001,
+    "multiplier": 2.4649420542587386,
+    "initial_source_train_id": "294e916740b8975d3498",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 1,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "pareto",
+      "session_rate": 7.394826162776216,
+      "items": {
+        "alpha": 1.2,
+        "low": 1.0,
+        "high": 40.0
+      },
+      "think_mean_sec": 1.0
+    },
+    "events_sha256": "e8675f944a57b025cf080d66153b3d5617113b8ec618e902c03255f97236a9be",
+    "trace_sha256": "87117d6592aaff1a5f673e9e3d17fc56af3015217edb8c743c750ba44a9464b1",
+    "event_count": 15603,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 49.99999999999999
+  },
+  {
+    "id": "pareto_910002_7d044a37d5eb",
+    "family": "pareto",
+    "seed": 910002,
+    "multiplier": 2.4649420542587386,
+    "initial_source_train_id": "294e916740b8975d3498",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 1,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "pareto",
+      "session_rate": 7.394826162776216,
+      "items": {
+        "alpha": 1.2,
+        "low": 1.0,
+        "high": 40.0
+      },
+      "think_mean_sec": 1.0
+    },
+    "events_sha256": "7d044a37d5eb4f30b74f0b2e999017a033bbce1a2921863a3e3964ed3cde2174",
+    "trace_sha256": "33272143de8bd07cff14cd5edc1baeaa272c81b41431d1978f5e7a235d9d471a",
+    "event_count": 15451,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 49.99999999999999
+  },
+  {
+    "id": "pareto_910003_ccd430a68fd4",
+    "family": "pareto",
+    "seed": 910003,
+    "multiplier": 2.4649420542587386,
+    "initial_source_train_id": "294e916740b8975d3498",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 1,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "pareto",
+      "session_rate": 7.394826162776216,
+      "items": {
+        "alpha": 1.2,
+        "low": 1.0,
+        "high": 40.0
+      },
+      "think_mean_sec": 1.0
+    },
+    "events_sha256": "ccd430a68fd41098d60f633c4414a717c0c730f255979c99ecf9752c844bfe9e",
+    "trace_sha256": "ab0d97d9be3bd48f40afb462a9a93e84c73984999b58442c5b973f2d7a19f024",
+    "event_count": 15435,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 49.99999999999999
+  },
+  {
+    "id": "pareto_910004_11c58b90c886",
+    "family": "pareto",
+    "seed": 910004,
+    "multiplier": 2.4649420542587386,
+    "initial_source_train_id": "294e916740b8975d3498",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 1,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "pareto",
+      "session_rate": 7.394826162776216,
+      "items": {
+        "alpha": 1.2,
+        "low": 1.0,
+        "high": 40.0
+      },
+      "think_mean_sec": 1.0
+    },
+    "events_sha256": "11c58b90c8863eaf84f597b51a9208966c7bac54cb91a85a7fa12b15c0ef4981",
+    "trace_sha256": "84eaf6e93b01525e97b3f96ca07c0118e0aa372f9b8c6710387db633bb1c5c2c",
+    "event_count": 15724,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 49.99999999999999
+  },
+  {
+    "id": "pareto_910005_7351d13f6f0d",
+    "family": "pareto",
+    "seed": 910005,
+    "multiplier": 2.4649420542587386,
+    "initial_source_train_id": "294e916740b8975d3498",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 1,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "pareto",
+      "session_rate": 7.394826162776216,
+      "items": {
+        "alpha": 1.2,
+        "low": 1.0,
+        "high": 40.0
+      },
+      "think_mean_sec": 1.0
+    },
+    "events_sha256": "7351d13f6f0dd4f3083cc8bef3f579db2b701cf98db615089892b65d444f1ac3",
+    "trace_sha256": "1a68f632baab89892cfecde56d15c9688fe5e58aca630a563ae0b07fb4d4a4a6",
+    "event_count": 15509,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 49.99999999999999
+  },
+  {
+    "id": "pareto_910006_d27d83ae9857",
+    "family": "pareto",
+    "seed": 910006,
+    "multiplier": 2.4649420542587386,
+    "initial_source_train_id": "294e916740b8975d3498",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 1,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "pareto",
+      "session_rate": 7.394826162776216,
+      "items": {
+        "alpha": 1.2,
+        "low": 1.0,
+        "high": 40.0
+      },
+      "think_mean_sec": 1.0
+    },
+    "events_sha256": "d27d83ae985747acca3e16aa1b6d9fe45fee1ca3472db26cdab193bfde8300bd",
+    "trace_sha256": "eab22c28bcc1749fee6f23fd9c38b7a87bcdc928f3e41bd5b36f0d4ac5086df8",
+    "event_count": 15525,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 49.99999999999999
+  },
+  {
+    "id": "pareto_910007_08d6ae817508",
+    "family": "pareto",
+    "seed": 910007,
+    "multiplier": 2.4649420542587386,
+    "initial_source_train_id": "294e916740b8975d3498",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 1,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "pareto",
+      "session_rate": 7.394826162776216,
+      "items": {
+        "alpha": 1.2,
+        "low": 1.0,
+        "high": 40.0
+      },
+      "think_mean_sec": 1.0
+    },
+    "events_sha256": "08d6ae8175089fdbcc9da02f9fc114e8f48b874214132998a3b03c56c2a7d82f",
+    "trace_sha256": "7bbaf20e13d1dfadae9fb290c392b2c055467c18adce7361bd82aa6149ff76de",
+    "event_count": 15616,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 49.99999999999999
+  },
+  {
+    "id": "pareto_910008_01ec9209d5ce",
+    "family": "pareto",
+    "seed": 910008,
+    "multiplier": 2.4649420542587386,
+    "initial_source_train_id": "294e916740b8975d3498",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 1,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "pareto",
+      "session_rate": 7.394826162776216,
+      "items": {
+        "alpha": 1.2,
+        "low": 1.0,
+        "high": 40.0
+      },
+      "think_mean_sec": 1.0
+    },
+    "events_sha256": "01ec9209d5ce53bb850580c85c131a3196514cf239864792a3d326dad355cd3b",
+    "trace_sha256": "c37becd92f4d107bf12a01adbc9e78f61a95e39358cb35222e7ce430ded2d8a1",
+    "event_count": 15742,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 49.99999999999999
+  },
+  {
+    "id": "pareto_910009_49af3c74b670",
+    "family": "pareto",
+    "seed": 910009,
+    "multiplier": 2.4649420542587386,
+    "initial_source_train_id": "294e916740b8975d3498",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 1,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "pareto",
+      "session_rate": 7.394826162776216,
+      "items": {
+        "alpha": 1.2,
+        "low": 1.0,
+        "high": 40.0
+      },
+      "think_mean_sec": 1.0
+    },
+    "events_sha256": "49af3c74b670bb34224a5b55a8d7cb36e28ac0292cb4048994dcb8277659b49f",
+    "trace_sha256": "b527f7bb2751803c73d483ead1c561da22a52f8465bf1e163aee2df6f2b49ac8",
+    "event_count": 15551,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 49.99999999999999
+  },
+  {
+    "id": "pareto_910010_57f715ac3bf1",
+    "family": "pareto",
+    "seed": 910010,
+    "multiplier": 2.4649420542587386,
+    "initial_source_train_id": "294e916740b8975d3498",
+    "initial": {
+      "adservice": 1,
+      "cartservice": 2,
+      "currencyservice": 2,
+      "emailservice": 1,
+      "paymentservice": 1,
+      "productcatalogservice": 1,
+      "recommendationservice": 2,
+      "shippingservice": 1,
+      "frontend": 3,
+      "checkoutservice": 1,
+      "redis-cart": 1
+    },
+    "config": {
+      "model": "pareto",
+      "session_rate": 7.394826162776216,
+      "items": {
+        "alpha": 1.2,
+        "low": 1.0,
+        "high": 40.0
+      },
+      "think_mean_sec": 1.0
+    },
+    "events_sha256": "57f715ac3bf1469f604c711d8786c0c9d547f13a1ed763e8774046372de3ed63",
+    "trace_sha256": "af32221734e9d33df7ff62d0af21b7b44d02ce63c6a9cd523b5aa30196324e1c",
+    "event_count": 15585,
+    "duration_seconds": 2100,
+    "designed_mean_rps": 49.99999999999999
+  }
+]

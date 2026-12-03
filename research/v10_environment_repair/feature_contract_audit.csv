@@ -1,0 +1,14 @@
+kind,feature,D1_training_semantics,training_unit,current_environment_producer,current_unit,status,reason
+node,rps_in,request_count / 10s with coverage correction disabled,sampled server spans/s,invocations_enqueued delta / 10s,full simulated invocation/s,MISMATCH,Sampling and request population differ
+node,rps_in_delta,10s difference of sampled rps_in,sampled server spans/s per step,difference of full simulated invocation rate,full simulated invocation/s per step,MISMATCH,Derived from incompatible rps_in
+node,rps_per_replica,sampled rps_in divided by observed replicas,sampled server spans/s per replica,full simulated invocation rate divided by ready replicas,full simulated invocation/s per ready replica,MISMATCH,Rate population and replica semantics differ
+node,latency_p50_ms,Jaeger service-span p50,ms,deterministic queue/demand formula,ms proxy,UNVALIDATED_PROXY,Not an observed span latency distribution
+node,latency_p95_ms,Jaeger service-span p95,ms,deterministic queue/demand formula,ms proxy,UNVALIDATED_PROXY,Not an observed span latency distribution
+node,cpu_cores,Prometheus CPU consumption,cores,simulated CPU core-seconds divided by interval,cores proxy,UNVALIDATED_PROXY,Units are comparable but action-response fidelity is unvalidated
+node,mem_mib,Prometheus memory,MiB,constant zero sentinel,not measured,MISSING,Simulator has no memory dynamics
+node,net_rx_kBps,Prometheus receive throughput,KiB/s in preprocessing,constant zero sentinel,not measured,MISSING,Simulator has no network receive dynamics
+node,net_tx_kBps,Prometheus transmit throughput,KiB/s in preprocessing,constant zero sentinel,not measured,MISSING,Simulator has no network transmit dynamics
+node,replicas,Prometheus replica gauge,replicas,desired replica count,desired replicas,SEMANTICS_REVIEW,Training gauge and simulated desired/ready counts may differ during lifecycle transitions
+edge,call_rate,Jaeger edge call_count / 10s with coverage correction disabled,sampled spans/s,destination invocation rate divided by incoming-edge count,simulated invocation/s,UNVALIDATED_PROXY,No event-attributed caller-to-callee counter
+edge,call_ratio,observed edge calls divided by source-service rate,dimensionless,proxy edge rate divided by source invocation rate,dimensionless proxy,UNVALIDATED_PROXY,Derived from unvalidated split-incoming-edge estimate
+edge,edge_latency_p95_ms,Jaeger upstream client-span p95,ms,destination service latency proxy,ms proxy,UNVALIDATED_PROXY,Not an observed client-span latency population

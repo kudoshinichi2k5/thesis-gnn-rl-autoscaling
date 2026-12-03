@@ -1,0 +1,92 @@
+﻿python : test_historical_excerpt_has_no_terminal_proof (research.r35_lifecycle_offline_readiness.test_passive_lifecycle
+.OfflineLifecycleTest.test_historical_excerpt_has_no_terminal_proof) ... ok
+At line:2 char:84
++ ... d-testing"; python -m unittest research.r35_lifecycle_offline_readine ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_historical...l_proof) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_historical_r31_failure_status_and_safety_sample (research.r35_lifecycle_offline_readiness.test_passive_lifecycle.O
+fflineLifecycleTest.test_historical_r31_failure_status_and_safety_sample) ... ok
+test_synthetic_counter_reset_and_stale (research.r35_lifecycle_offline_readiness.test_passive_lifecycle.OfflineLifecycl
+eTest.test_synthetic_counter_reset_and_stale) ... ok
+test_synthetic_disappearance_without_terminal (research.r35_lifecycle_offline_readiness.test_passive_lifecycle.OfflineL
+ifecycleTest.test_synthetic_disappearance_without_terminal) ... ok
+test_synthetic_full_pod_reservation_and_cohort (research.r35_lifecycle_offline_readiness.test_passive_lifecycle.Offline
+LifecycleTest.test_synthetic_full_pod_reservation_and_cohort) ... ok
+test_synthetic_laststate_is_previous_restart (research.r35_lifecycle_offline_readiness.test_passive_lifecycle.OfflineLi
+fecycleTest.test_synthetic_laststate_is_previous_restart) ... ok
+test_synthetic_missing_slice_blocks_inference (research.r35_lifecycle_offline_readiness.test_passive_lifecycle.OfflineL
+ifecycleTest.test_synthetic_missing_slice_blocks_inference) ... ok
+test_synthetic_order_duplicate_gap_resync (research.r35_lifecycle_offline_readiness.test_passive_lifecycle.OfflineLifec
+ycleTest.test_synthetic_order_duplicate_gap_resync) ... ok
+test_synthetic_terminating_but_serving (research.r35_lifecycle_offline_readiness.test_passive_lifecycle.OfflineLifecycl
+eTest.test_synthetic_terminating_but_serving) ... ok
+test_controller_preserves_max_trigger_with_rolling_p99_context (research.r30_physical_qualification.test_workload_measu
+rement_contract.LagContractTests.test_controller_preserves_max_trigger_with_rolling_p99_context) ... ok
+test_cumulative_max_and_rolling_p99_differ (research.r30_physical_qualification.test_workload_measurement_contract.LagC
+ontractTests.test_cumulative_max_and_rolling_p99_differ) ... ok
+test_dispatch_lag_and_worker_delay_are_separate (research.r30_physical_qualification.test_workload_measurement_contract
+.LagContractTests.test_dispatch_lag_and_worker_delay_are_separate) ... ok
+test_remote_runner_reads_live_dispatch_rows (research.r30_physical_qualification.test_workload_measurement_contract.Lag
+ContractTests.test_remote_runner_reads_live_dispatch_rows) ... ok
+test_rolling_p99_requires_minimum_sample_count (research.r30_physical_qualification.test_workload_measurement_contract.
+LagContractTests.test_rolling_p99_requires_minimum_sample_count) ... ok
+test_verified_terminal_health_after_final_receipt_is_not_abort (research.r30_physical_qualification.test_workload_measu
+rement_contract.LagContractTests.test_verified_terminal_health_after_final_receipt_is_not_abort) ... ok
+test_abort_stops_and_restores 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_abort_stops_and_restores) ... ok
+test_cpu_export_requires_complete_counter_endpoints (research.r30_physical_qualification.test_integrated_pipeline.Integ
+ratedTests.test_cpu_export_requires_complete_counter_endpoints) ... ok
+test_cpu_source_bracket_bounds 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_cpu_source_bracket_bounds) ... ok
+test_duplicate_arm_rejected 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_duplicate_arm_rejected) ... ok
+test_expired_authorization_rejected 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_expired_authorization_rejected) ... 
+ok
+test_failed_action_stops_without_blind_restore (research.r30_physical_qualification.test_integrated_pipeline.Integrated
+Tests.test_failed_action_stops_without_blind_restore) ... ok
+test_late_action_fails 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_late_action_fails) ... ok
+test_metrics_server_cpu_quantities 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_metrics_server_cpu_quantities) ... 
+ok
+test_native_sidecar_effective_request 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_native_sidecar_effective_request) 
+... ok
+test_node_abort_persists_raw_sample_and_dimension_first (research.r30_physical_qualification.test_integrated_pipeline.I
+ntegratedTests.test_node_abort_persists_raw_sample_and_dimension_first) ... ok
+test_pod_request_bounds_include_native_sidecar_cpu_and_memory (research.r30_physical_qualification.test_integrated_pipe
+line.IntegratedTests.test_pod_request_bounds_include_native_sidecar_cpu_and_memory) ... ok
+test_q_hold_no_scale_write 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_q_hold_no_scale_write) ... ok
+test_r31_up_reserves_target_and_waits_for_post_ack_ready (research.r30_physical_qualification.test_integrated_pipeline.
+IntegratedTests.test_r31_up_reserves_target_and_waits_for_post_ack_ready) ... ok
+test_readiness_timeout 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_readiness_timeout) ... ok
+test_receipt_identity_failure 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_receipt_identity_failure) ... ok
+test_stale_metric_aborts_and_stops 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_stale_metric_aborts_and_stops) ... 
+ok
+test_status_resource_version_drift_uses_fresh_cas (research.r30_physical_qualification.test_integrated_pipeline.Integra
+tedTests.test_status_resource_version_drift_uses_fresh_cas) ... ok
+test_stop_uncertain_defers_restore 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_stop_uncertain_defers_restore) ... 
+ok
+test_timed_up_accounting_and_restore 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_timed_up_accounting_and_restore) 
+... ok
+test_trace_bytes_rejected 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_trace_bytes_rejected) ... ok
+test_uncertain_launch_attempts_stop 
+(research.r30_physical_qualification.test_integrated_pipeline.IntegratedTests.test_uncertain_launch_attempts_stop) ... 
+ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 1.011s
+
+OK
+
+Earlier local test attempts (preserved): 9 tests, 1 ERROR because the new fixture asserted nonexistent trigger.reason; archive schema uses trigger.guard. Corrected test only. A combined 11-test invocation then had 2 import errors because R30 legacy tests require their directory on PYTHONPATH; rerun above with explicit PYTHONPATH, 36 tests PASS. Neither error was suppressed or changed the historical evidence.

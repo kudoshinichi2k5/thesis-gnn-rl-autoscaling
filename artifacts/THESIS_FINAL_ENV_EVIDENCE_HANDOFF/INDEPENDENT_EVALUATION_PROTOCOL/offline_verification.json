@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "trace_count": 40,
+  "core_checks": [
+    {
+      "family": "mmpp",
+      "bins": 198,
+      "conservation": true
+    },
+    {
+      "family": "nhpp",
+      "bins": 198,
+      "conservation": true
+    },
+    {
+      "family": "onoff",
+      "bins": 198,
+      "conservation": true
+    },
+    {
+      "family": "pareto",
+      "bins": 198,
+      "conservation": true
+    }
+  ],
+  "notebook_sha256": "86b97108213a08ec47a61d127cf2d8efb13b915dca3f6ae4e728eed63fdfbdec",
+  "training_executed": false,
+  "checkpoint_evaluated": false,
+  "sealed_test_accessed": false,
+  "python": "3.13.5"
+}

@@ -1,0 +1,23 @@
+{
+  "archive": "dataset/continuous-intervention-v1/frontend-pilot-20261120-r3.zip",
+  "archive_sha256": "f536a5a6ef58ebe55b633e381e0a3d24270f4e95842f5be54958dbe538ac8951",
+  "entry": "frontend-pilot-20261120-r3/arm-04-down-2-to-1.execution.jsonl",
+  "selected_original_event_kinds": [
+    "INVENTORY",
+    "ACTION_REQUESTED",
+    "ACTION_COMMAND_ACCEPTED",
+    "INVENTORY",
+    "ACTION_DESIRED_OBSERVED"
+  ],
+  "run_id": "arm-04-down-2-to-1",
+  "scenario": "mmpp",
+  "seed": 2026112001,
+  "meta_trace_sha256": "ca59d8ab906873cc3476e1008466bad81abee03daeb06edbbc0192c61d5755ba",
+  "trace_meta_trace_sha256": "d616dc8398b0b33a3db69f7425c372c9ebc9502fedb0eae536f750b0072d6c32",
+  "client_outcomes_source": "frontend-pilot-20261120-r3/arm-04-down-2-to-1/client_requests.csv",
+  "action_epoch": 1795154137.9132857,
+  "last_pre_epoch": 1795154134.6745684,
+  "first_post_epoch": 1795154142.0518553,
+  "removed_pod_uid": "b178a842-28b4-4d73-b671-d8d7a5524edd",
+  "interpretation": "UID/EndpointSlice disappearance interval only; no exact termination or drain"
+}

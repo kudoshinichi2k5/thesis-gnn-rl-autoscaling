@@ -1,0 +1,9 @@
+{
+  "provenance": "[7] người dùng cung cấp, không tái chạy",
+  "replays": 3840,
+  "reward_max_residual": 4.44e-16,
+  "stable_states": 35,
+  "feasible_permutation_checks": 20086,
+  "coupled_budget_rejections": 21770,
+  "transition_checks": 223
+}

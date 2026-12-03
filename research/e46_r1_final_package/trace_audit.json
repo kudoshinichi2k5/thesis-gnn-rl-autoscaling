@@ -1,0 +1,45 @@
+{
+  "event_hash": "f150101786fae5cc59faf9d5b9600d72130b2009a072e7bbefbdcedc957a2350",
+  "file_sha256": "e6bc778544a258608c0ca0de9a27389cf41f48b5e3dbcf2c325db5ef38088fbf",
+  "event_count": 1292,
+  "planned_size_sum": 4893,
+  "windows": [
+    {
+      "lo": 0,
+      "hi": 300,
+      "session_events": 441,
+      "planned_size_sum": 1711
+    },
+    {
+      "lo": 240,
+      "hi": 300,
+      "session_events": 74,
+      "planned_size_sum": 280
+    },
+    {
+      "lo": 300,
+      "hi": 420,
+      "session_events": 154,
+      "planned_size_sum": 657
+    },
+    {
+      "lo": 420,
+      "hi": 900,
+      "session_events": 697,
+      "planned_size_sum": 2525
+    },
+    {
+      "lo": 300,
+      "hi": 900,
+      "session_events": 851,
+      "planned_size_sum": 3182
+    },
+    {
+      "lo": 0,
+      "hi": 900,
+      "session_events": 1292,
+      "planned_size_sum": 4893
+    }
+  ],
+  "warning": "Event size is not measured HTTP operation count or SLO evidence."
+}

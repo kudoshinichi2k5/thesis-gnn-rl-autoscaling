@@ -1,0 +1,9 @@
+{
+  "factorial_interaction": 50.80271915644081,
+  "first_frontend_gain": 0.0,
+  "first_currency_gain": 0.49485130644188047,
+  "both_gain": 51.29757046288269,
+  "tests_passed": 3,
+  "scope": "analytic reduced model; no factual replay or empirical fidelity assertion",
+  "source_sha256": "dce5a6217a45d266e50491609b24728fdc38922252cb81bdde72c89477045249"
+}

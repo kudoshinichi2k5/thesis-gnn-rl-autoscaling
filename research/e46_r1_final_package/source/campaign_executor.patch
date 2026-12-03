@@ -1,0 +1,25 @@
+--- SOURCE/campaign_executor.py	2026-11-27 10:58:21.422148149 +0000
++++ /mnt/data/e24_candidate/SOURCE/campaign_executor.py	2026-11-27 10:59:21.294598638 +0000
+@@ -124,7 +124,7 @@
+         return self.command(['patch','deployment',name,'--type=json','-p',json.dumps(patch),'-o','json'])
+     def launch(self,arm,attempt):
+         if self.process is not None:raise GateError('process_already_owned')
+-        self.owner=attempt;out=self.root/attempt;out.mkdir(parents=True,exist_ok=False);self.handle=(out/'workload.log').open('w',encoding='utf-8')
++        self.owner=attempt;self.active_arm=copy.deepcopy(arm);out=self.root/attempt;out.mkdir(parents=True,exist_ok=False);self.handle=(out/'workload.log').open('w',encoding='utf-8')
+         argv=self.m['workload_argv'];env=os.environ.copy();env.update(E22_ATTEMPT_ID=attempt,E22_TRACE_PATH=str(Path(arm['trace_path']).resolve()),E22_TRACE_SHA256=arm['trace_hash'],E22_OUTPUT_DIR=str(out.resolve()),E22_DURATION_SECONDS=str(arm['duration_seconds']),E22_FAMILY=arm['family'],E22_SEED=str(arm['seed']),E22_LOAD_LEVEL=str(arm['load_level']),E22_HOST=self.m['workload_host'],E22_MAX_CONCURRENT=str(self.m['safety']['max_concurrency']),E22_DRAIN_SECONDS=str(self.m['drain_seconds']),E22_NATIVE_ABORT_RULES=json.dumps(self.m['native_abort_rules']))
+         self.started=time.time();self.process=subprocess.Popen(argv,stdout=self.handle,stderr=subprocess.STDOUT,env=env,start_new_session=True)
+         return {'pid':self.process.pid,'owner':attempt,'argv_sha256':digest(argv),'started_utc':utc()}
+@@ -135,8 +135,11 @@
+         folder=self.root/attempt;r=json.loads((folder/'receipt.json').read_text(encoding='utf-8'))
+         if not all(isinstance(r.get(k),(int,float)) and math.isfinite(r[k]) for k in ['start_epoch','end_epoch']):raise GateError('receipt_clock_missing')
+         if r['start_epoch']<self.started-1 or r['end_epoch']>time.time()+1:raise GateError('receipt_clock_outside_owned_process')
+-        raw=ingest(folder,r['start_epoch'],r['end_epoch'],max_lag_ms=self.m['safety']['max_scheduler_lag_ms'],max_concurrency=self.m['safety']['max_concurrency'])
+-        raw['http_error_count']=raw.pop('failed_count');raw['failed_count']=len(raw['violations']);r.update(raw)
++        arm=self.active_arm
++        start=r['start_epoch']; arrival_stop=start+arm['duration_seconds']; drain_end=arrival_stop+self.m['drain_seconds']
++        if abs(r['end_epoch']-arrival_stop)>1e-3 or r.get('drain_seconds')!=self.m['drain_seconds']:raise GateError('receipt_window_mismatch')
++        raw=ingest(folder,start,drain_end,max_lag_ms=self.m['safety']['max_scheduler_lag_ms'],max_concurrency=self.m['safety']['max_concurrency'],measurement_start=start+arm['steady_start_seconds'],measurement_end=arrival_stop,arrival_stop=arrival_stop,drain_end=drain_end)
++        raw['failed_count']=len(raw['violations']);r.update(raw)
+         r['elapsed_seconds']=r['end_epoch']-r['start_epoch']
+         telemetry=collect(self.m['prometheus'],self.m['namespace'],r['start_epoch'],r['end_epoch'])
+         atomic(folder/'telemetry_raw.json',telemetry)

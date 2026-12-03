@@ -1,0 +1,23 @@
+{
+  "schema": "gd067-feature-lineage-v2",
+  "contract_source": "configs/gatgru/feature_contract_v01.json",
+  "binning": {"step_seconds": 10, "alignment": "floor timestamp to run start grid", "warmup_drop_bins": 6, "cpu_window":"trailing 40s PromQL"},
+  "missingness_policy": {"node_gauges":"forward-fill at most 3 bins, then explicit defaults; historical preprocessing, not physical observation", "service_and_edge":"reindex grid and fill missing Jaeger fields with 0 in historical D1 pipeline; not permission to fabricate runtime parity", "sidecar_mask":"not present in frozen 105D input contract"},
+  "features": [
+    {"order":0,"name":"rps_in","unit":"sampled Jaeger server spans/s","population":"service_metrics.request_count","real":"D1 observed for 10 traced services; redis-cart absent","sim":"stage invocation rate, not Jaeger","status":"DOMAIN_MISMATCH"},
+    {"order":1,"name":"rps_in_delta","unit":"spans/s delta","population":"difference of aligned rps_in bins","real":"derived","sim":"stage-derived only","status":"DOMAIN_MISMATCH"},
+    {"order":2,"name":"rps_per_replica","unit":"spans/s/available replica","population":"rps_in / kube available replicas","real":"derived; denominator is available","sim":"depends on non-equivalent rps_in","status":"NO_CERTIFIABLE_LINEAGE"},
+    {"order":3,"name":"latency_p50_ms","unit":"ms","population":"sampled server spans","real":"D1 service latency p50","sim":"stage latency","status":"DOMAIN_MISMATCH"},
+    {"order":4,"name":"latency_p95_ms","unit":"ms","population":"sampled server spans","real":"D1 service latency p95","sim":"stage latency","status":"DOMAIN_MISMATCH"},
+    {"order":5,"name":"cpu_cores","unit":"cores","population":"Prometheus container CPU","real":"D1 node metrics; 40s rate semantics require source match","sim":"resource accounting","status":"PARTIAL"},
+    {"order":6,"name":"mem_mib","unit":"MiB","population":"working_set_bytes / 2^20","real":"D1 node metrics","sim":"0 support rows in M7.3 replay","status":"MISSING_SIM_ACTION_RESPONSE"},
+    {"order":7,"name":"net_rx_kBps","unit":"kB/s","population":"eth0 receive rate / 1024","real":"D1 node metrics","sim":"0 support rows in M7.3 replay","status":"MISSING_SIM_ACTION_RESPONSE"},
+    {"order":8,"name":"net_tx_kBps","unit":"kB/s","population":"eth0 transmit rate / 1024","real":"D1 node metrics","sim":"0 support rows in M7.3 replay","status":"MISSING_SIM_ACTION_RESPONSE"},
+    {"order":9,"name":"replicas","unit":"available replicas","population":"kube_deployment_status_replicas_available","real":"available, not desired/ready","sim":"desired/ready/physical lifecycle approximation","status":"SEMANTIC_MISMATCH_RISK"},
+    {"order":10,"name":"call_rate","unit":"sampled edge spans/s","population":"edge_metrics.call_count","real":"observed sampled edge domain where present","sim":"0/3150 attributed rows TRAIN and VALID","status":"MISSING_DYNAMIC_IDENTITY"},
+    {"order":11,"name":"call_ratio","unit":"ratio","population":"edge sampled calls / source sampled service count","real":"derived within same bin","sim":"cannot infer from stage order/static graph","status":"MISSING_DYNAMIC_IDENTITY"},
+    {"order":12,"name":"edge_latency_p95_ms","unit":"ms","population":"sampled edge spans","real":"edge_metrics latency p95 where present","sim":"0/3150 support rows","status":"MISSING"}
+  ],
+  "redis_cart": {"server_span_rows":"0 in historical availability audit", "cart_to_redis_edge_rows":"0", "interpretation":"fixed PPO replica does not make missing graph observations observed"},
+  "decision":"NO_GO"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "d1_to_ppo_source_manifest_v1",
+  "source_only": true,
+  "training_performed": false,
+  "sealed_test_accessed": false,
+  "observation_dimension": 89,
+  "input_shape": [18, 11, 3],
+  "outputs": {
+    "global_demand": [6, 1],
+    "service_cpu": [6, 11, 1]
+  },
+  "files": [
+    "check_d1_splits.py",
+    "modeling-common/d1_causal_pipeline.py",
+    "modeling-common/verified_two_head_bridge.py",
+    "modeling-common/shared_two_head_pipeline.py",
+    "modeling-common/simulated_gatgru_history.py",
+    "modeling-common/twin_observation_extended.py",
+    "modeling-common/ppo_training_entrypoint.py",
+    "modeling-common/v10_ppo_environment_source.py",
+    "modeling-common/v10_ppo_runtime_bundle.py",
+    "package_d1_train_valid.py",
+    "notebooks/gatgru/train_two_head_d1_kaggle_final.ipynb",
+    "notebooks/rl/train_ppo_reactive_65d_kaggle_resumable.ipynb",
+    "notebooks/rl/train_ppo_predictive_89d_kaggle_final.ipynb",
+    "tests/test_verified_two_head_bridge.py",
+    "tests/test_shared_history_integration.py",
+    "tests/test_twin_observation_extended.py",
+    "tests/test_ws1_ws3_regressions.py"
+  ],
+  "status": "NO_GO_UNTIL_NUMPY_SKLEARN_TORCH_RUNTIME_AND_VALID_MODEL_EVIDENCE"
+}

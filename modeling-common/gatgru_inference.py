@@ -15,6 +15,19 @@ import torch
 
 import forecast_data as fd
 import forecast_torch as ft
+# The historical Twin bridge is optional for direct frozen GAT-GRU inference.
+# Fail explicitly only when predict_twin() is requested; never silently
+# fabricate measurement parity. The source handoff does not ship this module.
+try:
+    from gatgru_measurement_adapter import (
+        MeasurementBridgeConfig,
+        TwinMeasurementAdapter,
+    )
+except ModuleNotFoundError as exc:
+    if exc.name != "gatgru_measurement_adapter":
+        raise
+    MeasurementBridgeConfig = None
+    TwinMeasurementAdapter = None
 
 
 EXPECTED_EDGES = [
@@ -189,4 +202,43 @@ class GATGRUPredictor:
         """Return predictions in original units with target order from metadata."""
         scaled = self.predict_scaled(x_raw, e_raw, batch_size=batch_size)
         return fd.invert_scaler(scaled, self.meta["scalers"]["target"])
+
+    def predict_twin(
+        self,
+        x_twin,
+        e_twin,
+        source_units="operational",
+        bridge_config: MeasurementBridgeConfig | None = None,
+        node_feature_order=None,
+        edge_feature_order=None,
+        batch_size=128,
+    ):
+        """Predict from Twin measurements and return sampled-unit forecasts.
+
+        ``x_twin`` and ``e_twin`` remain raw until this method has applied the
+        measurement bridge; the checkpoint scaler is then applied exactly once.
+        Returned ``rps_in`` is sampled hops/second and ``cpu_cores`` is cores.
+        """
+        if TwinMeasurementAdapter is None:
+            raise ContractError(
+                "predict_twin requires the explicit measurement bridge module; "
+                "direct predict(X_raw,E_raw) is available. Never infer "
+                "simulation/Jaeger parity from missing code."
+            )
+        adapter = TwinMeasurementAdapter(
+            self.meta["services"],
+            self.edges_named,
+            self.meta["node_features"],
+            self.meta["edge_features"],
+            bridge_config,
+        )
+        if node_feature_order is not None or edge_feature_order is not None:
+            adapter.validate_feature_order(
+                () if node_feature_order is None else node_feature_order,
+                () if edge_feature_order is None else edge_feature_order,
+            )
+        x_sampled, e_sampled = adapter.adapt(
+            x_twin, e_twin, source_units=source_units
+        )
+        return self.predict(x_sampled, e_sampled, batch_size=batch_size)
 

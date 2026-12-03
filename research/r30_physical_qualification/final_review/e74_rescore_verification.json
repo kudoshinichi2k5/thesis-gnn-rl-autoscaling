@@ -1,0 +1,16 @@
+{
+  "review_zip_sha256": "13ffe7976e3f0192dfee49147f68e5c01c2f9fcfa48acbd607db0f4fd3396618",
+  "e74_archive_sha256": "ed26f4dae9da970365fed8e298cfbe32a9576adeaabef43129e479cdb8ecc46a",
+  "rows": 3096,
+  "nonsealed_source_rows_checked": 2520,
+  "E72_rows_source_opened": 0,
+  "max_absolute_residual": {
+    "cost": 0.0,
+    "resource_reward": 0.0,
+    "return": 0.0,
+    "source_episode_return": 3.552713678800501e-15,
+    "source_cost": 4.547473508864641e-13,
+    "source_physical_seconds": 0.0
+  },
+  "claim": "fixed trajectory accounting counterfactual only; no dynamics or policy evaluation"
+}

@@ -1,0 +1,234 @@
+{
+  "created_utc": "2026-11-25T14:44:15.633918+00:00",
+  "d1_test_accessed": false,
+  "known_deployments_from_repository_chart": [
+    "adservice",
+    "cartservice",
+    "checkoutservice",
+    "currencyservice",
+    "emailservice",
+    "frontend",
+    "paymentservice",
+    "productcatalogservice",
+    "recommendationservice",
+    "shippingservice",
+    "redis-cart"
+  ],
+  "manifest_path": "artifacts\\V42_TARGETED_FRONTEND_VALIDATION\\manifest.csv",
+  "manifest_sha256": "d1284d250060b87a2ddf1ff2958f296b386b8ce3463379b40a8cfe203564c856",
+  "mutation": false,
+  "namespace_required_for_live_execution": "online-boutique",
+  "planned_rows": [
+    {
+      "action_kind": "HOLD",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "FE_426001_UP",
+      "rebuilt_trace": {
+        "designed_mean_rps": 28.88836647150766,
+        "event_count": 2899,
+        "event_hash": "4e8154e21aee95964effbf2fce1ac7254d3818cd3cfdb78f82754f53e2ae93ab",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "b0b7c40652f15d29970078bfcfa7b7370cfcc8b0225c78748ccd99894eed3344"
+      },
+      "registered_trace_id": "b0b7c40652f15d29970078bfcfa7b7370cfcc8b0225c78748ccd99894eed3344",
+      "target_services": [
+        "frontend"
+      ],
+      "transition": "NO_CHANGE",
+      "variant": "MATCHED_HOLD",
+      "workload": "nhpp",
+      "workload_seed": 426001
+    },
+    {
+      "action_kind": "UP_PLUS_ONE",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "FE_426001_UP",
+      "rebuilt_trace": {
+        "designed_mean_rps": 28.88836647150766,
+        "event_count": 2899,
+        "event_hash": "4e8154e21aee95964effbf2fce1ac7254d3818cd3cfdb78f82754f53e2ae93ab",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "b0b7c40652f15d29970078bfcfa7b7370cfcc8b0225c78748ccd99894eed3344"
+      },
+      "registered_trace_id": "b0b7c40652f15d29970078bfcfa7b7370cfcc8b0225c78748ccd99894eed3344",
+      "target_services": [
+        "frontend"
+      ],
+      "transition": "1->2",
+      "variant": "INTERVENTION",
+      "workload": "nhpp",
+      "workload_seed": 426001
+    },
+    {
+      "action_kind": "DOWN_MINUS_ONE",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "FE_426001_DOWN",
+      "rebuilt_trace": {
+        "designed_mean_rps": 28.88836647150766,
+        "event_count": 2899,
+        "event_hash": "4e8154e21aee95964effbf2fce1ac7254d3818cd3cfdb78f82754f53e2ae93ab",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "b0b7c40652f15d29970078bfcfa7b7370cfcc8b0225c78748ccd99894eed3344"
+      },
+      "registered_trace_id": "b0b7c40652f15d29970078bfcfa7b7370cfcc8b0225c78748ccd99894eed3344",
+      "target_services": [
+        "frontend"
+      ],
+      "transition": "2->1",
+      "variant": "INTERVENTION",
+      "workload": "nhpp",
+      "workload_seed": 426001
+    },
+    {
+      "action_kind": "HOLD",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "FE_426001_DOWN",
+      "rebuilt_trace": {
+        "designed_mean_rps": 28.88836647150766,
+        "event_count": 2899,
+        "event_hash": "4e8154e21aee95964effbf2fce1ac7254d3818cd3cfdb78f82754f53e2ae93ab",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "b0b7c40652f15d29970078bfcfa7b7370cfcc8b0225c78748ccd99894eed3344"
+      },
+      "registered_trace_id": "b0b7c40652f15d29970078bfcfa7b7370cfcc8b0225c78748ccd99894eed3344",
+      "target_services": [
+        "frontend"
+      ],
+      "transition": "NO_CHANGE",
+      "variant": "MATCHED_HOLD",
+      "workload": "nhpp",
+      "workload_seed": 426001
+    },
+    {
+      "action_kind": "HOLD",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "FE_426002_DOWN",
+      "rebuilt_trace": {
+        "designed_mean_rps": 26.37519139556887,
+        "event_count": 2612,
+        "event_hash": "c97cfc8d528381c137c78c7db25296402142588bb97c9bd03083ea7a8e171828",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "ac35be7be509cbb6ec2b3d0b0c5d05ed7279f6154cd11da362570b0e410ad33c"
+      },
+      "registered_trace_id": "ac35be7be509cbb6ec2b3d0b0c5d05ed7279f6154cd11da362570b0e410ad33c",
+      "target_services": [
+        "frontend"
+      ],
+      "transition": "NO_CHANGE",
+      "variant": "MATCHED_HOLD",
+      "workload": "nhpp",
+      "workload_seed": 426002
+    },
+    {
+      "action_kind": "DOWN_MINUS_ONE",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "FE_426002_DOWN",
+      "rebuilt_trace": {
+        "designed_mean_rps": 26.37519139556887,
+        "event_count": 2612,
+        "event_hash": "c97cfc8d528381c137c78c7db25296402142588bb97c9bd03083ea7a8e171828",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "ac35be7be509cbb6ec2b3d0b0c5d05ed7279f6154cd11da362570b0e410ad33c"
+      },
+      "registered_trace_id": "ac35be7be509cbb6ec2b3d0b0c5d05ed7279f6154cd11da362570b0e410ad33c",
+      "target_services": [
+        "frontend"
+      ],
+      "transition": "2->1",
+      "variant": "INTERVENTION",
+      "workload": "nhpp",
+      "workload_seed": 426002
+    },
+    {
+      "action_kind": "UP_PLUS_ONE",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "FE_426002_UP",
+      "rebuilt_trace": {
+        "designed_mean_rps": 26.37519139556887,
+        "event_count": 2612,
+        "event_hash": "c97cfc8d528381c137c78c7db25296402142588bb97c9bd03083ea7a8e171828",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "ac35be7be509cbb6ec2b3d0b0c5d05ed7279f6154cd11da362570b0e410ad33c"
+      },
+      "registered_trace_id": "ac35be7be509cbb6ec2b3d0b0c5d05ed7279f6154cd11da362570b0e410ad33c",
+      "target_services": [
+        "frontend"
+      ],
+      "transition": "1->2",
+      "variant": "INTERVENTION",
+      "workload": "nhpp",
+      "workload_seed": 426002
+    },
+    {
+      "action_kind": "HOLD",
+      "actual_client_operations_must_be_measured": true,
+      "duration_sec": 600,
+      "mutation": false,
+      "nominal_action_time_sec": 240.0,
+      "pair_id": "FE_426002_UP",
+      "rebuilt_trace": {
+        "designed_mean_rps": 26.37519139556887,
+        "event_count": 2612,
+        "event_hash": "c97cfc8d528381c137c78c7db25296402142588bb97c9bd03083ea7a8e171828",
+        "response_dependent_operations_not_substituted": true,
+        "source": "arrival_models.open_loop_exogenous_trace",
+        "trace_identity": "ac35be7be509cbb6ec2b3d0b0c5d05ed7279f6154cd11da362570b0e410ad33c"
+      },
+      "registered_trace_id": "ac35be7be509cbb6ec2b3d0b0c5d05ed7279f6154cd11da362570b0e410ad33c",
+      "target_services": [
+        "frontend"
+      ],
+      "transition": "NO_CHANGE",
+      "variant": "MATCHED_HOLD",
+      "workload": "nhpp",
+      "workload_seed": 426002
+    }
+  ],
+  "ppo_105d_training_authorized": false,
+  "scalable_services": [
+    "adservice",
+    "cartservice",
+    "checkoutservice",
+    "currencyservice",
+    "emailservice",
+    "frontend",
+    "paymentservice",
+    "productcatalogservice",
+    "recommendationservice",
+    "shippingservice"
+  ],
+  "schema": "d3_prospective_dry_run_v1",
+  "scientific_notes": [
+    "The same seed identifies the same open-loop arrival trace, not identical HTTP operations.",
+    "Client operation timestamps remain response-dependent and must be captured per run.",
+    "Redis is in the graph but is not a scalable target and may lack Jaeger server spans."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "p2-twin-candidate-v1",
+  "candidate": "v11.10-observation-v2-engineering-identity",
+  "frozen_epoch": 1795064524,
+  "p2_outcomes_used": false,
+  "status": "IDENTITY_FROZEN_RUNTIME_COMPATIBILITY_UNVERIFIED",
+  "limitations": [
+    "This candidate freezes an engineering identity only; no PPO policy checkpoint trained against the 100-dimensional observation contract is included.",
+    "Numerical compatibility between the historical Twin weights and the current notebook has not been demonstrated.",
+    "The observation contract and reward helper are shared/testable, but live metric, forecast, graph, and VecNormalize parity remain unverified.",
+    "Autonomous latency and error mappings are unsupported; sealed D1 TEST and P2 outcomes were not used."
+  ],
+  "files": {
+    "notebooks/rl/train_ppo_kaggle.ipynb": "b46a7910e2ab118d44edd745db540ec854ae989b1289bcfd08ad343ca413c16c",
+    "results (8).zip": "30a1dda8f551a15555c9046751e7af6a892553c54c0e0b60f2b6b7126461cb7a",
+    "modeling-common/twin_dynamics_contract.py": "bf44cfedd5c76d353be2f427231cb27df4961c8683502479eacb9e6e8fab086a",
+    "modeling-common/twin_measurement_contract.py": "c39d6a3b9a562cf6cecb20652f1a6d3f43f5ddf1d0dd13631151929ec0acd59f",
+    "modeling-common/gatgru_inference.py": "e6805cacded095a5284e943d6974a1e39af059c5bcd488c1c1b8cefafff4e541",
+    "modeling-common/gatgru_measurement_adapter.py": "4b8c9e418b9781b8afca59f566d7ced1691cc2373964bf8171486bc09b7f5ed3",
+    "modeling-common/forecast_torch.py": "8130421930513c0967b0f7b760e70891b450353cd3792255c58d3a35f8820084",
+    "modeling-common/forecast_data.py": "3ecd638da1cd508789a1f2ed8194d3f71acf819cbaada47a1471e4dc5b244175",
+    "modeling-common/twin_observation.py": "37f1d7b53849f34d994f4646658303ce721ca9de4182a7c0df9399a60d16adc1",
+    "modeling-common/twin_reward.py": "d36e614377eb7cb4458d27fcd0db2d16ceb336d5862787097b8c4b9cb44a42d2",
+    "artifacts/gatgru/v05_selected_features_final/gatgru_selected_model_seed_4.pt": "b2265b2a1343cf4a544fbfdc583cead692a14d54f745c1d3846240b1b13dbf11",
+    "artifacts/gatgru/v05_selected_features_final/manifest.json": "09bca97718f4cc6a9257eefbcbb0b93c88d4f4fde6de77115bbcf8def83062b2",
+    "artifacts/gatgru/v05_selected_features_final/handoff_manifest.json": "50d407255771da6f86e3fd2aacd62c9908e98e706512feccd3210a9fd12e6765",
+    "configs/gatgru/graph_metadata.json": "96ee6e42ceb792606230ee6fe759279d5eeabb6b37bcdfa2e9ccaed51a838780",
+    "dataset/digital-twin-calibration-v2-official-v6-2-rsync/campaign_order.json": "db925e368ee45f504b4b9d483824b4bcefc799178c4259be18526a294021c274"
+  },
+  "archive": "results (8).zip",
+  "archive_entries": {
+    "digital_twin_rl/digital_twin.pt": "81b0bc68da595ba17d32f2597e2e186c88160f174a76c42c8fa1c7e5a0b4b39b",
+    "digital_twin_rl/digital_twin_params.json": "284a4b34d9153695f42f8d015b9cad33ac2b911fffb6e00bf0656247b468bef9",
+    "digital_twin_rl/window_p95_model.pt": "73df23306098becabd0e4f64d3830832cbded529525487978968bd534f9e0d31",
+    "digital_twin_rl/v116_action_aware_window_p95.pt": "e4830cb26e644e767051c171dcdd6e882816202c670a4a1cc7ec8fd93c909362",
+    "digital_twin_rl/inner_train_split.json": "acced7d85f2504e64782b7f1bbeb430677b3337f8f10820a1825dc8e325de277",
+    "digital_twin_rl/v119_research_decision.json": "05a46ca6bb887aed94977b16fab618e0fb72f5b890cfcb99f796484c9db2c3e2"
+  },
+  "forecast": {
+    "checkpoint_seed": 4,
+    "scalers": "Stored in the selected forecast checkpoint.",
+    "window_steps": 18,
+    "horizon_steps": 6,
+    "step_sec": 10
+  },
+  "data_policy": "D1 TRAIN calibration and fixed validation diagnostics only; sealed D1 TEST and P2 outcomes were not used."
+}

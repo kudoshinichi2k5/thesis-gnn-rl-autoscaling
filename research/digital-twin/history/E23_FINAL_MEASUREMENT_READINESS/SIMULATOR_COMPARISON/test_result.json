@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "groups": 6,
+  "analytical_fixtures": 4,
+  "factorial_comparisons": 36,
+  "physical_comparisons": 0
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "r31-partial-operation-accounting-v1",
+  "attempt_status": "FAILED_REMOTE_SAFETY_LAG",
+  "registered_arrival_end_epoch": 1796093481.7917285,
+  "partial_cut_epoch": 1796093139.4844656,
+  "stop_epoch": 1796093145.7933166,
+  "not_comparable_to_full_900s_hold": true,
+  "ingest": {
+    "quality_pass": false,
+    "violations": [
+      "censoring",
+      "scheduler_lag"
+    ],
+    "metrics": {
+      "throughput": 10.791922315194066,
+      "p95_ms": 467.6307530608028,
+      "error_fraction": 0.0
+    },
+    "http_starts": 2788,
+    "window_completions": 2781,
+    "window_successful_completions": 2781,
+    "completions": 2788,
+    "successful_completions": 2788,
+    "http_error_count": 0,
+    "timeout_count": 0,
+    "censored_count": 0,
+    "planned_sessions": 766,
+    "actual_session_starts": 766,
+    "missed_arrivals": 0,
+    "unfinished_sessions": 44,
+    "max_scheduler_lag_ms": 108.79178745437912,
+    "scheduler_lag_semantics": "dispatch_monotonic_minus_scheduled_monotonic_ms",
+    "max_concurrent_sessions": 49.0,
+    "endpoint_composition": {
+      "GET /": 1551,
+      "GET /cart": 234,
+      "GET /product/[id]": 603,
+      "POST /cart": 291,
+      "POST /setCurrency": 87,
+      "POST /cart/checkout": 22
+    },
+    "window": {
+      "warmup_end": 1796092881.7917285,
+      "measurement_start": 1796092881.7917285,
+      "measurement_end": 1796093139.4844656,
+      "arrival_stop": 1796093139.4844656,
+      "drain_end": 1796093145.7933166,
+      "completion_population": "throughput: completion window only; latency/error: start cohort observed through drain"
+    },
+    "unit": "HTTP operations/s"
+  },
+  "source_sha256": {
+    "client_requests.csv": "6caaacd67010eaa54758ba470c55d1e6315ada3edc4ea15d81301b2d5c97374d",
+    "sessions.csv": "01dab0c0ccc038e070586be6d6956a49af6873d85f0f018279cb7204672cccf8",
+    "dispatch_events.csv": "80fe5ff9a3e5ddfd71b5d6730c7579c452b493b44315d98aab4ff3b63642fc65",
+    "in_flight.csv": "5f35e689fa367ba73166c0c6a7cd9d79e3e3d26f0beeb7ed4db6661b1c00537a",
+    "safety_trigger.json": "37d73019d1049d280ce5fcaf8011ddf01b998a207788e22a89c3e1667b66c044"
+  }
+}
