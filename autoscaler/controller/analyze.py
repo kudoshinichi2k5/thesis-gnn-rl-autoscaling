@@ -1,4 +1,5 @@
-"""Analyze: GAT-GRU v05 dự báo rps_in và cpu_cores của 11 service cho t+1..t+6 (60 s tới).
+"""Analyze: GAT-GRU (fine-tune D1, khởi tạo từ v05 seed 4) dự báo rps_in và cpu_cores của 11 service
+cho t+1..t+6 (60 s tới).
 
 - Nạp checkpoint qua modeling-common/gatgru_inference.py (strict=True, scaler trong checkpoint).
 - Kiểm checksum của gói model và tự kiểm tra với fixture reference_input/reference_output.
@@ -104,8 +105,8 @@ class Forecaster:
 class ForecastErrorTracker:
     """MAE online của dự báo t+1 so với giá trị thực, trượt `maxlen` bước (mặc định 60 = 10 phút)."""
 
-    def __init__(self, services, targets, maxlen=60):
-        self.services, self.targets = services, targets
+    def __init__(self, targets, maxlen=60):
+        self.targets = targets
         self.pending = {}                                   # ts bước được dự báo -> [11, 2]
         self.errors = {t: deque(maxlen=maxlen) for t in targets}
 

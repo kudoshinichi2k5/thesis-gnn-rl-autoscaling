@@ -1,9 +1,11 @@
 # Thư viện của image controller. torch/numpy/pandas cố định đúng phiên bản trong
 # artifacts/gatgru/v05_selected_features_final/handoff_manifest.json (runtime đã kiểm chứng golden test).
+# stable-baselines3 / sb3-contrib đúng phiên bản huấn luyện PPO E80 (2.9.2); gymnasium đúng bản lưu checkpoint.
 numpy==2.5.4
 pandas==3.0.6
 requests
 kubernetes
 prometheus-client
-gymnasium
-stable-baselines3
+gymnasium==1.2.0
+stable-baselines3==2.9.2
+sb3-contrib==2.9.2

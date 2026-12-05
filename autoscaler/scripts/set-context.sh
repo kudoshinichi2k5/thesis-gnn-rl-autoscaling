@@ -2,7 +2,7 @@
 # Chuyển cụm sang một NGỮ CẢNH điều khiển để chạy kiểm tra so sánh. Chạy trên node-app (cần sudo).
 #
 #   bash set-context.sh hpa        --yes --hpa-manifest <FILE>  # HPA baseline từ manifest (để so sánh)
-#   bash set-context.sh autoscaler --yes [--allow-dummy]        # controller GAT-GRU + PPO, HPA tắt
+#   bash set-context.sh autoscaler --yes                        # controller GAT-GRU + PPO E80, HPA tắt
 #   bash set-context.sh off        --yes                        # không bộ điều khiển nào, mọi service 1 replica
 #   bash set-context.sh restore    --yes --snap <SNAP_DIR>      # về đúng trạng thái trong snapshot
 #
@@ -34,13 +34,12 @@ usage() {
 
 [[ $# -ge 1 ]] || usage
 CTX="$1"; shift
-YES=0; SNAP=""; HPA_MANIFEST=""; ALLOW_DUMMY=0
+YES=0; SNAP=""; HPA_MANIFEST=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --yes) YES=1; shift ;;
     --snap) SNAP="${2:?thiếu đường dẫn snapshot}"; shift 2 ;;
     --hpa-manifest) HPA_MANIFEST="${2:?thiếu đường dẫn manifest HPA}"; shift 2 ;;
-    --allow-dummy) ALLOW_DUMMY=1; shift ;;
     *) echo "Tham số không hợp lệ: $1" >&2; usage ;;
   esac
 done
@@ -133,12 +132,11 @@ case "$CTX" in
     ;;
   autoscaler)
     mode="gatgru-ppo"
-    allow="false"; [[ "$ALLOW_DUMMY" == "1" ]] && allow="true"
     k -n "$NS_AS" patch configmap "$POLICY_CM" --type merge \
-      -p "{\"data\":{\"mode\":\"${mode}\",\"scaled_services\":\"${SCALED_SERVICES}\",\"allow_active_with_dummy\":\"${allow}\"}}"
+      -p "{\"data\":{\"mode\":\"${mode}\",\"scaled_services\":\"${SCALED_SERVICES}\"}}"
     k -n "$NS_AS" scale deploy/"$CTRL" --replicas=1
     k -n "$NS_AS" rollout status deploy/"$CTRL" --timeout=180s
-    echo "Controller đang chạy (mode=${mode}, allow_active_with_dummy=${allow})"
+    echo "Controller đang chạy (mode=${mode}, PPO E80)"
     (( CONTROLLER_WARMUP_SEC > wait_sec )) && wait_sec="$CONTROLLER_WARMUP_SEC"
     ;;
   off)

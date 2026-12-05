@@ -9,11 +9,10 @@ notebooks/
 ├── gru/           # baseline temporal
 ├── comparison/    # so sánh dự báo trên frozen split
 ├── dynamics/      # hiệu chỉnh Digital Twin và phân tích action dynamics
-├── deployment_evaluation/  # so sánh HPA và autoscaler trên cùng trace
 └── rl/            # Digital Twin + PPO trên Kaggle
 ```
 
-`deployment_evaluation/` đọc kết quả kiểm tra ngắn trong `dataset/raw-eval/` (do `autoscaler/scripts/run-comparison.sh` tạo), không đọc `dataset/raw/`.
+Đối chứng HPA và autoscaler trên cụm không nằm ở đây: xem [`evaluation/`](../evaluation/README.md).
 
 Các notebook forecast đọc raw runs từ `dataset/raw/` và frozen split từ `dataset/splits.json`. Derived preprocessing cache và output của notebook baseline nằm trong `dataset/processed/<model>/`; checkpoint, prediction và metrics của các experiment có version nằm trong `artifacts/<model>/`.
 

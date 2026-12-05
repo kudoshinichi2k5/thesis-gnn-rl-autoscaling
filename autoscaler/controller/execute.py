@@ -35,18 +35,25 @@ class K8sClient:
         self.container = container
 
     def state(self, services) -> dict:
-        """-> {svc: {'replicas': spec, 'ready': ready, 'cpu_request': core/pod}}"""
+        """-> {svc: {'replicas': desired (spec), 'ready': readyReplicas, 'physical': số pod chưa kết thúc,
+                     'cpu_request': CPU request (core) của container ứng dụng}}
+
+        physical lấy status.replicas (pod đang tồn tại, kể cả chưa Ready), không nhỏ hơn ready: tương ứng
+        biến `physical` của bộ mô phỏng E80 (pod đã cấp phát).
+        """
         out = {}
         for d in self.apps.list_namespaced_deployment(self.ns).items:
             name = d.metadata.name
             if name not in services:
                 continue
             req = None
-            for c in d.spec.template.spec.containers:
-                if c.name == self.container and c.resources and c.resources.requests:
-                    req = parse_cpu(c.resources.requests.get("cpu"))
-            out[name] = {"replicas": int(d.spec.replicas or 0), "ready": int(d.status.ready_replicas or 0),
-                         "cpu_request": req}
+            app = [c for c in d.spec.template.spec.containers if c.name not in ("istio-proxy",)]
+            pick = next((c for c in app if c.name == self.container), app[0] if app else None)
+            if pick is not None and pick.resources and pick.resources.requests:
+                req = parse_cpu(pick.resources.requests.get("cpu"))
+            ready = int(d.status.ready_replicas or 0)
+            out[name] = {"replicas": int(d.spec.replicas or 0), "ready": ready,
+                         "physical": max(int(d.status.replicas or 0), ready), "cpu_request": req}
         missing = [s for s in services if s not in out]
         if missing:
             raise RuntimeError(f"Không thấy Deployment: {missing}")

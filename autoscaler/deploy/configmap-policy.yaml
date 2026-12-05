@@ -12,9 +12,10 @@ metadata:
   labels:
     part-of: gnn-rl-autoscaler
 data:
-  # shadow      : GAT-GRU dự báo -> PPO chọn Δ replica, KHÔNG scale (chỉ ghi log)
-  # gatgru-ppo  : GAT-GRU dự báo -> PPO chọn Δ replica -> lớp an toàn -> scale
-  # Thiếu dữ liệu (mất Prometheus, hoặc mất Jaeger jaeger_fail_cycles_before_hold chu kỳ): giữ nguyên replica
+  # shadow      : GAT-GRU dự báo -> PPO E80 chọn action (HOLD hoặc một service ±1), KHÔNG scale (chỉ ghi log)
+  # gatgru-ppo  : GAT-GRU dự báo -> mặt nạ action -> PPO E80 chọn action -> scale
+  # Thiếu dữ liệu (mất Prometheus, mất Jaeger jaeger_fail_cycles_before_hold chu kỳ, không có p95 Istio,
+  # CPU request khác hợp đồng E80): giữ nguyên replica
   mode: "shadow"
   namespace: "online-boutique"
   prometheus_url: "http://<OBS_IP>:9090"
@@ -27,31 +28,24 @@ data:
   history_steps: "18"
   restore_history_on_start: "true"
 
-  # 10 service được scale. Thứ tự này khớp observation_contract.json.
+  # 10 service được scale; phải cùng tập với observation_contract.json (thứ tự action lấy từ hợp đồng).
   scaled_services: "frontend,cartservice,checkoutservice,currencyservice,productcatalogservice,recommendationservice,adservice,emailservice,paymentservice,shippingservice"
   fixed_services: "redis-cart"
 
   min_replicas: "1"
   max_replicas: "15"
-  # Trần TỔNG số replica của 10 service được scale (không tính redis-cart). 10 x 15 = 150 pod
-  # không thể xếp vừa 2 worker. Giá trị 26 rút từ dataset: khi thu dữ liệu HPA muốn tới
-  # 33 replica nhưng chỉ 26 pod sẵn sàng cùng lúc, tức cụm hết chỗ.
-  # Đây là giá trị TƯƠNG ĐỐI: đo lại bằng "kubectl describe nodes" và chỉnh cùng giá trị ở
-  # observation_contract.json (replica_bounds.max_total).
-  max_total_replicas: "26"
-  # |Δ| tối đa mỗi quyết định của PPO. Phải khớp action space trong hợp đồng (Δ ∈ {-2..+2}).
-  max_step: "2"
-  scale_down_cooldown_sec: "120"
+  # Mỗi quyết định PPO E80 chỉ đổi MỘT service ±1; cooldown 90 s mỗi service nằm trong hợp đồng
+  # (cooldown_sec), không đặt ở đây để không lệch với lúc huấn luyện.
 
-  slo_latency_p95_ms: "300"
-  slo_error_rate: "0.01"
+  # p95 phía client cho observation E80: p95 Istio tại sidecar frontend, cửa sổ này (cần >= 2 lần scrape).
+  client_p95_window: "30s"
 
-  gatgru_checkpoint: "/models/gatgru/v05/gatgru_selected_model_seed_0.pt"
-  gatgru_dir: "/models/gatgru/v05"
-  ppo_policy: "/models/ppo/v00-dummy/policy.zip"
-  ppo_dir: "/models/ppo/v00-dummy"
-  # Chặn dùng PPO mẫu (training_meta.json có "dummy": true) ở chế độ gatgru-ppo.
-  allow_active_with_dummy: "false"
+  # GAT-GRU triển khai: fine-tune trên D1 TRAIN, khởi tạo từ v05 seed 4 (autoscaler/scripts/package_gatgru.py)
+  gatgru_checkpoint: "/models/gatgru/d1ft-v05s4/final_gatgru_finetuned.pt"
+  gatgru_dir: "/models/gatgru/d1ft-v05s4"
+  # PPO E80 (autoscaler/scripts/package_ppo.py)
+  ppo_policy: "/models/ppo/e80/policy.zip"
+  ppo_dir: "/models/ppo/e80"
 
   # Tên field manager khi PATCH deployments/scale. Nhờ đó managedFields của Deployment ghi
   # rõ controller là bên đã đặt spec.replicas (bằng chứng triển khai, xem collect-evidence.sh).

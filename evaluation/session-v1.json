@@ -1,0 +1,14 @@
+{
+  "session_id": "eval-session-v1",
+  "seed": 3001,
+  "slo_p95_ms": 500,
+  "window_sec": 30,
+  "drain_sec": 60,
+  "session": {"mean_actions": 5, "think_mean_sec": 2.0},
+  "phases": [
+    {"name": "P0",   "kind": "constant", "lambda_sessions": 1.5, "duration_sec": 600, "measured": false},
+    {"name": "NHPP", "kind": "scenario", "scenario": "nhpp", "seed": 2016, "duration_sec": 900, "measured": true},
+    {"name": "MMPP", "kind": "scenario", "scenario": "mmpp", "seed": 2030, "duration_sec": 900, "measured": true},
+    {"name": "P4",   "kind": "constant", "lambda_sessions": 1.5, "duration_sec": 600, "measured": true}
+  ]
+}

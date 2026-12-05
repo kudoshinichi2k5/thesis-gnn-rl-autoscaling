@@ -1,7 +1,8 @@
-"""Vòng lặp MAPE-K của controller autoscaler.
+"""Vòng lặp MAPE-K của controller autoscaler (GAT-GRU fine-tune + PPO E80).
 
-Mỗi step_sec (10 s):  Monitor (Prometheus + Jaeger) -> Analyze (GAT-GRU dự báo t+1..t+6)
-Mỗi decision_period_sec (30 s): Plan (PPO; giữ nguyên replica khi thiếu dữ liệu) -> lớp an toàn -> Execute
+Mỗi step_sec (10 s):  Monitor (Prometheus + Jaeger + p95 Istio) -> Analyze (GAT-GRU dự báo t+1..t+6)
+Mỗi decision_period_sec (30 s): Plan (observation 226 chiều -> mặt nạ action -> PPO E80 chọn HOLD hoặc
+một service ±1; giữ nguyên replica khi thiếu dữ liệu) -> Execute (PATCH deployments/scale)
 Knowledge: /metrics, /healthz, Decision Log JSONL trong decision_log_dir.
 
 Chạy trong pod:   python -m controller.main          (CONFIG_DIR=/config)
@@ -15,41 +16,49 @@ import signal
 import sys
 import time
 
+import numpy as np
+
 import forecast_data as fd
 
 from . import telemetry as tm
 from .analyze import Forecaster, ForecastErrorTracker, verify_checksums
 from .config import Policy, load_policy
-from .env import build_observation
-from .features import build_window
-from .plan import PPOPolicy, SafetyLayer
+from .env import ObservationBuilder, action_mask, decode_action, mask_string
+from .features import build_window, select
+from .plan import PPOPolicy, check_bounds
 
 log = logging.getLogger("autoscaler")
 
 
 class Controller:
-    def __init__(self, policy: Policy, monitor, k8s, forecaster: Forecaster, ppo: PPOPolicy | None = None,
+    def __init__(self, policy: Policy, monitor, k8s, forecaster: Forecaster, ppo: PPOPolicy,
                  decision_log: tm.DecisionLog | None = None, health: tm.Health | None = None):
+        if ppo is None:
+            raise RuntimeError("Controller cần PPO E80 đã nạp")
         self.p = policy
         self.monitor, self.k8s, self.fc, self.ppo = monitor, k8s, forecaster, ppo
+        self.contract = ppo.contract
+        if set(self.contract["scaled_services"]) != set(policy.scaled_services):
+            raise ValueError("scaled_services của hợp đồng PPO khác ConfigMap")
+        if policy.decision_period_sec != self.contract["decision_period_sec"]:
+            raise ValueError(f"decision_period_sec của ConfigMap ({policy.decision_period_sec}) khác hợp đồng PPO "
+                             f"({self.contract['decision_period_sec']})")
+        self.S = list(self.contract["all_services"])
+        self.C = list(self.contract["scaled_services"])
+        self.cooldown_sec = float(self.contract["cooldown_sec"])
+        self.builder = ObservationBuilder(self.contract, forecaster.node_features, forecaster.targets)
         self.dlog = decision_log
         self.health = health or tm.Health(stale_after=3 * policy.step_sec + 30)
-        self.safety = SafetyLayer(policy)
-        self.errors = ForecastErrorTracker(forecaster.services, forecaster.targets)
-        self.last_scale: dict[str, float] = {}
+        self.errors = ForecastErrorTracker(forecaster.targets)
+        # Cooldown của mặt nạ action phải sống qua lần khởi động lại: đọc lại từ Decision Log
+        self.last_scale: dict[str, float] = (decision_log.recent_scales(time.time(), self.cooldown_sec)
+                                             if decision_log else {})
         self.next_decision = 0.0
         self.jaeger_fail = 0
         self.arrays = None
         self.forecast = None
         self.quality: dict = {}
-        self.blocked_reason = None
-        if ppo is None:
-            raise RuntimeError(f"mode {policy.mode} cần PPO đã nạp")
-        if policy.mode == "gatgru-ppo" and ppo.dummy and not policy.allow_active_with_dummy:
-            self.blocked_reason = ("PPO mẫu (dummy) bị chặn ở chế độ active: "
-                                   "đặt allow_active_with_dummy=true nếu chỉ thử đường ống")
-        reasons = [self.blocked_reason] if self.blocked_reason else []
-        self.health.set(not reasons, reasons)
+        self.health.set(True, [])
 
     # ------------------------------------------------------------------ Monitor + Analyze
     def observe(self, now: float) -> None:
@@ -63,11 +72,13 @@ class Controller:
             self.errors.add_forecast(self.arrays.step_ts[-1], self.p.step_sec, self.forecast)
         except Exception as exc:  # noqa: BLE001  (giữ vòng lặp sống, ghi lý do)
             log.exception("Monitor/Analyze lỗi: %s", exc)
-            self.quality = {"prometheus_ok": False, "jaeger_ok": False, "error": str(exc)}
+            self.quality = {"prometheus_ok": False, "jaeger_ok": False, "istio_ok": False, "error": str(exc)}
             self.arrays, self.forecast = None, None
         self.jaeger_fail = 0 if self.quality.get("jaeger_ok") else self.jaeger_fail + 1
-        tm.DATA_OK.labels("prometheus").set(1 if self.quality.get("prometheus_ok") else 0)
-        tm.DATA_OK.labels("jaeger").set(1 if self.quality.get("jaeger_ok") else 0)
+        for src in ("prometheus", "jaeger", "istio"):
+            tm.DATA_OK.labels(src).set(1 if self.quality.get(f"{src}_ok") else 0)
+        if self.quality.get("client_p95_ms") is not None:
+            tm.CLIENT_P95.set(float(self.quality["client_p95_ms"]))
         if self.forecast is not None:
             for svc in self.p.scaled_services:
                 s = fd.SERVICES.index(svc)
@@ -81,69 +92,99 @@ class Controller:
         self.health.beat()
 
     # ------------------------------------------------------------------ Plan + Execute
-    def _policy_used(self) -> str:
-        # Thiếu dữ liệu (mất Prometheus, không có dự báo, hoặc mất Jaeger đủ số chu kỳ): giữ nguyên replica
-        if self.arrays is None or not self.quality.get("prometheus_ok") or self.forecast is None \
-                or self.jaeger_fail >= self.p.jaeger_fail_cycles_before_hold:
-            return "hold"
-        return "gatgru-ppo"                                      # shadow cũng tính quyết định PPO, không thực thi
+    def _hold_reason(self, state: dict) -> str | None:
+        """Thiếu dữ liệu hoặc cụm khác giả định huấn luyện: giữ nguyên replica (không có cơ chế dự phòng nào khác)."""
+        q = self.quality
+        if q.get("error"):
+            return f"lỗi Monitor/Analyze: {q['error']}"
+        if not q.get("prometheus_ok"):
+            return "mất dữ liệu Prometheus"
+        if self.jaeger_fail >= self.p.jaeger_fail_cycles_before_hold:
+            return f"mất Jaeger {self.jaeger_fail} chu kỳ"
+        if not q.get("istio_ok") or q.get("client_p95_ms") is None:
+            return f"không có p95 Istio của frontend ({q.get('note', '')})"
+        if self.arrays is None or self.forecast is None:
+            return "chưa có cửa sổ 18 bước hoặc dự báo GAT-GRU"
+        req = self.contract["app_cpu_request_per_pod"]
+        bad = [f"{s}={state[s]['cpu_request']}" for s in self.S
+               if state[s].get("cpu_request") is not None and abs(state[s]["cpu_request"] - float(req[s])) > 1e-9]
+        if bad:
+            return "CPU request của container ứng dụng khác hợp đồng E80: " + ", ".join(bad)
+        return None
 
     def decide(self, now: float) -> dict:
-        services = self.p.scaled_services
-        state = self.k8s.state(services)
-        current = {s: state[s]["replicas"] for s in services}
-        since = {s: now - self.last_scale.get(s, -1e9) for s in services}
-        used = self._policy_used()
-        record = {"ts": now, "mode": self.p.mode, "policy_used": used, "current": current,
-                  "quality": self.quality, "forecast_mae": self.errors.mae()}
+        S, C = self.S, self.C
+        state = self.k8s.state(S)
+        desired = np.array([state[s]["replicas"] for s in S], dtype=float)
+        ready = np.array([state[s]["ready"] for s in S], dtype=float)
+        physical = np.array([state[s]["physical"] for s in S], dtype=float)
+        cooldown = np.array([min(1.0, max(0.0, 1.0 - (now - self.last_scale.get(s, -1e18)) / self.cooldown_sec))
+                             for s in S])
+        reason = self._hold_reason(state)
+        used = "hold" if reason else "gatgru-ppo"
+        record = {"ts": now, "mode": self.p.mode, "policy_used": used, "hold_reason": reason,
+                  "quality": self.quality, "forecast_mae": self.errors.mae(),
+                  "client_p95_ms": self.quality.get("client_p95_ms"),
+                  "desired": {s: int(desired[i]) for i, s in enumerate(S)},
+                  "ready": {s: int(ready[i]) for i, s in enumerate(S)},
+                  "physical": {s: int(physical[i]) for i, s in enumerate(S)},
+                  "cooldown": {s: round(float(cooldown[S.index(s)]), 3) for s in C}}
+        notes = []
+        mask = None
+        if reason:
+            action = 0
+        else:
+            x, _ = select(self.arrays, self.fc.node_features, self.fc.edge_features)
+            obs, _ = self.builder.build(x, self.forecast, desired, ready, physical, cooldown,
+                                          self.quality["client_p95_ms"])
+            mask = action_mask(self.contract, desired, ready, physical, cooldown,
+                               self.p.min_replicas, self.p.max_replicas)
+            action, probs = self.ppo.act(obs, mask)
+            record.update({"observation": [round(float(v), 5) for v in obs],
+                           "action_mask": mask_string(mask),
+                           "action_probs": [round(float(v), 5) for v in probs]})
 
-        if used == "hold":
-            proposed, max_step = dict(current), 0
-        else:  # gatgru-ppo
-            obs = build_observation(self.ppo.contract, self.arrays, self.forecast, self.fc.targets,
-                                    current, since, self.p.slo_latency_p95_ms, self.p.slo_error_rate)
-            raw = self.ppo.deltas(obs)
-            proposed = {s: current[s] + raw.get(s, 0) for s in services}
-            max_step = self.p.max_step
-            record["observation"] = [round(float(x), 4) for x in obs]
-            record["action_raw"] = raw
-
-        final, notes = self.safety.apply(current, proposed, now, self.last_scale, max_step)
-        execute = self.p.mode != "shadow" and self.blocked_reason is None and used != "hold"
-        changed = {s: final[s] for s in services if final[s] != current[s]}
+        svc, delta = decode_action(self.contract, action)
+        desired_scaled = {s: int(desired[S.index(s)]) for s in C}
+        block = check_bounds(desired_scaled, svc, delta, self.p)
+        if block:
+            notes.append(f"bỏ action {action}: {block}")
+            svc, delta = None, 0
+        final = dict(desired_scaled)
+        if svc is not None:
+            final[svc] += delta
+        execute = self.p.mode != "shadow" and used != "hold" and svc is not None
         done, failed = {}, {}
         if execute:
-            for s, n in changed.items():
-                try:
-                    self.k8s.scale(s, n)
-                    self.last_scale[s] = now
-                    done[s] = n
-                    tm.SCALES.labels(s, "up" if n > current[s] else "down").inc()
-                except Exception as exc:  # noqa: BLE001
-                    log.error("PATCH scale %s thất bại: %s", s, exc)
-                    failed[s] = str(exc)
+            try:
+                self.k8s.scale(svc, final[svc])
+                self.last_scale[svc] = now
+                done[svc] = final[svc]
+                tm.SCALES.labels(svc, "up" if delta > 0 else "down").inc()
+            except Exception as exc:  # noqa: BLE001
+                log.error("PATCH scale %s thất bại: %s", svc, exc)
+                failed[svc] = str(exc)
 
-        for s in services:
-            tm.ACTION_RAW.labels(s).set(proposed[s] - current[s])
-            tm.ACTION.labels(s).set(final[s] - current[s])
+        for s in C:
+            tm.ACTION.labels(s).set(delta if s == svc else 0)
             tm.TARGET.labels(s).set(final[s])
-        tm.DECISIONS.labels(used, str(execute and bool(done)).lower()).inc()
+        tm.ACTION_INDEX.set(action)
+        tm.ACTION_ALLOWED.set(int(mask.sum()) if mask is not None else 1)
+        tm.DECISIONS.labels(used, str(bool(done)).lower()).inc()
 
         if self.forecast is not None:
-            j = self.fc.targets.index("cpu_cores")
-            k = self.fc.targets.index("rps_in")
-            record["forecast"] = {s: {"rps_t1": round(float(self.forecast[0, fd.SERVICES.index(s), k]), 3),
-                                      "rps_t6": round(float(self.forecast[-1, fd.SERVICES.index(s), k]), 3),
-                                      "cpu_max": round(float(self.forecast[:, fd.SERVICES.index(s), j].max()), 4)}
-                                  for s in services}
-        record.update({"proposed": proposed, "final": final, "notes": notes, "executed": execute,
-                       "scaled": done, "failed": failed,
-                       "blocked_reason": self.blocked_reason,
+            ti = {t: self.fc.targets.index(t) for t in ("rps_in", "cpu_cores")}
+            record["forecast"] = {s: {f"{t}_t{(h + 1) * self.p.step_sec}s": round(float(self.forecast[h, fd.SERVICES.index(s), ti[t]]), 4)
+                                      for h in self.contract["forecast"]["horizon_index"] for t in ti}
+                                  for s in C}
+        label = "HOLD" if svc is None else f"{'UP' if delta > 0 else 'DOWN'} {svc}"
+        record.update({"action": int(action), "action_label": label, "final": final, "notes": notes,
+                       "executed": execute and bool(done), "scaled": done, "failed": failed,
                        "data_step_last": self.arrays.step_ts[-1] if self.arrays is not None else None})
         if self.dlog:
             self.dlog.write(record)
-        log.info("quyết định [%s/%s] thay đổi=%s %s", self.p.mode, used, changed or "{}",
-                 "(thực thi)" if execute else "(không thực thi)")
+        log.info("quyết định [%s/%s] %s %s%s", self.p.mode, used, label,
+                 "(thực thi)" if record["executed"] else "(không thực thi)", f" — {reason}" if reason else "")
         return record
 
     def cycle(self, now: float) -> dict | None:
@@ -158,21 +199,23 @@ class Controller:
 
 
 def startup(policy: Policy):
-    """Kiểm tra gói model, nạp GAT-GRU và PPO. Lỗi ở đây làm pod khởi động thất bại."""
+    """Kiểm tra gói model, nạp GAT-GRU và PPO E80. Lỗi ở đây làm pod khởi động thất bại."""
     n = verify_checksums(policy.gatgru_dir)
     log.info("GAT-GRU: checksum %d file OK", n)
     fc = Forecaster(policy.gatgru_dir, policy.gatgru_checkpoint)
     st = fc.self_test()
-    log.info("GAT-GRU: self-test OK (max_abs_diff=%.2e), window=%d, horizon=%d", st["max_abs_diff"], fc.window, fc.horizon)
+    log.info("GAT-GRU: %s, self-test OK (max_abs_diff=%.2e), window=%d, horizon=%d",
+             fc.model_version, st["max_abs_diff"], fc.window, fc.horizon)
 
     ppo = PPOPolicy(policy.ppo_dir, policy.ppo_policy, fc.model_version)
-    log.info("PPO: %s (contract %s, dummy=%s)", policy.ppo_policy, ppo.contract["contract_id"], ppo.dummy)
-    if list(ppo.contract["scaled_services"]) != list(policy.scaled_services):
+    pt = ppo.self_test()
+    log.info("PPO: %s (contract %s), checksum %d file, self-test OK (%d mẫu, max_abs_diff=%.2e)",
+             ppo.version, ppo.contract["contract_id"], ppo.n_checked, pt["n"], pt["max_abs_diff"])
+    if set(ppo.contract["scaled_services"]) != set(policy.scaled_services):
         raise ValueError("scaled_services của PPO khác ConfigMap")
     b = ppo.contract["replica_bounds"]
-    if (b["min"], b["max"], b["max_total"], b.get("max_step", policy.max_step)) != (
-            policy.min_replicas, policy.max_replicas, policy.max_total_replicas, policy.max_step):
-        log.warning("replica_bounds của PPO %s khác ConfigMap; lớp an toàn dùng ConfigMap", b)
+    if (b["min"], b["max"]) != (policy.min_replicas, policy.max_replicas):
+        log.warning("replica_bounds của hợp đồng %s khác ConfigMap; mặt nạ action dùng ConfigMap", b)
     return fc, ppo
 
 
@@ -180,9 +223,9 @@ def main() -> int:
     logging.basicConfig(level=os.environ.get("LOG_LEVEL", "INFO"),
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s", stream=sys.stdout)
     policy = load_policy()
-    log.info("Chính sách: mode=%s, %d service, replica %d..%d, trần tổng %d, max_step %d",
+    log.info("Chính sách: mode=%s, %d service, replica %d..%d, p95 Istio cửa sổ %s",
              policy.mode, len(policy.scaled_services), policy.min_replicas, policy.max_replicas,
-             policy.max_total_replicas, policy.max_step)
+             policy.client_p95_window)
     health = tm.Health(stale_after=3 * policy.step_sec + 30)
     tm.serve(policy.http_port, health)
 
@@ -195,8 +238,9 @@ def main() -> int:
         monitor.min_bucket = int(time.time() // policy.step_sec) * policy.step_sec
     ctrl = Controller(policy, monitor, K8sClient(policy.namespace, policy.field_manager), fc, ppo,
                       tm.DecisionLog(policy.decision_log_dir), health)
-    tm.INFO.labels(policy.mode, "gatgru-ppo", ppo.contract["contract_id"], fc.model_version or "-",
-                   str(ppo.dummy).lower()).set(1)
+    if ctrl.last_scale:
+        log.info("Cooldown khôi phục từ Decision Log: %s", ctrl.last_scale)
+    tm.INFO.labels(policy.mode, ppo.contract["contract_id"], fc.model_version or "-", ppo.version).set(1)
 
     stop = {"flag": False}
     signal.signal(signal.SIGTERM, lambda *_: stop.update(flag=True))
