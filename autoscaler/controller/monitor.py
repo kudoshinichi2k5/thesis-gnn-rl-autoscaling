@@ -10,20 +10,23 @@ thúc ít nhất ingest_lag_sec giây, vì span Jaeger đến trễ.
 
 Jaeger được thu theo từng bước và lưu đệm: mỗi chu kỳ chỉ truy vấn bước mới (khoảng 10 request),
 không truy vấn lại cả cửa sổ. Prometheus truy vấn lại cả cửa sổ (12 query_range, rẻ).
+
+p95 phía client cho slot cuối của observation E80: p95 thời gian xử lý request tại sidecar Istio của
+frontend (reporter=destination), cửa sổ client_p95_window, tính tại cuối cửa sổ. Không có series Istio
+thì istio_ok=false (controller giữ nguyên replica); có series nhưng không có request thì p95 = 0.
 """
 from __future__ import annotations
 
 import csv
 import io
-import logging
+import math
 from dataclasses import dataclass, field
 
 import pandas as pd
+import requests
 
 import collect_metrics as cm
 import forecast_data as fd
-
-log = logging.getLogger("autoscaler.monitor")
 
 NODE_COLS = ["timestamp", "service"] + cm.NODE_FIELDS
 SVC_COLS = ["timestamp", "service", "request_count", "error_count", "latency_p50_ms", "latency_p95_ms"]
@@ -71,6 +74,47 @@ def edge_frame(edges: dict) -> pd.DataFrame:
                               for (ts, s, d), a in sorted(edges.items())])
 
 
+def istio_queries(ns: str, window: str, workload: str = "frontend") -> dict:
+    sel = f'reporter="destination",destination_workload_namespace="{ns}",destination_workload="{workload}"'
+    return {
+        "rps": f"sum(rate(istio_requests_total{{{sel}}}[{window}]))",
+        "p95": f"histogram_quantile(0.95, sum by (le) (rate(istio_request_duration_milliseconds_bucket{{{sel}}}[{window}])))",
+    }
+
+
+def _instant(base: str, query: str, at: int):
+    """-> float | None (None khi không có series hoặc giá trị không hữu hạn)."""
+    r = requests.get(f"{base.rstrip('/')}/api/v1/query", params={"query": query, "time": at}, timeout=30)
+    r.raise_for_status()
+    payload = r.json()
+    if payload.get("status") != "success":
+        raise RuntimeError(f"Prometheus trả {payload.get('status')}")
+    res = payload.get("data", {}).get("result", [])
+    if not res:
+        return None
+    v = float(res[0]["value"][1])
+    return v if math.isfinite(v) else None
+
+
+def istio_client_p95(base: str, ns: str, at: int, window: str) -> dict:
+    """-> {'istio_ok', 'client_p95_ms', 'frontend_istio_rps', 'note'}"""
+    q = istio_queries(ns, window)
+    try:
+        rps = _instant(base, q["rps"], at)
+        if rps is None:
+            return {"istio_ok": False, "client_p95_ms": None, "frontend_istio_rps": None,
+                    "note": "không có series istio_requests_total của frontend"}
+        if rps <= 0:
+            return {"istio_ok": True, "client_p95_ms": 0.0, "frontend_istio_rps": 0.0, "note": "không có request"}
+        p95 = _instant(base, q["p95"], at)
+        if p95 is None or p95 < 0:
+            return {"istio_ok": False, "client_p95_ms": None, "frontend_istio_rps": rps,
+                    "note": "có request nhưng không tính được p95 (thiếu histogram)"}
+        return {"istio_ok": True, "client_p95_ms": p95, "frontend_istio_rps": rps, "note": ""}
+    except Exception as exc:  # noqa: BLE001
+        return {"istio_ok": False, "client_p95_ms": None, "frontend_istio_rps": None, "note": f"lỗi truy vấn: {exc}"}
+
+
 class Monitor:
     def __init__(self, policy):
         self.p = policy
@@ -80,6 +124,7 @@ class Monitor:
         # restore_history_on_start=false: không thu các bước trước lúc controller khởi động,
         # nên phải chờ đủ cửa sổ (240 s) mới có dữ liệu hợp lệ.
         self.min_bucket = None
+        self.client_p95_fn = istio_client_p95          # thay được khi test
 
     def bounds(self, now: float) -> tuple[int, int]:
         end = int((now - self.p.ingest_lag_sec) // self.step) * self.step
@@ -128,4 +173,5 @@ class Monitor:
             "jaeger_new_buckets": len(todo),
             "jaeger_truncated_windows": truncated,
         }
+        quality.update(self.client_p95_fn(self.p.prometheus_url, self.p.namespace, end, self.p.client_p95_window))
         return Snapshot(start, end, self.step, node_frame(rows), svc_frame(inbound), edge_frame(edges), quality)

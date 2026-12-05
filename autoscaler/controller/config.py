@@ -26,16 +26,11 @@ DEFAULTS = {
     "fixed_services": "redis-cart",
     "min_replicas": "1",
     "max_replicas": "15",
-    "max_total_replicas": "26",
-    "max_step": "2",
-    "scale_down_cooldown_sec": "120",
-    "slo_latency_p95_ms": "300",
-    "slo_error_rate": "0.01",
-    "gatgru_checkpoint": "/models/gatgru/v05/gatgru_selected_model_seed_0.pt",
-    "gatgru_dir": "/models/gatgru/v05",
-    "ppo_policy": "/models/ppo/v00-dummy/policy.zip",
-    "ppo_dir": "/models/ppo/v00-dummy",
-    "allow_active_with_dummy": "false",
+    "client_p95_window": "30s",         # cửa sổ p95 Istio của frontend (slot client_qos của E80)
+    "gatgru_checkpoint": "/models/gatgru/d1ft-v05s4/final_gatgru_finetuned.pt",
+    "gatgru_dir": "/models/gatgru/d1ft-v05s4",
+    "ppo_policy": "/models/ppo/e80/policy.zip",
+    "ppo_dir": "/models/ppo/e80",
     "field_manager": "gnn-rl-autoscaler",
     "jaeger_fail_cycles_before_hold": "3",
     "decision_log_dir": "/decision-log",
@@ -55,7 +50,6 @@ def _list(v: str) -> list[str]:
 
 @dataclass
 class Policy:
-    raw: dict = field(repr=False)
     mode: str = "shadow"
     namespace: str = "online-boutique"
     prometheus_url: str = ""
@@ -71,16 +65,11 @@ class Policy:
     fixed_services: list = field(default_factory=list)
     min_replicas: int = 1
     max_replicas: int = 15
-    max_total_replicas: int = 26
-    max_step: int = 2
-    scale_down_cooldown_sec: int = 120
-    slo_latency_p95_ms: float = 300.0
-    slo_error_rate: float = 0.01
+    client_p95_window: str = "30s"
     gatgru_checkpoint: str = ""
     gatgru_dir: str = ""
     ppo_policy: str = ""
     ppo_dir: str = ""
-    allow_active_with_dummy: bool = False
     field_manager: str = "gnn-rl-autoscaler"
     jaeger_fail_cycles_before_hold: int = 3
     decision_log_dir: str = "/decision-log"
@@ -90,7 +79,6 @@ class Policy:
     def from_dict(cls, d: dict) -> "Policy":
         v = {**DEFAULTS, **{k: str(x) for k, x in d.items()}}
         p = cls(
-            raw=v,
             mode=v["mode"].strip(),
             namespace=v["namespace"].strip(),
             prometheus_url=v["prometheus_url"].strip(),
@@ -106,16 +94,11 @@ class Policy:
             fixed_services=_list(v["fixed_services"]),
             min_replicas=int(v["min_replicas"]),
             max_replicas=int(v["max_replicas"]),
-            max_total_replicas=int(v["max_total_replicas"]),
-            max_step=int(v["max_step"]),
-            scale_down_cooldown_sec=int(v["scale_down_cooldown_sec"]),
-            slo_latency_p95_ms=float(v["slo_latency_p95_ms"]),
-            slo_error_rate=float(v["slo_error_rate"]),
+            client_p95_window=v["client_p95_window"].strip(),
             gatgru_checkpoint=v["gatgru_checkpoint"].strip(),
             gatgru_dir=v["gatgru_dir"].strip(),
             ppo_policy=v["ppo_policy"].strip(),
             ppo_dir=v["ppo_dir"].strip(),
-            allow_active_with_dummy=_bool(v["allow_active_with_dummy"]),
             field_manager=v["field_manager"].strip(),
             jaeger_fail_cycles_before_hold=int(v["jaeger_fail_cycles_before_hold"]),
             decision_log_dir=v["decision_log_dir"].strip(),
@@ -136,8 +119,6 @@ class Policy:
             errs.append("một service vừa nằm trong scaled_services vừa trong fixed_services")
         if not self.scaled_services:
             errs.append("scaled_services rỗng")
-        if self.max_total_replicas < len(self.scaled_services) * self.min_replicas:
-            errs.append("max_total_replicas nhỏ hơn tổng min_replicas")
         if errs:
             raise ValueError("Chính sách không hợp lệ: " + "; ".join(errs))
 

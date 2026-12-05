@@ -20,9 +20,7 @@ import forecast_data as fd
 class WindowArrays:
     X: np.ndarray          # [history, 11, len(fd.NF)]  mọi feature nút ứng viên, đơn vị gốc
     E: np.ndarray          # [history, M, len(fd.EF)]
-    G: np.ndarray          # [history, len(fd.GF)]
     step_ts: list          # unix s đầu mỗi bước giữ lại
-    edges: list
 
 
 def build_window(snapshot, edges, history: int) -> WindowArrays:
@@ -37,9 +35,9 @@ def build_window(snapshot, edges, history: int) -> WindowArrays:
             df = g[(g.t >= 0) & (g.t < T)]
         r[k] = df
     edges = [tuple(e) for e in edges]
-    X, E, G, _ = fd.build_run_arrays(r, edges, correct_coverage=False)
+    X, E, _, _ = fd.build_run_arrays(r, edges, correct_coverage=False)
     step_ts = [snapshot.start + (fd.WARMUP_DROP + i) * snapshot.step for i in range(len(X))]
-    return WindowArrays(X[-history:], E[-history:], G[-history:], step_ts[-history:], edges)
+    return WindowArrays(X[-history:], E[-history:], step_ts[-history:])
 
 
 def select(arrays: WindowArrays, node_features, edge_features):

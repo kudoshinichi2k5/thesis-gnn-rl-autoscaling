@@ -1,8 +1,14 @@
-"""Hợp đồng quan sát/hành động của PPO và lớp Gymnasium bọc cụm thật.
+"""Hợp đồng PPO E80: observation 226 chiều, action Discrete(21) có mặt nạ.
 
-Theo cách của Agarwal et al. (IEEE TSC 2024): môi trường Gymnasium bọc chính hệ thống thật, nên cùng
-một hợp đồng dùng được cho cả huấn luyện và triển khai. Controller chỉ cần `build_observation` +
-`model.predict(obs)`; PPO nào huấn luyện đúng observation_contract.json đều thay vào được.
+Cài đặt lại đúng các hàm tham chiếu của notebook huấn luyện
+(notebooks/rl/E80_SINGLE_PREDICTIVE_CRITIC_REUSE_491520.ipynb, cell "reference_functions.py"):
+    build_raw_observation, policy_observation, causal_telemetry_history, append_client_qos,
+    build_action_mask.
+Test offline (autoscaler/tests/test_controller_offline.py) chạy chính các hàm trong notebook trên cùng
+dữ liệu và đối chiếu từng phần tử với cài đặt ở đây.
+
+Mọi mảng theo service dùng thứ tự `all_services` của hợp đồng (trùng thứ tự 11 nút của GAT-GRU);
+`scaled_services` (10 service, thứ tự của PPO) chọn ra bằng chỉ số CI.
 """
 from __future__ import annotations
 
@@ -18,130 +24,153 @@ class ContractError(ValueError):
     pass
 
 
-SINCE_CAP_SEC = 600.0
-
-
 def load_contract(path: str | Path) -> dict:
     c = json.loads(Path(path).read_text(encoding="utf-8"))
     validate_contract(c)
     return c
 
 
-def action_offset(contract: dict) -> int:
-    nvec = contract["action_space"]["nvec"]
-    k = nvec[0]
-    if any(n != k for n in nvec) or k % 2 == 0:
-        raise ContractError("action_space.nvec phải đều nhau và lẻ (vd. [5]*10)")
-    off = k // 2
-    if contract["action_space"].get("mapping") != f"delta = a - {off}":
-        raise ContractError(f"mapping phải là 'delta = a - {off}'")
-    return off
-
-
-# Cách tính từng feature quan sát được. Tên phải khớp observation_contract.json.
-def _node(name):
-    i = fd.NF.index(name)
-    return lambda ctx, s: float(ctx["x_last"][s, i])
-
-
-def _fc(target, k):
-    def f(ctx, s):
-        return float(ctx["forecast"][k - 1, s, ctx["target_idx"][target]])
-    return f
-
-
-PER_SERVICE = {
-    "cpu_util_request": _node("cpu_util_request"),
-    "latency_p95_ms": _node("latency_p95_ms"),
-    "error_rate": _node("error_rate"),
-    "rps_in": _node("rps_in"),
-    "cpu_cores": _node("cpu_cores"),
-    "replicas": lambda ctx, s: float(ctx["replicas"][fd.SERVICES[s]]),
-    "slo_violation": lambda ctx, s: float(
-        ctx["x_last"][s, fd.NF.index("latency_p95_ms")] > ctx["slo_ms"]
-        or ctx["x_last"][s, fd.NF.index("error_rate")] > ctx["slo_err"]),
-    "sec_since_last_scale": lambda ctx, s: float(min(ctx["since"][fd.SERVICES[s]], SINCE_CAP_SEC)),
-}
-for _k in range(1, 7):
-    PER_SERVICE[f"fc_rps_t{_k}"] = _fc("rps_in", _k)
-    PER_SERVICE[f"fc_cpu_t{_k}"] = _fc("cpu_cores", _k)
-
-GLOBAL = {
-    "e2e_latency_p95_ms": lambda ctx: float(ctx["g_last"][fd.GF.index("e2e_latency_p95_ms")]),
-    "e2e_error_rate": lambda ctx: float(ctx["g_last"][fd.GF.index("e2e_error_rate")]),
-    "e2e_rps": lambda ctx: float(ctx["g_last"][fd.GF.index("e2e_rps")]),
-    "total_replicas": lambda ctx: float(sum(ctx["replicas"].values())),
-}
-
-
 def validate_contract(c: dict) -> None:
-    unknown = [f for f in c["per_service_features"] if f not in PER_SERVICE]
-    unknown += [f for f in c["global_features"] if f not in GLOBAL]
-    if unknown:
-        raise ContractError(f"Hợp đồng có feature controller không biết tính: {unknown}")
-    dim = len(c["per_service_features"]) * len(c["scaled_services"]) + len(c["global_features"])
-    if dim != c["observation_dim"]:
-        raise ContractError(f"observation_dim={c['observation_dim']} nhưng tính được {dim}")
-    if len(c["action_space"]["nvec"]) != len(c["scaled_services"]):
-        raise ContractError("Số phần tử nvec khác số scaled_services")
-    bad = [s for s in c["scaled_services"] if s not in fd.SERVICES]
-    if bad:
-        raise ContractError(f"Service không có trong mô hình: {bad}")
-    action_offset(c)
+    errs = []
+    if list(c.get("all_services", [])) != list(fd.SERVICES):
+        errs.append("all_services khác thứ tự 11 nút của GAT-GRU (forecast_data.SERVICES)")
+    scaled = list(c.get("scaled_services", []))
+    if len(scaled) != 10 or not set(scaled) <= set(fd.SERVICES) or set(scaled) & set(c.get("fixed_services", [])):
+        errs.append("scaled_services phải gồm 10 service của mô hình, không trùng fixed_services")
+    if len(c.get("per_service_features", [])) != 6 or len(c.get("global_features", [])) != 5:
+        errs.append("cần 6 per_service_features và 5 global_features")
+    if len(c.get("obs_scale_105", [])) != 105 or not all(float(v) > 0 for v in c.get("obs_scale_105", [])):
+        errs.append("obs_scale_105 phải có 105 giá trị dương")
+    if c.get("observation_dim") != 226:
+        errs.append("observation_dim phải là 226")
+    a = c.get("action_space", {})
+    if a.get("type") != "Discrete" or a.get("n") != 1 + 2 * len(scaled):
+        errs.append("action_space phải là Discrete(1 + 2 x số scaled_services)")
+    f = c.get("forecast", {})
+    if f.get("targets_order") != ["cpu_cores", "rps_in"] or len(f.get("horizon_index", [])) != 2:
+        errs.append("forecast cần targets_order [cpu_cores, rps_in] và 2 horizon_index")
+    # Các giá trị dưới đây được cài cứng trong ObservationBuilder: hợp đồng phải khớp, không được lệch im lặng
+    if f.get("clip_min") != 0.0:
+        errs.append("forecast.clip_min phải là 0.0 (raw_base chặn dự báo tại 0)")
+    h = c.get("history", {})
+    if (h.get("blocks"), h.get("bins_per_block"), h.get("targets_order")) != (6, 3, ["cpu_cores", "rps_in"]):
+        errs.append("history phải là 6 khối x 3 bin, targets_order [cpu_cores, rps_in] (history() cài cứng)")
+    if c.get("decision_period_sec") != 30:
+        errs.append("decision_period_sec phải là 30 (chu kỳ quyết định lúc huấn luyện E80)")
+    req = c.get("app_cpu_request_per_pod", {})
+    if set(req) != set(fd.SERVICES) or not all(float(v) > 0 for v in req.values()):
+        errs.append("app_cpu_request_per_pod cần giá trị dương cho đủ 11 service")
+    if float(c.get("cooldown_sec", 0)) <= 0 or float(c.get("client_qos", {}).get("scale_ms", 0)) <= 0:
+        errs.append("cooldown_sec và client_qos.scale_ms phải dương")
+    if errs:
+        raise ContractError("Hợp đồng PPO không hợp lệ: " + "; ".join(errs))
 
 
-def build_observation(contract, arrays, forecast, targets, replicas, since, slo_ms, slo_err) -> np.ndarray:
-    """arrays: features.WindowArrays; forecast: [6, 11, 2]; replicas/since: {service: số}."""
-    ctx = {"x_last": arrays.X[-1], "g_last": arrays.G[-1], "forecast": forecast,
-           "target_idx": {t: i for i, t in enumerate(targets)},
-           "replicas": {s: replicas.get(s, 1) for s in fd.SERVICES},
-           "since": {s: since.get(s, SINCE_CAP_SEC) for s in fd.SERVICES},
-           "slo_ms": slo_ms, "slo_err": slo_err}
-    vals = []
-    for svc in contract["scaled_services"]:
-        s = fd.SERVICES.index(svc)
-        vals.extend(PER_SERVICE[f](ctx, s) for f in contract["per_service_features"])
-    vals.extend(GLOBAL[f](ctx) for f in contract["global_features"])
-    obs = np.asarray(vals, dtype=np.float32)
-    if not np.isfinite(obs).all():
-        raise ValueError("Observation có NaN/Inf")
-    return obs
+class ObservationBuilder:
+    """Dựng observation 226 chiều từ cửa sổ 18 bước (đúng feature của GAT-GRU) và trạng thái Deployment."""
+
+    def __init__(self, contract: dict, node_features: list, targets: list):
+        self.c = contract
+        self.S = list(contract["all_services"])
+        self.C = list(contract["scaled_services"])
+        self.CI = np.array([self.S.index(s) for s in self.C])
+        self.fe = self.S.index("frontend")
+        self.redis = self.S.index("redis-cart")
+        nf = list(node_features)
+        self.i_cpu, self.i_rps, self.i_p95 = nf.index("cpu_cores"), nf.index("rps_in"), nf.index("latency_p95_ms")
+        self.n_node_features = len(nf)
+        self.request = np.array([float(contract["app_cpu_request_per_pod"][s]) for s in self.S])
+        self.scale = np.asarray(contract["obs_scale_105"], dtype=np.float64)
+        self.signed = int(contract.get("signed_slot", 62))
+        self.h_idx = [int(h) for h in contract["forecast"]["horizon_index"]]
+        self.t_idx = [list(targets).index(t) for t in contract["forecast"]["targets_order"]]
+        # Thang của lịch sử telemetry: đúng thang dự báo (cpu: 65+4j, rps: 66+4j) như lúc huấn luyện
+        self.cpu_scale = np.array([self.scale[65 + 4 * j] for j in range(len(self.C))])
+        self.rps_scale = np.array([self.scale[66 + 4 * j] for j in range(len(self.C))])
+        self.qos_scale = float(contract["client_qos"]["scale_ms"])
+
+    def raw_base(self, x, forecast, desired, ready, physical, cooldown) -> np.ndarray:
+        """build_raw_observation(predictive=True): 105 giá trị thô."""
+        x = np.asarray(x, dtype=np.float32)
+        desired, ready, physical, cooldown = (np.asarray(a, dtype=float) for a in (desired, ready, physical, cooldown))
+        if x.shape != (18, len(self.S), self.n_node_features) or not np.isfinite(x).all():
+            raise ValueError(f"Cửa sổ GAT-GRU sai shape hoặc có NaN: {x.shape}")
+        for a in (desired, ready, physical, cooldown):
+            if a.shape != (len(self.S),) or not np.isfinite(a).all():
+                raise ValueError("Trạng thái Deployment sai shape hoặc có NaN")
+        if not (np.all(physical >= ready) and np.all((cooldown >= 0) & (cooldown <= 1))):
+            raise ValueError("Cần physical >= ready và cooldown trong [0, 1]")
+        cpu = np.maximum(x[-1, :, self.i_cpu], 0.)
+        util = cpu / np.maximum(self.request * physical, 1e-9)
+        rates = np.maximum(x[:, :, self.i_rps], 0.)
+        current, previous = rates[-3:].mean(axis=0), rates[-6:-3].mean(axis=0)
+        fe = self.fe
+        span_present = bool(rates[-1, fe] > 0)
+        span_p95 = max(0., float(x[-1, fe, self.i_p95])) if span_present else 0.
+        CI = self.CI
+        base = np.column_stack([util[CI], current[CI], desired[CI], ready[CI], physical[CI], cooldown[CI]]).ravel()
+        base = np.r_[base, current[fe], span_p95, current[fe] - previous[fe], util[self.redis],
+                     float(span_present)].astype(np.float32)
+        pred = np.asarray(forecast)
+        if pred.shape != (6, len(self.S), 2) or not np.isfinite(pred).all():
+            raise ValueError(f"Dự báo GAT-GRU sai shape hoặc có NaN: {pred.shape}")
+        out = np.array([pred[h, i, k] for i in CI for h in self.h_idx for k in self.t_idx], dtype=np.float32)
+        return np.r_[base, np.maximum(out, 0.)].astype(np.float32)
+
+    def policy_observation(self, raw) -> np.ndarray:
+        raw = np.asarray(raw, dtype=np.float64)
+        if raw.shape != self.scale.shape or not np.isfinite(raw).all() or np.any(np.delete(raw, self.signed) < 0):
+            raise ValueError("Observation thô sai shape, có NaN, hoặc có giá trị âm ngoài slot xu hướng")
+        return (np.sign(raw) * np.log1p(np.abs(raw) / self.scale)).astype(np.float32)
+
+    def history(self, x) -> np.ndarray:
+        """causal_telemetry_history: 6 khối 30 s x 10 service x (cpu, rps)."""
+        x = np.asarray(x, dtype=np.float64)
+        ci = self.CI
+        cpu = np.maximum(x[:, ci, self.i_cpu], 0.).reshape(6, 3, len(ci)).mean(axis=1) / self.cpu_scale
+        rps = np.maximum(x[:, ci, self.i_rps], 0.).reshape(6, 3, len(ci)).mean(axis=1) / self.rps_scale
+        return np.log1p(np.stack([cpu, rps], axis=-1)).reshape(-1).astype(np.float32)
+
+    def client_qos(self, p95_ms) -> np.float32:
+        v = float(p95_ms)
+        if not np.isfinite(v) or v < 0:
+            raise ValueError("p95 phía client không hợp lệ hoặc không có")
+        return np.float32(np.log1p(v / self.qos_scale))
+
+    def build(self, x, forecast, desired, ready, physical, cooldown, client_p95_ms):
+        """-> (obs[226], raw[105])"""
+        raw = self.raw_base(x, forecast, desired, ready, physical, cooldown)
+        obs = np.r_[self.policy_observation(raw), self.history(x), self.client_qos(client_p95_ms)].astype(np.float32)
+        if obs.shape != (self.c["observation_dim"],) or not np.isfinite(obs).all():
+            raise ValueError("Observation có NaN/Inf hoặc sai số chiều")
+        return obs, raw
 
 
-try:  # Gymnasium chỉ cần khi chạy trong image (đã cài) hoặc khi huấn luyện online
-    import gymnasium as gym
-    from gymnasium import spaces
+def action_mask(contract, desired, ready, physical, cooldown, min_replicas, max_replicas) -> np.ndarray:
+    """build_action_mask của notebook (pod_budget=None như lúc huấn luyện: không có trần tổng), thêm trần
+    max_replicas mỗi service chỉ có khi triển khai. Chỉ ràng buộc khả thi, không ưu tiên action nào."""
+    S, C = list(contract["all_services"]), list(contract["scaled_services"])
+    CI = [S.index(s) for s in C]
+    desired, ready, physical, cooldown = (np.asarray(a, dtype=float) for a in (desired, ready, physical, cooldown))
+    m = np.zeros(1 + 2 * len(C), dtype=bool)
+    m[0] = True
+    for j, i in enumerate(CI):
+        stable = desired[i] == ready[i] == physical[i] and cooldown[i] <= 1e-9
+        m[1 + 2 * j] = stable and desired[i] > min_replicas
+        m[2 + 2 * j] = stable and desired[i] < max_replicas
+    return m
 
-    class ClusterEnv(gym.Env):
-        """Môi trường Gymnasium bọc cụm thật (dùng cho huấn luyện/tinh chỉnh online sau này).
 
-        observe_fn() -> (obs, info);  act_fn(deltas: dict) -> None (đi qua lớp an toàn của controller).
-        Phần thưởng theo README §5.3: -λ_slo·SLOviol - λ_res·replica/ngân sách - λ_stab·|Δ|.
-        """
+def decode_action(contract, action: int):
+    """-> (service | None, delta). 0 = HOLD; 1+2j = DOWN; 2+2j = UP."""
+    a = int(action)
+    C = list(contract["scaled_services"])
+    if not 0 <= a < 1 + 2 * len(C):
+        raise ValueError(f"Action {a} ngoài khoảng")
+    if a == 0:
+        return None, 0
+    return C[(a - 1) // 2], (1 if a % 2 == 0 else -1)
 
-        metadata = {"render_modes": []}
 
-        def __init__(self, contract, observe_fn, act_fn, budget, lam=(5.0, 0.5, 0.2)):
-            super().__init__()
-            self.contract = contract
-            self.offset = action_offset(contract)
-            self.observation_space = spaces.Box(-np.inf, np.inf, (contract["observation_dim"],), np.float32)
-            self.action_space = spaces.MultiDiscrete(contract["action_space"]["nvec"])
-            self.observe_fn, self.act_fn, self.budget, self.lam = observe_fn, act_fn, budget, lam
-
-        def reset(self, *, seed=None, options=None):
-            super().reset(seed=seed)
-            return self.observe_fn()
-
-        def step(self, action):
-            deltas = {s: int(a) - self.offset for s, a in zip(self.contract["scaled_services"], action)}
-            self.act_fn(deltas)
-            obs, info = self.observe_fn()
-            viol = float(info.get("slo_violation", 0.0))
-            rep = float(info.get("total_replicas", 0.0))
-            stab = sum(abs(d) for d in deltas.values()) / (len(deltas) * self.offset)
-            l1, l2, l3 = self.lam
-            reward = -l1 * viol - l2 * rep / self.budget - l3 * stab
-            return obs, reward, False, False, info
-except ImportError:  # pragma: no cover
-    ClusterEnv = None
+def mask_string(mask) -> str:
+    return "".join("1" if v else "0" for v in mask)

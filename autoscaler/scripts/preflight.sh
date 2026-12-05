@@ -58,19 +58,29 @@ build)
     fail "không thấy SSH key $KEY (hỏi team cách cấp key)"
   fi
   check_disk "."
-  [[ -f artifacts/gatgru/v05_selected_features_final/gatgru_selected_model_seed_0.pt ]] \
-    && ok "có checkpoint GAT-GRU seed_0" || fail "thiếu artifacts/gatgru/v05_selected_features_final/gatgru_selected_model_seed_0.pt (sai nhánh, hoặc đang đứng sai thư mục)"
+  # Triển khai: bản fine-tune; v05 seed 4 (gốc khởi tạo, kiểm nguồn gốc) và seed 0 (test đầu-cuối Bước 4.1)
+  for f in artifacts/gatgru/d1_finetuned_candidate/final_gatgru_finetuned.pt \
+           artifacts/gatgru/v05_selected_features_final/gatgru_selected_model_seed_4.pt \
+           artifacts/gatgru/v05_selected_features_final/gatgru_selected_model_seed_0.pt \
+           artifacts/gatgru/v05_selected_features_final/reference_input.npz; do
+    [[ -f "$f" ]] && ok "có $f" || fail "thiếu $f (sai nhánh, hoặc đang đứng sai thư mục)"
+  done
   [[ -f configs/gatgru/graph_metadata.json ]] \
     && ok "có configs/gatgru/graph_metadata.json" || fail "thiếu configs/gatgru/graph_metadata.json"
   [[ -f dataset/processed/gatgru/runs_raw.npz ]] \
     && ok "có dataset/processed/gatgru/runs_raw.npz (cho test offline)" \
     || warn "thiếu dataset/processed/gatgru/runs_raw.npz: không có trong Git, chép từ máy huấn luyện trước Bước 4.1"
-  [[ -f autoscaler/rl/observation_contract.json ]] && ok "có autoscaler/rl/observation_contract.json" || fail "thiếu autoscaler/rl/observation_contract.json"
+  for f in autoscaler/rl/observation_contract.json autoscaler/rl/structured_actor.py \
+           artifacts/rl/e80/ppo_e80_predictive_seed2028_step491520.zip \
+           notebooks/rl/E80_SINGLE_PREDICTIVE_CRITIC_REUSE_491520.ipynb; do
+    [[ -f "$f" ]] && ok "có $f" || fail "thiếu $f (sai nhánh, hoặc đang đứng sai thư mục)"
+  done
   if [[ -f autoscaler/controller/main.py ]]; then ok "có autoscaler/controller/main.py"; else fail "thiếu autoscaler/controller/main.py (sai nhánh hoặc sai thư mục)"; fi
   [[ -d .venv ]] && ok "có .venv" || warn "chưa có .venv (python3 -m venv .venv)"
   if [[ -x .venv/bin/python ]]; then
-    .venv/bin/python -c 'import torch, stable_baselines3, gymnasium' 2>/dev/null \
-      && ok "venv có torch, stable-baselines3, gymnasium" || fail "venv thiếu thư viện (pip install -r modeling-common/requirements-ml.txt stable-baselines3 gymnasium prometheus-client)"
+    .venv/bin/python -c 'import torch, stable_baselines3, sb3_contrib, gymnasium' 2>/dev/null \
+      && ok "venv có torch, stable-baselines3, sb3-contrib, gymnasium" \
+      || fail "venv thiếu thư viện (pip install -r modeling-common/requirements-ml.txt gymnasium==1.2.0 stable-baselines3==2.9.2 sb3-contrib==2.9.2 prometheus-client)"
   fi
   ;;
 
@@ -87,7 +97,7 @@ node-app)
   [[ "$n_dep" -ge 11 && "$n_rdy" == "$n_dep" ]] && ok "$n_rdy/$n_dep Deployment sẵn sàng" || fail "Deployment sẵn sàng $n_rdy/$n_dep (kỳ vọng 11/11)"
   pend="$(k -n "$NS_APP" get pods --no-headers 2>/dev/null | awk '$3=="Pending"' | wc -l)"
   [[ "$pend" == "0" ]] && ok "không có pod Pending trong $NS_APP" || warn "$pend pod Pending trong $NS_APP (cụm có thể đã hết chỗ)"
-  # Quy ước: HPA mặc định TẮT; chỉ bật trong ngữ cảnh hpa của kiểm tra ngắn (set-context.sh hpa).
+  # Quy ước: HPA mặc định TẮT; chỉ bật trong phiên HPA của đối chứng (set-context.sh hpa).
   n_hpa="$(k -n "$NS_APP" get hpa --no-headers 2>/dev/null | wc -l)"
   if (( n_hpa == 0 )); then
     ok "HPA đang tắt (trạng thái mặc định)"
@@ -115,6 +125,15 @@ node-app)
   if [[ -n "${OBS_IP:-}" ]]; then
     check_http "Prometheus" "http://${OBS_IP}:9090/-/ready"
     check_http "Jaeger" "http://${OBS_IP}:16686/api/services"
+    # PPO E80 cần p95 phía client: controller lấy p95 Istio tại sidecar frontend (reporter=destination).
+    q='count(istio_request_duration_milliseconds_bucket{reporter="destination",destination_workload_namespace="'"$NS_APP"'",destination_workload="frontend"})'
+    n_istio="$(curl -fsS --max-time 10 -G "http://${OBS_IP}:9090/api/v1/query" --data-urlencode "query=$q" 2>/dev/null \
+      | python3 -c 'import json,sys; r=json.load(sys.stdin)["data"]["result"]; print(int(float(r[0]["value"][1])) if r else 0)' 2>/dev/null || echo 0)"
+    if (( n_istio > 0 )); then
+      ok "Prometheus có histogram Istio của frontend ($n_istio series): controller lấy được p95 client"
+    else
+      fail "Prometheus không có istio_request_duration_milliseconds_bucket của frontend: controller E80 sẽ luôn hold (kiểm tra job scrape Istio)"
+    fi
   else
     warn "chưa đặt OBS_IP: bỏ qua kiểm tra Prometheus/Jaeger (OBS_IP=<fixed IP node-observability>)"
   fi
@@ -122,8 +141,8 @@ node-app)
 
 loadgen)
   echo "== Kiểm tra node-loadgen =="
-  [[ -f "$HOME/load-testing/run-scenario.sh" ]] && ok "có ~/load-testing/run-scenario.sh" || fail "chưa rsync load-testing/ lên loadgen"
-  [[ -f "$HOME/load-testing/node-ips.env" ]] && ok "có node-ips.env" || fail "thiếu ~/load-testing/node-ips.env"
+  # evaluation/ (run-comparison.sh tự rsync lên ~/evaluation) chỉ cần node-ips.env có sẵn từ lúc thu dataset.
+  [[ -f "$HOME/load-testing/node-ips.env" ]] && ok "có ~/load-testing/node-ips.env" || fail "thiếu ~/load-testing/node-ips.env"
   if [[ -f "$HOME/load-testing/node-ips.env" ]]; then
     # shellcheck disable=SC1091
     source "$HOME/load-testing/node-ips.env"
@@ -133,17 +152,22 @@ loadgen)
     if [[ -n "${NODE_OBSERVABILITY_FIXED_IP:-}" ]]; then
       check_http "Prometheus" "http://${NODE_OBSERVABILITY_FIXED_IP}:9090/-/ready"
       check_http "Jaeger" "http://${NODE_OBSERVABILITY_FIXED_IP}:16686/api/services"
+      # evaluation/export_instances.py đếm pod Ready; thiếu series này thì dùng replicas_available.
+      n_ready="$(curl -fsS --max-time 10 -G "http://${NODE_OBSERVABILITY_FIXED_IP}:9090/api/v1/query" \
+        --data-urlencode 'query=count(kube_deployment_status_replicas_ready{namespace="online-boutique"})' 2>/dev/null \
+        | python3 -c 'import json,sys; r=json.load(sys.stdin)["data"]["result"]; print(int(float(r[0]["value"][1])) if r else 0)' 2>/dev/null || echo 0)"
+      (( n_ready > 0 )) && ok "Prometheus có kube_deployment_status_replicas_ready ($n_ready Deployment)" \
+        || warn "Prometheus không có kube_deployment_status_replicas_ready: đối chứng sẽ đếm instance bằng replicas_available"
     fi
   fi
-  have python3 && ok "python3: $(python3 --version 2>&1) (Ubuntu 22.04: 3.10, đủ cho Locust và collect_metrics.py)" || fail "chưa cài python3"
+  have python3 && ok "python3: $(python3 --version 2>&1) (Ubuntu 22.04: 3.10, đủ cho Locust)" || fail "chưa cài python3"
   # "import venv" luôn thành công trên Ubuntu; thiếu gói python3-venv thì thiếu ensurepip và tạo venv sẽ lỗi.
-  if [[ -x "$HOME/load-testing/.venv/bin/locust" ]]; then
-    ok "đã có Locust venv nên không cần python3-venv"
+  if [[ -x "$HOME/evaluation-venv/bin/locust" ]]; then
+    ok "đã có ~/evaluation-venv (Locust) nên không cần python3-venv"
   else
-    python3 -c 'import ensurepip' 2>/dev/null && ok "python3-venv có sẵn (tạo được Locust venv)" \
-      || fail "thiếu python3-venv: sudo apt-get install -y python3-venv (run-scenario.sh cần để tạo Locust venv)"
+    python3 -c 'import ensurepip' 2>/dev/null && ok "python3-venv có sẵn (run-session.sh tự tạo ~/evaluation-venv ở lần đầu)" \
+      || fail "thiếu python3-venv: sudo apt-get install -y python3-venv (run-session.sh cần để tạo venv Locust)"
   fi
-  [[ -x "$HOME/load-testing/.venv/bin/locust" ]] && ok "Locust venv sẵn sàng" || warn "chưa có Locust venv (run-scenario.sh sẽ tự tạo ở lần đầu)"
   check_disk "$HOME"
   have rsync && ok "rsync có sẵn (chuyển kết quả về repo)" || warn "chưa cài rsync (sudo apt-get install -y rsync): cần để chuyển kết quả về repo"
   ;;
