@@ -82,3 +82,4 @@ Desktop.ini
 !/artifacts/rl/e89/
 /artifacts/rl/e89/*
 !/artifacts/rl/e89/ppo_e89_gat_gru_seed2027_step491520.zip
+!/artifacts/rl/e89/ppo_e89_reactive_seed2027_step491520.zip
