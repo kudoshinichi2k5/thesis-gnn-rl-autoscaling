@@ -1,0 +1,137 @@
+{
+  "folds": [
+    {
+      "best_val_mae_scaled": 0.10317937284708023,
+      "fit_executions": [
+        "294e916740b8975d3498",
+        "36a2426ee8d787dc2ae3",
+        "37bac30acf5e38fa82af",
+        "757704ff4222a6ff69c2",
+        "83a33ae482badedbf14d",
+        "8928a94fc5d7b48f95e7",
+        "f44a52f17e188be177d9"
+      ],
+      "fold": 0,
+      "inner_validation_execution": "1dd565e9b789d6b6cb22",
+      "outer_development_mae": {
+        "cpu_cores_30s_mae": 0.01310042105615139,
+        "cpu_cores_60s_mae": 0.018676096573472023,
+        "rps_in_30s_mae": 0.9488602876663208,
+        "rps_in_60s_mae": 1.076011061668396
+      },
+      "outer_test_executions": [
+        "0be3821898ff1bf27850",
+        "2f99bf4a758a62afec6e",
+        "6d7faf50c2a8d157c951"
+      ],
+      "selected_epochs": 13
+    },
+    {
+      "best_val_mae_scaled": 0.10401047021150589,
+      "fit_executions": [
+        "0be3821898ff1bf27850",
+        "294e916740b8975d3498",
+        "2f99bf4a758a62afec6e",
+        "36a2426ee8d787dc2ae3",
+        "37bac30acf5e38fa82af",
+        "6d7faf50c2a8d157c951",
+        "83a33ae482badedbf14d",
+        "8928a94fc5d7b48f95e7"
+      ],
+      "fold": 1,
+      "inner_validation_execution": "1dd565e9b789d6b6cb22",
+      "outer_development_mae": {
+        "cpu_cores_30s_mae": 0.011934960260987282,
+        "cpu_cores_60s_mae": 0.01813512109220028,
+        "rps_in_30s_mae": 0.7607943415641785,
+        "rps_in_60s_mae": 0.9310933351516724
+      },
+      "outer_test_executions": [
+        "757704ff4222a6ff69c2",
+        "f44a52f17e188be177d9"
+      ],
+      "selected_epochs": 13
+    },
+    {
+      "best_val_mae_scaled": 0.13255508244037628,
+      "fit_executions": [
+        "0be3821898ff1bf27850",
+        "294e916740b8975d3498",
+        "36a2426ee8d787dc2ae3",
+        "37bac30acf5e38fa82af",
+        "6d7faf50c2a8d157c951",
+        "757704ff4222a6ff69c2",
+        "83a33ae482badedbf14d",
+        "f44a52f17e188be177d9"
+      ],
+      "fold": 2,
+      "inner_validation_execution": "2f99bf4a758a62afec6e",
+      "outer_development_mae": {
+        "cpu_cores_30s_mae": 0.012375878170132637,
+        "cpu_cores_60s_mae": 0.016467157751321793,
+        "rps_in_30s_mae": 0.7308298349380493,
+        "rps_in_60s_mae": 0.8733010292053223
+      },
+      "outer_test_executions": [
+        "1dd565e9b789d6b6cb22",
+        "8928a94fc5d7b48f95e7"
+      ],
+      "selected_epochs": 14
+    },
+    {
+      "best_val_mae_scaled": 0.11511750519275665,
+      "fit_executions": [
+        "0be3821898ff1bf27850",
+        "1dd565e9b789d6b6cb22",
+        "2f99bf4a758a62afec6e",
+        "6d7faf50c2a8d157c951",
+        "757704ff4222a6ff69c2",
+        "83a33ae482badedbf14d",
+        "8928a94fc5d7b48f95e7",
+        "f44a52f17e188be177d9"
+      ],
+      "fold": 3,
+      "inner_validation_execution": "37bac30acf5e38fa82af",
+      "outer_development_mae": {
+        "cpu_cores_30s_mae": 0.014649237506091595,
+        "cpu_cores_60s_mae": 0.01872844249010086,
+        "rps_in_30s_mae": 1.0018304586410522,
+        "rps_in_60s_mae": 1.1027681827545166
+      },
+      "outer_test_executions": [
+        "294e916740b8975d3498",
+        "36a2426ee8d787dc2ae3"
+      ],
+      "selected_epochs": 11
+    },
+    {
+      "best_val_mae_scaled": 0.1128881424665451,
+      "fit_executions": [
+        "0be3821898ff1bf27850",
+        "1dd565e9b789d6b6cb22",
+        "294e916740b8975d3498",
+        "2f99bf4a758a62afec6e",
+        "6d7faf50c2a8d157c951",
+        "757704ff4222a6ff69c2",
+        "8928a94fc5d7b48f95e7",
+        "f44a52f17e188be177d9"
+      ],
+      "fold": 4,
+      "inner_validation_execution": "36a2426ee8d787dc2ae3",
+      "outer_development_mae": {
+        "cpu_cores_30s_mae": 0.015274368226528168,
+        "cpu_cores_60s_mae": 0.021021412685513496,
+        "rps_in_30s_mae": 1.0726168155670166,
+        "rps_in_60s_mae": 1.264533519744873
+      },
+      "outer_test_executions": [
+        "37bac30acf5e38fa82af",
+        "83a33ae482badedbf14d"
+      ],
+      "selected_epochs": 12
+    }
+  ],
+  "note": "outer folds are development, not independent evaluation",
+  "selected_epochs": 13,
+  "selection_rule": "median epoch at minimum inner validation MAE, across five historical grouped folds"
+}

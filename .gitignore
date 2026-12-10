@@ -77,3 +77,9 @@ Desktop.ini
 
 # Frozen E80 handoff checkpoint only.
 !/artifacts/rl/e80/ppo_e80_predictive_seed2028_step491520.zip
+
+# Frozen E89 thesis checkpoint only.
+!/artifacts/rl/e89/
+/artifacts/rl/e89/*
+!/artifacts/rl/e89/ppo_e89_gat_gru_seed2027_step491520.zip
+!/artifacts/rl/e89/ppo_e89_reactive_seed2027_step491520.zip
