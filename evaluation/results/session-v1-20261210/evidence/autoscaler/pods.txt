@@ -1,0 +1,2 @@
+NAME                                READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+gnn-rl-autoscaler-7659f8bf9-dwnps   1/1     Running   0          23h   10.244.0.47   node-app   <none>           <none>

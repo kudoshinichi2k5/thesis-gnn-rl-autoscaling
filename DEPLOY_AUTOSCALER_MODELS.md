@@ -27,7 +27,7 @@ Mọi máy đều là **Ubuntu 22.04** (`python3` mặc định là 3.10). Nhãn
 
 | Nhãn | Máy | Vai trò | Python |
 |---|---|---|---|
-| `[build]` | Máy build (Ubuntu Server, có Docker, chứa repo) | Tạo model, test offline, build image, điều phối đối chứng qua SSH, tính chỉ số | **3.12** trong `.venv` (Bước 1.1) |
+| `[build]` | Máy build (Ubuntu Server, có Docker, chứa repo) | Tạo model, test offline, build image, chép `evaluation/` lên loadgen, chạy notebook đánh giá đối chứng | **3.12** trong `.venv` (Bước 1.1) |
 | `[app]` | `node-app` (control-plane K3s) | Chạy `kubectl`, chứa image và pod controller | `python3` 3.10 có sẵn (chỉ dùng thư viện chuẩn); controller chạy 3.12 **trong image** |
 | `[loadgen]` | `node-loadgen` | Phát tải bằng Locust, ghi từng request, xuất số pod | `python3` 3.10 kèm gói `python3-venv` |
 | `[obs]` | `node-observability` | Prometheus, Jaeger | không dùng |
@@ -40,9 +40,9 @@ Không cài Python 3.12 lên các node.
 |---|---|---|---|
 | `node-app` | `autoscaler/scripts/` → `~/autoscaler-scripts/` (Bước 1.3) | `~/snapshots/pre-autoscaler-<thời_điểm>/` | `snapshots/` (chỉ chuyển **sau Bước 11**) |
 | | `bundle/` → `~/autoscaler-bundle/` (Bước 5, 9) | `~/evaluation-evidence/<tag>/<bộ_điều_khiển>/` | `evaluation/results/<tag>/evidence/` |
-| | `k8s-manifests/hpa/hpa-online-boutique.yaml` (đổi `maxReplicas` thành 15) → `~/evaluation-hpa-baseline.yaml` (tự động, Bước 10.2) | | |
+| | `k8s-manifests/hpa/hpa-online-boutique.yaml` (đổi `maxReplicas` thành 15) → `~/evaluation-hpa-baseline.yaml` (Bước 10.1) | | |
 | `node-loadgen` | `~/load-testing/node-ips.env` có sẵn từ lúc thu dataset (`FRONTEND_URL`, `NODE_OBSERVABILITY_FIXED_IP`) | | |
-| | `evaluation/` → `~/evaluation/` (tự động, Bước 10.2) | `~/evaluation-results/<tag>/<bộ_điều_khiển>/` | `evaluation/results/<tag>/` |
+| | `evaluation/` → `~/evaluation/` (Bước 10.1) | `~/evaluation-results/<tag>/<bộ_điều_khiển>/` | `evaluation/results/<tag>/` |
 | | `autoscaler/scripts/` → `~/autoscaler-scripts/` (Bước 1.3, cho `preflight.sh`) | `~/evaluation-logs/` (log mỗi phiên), `~/evaluation-venv/` (venv Locust) | không cần |
 | `node-observability` | không cần | | |
 
@@ -69,7 +69,7 @@ Quy tắc:
 | [7](#7-nạp-model-vào-pvc) | app | Có | Nạp model vào PVC |
 | [8](#8-chạy-controller-ở-chế-độ-shadow) | app | Có (pod controller, không scale) | Chạy shadow: dự báo và quyết định, chỉ ghi log |
 | [9](#9-thay-phiên-bản-ppo) | build, app | Có | Thay phiên bản PPO |
-| [10](#10-đối-chứng-hpa-và-autoscaler-mape-k-trên-cùng-trace) | build (điều phối) | **Có: bật/tắt HPA, đổi replica** | Phiên HPA rồi phiên MAPE-K trên cùng trace; chuyển kết quả; tính chỉ số |
+| [10](#10-đối-chứng-hpa-và-autoscaler-mape-k-trên-cùng-trace) | app, loadgen, build | **Có: bật/tắt HPA, đổi replica** | Phiên HPA rồi phiên MAPE-K trên cùng trace (sinh tải, lưu kết quả trên loadgen); chuyển kết quả về máy build; notebook đánh giá |
 | [11](#11-gỡ-sạch) | app, build | Có (gỡ) | Về đúng snapshot, gỡ autoscaler, đối chiếu |
 | [12](#12-lỗi-thường-gặp) | | | Lỗi thường gặp |
 
@@ -147,9 +147,8 @@ evaluation/                          # đối chứng HPA và MAPE-K (mục 10),
 ├── session_trace.py                 # dựng trace gộp P0 → NHPP → MMPP → P4
 ├── locustfile.py                    # [loadgen] driver luồng mở, ghi từng request
 ├── export_instances.py              # [loadgen] số pod Ready/desired theo thời gian (Prometheus)
-├── run-session.sh                   # [loadgen] chạy một phiên
-├── run-comparison.sh                # [build] điều phối hai phiên qua SSH (Bước 10.2)
-├── evaluate.py                      # [build] tính chỉ số + vẽ timeline.png (Bước 10.5)
+├── run-session.sh                   # [loadgen] chạy một phiên: kiểm tra trạng thái cụm, phát trace, xuất số pod (Bước 10.2)
+├── evaluate.ipynb                   # [build] tính chỉ số + vẽ timeline.png (Bước 10.5)
 └── test_evaluation.py               # [build] test offline (Bước 10.1)
 ```
 
@@ -493,6 +492,8 @@ Trước P0 của **mỗi** phiên, `set-context.sh` dừng controller, xóa HPA
 
 **Cửa sổ đánh giá:** một cửa sổ duy nhất, từ cuối P0 tới hết phiên (600–3.000 s); không đánh giá riêng từng pha.
 
+**Ai làm gì:** sinh tải và lưu kết quả trên **node-loadgen**; đổi bộ điều khiển và thu bằng chứng trên **node-app** (loadgen không có `kubectl`); **máy build** chép `evaluation/` lên loadgen trước khi chạy, nhận kết quả về sau khi chạy, rồi chạy notebook đánh giá. Các lệnh của Bước 10.2 gõ tay lần lượt trên từng node, không có script điều phối và không cần SSH giữa các node.
+
 **Vòng đời của HPA:**
 
 | Thời điểm | HPA | Do ai thực hiện |
@@ -500,7 +501,7 @@ Trước P0 của **mỗi** phiên, `set-context.sh` dừng controller, xóa HPA
 | Trước khi chạy | Tắt (đúng snapshot) | |
 | Phiên `hpa` | Bật từ `~/evaluation-hpa-baseline.yaml` sau khi mọi service về 1 replica | `set-context.sh hpa` |
 | Phiên `autoscaler` | Tắt; chỉ controller điều khiển | `set-context.sh autoscaler` |
-| Kết thúc thành công | Tắt lại; số replica về như snapshot | `set-context.sh restore` (tự động) |
+| Kết thúc thành công | Tắt lại; số replica về như snapshot | Người vận hành chạy `set-context.sh restore` (cuối Bước 10.2) |
 | Lỗi hoặc bị ngắt | **Không tự khôi phục, không tự bật HPA.** Cụm giữ nguyên ngữ cảnh đang chạy để kiểm tra lỗi; nếu lỗi xảy ra trong phiên `hpa` thì HPA vẫn đang bật | Người vận hành chạy `set-context.sh restore` (Bước 10.3) |
 
 **Kiểm tra trước:**
@@ -509,36 +510,78 @@ Trước P0 của **mỗi** phiên, `set-context.sh` dừng controller, xóa HPA
 - **Người phụ trách cụm đồng ý**: đối chứng bật/tắt HPA và đổi replica của ứng dụng đang chạy, khoảng 2 giờ.
 - `[loadgen]` `preflight.sh loadgen` đạt; `[app]` `preflight.sh node-app` đạt (HPA đang tắt).
 
-### 10.1 `[build]` Test offline của `evaluation/`
+### 10.1 Chuẩn bị (một lần)
 
 ```bash
-python evaluation/test_evaluation.py                     # kỳ vọng: ĐẠT
-python evaluation/session_trace.py evaluation/session-v1.json   # in 4 pha, tổng 3000 s, cửa sổ (600, 3000)
+# [build]  test offline của evaluation/ (trace và cách tính chỉ số trên dữ liệu giả có đáp án)
+python evaluation/test_evaluation.py                              # kỳ vọng: ĐẠT
+python evaluation/session_trace.py evaluation/session-v1.json     # in 4 pha, tổng 3000 s, cửa sổ (600, 3000)
+
+# [build]  chép evaluation/ lên loadgen (không chép kết quả cũ, cache, test)
+ssh -i $KEY <user>@<FIP_node-loadgen> 'rm -rf ~/evaluation'
+rsync -a --exclude 'results/' --exclude '__pycache__/' --exclude 'test_*.py' --exclude '*.ipynb' \
+  -e "ssh -i $KEY" evaluation/ <user>@<FIP_node-loadgen>:~/evaluation/
+
+# [build]  HPA baseline như khi thu dataset (CPU 70%, 1..15): file trong repo ghi maxReplicas 10, đổi thành 15
+sed 's/^\( *maxReplicas:\) *[0-9]\+/\1 15/' k8s-manifests/hpa/hpa-online-boutique.yaml \
+  | ssh -i $KEY <user>@<FIP_node-app> 'cat > ~/evaluation-hpa-baseline.yaml'
+```
+```bash
+# [app]  kiểm tra HPA baseline
+grep -c 'kind: HorizontalPodAutoscaler' ~/evaluation-hpa-baseline.yaml     # kỳ vọng 10
+grep 'maxReplicas' ~/evaluation-hpa-baseline.yaml | sort | uniq -c        # kỳ vọng 10 dòng "maxReplicas: 15"
+grep 'averageUtilization' ~/evaluation-hpa-baseline.yaml | sort | uniq -c # kỳ vọng 10 dòng "averageUtilization: 70"
 ```
 
-Test kiểm tra trace (tất định, các pha nối liền) và cách tính chỉ số trên dữ liệu giả có đáp án biết trước.
+Nếu đã sửa `autoscaler/scripts/` sau Bước 1.3, chép lại lên `node-app` như Bước 1.3.
 
-### 10.2 `[build]` Chạy
+### 10.2 Chạy hai phiên (thứ tự AB)
+
+Chọn **một** tên phiên dùng chung cho cả hai bộ điều khiển, ví dụ `TAG=session-v1-20261210`, rồi làm lần lượt:
+
+**Phiên A: HPA**
 
 ```bash
-COMMON="--node-app <user>@<FIP_node-app> --loadgen <user>@<FIP_node-loadgen> --snap <SNAP_DIR>"
-
-# xem kế hoạch (không thực thi)
-bash evaluation/run-comparison.sh $COMMON --dry-run
-
-# chạy: phiên hpa rồi phiên autoscaler, khoảng 2 giờ
-bash evaluation/run-comparison.sh $COMMON --tag session-v1-<ngày> --yes
+# [app]  dừng controller, xóa HPA, mọi service về 1 replica, bật HPA baseline (khoảng 2 phút)
+bash ~/autoscaler-scripts/set-context.sh hpa --yes --hpa-manifest ~/evaluation-hpa-baseline.yaml   # chờ in "== xong: ngữ cảnh hpa =="
+```
+```bash
+# [loadgen]  chạy NGAY sau khi set-context in "xong"
+bash ~/evaluation/run-session.sh hpa session-v1-20261210
+tail -f ~/evaluation-logs/session-v1-20261210-hpa.log      # Ctrl+C chỉ dừng xem log, không dừng phiên
+cat ~/evaluation-logs/session-v1-20261210-hpa.rc           # có file và bằng 0 = phiên xong, thành công (khoảng 51 phút)
+```
+```bash
+# [app]  sau khi phiên A xong: thu bằng chứng (ai đặt spec.replicas: kube-controller-manager)
+bash ~/autoscaler-scripts/collect-evidence.sh ~/evaluation-evidence/session-v1-20261210/hpa --since 3900
 ```
 
-`run-comparison.sh` lần lượt:
+**Phiên B: autoscaler MAPE-K**
 
-1. Kiểm tra SSH, `sudo`, snapshot, controller đã triển khai, `~/load-testing/node-ips.env` trên loadgen, và tag chưa có kết quả.
-2. Đồng bộ `autoscaler/scripts/` lên `node-app`, `evaluation/` lên loadgen (`~/evaluation/`).
-3. Tạo HPA baseline trên `node-app` từ `k8s-manifests/hpa/hpa-online-boutique.yaml` (file trong repo ghi `maxReplicas: 10`, script đổi thành 15) và kiểm tra đủ 10 HPA, `maxReplicas` 15.
-4. Với mỗi phiên: `set-context.sh` (về 1 replica, bật đúng một bộ điều khiển); `run-session.sh` chạy nền trên loadgen (phát trace 3.000 s + 60 s drain, ghi từng request, rồi xuất số pod từ Prometheus); `collect-evidence.sh` thu bằng chứng trên `node-app`.
-5. Khi cả hai phiên xong: `set-context.sh restore` đưa cụm về snapshot (HPA tắt), rồi in lệnh chuyển kết quả (Bước 10.4).
+```bash
+# [app]  dừng controller, xóa HPA, mọi service về 1 replica, bật controller gatgru-ppo, chờ 200 s
+bash ~/autoscaler-scripts/set-context.sh autoscaler --yes                 # chờ in "== xong: ngữ cảnh autoscaler =="
+```
+```bash
+# [loadgen]
+bash ~/evaluation/run-session.sh autoscaler session-v1-20261210
+tail -f ~/evaluation-logs/session-v1-20261210-autoscaler.log
+cat ~/evaluation-logs/session-v1-20261210-autoscaler.rc    # 0 = xong
+```
+```bash
+# [app]  thu bằng chứng (spec.replicas do gnn-rl-autoscaler đặt), rồi đưa cụm về snapshot (HPA tắt)
+bash ~/autoscaler-scripts/collect-evidence.sh ~/evaluation-evidence/session-v1-20261210/autoscaler --since 3900
+bash ~/autoscaler-scripts/set-context.sh restore --yes --snap <SNAP_DIR>
+sudo k3s kubectl -n online-boutique get hpa               # kỳ vọng: No resources found
+```
 
-Phiên chạy nền trên loadgen (`setsid nohup`), nên mất SSH không dừng phiên; log ở `loadgen:~/evaluation-logs/<tag>-<bộ_điều_khiển>.log`. Nếu một phiên lỗi: xử lý lỗi, xóa `loadgen:~/evaluation-results/<tag>/<bộ_điều_khiển>`, rồi chạy lại riêng phiên đó với cùng `--tag` và `--controllers "<bộ_điều_khiển>"`. Chạy lại phiên `hpa` thì chạy lại cả phiên `autoscaler` để giữ thứ tự AB.
+`run-session.sh` trên loadgen:
+
+1. Kiểm tra ngay trên terminal: `node-ips.env`, venv Locust (`~/evaluation-venv`, tự tạo ở lần đầu), frontend, Prometheus, in tóm tắt trace, và **trạng thái đầu phiên** đọc từ kube-state-metrics: 10 service đều 1 replica; phiên `hpa` có 10 HPA và controller 0 pod; phiên `autoscaler` không có HPA và controller 1 pod. Sai thì dừng và nhắc chạy `set-context.sh`; chưa phát tải.
+2. Qua hết kiểm tra thì chạy nền (`setsid nohup`), nên đóng SSH không dừng phiên: phát trace 3.000 s + 60 s drain bằng Locust, ghi từng request vào `requests.csv`, rồi xuất số pod Ready/desired từ Prometheus (`instances.csv`).
+3. Kết quả ở `~/evaluation-results/<tag>/<bộ_điều_khiển>/`; từ chối chạy nếu thư mục đó đã có kết quả.
+
+**Khi một phiên lỗi** (`.rc` khác 0): xem log, xử lý lỗi, xóa `~/evaluation-results/<tag>/<bộ_điều_khiển>` và log của phiên đó trên loadgen, rồi chạy lại phiên đó từ lệnh `set-context.sh`. Chạy lại phiên A thì chạy lại cả phiên B để giữ thứ tự AB. Locust thoát mã 1 khi có request lỗi: đó không phải lỗi phiên (`.rc` vẫn 0).
 
 ### 10.3 `[app]` Khi đối chứng dừng giữa chừng
 
@@ -552,21 +595,25 @@ sudo k3s kubectl -n online-boutique get hpa          # kỳ vọng: No resources
 ### 10.4 `[build]` Chuyển kết quả về repo (sau khi cả hai phiên đã xong)
 
 ```bash
-TAG=session-v1-<ngày>
+TAG=session-v1-20261210
 mkdir -p evaluation/results/$TAG
 rsync -av --remove-source-files -e "ssh -i $KEY" <user>@<FIP_node-loadgen>:~/evaluation-results/$TAG/ evaluation/results/$TAG/
 rsync -av --remove-source-files -e "ssh -i $KEY" <user>@<FIP_node-app>:~/evaluation-evidence/$TAG/ evaluation/results/$TAG/evidence/
 # rsync không xóa thư mục: dọn thư mục rỗng còn lại trên node
 ssh -i $KEY <user>@<FIP_node-loadgen> 'find ~/evaluation-results -mindepth 1 -type d -empty -delete'
 ssh -i $KEY <user>@<FIP_node-app> 'find ~/evaluation-evidence -mindepth 1 -type d -empty -delete'
+ls evaluation/results/$TAG          # kỳ vọng: autoscaler  evidence  hpa
 ```
 
 Không chuyển `~/snapshots` ở bước này.
 
-### 10.5 `[build]` Tính chỉ số
+### 10.5 `[build]` Đánh giá bằng notebook
+
+Mở [`evaluation/evaluate.ipynb`](evaluation/evaluate.ipynb) bằng kernel của `.venv`, đặt `TAG = 'session-v1-20261210'` ở cell cấu hình (để `None` thì notebook lấy phiên mới nhất trong `evaluation/results/`), rồi **Run All**. Chạy không cần giao diện:
 
 ```bash
-python evaluation/evaluate.py evaluation/results/$TAG      # ghi evaluation/results/$TAG/report/
+EVAL_RESULTS=$PWD/evaluation/results/$TAG jupyter nbconvert --to notebook --execute \
+  evaluation/evaluate.ipynb --output-dir evaluation/results/$TAG/report
 ```
 
 `report/` gồm `summary.csv`, `summary.json` (chỉ số, chênh lệch instance, sha256 trace và số arrival bị bỏ của mỗi phiên), `windows.csv` (từng cửa sổ 30 s) và `timeline.png` (tải thiết kế, instance, p95 theo cửa sổ 30 s, tỉ lệ thành công). Chỉ dùng chỉ số có trong hai bài báo, SLO p95 = 500 ms:
@@ -651,9 +698,11 @@ ssh -i $KEY <user>@<FIP_node-loadgen> 'rm -rf ~/autoscaler-scripts ~/evaluation 
 | `ContractError` về cạnh hoặc shape | Thứ tự cạnh khác `graph_metadata.json`, hoặc chưa đủ 18 bước lịch sử |
 | `403 Forbidden` khi PATCH scale | Thiếu quyền `deployments/scale` hoặc sai namespace |
 | `replica-managers.tsv` không có `gnn-rl-autoscaler` | Controller đang ở `shadow`, hoặc không đặt `field_manager` |
-| `run-comparison.sh` báo `HPA baseline không đúng` | File `k8s-manifests/hpa/hpa-online-boutique.yaml` trong repo không còn 10 HPA hoặc không đổi được `maxReplicas` thành 15: kiểm tra file trên máy build |
-| `run-comparison.sh` báo tag đã có kết quả | `loadgen:~/evaluation-results/<tag>/<bộ_điều_khiển>` còn từ lần trước: dùng `--tag` khác, hoặc xóa thư mục đó nếu là phiên dở |
-| `Phiên ... thất bại` | Xem `loadgen:~/evaluation-logs/<tag>-<bộ_điều_khiển>.log` (frontend/Prometheus không truy cập được, không tạo được venv, ...). Cụm giữ nguyên ngữ cảnh: Bước 10.3, rồi chạy lại phiên đó (Bước 10.2) |
+| Kiểm tra `~/evaluation-hpa-baseline.yaml` không ra 10 HPA, `maxReplicas: 15` | File `k8s-manifests/hpa/hpa-online-boutique.yaml` trên máy build đã đổi (số HPA, cách ghi `maxReplicas`): kiểm tra file rồi tạo lại (Bước 10.1) |
+| `run-session.sh` báo `cụm chưa ở trạng thái đầu phiên` | Chưa chạy `set-context.sh` đúng bộ điều khiển trên `node-app`, chưa chờ in `xong`, hoặc kube-state-metrics chưa cập nhật (chờ khoảng 30 s rồi chạy lại). Chưa phát tải nên không cần dọn |
+| `run-session.sh` báo thư mục đã có kết quả | `loadgen:~/evaluation-results/<tag>/<bộ_điều_khiển>` còn từ lần trước: dùng tag khác, hoặc xóa thư mục đó nếu là phiên dở |
+| `run-session.sh` báo phiên `có vẻ đang chạy` | Có log nhưng chưa có `.rc`: phiên trước còn chạy (`pgrep -af locust`). Nếu không còn tiến trình: xóa log và thư mục kết quả của phiên đó rồi chạy lại |
+| `.rc` khác 0 | Xem `loadgen:~/evaluation-logs/<tag>-<bộ_điều_khiển>.log` (thiếu `driver_report.json`, lỗi xuất số pod, ...). Cụm giữ nguyên ngữ cảnh: Bước 10.3, rồi chạy lại phiên đó (Bước 10.2) |
 | `[driver] ... arrival bị bỏ` trong log phiên | Loadgen quá tải (quá 400 session đồng thời): tải thực tế thấp hơn trace. Số arrival bị bỏ ghi trong `summary.json`; nêu khi diễn giải |
 | `Không có series số pod nào từ kube-state-metrics` | Prometheus không scrape kube-state-metrics trong lúc phiên chạy: báo người phụ trách cụm, chạy lại phiên |
 | Replica dao động liên tục khi autoscaler chạy | Còn HPA trên Deployment đó, hai bộ điều khiển tranh nhau: chạy lại `set-context.sh autoscaler` |

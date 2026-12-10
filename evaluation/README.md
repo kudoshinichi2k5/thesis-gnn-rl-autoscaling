@@ -47,26 +47,26 @@ Cách đọc chỉ số instance: cụm có số node cố định (2 worker × 
 | `session_trace.py` | loadgen, build | Dựng trace gộp; `python session_trace.py session-v1.json` in tóm tắt |
 | `locustfile.py` | loadgen | Driver luồng mở, ghi từng request vào `requests.csv` |
 | `export_instances.py` | loadgen | Xuất số pod Ready/desired theo thời gian từ Prometheus |
-| `run-session.sh` | loadgen | Chạy một phiên: phát trace, xuất số pod |
-| `run-comparison.sh` | build | Điều phối qua SSH: phiên HPA rồi phiên MAPE-K, thu bằng chứng, khôi phục snapshot |
-| `evaluate.py` | build | Tính chỉ số, vẽ `timeline.png` |
-| `test_evaluation.py` | build | Test offline (trace và cách tính chỉ số trên dữ liệu có đáp án) |
+| `requirements-loadgen.txt` | loadgen | Locust cho venv `~/evaluation-venv` (`run-session.sh` tự tạo) |
+| `run-session.sh` | loadgen | Chạy một phiên: kiểm tra trạng thái cụm, phát trace (chạy nền), xuất số pod |
+| `evaluate.ipynb` | build | Tính chỉ số, vẽ `timeline.png` |
+| `test_evaluation.py` | build | Test offline (trace và cách tính chỉ số của notebook trên dữ liệu có đáp án) |
 
 ## Chạy
 
-```bash
-# [build] test offline
-python evaluation/test_evaluation.py                           # kỳ vọng: ĐẠT
+Lệnh gõ tay trên từng máy, theo đúng thứ tự; đầy đủ ở [DEPLOY_AUTOSCALER_MODELS.md](../DEPLOY_AUTOSCALER_MODELS.md), Bước 10. Khoảng 2 giờ, cần sự đồng ý của người phụ trách cụm.
 
-# [build] xem kế hoạch, rồi chạy (khoảng 2 giờ, cần sự đồng ý của người phụ trách cụm)
-bash evaluation/run-comparison.sh --node-app <user>@<FIP_node-app> --loadgen <user>@<FIP_node-loadgen> \
-     --snap <SNAP_DIR> --dry-run
-bash evaluation/run-comparison.sh --node-app <user>@<FIP_node-app> --loadgen <user>@<FIP_node-loadgen> \
-     --snap <SNAP_DIR> --tag session-v1-<ngày> --yes
-
-# [build] chuyển kết quả về repo (lệnh in ở cuối run-comparison.sh), rồi tính chỉ số
-python evaluation/evaluate.py evaluation/results/session-v1-<ngày>
-```
+| # | Máy | Việc |
+|---|---|---|
+| 1 | build | `python evaluation/test_evaluation.py`; chép `evaluation/` lên `loadgen:~/evaluation/`; tạo `node-app:~/evaluation-hpa-baseline.yaml` (Bước 10.1) |
+| 2 | node-app | `set-context.sh hpa --yes --hpa-manifest ~/evaluation-hpa-baseline.yaml` |
+| 3 | loadgen | `bash ~/evaluation/run-session.sh hpa <TAG>`, chờ `~/evaluation-logs/<TAG>-hpa.rc` = 0 |
+| 4 | node-app | `collect-evidence.sh ~/evaluation-evidence/<TAG>/hpa --since 3900` |
+| 5 | node-app | `set-context.sh autoscaler --yes` |
+| 6 | loadgen | `bash ~/evaluation/run-session.sh autoscaler <TAG>`, chờ `.rc` = 0 |
+| 7 | node-app | `collect-evidence.sh ~/evaluation-evidence/<TAG>/autoscaler --since 3900`; `set-context.sh restore --yes --snap <SNAP_DIR>` |
+| 8 | build | Chuyển `loadgen:~/evaluation-results/<TAG>/` và `node-app:~/evaluation-evidence/<TAG>/` về `evaluation/results/<TAG>/` (Bước 10.4) |
+| 9 | build | Mở `evaluation/evaluate.ipynb`, đặt `TAG`, Run All (Bước 10.5) |
 
 Kết quả trong `evaluation/results/<tag>/`:
 

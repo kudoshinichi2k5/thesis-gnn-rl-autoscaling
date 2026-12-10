@@ -141,7 +141,7 @@ node-app)
 
 loadgen)
   echo "== Kiểm tra node-loadgen =="
-  # evaluation/ (run-comparison.sh tự rsync lên ~/evaluation) chỉ cần node-ips.env có sẵn từ lúc thu dataset.
+  # evaluation/ (máy build chép lên ~/evaluation ở Bước 10.1) chỉ cần node-ips.env có sẵn từ lúc thu dataset.
   [[ -f "$HOME/load-testing/node-ips.env" ]] && ok "có ~/load-testing/node-ips.env" || fail "thiếu ~/load-testing/node-ips.env"
   if [[ -f "$HOME/load-testing/node-ips.env" ]]; then
     # shellcheck disable=SC1091

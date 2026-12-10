@@ -1,0 +1,34 @@
+apiVersion: v1
+data:
+  client_p95_window: 30s
+  decision_log_dir: /decision-log
+  decision_period_sec: "30"
+  field_manager: gnn-rl-autoscaler
+  fixed_services: redis-cart
+  gatgru_checkpoint: /models/gatgru/d1ft-v05s4/final_gatgru_finetuned.pt
+  gatgru_dir: /models/gatgru/d1ft-v05s4
+  history_steps: "18"
+  jaeger_fail_cycles_before_hold: "3"
+  jaeger_url: http://10.42.0.216:16686
+  max_replicas: "15"
+  min_replicas: "1"
+  mode: gatgru-ppo
+  namespace: online-boutique
+  ppo_dir: /models/ppo/e80
+  ppo_policy: /models/ppo/e80/policy.zip
+  prometheus_url: http://10.42.0.216:9090
+  restore_history_on_start: "true"
+  scaled_services: frontend,cartservice,checkoutservice,currencyservice,productcatalogservice,recommendationservice,adservice,emailservice,paymentservice,shippingservice
+  step_sec: "10"
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"client_p95_window":"30s","decision_log_dir":"/decision-log","decision_period_sec":"30","field_manager":"gnn-rl-autoscaler","fixed_services":"redis-cart","gatgru_checkpoint":"/models/gatgru/d1ft-v05s4/final_gatgru_finetuned.pt","gatgru_dir":"/models/gatgru/d1ft-v05s4","history_steps":"18","jaeger_fail_cycles_before_hold":"3","jaeger_url":"http://10.42.0.216:16686","max_replicas":"15","min_replicas":"1","mode":"shadow","namespace":"online-boutique","ppo_dir":"/models/ppo/e80","ppo_policy":"/models/ppo/e80/policy.zip","prometheus_url":"http://10.42.0.216:9090","restore_history_on_start":"true","scaled_services":"frontend,cartservice,checkoutservice,currencyservice,productcatalogservice,recommendationservice,adservice,emailservice,paymentservice,shippingservice","step_sec":"10"},"kind":"ConfigMap","metadata":{"annotations":{},"labels":{"part-of":"gnn-rl-autoscaler"},"name":"autoscaler-policy","namespace":"autoscaler"}}
+  creationTimestamp: "2026-12-05T18:43:20Z"
+  labels:
+    part-of: gnn-rl-autoscaler
+  name: autoscaler-policy
+  namespace: autoscaler
+  resourceVersion: "6990941"
+  uid: fbee2f0f-cefa-44b0-8c1c-07a72165ad37

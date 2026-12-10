@@ -1,13 +1,15 @@
 """
-Test offline của evaluation/ (không cần cụm, không cần Locust):
+Test offline của evaluation/ (không cần cụm, không cần Locust, không cần Jupyter):
   1. trace gộp: đúng pha, cửa sổ đánh giá, tất định (cùng cấu hình -> cùng sha256), pha nối liền;
-  2. evaluate.py trên dữ liệu giả có đáp án biết trước: instance trung bình, chênh lệch %,
-     p95, số giây vi phạm SLO, tỉ lệ thành công, thời gian phản hồi; P0 và request censored bị loại.
+  2. evaluate.ipynb (chạy các cell code bằng python) trên dữ liệu giả có đáp án biết trước:
+     instance trung bình, chênh lệch %, p95, số giây vi phạm SLO, tỉ lệ thành công, thời gian phản hồi;
+     P0 và request censored bị loại.
 
     python evaluation/test_evaluation.py
 """
 import csv
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -80,11 +82,16 @@ def test_evaluate():
         spec = HERE / 'session-v1.json'
         write_fake(tmp / 'hpa', spec, ready_measured=20, slow_seconds=40)
         write_fake(tmp / 'autoscaler', spec, ready_measured=15, slow_seconds=10)
-        r = subprocess.run([sys.executable, str(HERE / 'evaluate.py'), str(tmp)], capture_output=True, text=True,
+        nb = json.loads((HERE / 'evaluate.ipynb').read_text(encoding='utf-8'))
+        script = tmp / 'notebook_code.py'
+        script.write_text('\n\n'.join(''.join(c['source']) for c in nb['cells'] if c['cell_type'] == 'code'),
+                          encoding='utf-8')
+        env = dict(os.environ, EVAL_RESULTS=str(tmp), MPLBACKEND='Agg', PYTHONIOENCODING='utf-8')
+        r = subprocess.run([sys.executable, str(script)], cwd=HERE, env=env, capture_output=True, text=True,
                            encoding='utf-8')
         if r.returncode:
             print(r.stdout, r.stderr)
-        check(r.returncode == 0, 'evaluate.py chạy được trên dữ liệu giả')
+        check(r.returncode == 0, 'các cell code của evaluate.ipynb chạy được trên dữ liệu giả')
         s = json.loads((tmp / 'report/summary.json').read_text(encoding='utf-8'))
         m = s['metrics']
         check(abs(m['hpa']['instances_mean'] - 20) < 1e-9 and abs(m['autoscaler']['instances_mean'] - 15) < 1e-9,
