@@ -1,0 +1,16 @@
+{
+  "atol": 1e-06,
+  "checkpoint_sha256": "246f844bd3978e71afe181a107da98c79b95ca2efa1e152f1b0df5bca181cbd5",
+  "independent_evaluation": false,
+  "max_abs_difference": 0.0,
+  "reference_samples": 16,
+  "rtol": 1e-05,
+  "source_hashes": {
+    "modeling-common\\forecast_ablation.py": "1a4c3808d7868bc2598100a3d34b5cb59298ca03d8b7d9c19c45b868ff597cfd",
+    "modeling-common\\forecast_data.py": "2d648914d5ead7708a5600fd843ad067a8a8a1bbe72bc14379809ce32df8dfce",
+    "modeling-common\\forecast_torch.py": "f22b114494d193c41753890fb1741cfece8d9ade61b2463c0b3c8c92868217ec",
+    "modeling-common\\gru_inference.py": "352d6e03c1b268bd30375f3f0280667cf3ab88d9f26667e6614abb9890ce5d89",
+    "notebooks\\gru-fintune\\run_gru_d1.py": "3aaff0ede874d6657d0059aeb196185c27920ef8a5ff0f4a3ff7b80264e88f34"
+  },
+  "status": "INFERENCE_PARITY_VERIFIED"
+}

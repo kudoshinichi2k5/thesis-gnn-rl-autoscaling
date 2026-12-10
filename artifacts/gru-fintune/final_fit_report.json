@@ -1,0 +1,10 @@
+{
+  "first_loss": 0.023041421914106602,
+  "independent_evaluation": false,
+  "last_loss": 0.01599919726303616,
+  "model_artifact": "final_gru_finetuned.pt",
+  "model_artifact_sha256": "246f844bd3978e71afe181a107da98c79b95ca2efa1e152f1b0df5bca181cbd5",
+  "prediction_use": "D1 TRAIN in-sample only",
+  "training_epochs_completed": 13,
+  "window_count": 2002
+}
