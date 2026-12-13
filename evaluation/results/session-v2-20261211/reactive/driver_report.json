@@ -1,0 +1,21 @@
+{
+ "planned": 11736,
+ "started": 11736,
+ "dropped": 0,
+ "sessions_completed": 11736,
+ "sessions_failed": 0,
+ "requests_completed": 69494,
+ "requests_censored": 0,
+ "max_in_flight": 247,
+ "trace_start_epoch": 1797136318.1571503,
+ "trace_sha256": "7253c144058445405163c654cb36f630a68565f35fa715d913e5140d2e8026c8",
+ "session_id": "eval-session-v1",
+ "duration": 3000,
+ "evaluation_window": [
+  600,
+  3000
+ ],
+ "max_concurrent": 400,
+ "trace_end_epoch": 1797139318.1571503,
+ "stop_epoch": 1797139382.7103066
+}

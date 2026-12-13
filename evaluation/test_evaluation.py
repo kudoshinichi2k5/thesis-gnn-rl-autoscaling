@@ -1,9 +1,10 @@
 """
 Test offline của evaluation/ (không cần cụm, không cần Locust, không cần Jupyter):
   1. trace gộp: đúng pha, cửa sổ đánh giá, tất định (cùng cấu hình -> cùng sha256), pha nối liền;
-  2. evaluate.ipynb (chạy các cell code bằng python) trên dữ liệu giả có đáp án biết trước:
-     instance trung bình, chênh lệch %, p95, số giây vi phạm SLO, tỉ lệ thành công, thời gian phản hồi;
-     P0 và request censored bị loại.
+  2. evaluate.ipynb (chạy các cell code bằng python) trên ba phiên giả hpa/gatgru/reactive có đáp án biết
+     trước: instance trung bình, chênh lệch % của hai cặp (gatgru so với hpa, reactive so với gatgru), p95,
+     số giây vi phạm SLO, tỉ lệ thành công, thời gian phản hồi; P0 và request censored bị loại;
+     evidence có mode sai nhánh thì notebook dừng.
 
     python evaluation/test_evaluation.py
 """
@@ -41,6 +42,24 @@ def test_trace():
     check([e['source'] for e in a['events']] == list(range(len(a['events']))), 'source duy nhất trong cả phiên')
     for name, s, e, _ in a['phases']:
         check(all(s <= ev['t'] < e for ev in a['events'] if ev['phase'] == name), f'arrival của {name} nằm trong pha')
+
+
+def write_mode(root: Path, ctrl: str, mode: str):
+    """evidence/<ctrl>/policy-configmap.yaml giả như collect-evidence.sh ghi."""
+    d = root / 'evidence' / ctrl
+    d.mkdir(parents=True, exist_ok=True)
+    (d / 'policy-configmap.yaml').write_text(f'apiVersion: v1\ndata:\n  mode: "{mode}"\n  namespace: x\n',
+                                             encoding='utf-8')
+
+
+def run_notebook(tmp: Path):
+    nb = json.loads((HERE / 'evaluate.ipynb').read_text(encoding='utf-8'))
+    script = tmp / 'notebook_code.py'
+    script.write_text('\n\n'.join(''.join(c['source']) for c in nb['cells'] if c['cell_type'] == 'code'),
+                      encoding='utf-8')
+    env = dict(os.environ, EVAL_RESULTS=str(tmp), MPLBACKEND='Agg', PYTHONIOENCODING='utf-8')
+    return subprocess.run([sys.executable, str(script)], cwd=HERE, env=env, capture_output=True, text=True,
+                          encoding='utf-8')
 
 
 def write_fake(d: Path, spec_path: Path, ready_measured: int, slow_seconds: int):
@@ -81,24 +100,27 @@ def test_evaluate():
     try:
         spec = HERE / 'session-v1.json'
         write_fake(tmp / 'hpa', spec, ready_measured=20, slow_seconds=40)
-        write_fake(tmp / 'autoscaler', spec, ready_measured=15, slow_seconds=10)
-        nb = json.loads((HERE / 'evaluate.ipynb').read_text(encoding='utf-8'))
-        script = tmp / 'notebook_code.py'
-        script.write_text('\n\n'.join(''.join(c['source']) for c in nb['cells'] if c['cell_type'] == 'code'),
-                          encoding='utf-8')
-        env = dict(os.environ, EVAL_RESULTS=str(tmp), MPLBACKEND='Agg', PYTHONIOENCODING='utf-8')
-        r = subprocess.run([sys.executable, str(script)], cwd=HERE, env=env, capture_output=True, text=True,
-                           encoding='utf-8')
+        write_fake(tmp / 'gatgru', spec, ready_measured=15, slow_seconds=10)
+        write_fake(tmp / 'reactive', spec, ready_measured=18, slow_seconds=25)
+        write_mode(tmp, 'gatgru', 'gatgru-ppo')
+        write_mode(tmp, 'reactive', 'reactive-ppo')
+        r = run_notebook(tmp)
         if r.returncode:
             print(r.stdout, r.stderr)
-        check(r.returncode == 0, 'các cell code của evaluate.ipynb chạy được trên dữ liệu giả')
+        check(r.returncode == 0, 'các cell code của evaluate.ipynb chạy được trên dữ liệu giả (3 phiên)')
         s = json.loads((tmp / 'report/summary.json').read_text(encoding='utf-8'))
         m = s['metrics']
-        check(abs(m['hpa']['instances_mean'] - 20) < 1e-9 and abs(m['autoscaler']['instances_mean'] - 15) < 1e-9,
+        check(abs(m['hpa']['instances_mean'] - 20) < 1e-9 and abs(m['gatgru']['instances_mean'] - 15) < 1e-9
+              and abs(m['reactive']['instances_mean'] - 18) < 1e-9,
               'instance trung bình chỉ tính 10 service, chỉ trong cửa sổ (bỏ P0, bỏ redis-cart)')
-        check(abs(s['instances_diff_pct'] - (-25.0)) < 1e-9, 'chênh lệch instance = (15 - 20) / 20 = -25 %')
-        check(m['hpa']['slo_violation_sec'] == 40 and m['autoscaler']['slo_violation_sec'] == 10,
+        d = s['instances_diff_pct']
+        check(abs(d['gatgru_vs_hpa'] - (-25.0)) < 1e-9 and abs(d['reactive_vs_gatgru'] - 20.0) < 1e-9,
+              'chênh lệch instance: gatgru so với hpa (15 - 20) / 20 = -25 %, reactive so với gatgru (18 - 15) / 15 = +20 %')
+        check(m['hpa']['slo_violation_sec'] == 40 and m['gatgru']['slo_violation_sec'] == 10
+              and m['reactive']['slo_violation_sec'] == 25,
               'số giây p95 > 500 ms đếm theo bin 1 s, không tính P0')
+        check(s['sessions']['gatgru']['mode'] == 'gatgru-ppo' and s['sessions']['reactive']['mode'] == 'reactive-ppo',
+              'summary.json ghi mode của controller lấy từ evidence/')
         check(abs(m['hpa']['success_ratio_mean'] - 299 / 300) < 1e-9,
               'tỉ lệ thành công trung bình mỗi cửa sổ 30 s = 299/300 (request censored bị loại)')
         n_fail = 2400 // 30
@@ -109,7 +131,11 @@ def test_evaluate():
         check(abs(m['hpa']['response_time_mean_ms'] - mean) < 1e-6, 'thời gian phản hồi TB chỉ tính request thành công')
         check(abs(m['hpa']['p95_ms'] - 100.0) < 1e-9, 'p95 cả cửa sổ của request thành công')
         check((tmp / 'report/timeline.png').stat().st_size > 10_000, 'đã vẽ timeline.png')
-        check(len(list(csv.reader(open(tmp / 'report/windows.csv')))) == 1 + 2 * 80, 'windows.csv: 80 cửa sổ 30 s mỗi phiên')
+        check(len(list(csv.reader(open(tmp / 'report/windows.csv')))) == 1 + 3 * 80, 'windows.csv: 80 cửa sổ 30 s mỗi phiên')
+        write_mode(tmp, 'reactive', 'gatgru-ppo')                    # phiên reactive chạy nhầm nhánh
+        r = run_notebook(tmp)
+        check(r.returncode != 0 and 'sai nhánh controller' in r.stderr,
+              'evidence ghi mode sai nhánh (reactive chạy gatgru-ppo) -> notebook dừng')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

@@ -1,0 +1,214 @@
+LAST SEEN   TYPE      REASON              OBJECT                                        MESSAGE
+19m         Normal    Scheduled           pod/productcatalogservice-5997888965-zwf9v    Successfully assigned online-boutique/productcatalogservice-5997888965-zwf9v to node-app-worker-2
+23m         Normal    Scheduled           pod/productcatalogservice-5997888965-lmmgl    Successfully assigned online-boutique/productcatalogservice-5997888965-lmmgl to node-app-worker-2
+26m         Normal    Scheduled           pod/productcatalogservice-5997888965-tl4vw    Successfully assigned online-boutique/productcatalogservice-5997888965-tl4vw to node-app-worker-2
+30m         Normal    Scheduled           pod/productcatalogservice-5997888965-fr5tg    Successfully assigned online-boutique/productcatalogservice-5997888965-fr5tg to node-app-worker-2
+8m29s       Normal    Scheduled           pod/productcatalogservice-5997888965-g4hd2    Successfully assigned online-boutique/productcatalogservice-5997888965-g4hd2 to node-app-worker-2
+33m         Normal    Scheduled           pod/productcatalogservice-5997888965-dh4r4    Successfully assigned online-boutique/productcatalogservice-5997888965-dh4r4 to node-app-worker-2
+44m         Normal    Scheduled           pod/productcatalogservice-5997888965-vdngf    Successfully assigned online-boutique/productcatalogservice-5997888965-vdngf to node-app-worker-2
+59m         Normal    Scheduled           pod/productcatalogservice-5997888965-v4mq2    Successfully assigned online-boutique/productcatalogservice-5997888965-v4mq2 to node-app-worker-2
+12m         Normal    Scheduled           pod/productcatalogservice-5997888965-646ts    Successfully assigned online-boutique/productcatalogservice-5997888965-646ts to node-app-worker-2
+48m         Normal    Scheduled           pod/productcatalogservice-5997888965-9kvfv    Successfully assigned online-boutique/productcatalogservice-5997888965-9kvfv to node-app-worker-2
+37m         Normal    Scheduled           pod/productcatalogservice-5997888965-265dk    Successfully assigned online-boutique/productcatalogservice-5997888965-265dk to node-app-worker-2
+5m          Normal    Scheduled           pod/productcatalogservice-5997888965-pv4lw    Successfully assigned online-boutique/productcatalogservice-5997888965-pv4lw to node-app-worker-2
+15m         Normal    Scheduled           pod/productcatalogservice-5997888965-4cmlb    Successfully assigned online-boutique/productcatalogservice-5997888965-4cmlb to node-app-worker-2
+55m         Normal    Scheduled           pod/productcatalogservice-5997888965-tcn28    Successfully assigned online-boutique/productcatalogservice-5997888965-tcn28 to node-app-worker-2
+52m         Normal    Scheduled           pod/productcatalogservice-5997888965-knrsv    Successfully assigned online-boutique/productcatalogservice-5997888965-knrsv to node-app-worker-2
+41m         Normal    Scheduled           pod/productcatalogservice-5997888965-4wkc8    Successfully assigned online-boutique/productcatalogservice-5997888965-4wkc8 to node-app-worker-2
+90s         Normal    Scheduled           pod/productcatalogservice-5997888965-fnlvs    Successfully assigned online-boutique/productcatalogservice-5997888965-fnlvs to node-app-worker-2
+60m         Normal    SuccessfulDelete    replicaset/productcatalogservice-5997888965   Deleted pod: productcatalogservice-5997888965-fwmkd
+60m         Normal    Killing             pod/productcatalogservice-5997888965-fwmkd    Stopping container istio-proxy
+60m         Normal    Killing             pod/productcatalogservice-5997888965-fwmkd    Stopping container server
+59m         Normal    SuccessfulCreate    replicaset/productcatalogservice-5997888965   Created pod: productcatalogservice-5997888965-v4mq2
+59m         Normal    Pulled              pod/productcatalogservice-5997888965-v4mq2    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+59m         Normal    Started             pod/productcatalogservice-5997888965-v4mq2    Started container istio-init
+59m         Normal    Created             pod/productcatalogservice-5997888965-v4mq2    Created container: istio-init
+59m         Normal    Created             pod/productcatalogservice-5997888965-v4mq2    Created container: istio-proxy
+59m         Normal    Started             pod/productcatalogservice-5997888965-v4mq2    Started container istio-proxy
+59m         Normal    Pulled              pod/productcatalogservice-5997888965-v4mq2    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+59m         Normal    Created             pod/productcatalogservice-5997888965-v4mq2    Created container: server
+59m         Normal    Started             pod/productcatalogservice-5997888965-v4mq2    Started container server
+59m         Normal    Pulled              pod/productcatalogservice-5997888965-v4mq2    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+57m         Normal    Killing             pod/productcatalogservice-5997888965-v4mq2    Stopping container istio-proxy
+57m         Normal    Killing             pod/productcatalogservice-5997888965-v4mq2    Stopping container server
+55m         Normal    Pulled              pod/productcatalogservice-5997888965-tcn28    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+55m         Normal    Created             pod/productcatalogservice-5997888965-tcn28    Created container: istio-init
+55m         Normal    SuccessfulCreate    replicaset/productcatalogservice-5997888965   Created pod: productcatalogservice-5997888965-tcn28
+55m         Normal    Pulled              pod/productcatalogservice-5997888965-tcn28    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+55m         Normal    Started             pod/productcatalogservice-5997888965-tcn28    Started container istio-init
+55m         Normal    Created             pod/productcatalogservice-5997888965-tcn28    Created container: istio-proxy
+55m         Normal    Started             pod/productcatalogservice-5997888965-tcn28    Started container istio-proxy
+55m         Normal    Created             pod/productcatalogservice-5997888965-tcn28    Created container: server
+55m         Normal    Pulled              pod/productcatalogservice-5997888965-tcn28    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+55m         Normal    Started             pod/productcatalogservice-5997888965-tcn28    Started container server
+53m         Normal    Killing             pod/productcatalogservice-5997888965-tcn28    Stopping container server
+53m         Normal    Killing             pod/productcatalogservice-5997888965-tcn28    Stopping container istio-proxy
+52m         Normal    Pulled              pod/productcatalogservice-5997888965-knrsv    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+52m         Normal    SuccessfulCreate    replicaset/productcatalogservice-5997888965   Created pod: productcatalogservice-5997888965-knrsv
+52m         Normal    Started             pod/productcatalogservice-5997888965-knrsv    Started container istio-init
+52m         Normal    Created             pod/productcatalogservice-5997888965-knrsv    Created container: istio-init
+52m         Normal    Started             pod/productcatalogservice-5997888965-knrsv    Started container istio-proxy
+52m         Normal    Created             pod/productcatalogservice-5997888965-knrsv    Created container: istio-proxy
+52m         Normal    Pulled              pod/productcatalogservice-5997888965-knrsv    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+52m         Normal    Created             pod/productcatalogservice-5997888965-knrsv    Created container: server
+52m         Normal    Started             pod/productcatalogservice-5997888965-knrsv    Started container server
+52m         Normal    Pulled              pod/productcatalogservice-5997888965-knrsv    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+50m         Normal    Killing             pod/productcatalogservice-5997888965-knrsv    Stopping container istio-proxy
+50m         Normal    Killing             pod/productcatalogservice-5997888965-knrsv    Stopping container server
+48m         Normal    Created             pod/productcatalogservice-5997888965-9kvfv    Created container: istio-init
+48m         Normal    Pulled              pod/productcatalogservice-5997888965-9kvfv    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+48m         Normal    Started             pod/productcatalogservice-5997888965-9kvfv    Started container istio-init
+48m         Normal    Created             pod/productcatalogservice-5997888965-9kvfv    Created container: istio-proxy
+48m         Normal    Started             pod/productcatalogservice-5997888965-9kvfv    Started container istio-proxy
+48m         Normal    Pulled              pod/productcatalogservice-5997888965-9kvfv    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+48m         Normal    Created             pod/productcatalogservice-5997888965-9kvfv    Created container: server
+48m         Normal    Started             pod/productcatalogservice-5997888965-9kvfv    Started container server
+48m         Normal    Pulled              pod/productcatalogservice-5997888965-9kvfv    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+46m         Normal    Killing             pod/productcatalogservice-5997888965-9kvfv    Stopping container istio-proxy
+46m         Normal    Killing             pod/productcatalogservice-5997888965-9kvfv    Stopping container server
+44m         Normal    Started             pod/productcatalogservice-5997888965-vdngf    Started container istio-init
+44m         Normal    Pulled              pod/productcatalogservice-5997888965-vdngf    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+44m         Normal    Created             pod/productcatalogservice-5997888965-vdngf    Created container: istio-init
+44m         Normal    Created             pod/productcatalogservice-5997888965-vdngf    Created container: istio-proxy
+44m         Normal    Pulled              pod/productcatalogservice-5997888965-vdngf    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+44m         Normal    Started             pod/productcatalogservice-5997888965-vdngf    Started container istio-proxy
+44m         Normal    Pulled              pod/productcatalogservice-5997888965-vdngf    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+44m         Normal    Created             pod/productcatalogservice-5997888965-vdngf    Created container: server
+44m         Normal    Started             pod/productcatalogservice-5997888965-vdngf    Started container server
+43m         Normal    Killing             pod/productcatalogservice-5997888965-vdngf    Stopping container istio-proxy
+43m         Normal    Killing             pod/productcatalogservice-5997888965-vdngf    Stopping container server
+41m         Normal    Started             pod/productcatalogservice-5997888965-4wkc8    Started container istio-proxy
+41m         Normal    Pulled              pod/productcatalogservice-5997888965-4wkc8    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+41m         Normal    Started             pod/productcatalogservice-5997888965-4wkc8    Started container istio-init
+41m         Normal    Pulled              pod/productcatalogservice-5997888965-4wkc8    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+41m         Normal    Created             pod/productcatalogservice-5997888965-4wkc8    Created container: istio-proxy
+41m         Normal    Created             pod/productcatalogservice-5997888965-4wkc8    Created container: istio-init
+40m         Normal    Created             pod/productcatalogservice-5997888965-4wkc8    Created container: server
+40m         Normal    Pulled              pod/productcatalogservice-5997888965-4wkc8    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+40m         Normal    Started             pod/productcatalogservice-5997888965-4wkc8    Started container server
+39m         Normal    Killing             pod/productcatalogservice-5997888965-4wkc8    Stopping container server
+39m         Normal    Killing             pod/productcatalogservice-5997888965-4wkc8    Stopping container istio-proxy
+37m         Normal    Started             pod/productcatalogservice-5997888965-265dk    Started container istio-init
+37m         Normal    Created             pod/productcatalogservice-5997888965-265dk    Created container: istio-init
+37m         Normal    Pulled              pod/productcatalogservice-5997888965-265dk    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+37m         Normal    Created             pod/productcatalogservice-5997888965-265dk    Created container: istio-proxy
+37m         Normal    Started             pod/productcatalogservice-5997888965-265dk    Started container istio-proxy
+37m         Normal    Pulled              pod/productcatalogservice-5997888965-265dk    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+37m         Normal    Started             pod/productcatalogservice-5997888965-265dk    Started container server
+37m         Normal    Created             pod/productcatalogservice-5997888965-265dk    Created container: server
+37m         Normal    Pulled              pod/productcatalogservice-5997888965-265dk    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+35m         Normal    Killing             pod/productcatalogservice-5997888965-265dk    Stopping container server
+35m         Normal    Killing             pod/productcatalogservice-5997888965-265dk    Stopping container istio-proxy
+33m         Normal    Created             pod/productcatalogservice-5997888965-dh4r4    Created container: istio-init
+33m         Normal    Pulled              pod/productcatalogservice-5997888965-dh4r4    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+33m         Normal    Started             pod/productcatalogservice-5997888965-dh4r4    Started container istio-init
+33m         Normal    Pulled              pod/productcatalogservice-5997888965-dh4r4    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+33m         Normal    Created             pod/productcatalogservice-5997888965-dh4r4    Created container: istio-proxy
+33m         Normal    Started             pod/productcatalogservice-5997888965-dh4r4    Started container istio-proxy
+33m         Normal    Pulled              pod/productcatalogservice-5997888965-dh4r4    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+33m         Normal    Started             pod/productcatalogservice-5997888965-dh4r4    Started container server
+33m         Normal    Created             pod/productcatalogservice-5997888965-dh4r4    Created container: server
+31m         Normal    Killing             pod/productcatalogservice-5997888965-dh4r4    Stopping container server
+31m         Normal    Killing             pod/productcatalogservice-5997888965-dh4r4    Stopping container istio-proxy
+30m         Normal    Started             pod/productcatalogservice-5997888965-fr5tg    Started container istio-init
+30m         Normal    Created             pod/productcatalogservice-5997888965-fr5tg    Created container: istio-init
+30m         Normal    Pulled              pod/productcatalogservice-5997888965-fr5tg    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+29m         Normal    Started             pod/productcatalogservice-5997888965-fr5tg    Started container istio-proxy
+29m         Normal    Created             pod/productcatalogservice-5997888965-fr5tg    Created container: istio-proxy
+29m         Normal    Pulled              pod/productcatalogservice-5997888965-fr5tg    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+29m         Normal    Pulled              pod/productcatalogservice-5997888965-fr5tg    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+29m         Normal    Created             pod/productcatalogservice-5997888965-fr5tg    Created container: server
+29m         Normal    Started             pod/productcatalogservice-5997888965-fr5tg    Started container server
+28m         Normal    Killing             pod/productcatalogservice-5997888965-fr5tg    Stopping container istio-proxy
+28m         Normal    Killing             pod/productcatalogservice-5997888965-fr5tg    Stopping container server
+26m         Normal    Created             pod/productcatalogservice-5997888965-tl4vw    Created container: istio-init
+26m         Normal    Pulled              pod/productcatalogservice-5997888965-tl4vw    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+26m         Normal    Pulled              pod/productcatalogservice-5997888965-tl4vw    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+26m         Normal    Created             pod/productcatalogservice-5997888965-tl4vw    Created container: istio-proxy
+26m         Normal    Started             pod/productcatalogservice-5997888965-tl4vw    Started container istio-init
+26m         Normal    Started             pod/productcatalogservice-5997888965-tl4vw    Started container istio-proxy
+26m         Normal    Created             pod/productcatalogservice-5997888965-tl4vw    Created container: server
+26m         Normal    Pulled              pod/productcatalogservice-5997888965-tl4vw    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+26m         Normal    Started             pod/productcatalogservice-5997888965-tl4vw    Started container server
+24m         Normal    Killing             pod/productcatalogservice-5997888965-tl4vw    Stopping container istio-proxy
+24m         Normal    Killing             pod/productcatalogservice-5997888965-tl4vw    Stopping container server
+23m         Normal    Created             pod/productcatalogservice-5997888965-lmmgl    Created container: istio-init
+23m         Normal    Pulled              pod/productcatalogservice-5997888965-lmmgl    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+23m         Normal    Pulled              pod/productcatalogservice-5997888965-lmmgl    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+23m         Normal    Started             pod/productcatalogservice-5997888965-lmmgl    Started container istio-init
+22m         Normal    Created             pod/productcatalogservice-5997888965-lmmgl    Created container: istio-proxy
+22m         Normal    Started             pod/productcatalogservice-5997888965-lmmgl    Started container istio-proxy
+22m         Normal    Pulled              pod/productcatalogservice-5997888965-lmmgl    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+22m         Normal    Created             pod/productcatalogservice-5997888965-lmmgl    Created container: server
+22m         Normal    Started             pod/productcatalogservice-5997888965-lmmgl    Started container server
+21m         Normal    Killing             pod/productcatalogservice-5997888965-lmmgl    Stopping container server
+21m         Normal    Killing             pod/productcatalogservice-5997888965-lmmgl    Stopping container istio-proxy
+19m         Normal    Started             pod/productcatalogservice-5997888965-zwf9v    Started container istio-init
+19m         Normal    Created             pod/productcatalogservice-5997888965-zwf9v    Created container: istio-init
+19m         Normal    Pulled              pod/productcatalogservice-5997888965-zwf9v    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+19m         Normal    Started             pod/productcatalogservice-5997888965-zwf9v    Started container istio-proxy
+19m         Normal    Created             pod/productcatalogservice-5997888965-zwf9v    Created container: istio-proxy
+19m         Normal    Pulled              pod/productcatalogservice-5997888965-zwf9v    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+19m         Normal    Created             pod/productcatalogservice-5997888965-zwf9v    Created container: server
+19m         Normal    Pulled              pod/productcatalogservice-5997888965-zwf9v    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+19m         Normal    Started             pod/productcatalogservice-5997888965-zwf9v    Started container server
+17m         Normal    Killing             pod/productcatalogservice-5997888965-zwf9v    Stopping container istio-proxy
+17m         Normal    Killing             pod/productcatalogservice-5997888965-zwf9v    Stopping container server
+15m         Normal    Started             pod/productcatalogservice-5997888965-4cmlb    Started container istio-proxy
+15m         Normal    Created             pod/productcatalogservice-5997888965-4cmlb    Created container: istio-proxy
+15m         Normal    Pulled              pod/productcatalogservice-5997888965-4cmlb    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+15m         Normal    Started             pod/productcatalogservice-5997888965-4cmlb    Started container istio-init
+15m         Normal    Created             pod/productcatalogservice-5997888965-4cmlb    Created container: istio-init
+15m         Normal    Pulled              pod/productcatalogservice-5997888965-4cmlb    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+15m         Normal    Created             pod/productcatalogservice-5997888965-4cmlb    Created container: server
+15m         Normal    Pulled              pod/productcatalogservice-5997888965-4cmlb    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+15m         Normal    Started             pod/productcatalogservice-5997888965-4cmlb    Started container server
+13m         Normal    Killing             pod/productcatalogservice-5997888965-4cmlb    Stopping container istio-proxy
+13m         Normal    Killing             pod/productcatalogservice-5997888965-4cmlb    Stopping container server
+12m         Normal    Pulled              pod/productcatalogservice-5997888965-646ts    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+12m         Normal    Created             pod/productcatalogservice-5997888965-646ts    Created container: istio-init
+12m         Normal    Started             pod/productcatalogservice-5997888965-646ts    Started container istio-init
+12m         Normal    Started             pod/productcatalogservice-5997888965-646ts    Started container istio-proxy
+12m         Normal    Pulled              pod/productcatalogservice-5997888965-646ts    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+12m         Normal    Created             pod/productcatalogservice-5997888965-646ts    Created container: istio-proxy
+12m         Normal    Pulled              pod/productcatalogservice-5997888965-646ts    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+12m         Normal    Created             pod/productcatalogservice-5997888965-646ts    Created container: server
+12m         Normal    Started             pod/productcatalogservice-5997888965-646ts    Started container server
+10m         Normal    Killing             pod/productcatalogservice-5997888965-646ts    Stopping container istio-proxy
+10m         Normal    Killing             pod/productcatalogservice-5997888965-646ts    Stopping container server
+8m31s       Normal    ScalingReplicaSet   deployment/productcatalogservice              Scaled up replica set productcatalogservice-5997888965 from 1 to 2
+8m30s       Normal    SuccessfulCreate    replicaset/productcatalogservice-5997888965   (combined from similar events): Created pod: productcatalogservice-5997888965-g4hd2
+8m29s       Normal    Pulled              pod/productcatalogservice-5997888965-g4hd2    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+8m29s       Normal    Created             pod/productcatalogservice-5997888965-g4hd2    Created container: istio-init
+8m29s       Normal    Started             pod/productcatalogservice-5997888965-g4hd2    Started container istio-init
+8m28s       Normal    Created             pod/productcatalogservice-5997888965-g4hd2    Created container: istio-proxy
+8m28s       Normal    Started             pod/productcatalogservice-5997888965-g4hd2    Started container istio-proxy
+8m28s       Normal    Pulled              pod/productcatalogservice-5997888965-g4hd2    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+8m26s       Normal    Created             pod/productcatalogservice-5997888965-g4hd2    Created container: server
+8m26s       Normal    Pulled              pod/productcatalogservice-5997888965-g4hd2    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+8m25s       Normal    Started             pod/productcatalogservice-5997888965-g4hd2    Started container server
+6m41s       Normal    Killing             pod/productcatalogservice-5997888965-g4hd2    Stopping container istio-proxy
+6m41s       Normal    Killing             pod/productcatalogservice-5997888965-g4hd2    Stopping container server
+6m38s       Warning   Unhealthy           pod/productcatalogservice-5997888965-g4hd2    Readiness probe failed: Get "http://10.244.3.21:15021/healthz/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+5m          Normal    Pulled              pod/productcatalogservice-5997888965-pv4lw    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+5m          Normal    Started             pod/productcatalogservice-5997888965-pv4lw    Started container istio-init
+5m          Normal    Created             pod/productcatalogservice-5997888965-pv4lw    Created container: istio-init
+5m          Normal    Pulled              pod/productcatalogservice-5997888965-pv4lw    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+4m59s       Normal    Created             pod/productcatalogservice-5997888965-pv4lw    Created container: istio-proxy
+4m59s       Normal    Started             pod/productcatalogservice-5997888965-pv4lw    Started container istio-proxy
+4m58s       Normal    Pulled              pod/productcatalogservice-5997888965-pv4lw    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+4m57s       Normal    Started             pod/productcatalogservice-5997888965-pv4lw    Started container server
+4m57s       Normal    Created             pod/productcatalogservice-5997888965-pv4lw    Created container: server
+3m21s       Normal    Killing             pod/productcatalogservice-5997888965-pv4lw    Stopping container server
+3m21s       Normal    Killing             pod/productcatalogservice-5997888965-pv4lw    Stopping container istio-proxy
+3m21s       Normal    SuccessfulDelete    replicaset/productcatalogservice-5997888965   (combined from similar events): Deleted pod: productcatalogservice-5997888965-pv4lw
+3m21s       Normal    ScalingReplicaSet   deployment/productcatalogservice              Scaled down replica set productcatalogservice-5997888965 from 2 to 1
+90s         Normal    Pulled              pod/productcatalogservice-5997888965-fnlvs    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+90s         Normal    Created             pod/productcatalogservice-5997888965-fnlvs    Created container: istio-init
+90s         Normal    Started             pod/productcatalogservice-5997888965-fnlvs    Started container istio-init
+89s         Normal    Pulled              pod/productcatalogservice-5997888965-fnlvs    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+89s         Normal    Created             pod/productcatalogservice-5997888965-fnlvs    Created container: istio-proxy
+89s         Normal    Started             pod/productcatalogservice-5997888965-fnlvs    Started container istio-proxy
+87s         Normal    Created             pod/productcatalogservice-5997888965-fnlvs    Created container: server
+87s         Normal    Pulled              pod/productcatalogservice-5997888965-fnlvs    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+87s         Normal    Started             pod/productcatalogservice-5997888965-fnlvs    Started container server

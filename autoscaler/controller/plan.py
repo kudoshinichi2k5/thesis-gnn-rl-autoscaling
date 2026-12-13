@@ -1,9 +1,10 @@
-"""Plan: PPO E80 (MaskablePPO, actor dùng chung theo service) chọn MỘT action trong Discrete(21) có mặt nạ.
+"""Plan: PPO E89 (MaskablePPO, actor dùng chung theo service) chọn MỘT action trong Discrete(21) có mặt nạ.
 
-Gói PPO (models/ppo/e80/ -> /models/ppo/e80/ trong pod), tạo bằng autoscaler/scripts/package_ppo.py:
-    policy.zip                  checkpoint E80 (artifacts/rl/e80/ppo_e80_predictive_seed2028_step491520.zip)
-    observation_contract.json   hợp đồng E80 (autoscaler/rl/observation_contract.json)
-    training_meta.json          nguồn gốc: seed, số bước, sha256 checkpoint, phiên bản GAT-GRU
+Gói PPO của một nhánh (models/ppo/e89-gatgru/ hoặc models/ppo/e89-reactive/ -> /models/ppo/<nhánh>/ trong
+pod), tạo bằng autoscaler/scripts/package_ppo.py:
+    policy.zip                  checkpoint E89 của nhánh (artifacts/rl/e89/...)
+    observation_contract.json   hợp đồng của nhánh (phần chung + arms[nhánh] của autoscaler/rl/observation_contract.json)
+    training_meta.json          nguồn gốc: nhánh, seed, số bước, sha256 checkpoint, phiên bản GAT-GRU
     reference_policy.npz        observation + mask mẫu và action/xác suất tính trên máy build (self-test)
     SHA256SUMS
 
@@ -18,7 +19,7 @@ from pathlib import Path
 import numpy as np
 
 from .analyze import verify_checksums
-from .env import ContractError, load_contract
+from .env import ContractError, load_contract, observation_low, uses_forecast
 
 
 def load_maskable_ppo(policy_path: str | Path, contract: dict):
@@ -30,8 +31,7 @@ def load_maskable_ppo(policy_path: str | Path, contract: dict):
     from structured_actor import ServiceSharedMaskablePolicy
 
     d = int(contract["observation_dim"])
-    signed = int(contract.get("signed_slot", 62))
-    low = np.where(np.arange(d) == signed, -np.inf, 0.).astype(np.float32)
+    low = observation_low(contract)
     custom = {
         "policy_class": ServiceSharedMaskablePolicy,
         "observation_space": gym.spaces.Box(low=low, high=np.full(d, np.inf, np.float32), dtype=np.float32),
@@ -48,7 +48,7 @@ def load_maskable_ppo(policy_path: str | Path, contract: dict):
 
 
 class PPOPolicy:
-    """PPO E80 + hợp đồng + training_meta, kiểm tra trước khi dùng."""
+    """PPO E89 của một nhánh + hợp đồng + training_meta, kiểm tra trước khi dùng."""
 
     def __init__(self, ppo_dir: str, policy_path: str, gatgru_model_version: str | None):
         self.dir = Path(ppo_dir)
@@ -59,7 +59,8 @@ class PPOPolicy:
             raise ContractError(f"Thiếu {meta_path}")
         self.meta = json.loads(meta_path.read_text(encoding="utf-8"))
         self.version = self.meta.get("ppo_version", "-")
-        if gatgru_model_version and self.contract.get("gatgru_model_version") != gatgru_model_version:
+        self.uses_forecast = uses_forecast(self.contract)
+        if self.uses_forecast and self.contract.get("gatgru_model_version") != gatgru_model_version:
             raise ContractError(f"PPO huấn luyện với GAT-GRU '{self.contract.get('gatgru_model_version')}' "
                                 f"nhưng đang nạp '{gatgru_model_version}'")
         self.model = load_maskable_ppo(policy_path, self.contract)
@@ -75,7 +76,7 @@ class PPOPolicy:
         return p
 
     def act(self, obs: np.ndarray, mask: np.ndarray) -> tuple[int, np.ndarray]:
-        """-> (action, xác suất 21 action). Quyết định tất định như lúc đánh giá E80."""
+        """-> (action, xác suất 21 action). Quyết định tất định như lúc đánh giá E89."""
         mask = np.asarray(mask, dtype=bool)
         if mask.shape != (self.n_actions,) or not mask[0]:
             raise ValueError("Mặt nạ action sai shape hoặc chặn HOLD")

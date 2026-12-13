@@ -8,15 +8,17 @@
    Kiểm bằng v05 seed 0 vì chỉ v05 có dự báo test đã lưu; bản fine-tune dùng CÙNG kiến trúc,
    feature, scaler và code suy luận, nên đường ống đã kiểm cũng là đường ống của bản fine-tune.
 4. Gói GAT-GRU triển khai (bản fine-tune, khởi tạo từ v05 seed 4): nguồn gốc, checksum, self-test,
-   phiên bản khớp hợp đồng PPO E80.
-5. Hợp đồng E80: observation 226 chiều và mặt nạ action của controller == hàm tham chiếu chạy NGUYÊN VĂN
-   từ notebook huấn luyện (cell reference_functions.py), trên cửa sổ thật và trạng thái Deployment ngẫu nhiên.
+   phiên bản khớp hợp đồng nhánh e89-gatgru.
+5. Hợp đồng E89, cả hai nhánh: observation 226 chiều và mặt nạ action của controller == hàm tham chiếu chạy
+   NGUYÊN VĂN từ notebook E89 (cell reference_functions.py; matched_observation.observation_226 cho nhánh
+   reactive; forecast_innovation.encode cho nhánh GAT-GRU), trên cửa sổ thật và trạng thái Deployment ngẫu nhiên.
 6. Mặt nạ action (ổn định, cooldown, min/max; không có trần tổng như lúc huấn luyện), giải mã action,
    kiểm tra biên cuối.
-7. Vòng lặp đầy đủ (GAT-GRU fine-tune) với Kubernetes giả và PPO giả đúng hợp đồng: gatgru-ppo thực thi
-   một ±1, cooldown 90 s, shadow không thực thi; hold khi mất Jaeger, Prometheus, p95 Istio, hoặc CPU
-   request khác hợp đồng; cooldown khôi phục từ Decision Log.
-8. (Khi có sb3-contrib và checkpoint E80) đóng gói PPO E80 thật, self-test, chạy vòng lặp với PPO thật.
+7. Vòng lặp đầy đủ với Kubernetes giả và PPO giả đúng hợp đồng: gatgru-ppo thực thi một ±1, cooldown 90 s;
+   reactive-ppo không gọi GAT-GRU, slot dự báo = 0; mode phải khớp nhánh của gói; shadow không thực thi;
+   hold khi mất Jaeger, Prometheus, p95 Istio, hoặc CPU request khác hợp đồng; cooldown khôi phục từ Decision Log.
+8. (Khi có sb3-contrib và checkpoint E89) đóng gói PPO E89 thật của hai nhánh, kiểm nhận dạng nhánh,
+   self-test, chạy vòng lặp với PPO thật.
 
 Chạy từ thư mục gốc repo (cần numpy, pandas, torch, prometheus_client, requests; phần 8 cần thêm
 gymnasium, stable-baselines3, sb3-contrib; KHÔNG cần kubernetes hay cụm):
@@ -43,6 +45,7 @@ from controller import monitor as mon                                        # n
 from controller.analyze import Forecaster, verify_checksums                  # noqa: E402
 from controller.config import Policy                                         # noqa: E402
 from controller.env import ObservationBuilder, action_mask, decode_action, load_contract  # noqa: E402
+from controller.main import check_mode                                       # noqa: E402
 from controller.features import build_window, select                        # noqa: E402
 from controller.main import Controller                                       # noqa: E402
 from controller.plan import check_bounds                                     # noqa: E402
@@ -52,8 +55,9 @@ ART = ROOT / "artifacts/gatgru/v05_selected_features_final"
 RAW = ROOT / "dataset/raw"
 NPZ = ROOT / "dataset/processed/gatgru/runs_raw.npz"
 CONTRACT = ROOT / "autoscaler/rl/observation_contract.json"
-NOTEBOOK = ROOT / "notebooks/rl/E80_SINGLE_PREDICTIVE_CRITIC_REUSE_491520.ipynb"
-E80_ZIP = ROOT / "artifacts/rl/e80/ppo_e80_predictive_seed2028_step491520.zip"
+NOTEBOOK = ROOT / "notebooks/rl/KLTN_R57_2_E89_SINGLE_MODEL_SEED2027_KAGGLE.ipynb"
+ARMS = ("e89-gatgru", "e89-reactive")
+MODE_OF = {"e89-gatgru": "gatgru-ppo", "e89-reactive": "reactive-ppo"}
 STEP = fd.STEP_SEC
 N_WIN = 18 + fd.WARMUP_DROP
 CLIENT_P95_MS = 180.0
@@ -113,7 +117,7 @@ class ReplayMonitor:
 
 
 class FakeK8s:
-    """Deployment giả: desired = ready = physical (đã ổn định), CPU request theo hợp đồng E80."""
+    """Deployment giả: desired = ready = physical (đã ổn định), CPU request theo hợp đồng E89."""
 
     def __init__(self, contract, req_override=None):
         self.req = {s: float(v) for s, v in contract["app_cpu_request_per_pod"].items()}
@@ -133,8 +137,9 @@ class FakeK8s:
 class StubPPO:
     """PPO giả đúng hợp đồng (không cần sb3-contrib): chọn UP frontend khi mặt nạ cho phép, ngược lại HOLD."""
 
-    def __init__(self):
-        self.contract = load_contract(CONTRACT)
+    def __init__(self, arm="e89-gatgru"):
+        self.contract = load_contract(CONTRACT, arm)
+        self.uses_forecast = arm == "e89-gatgru"
         self.version = "stub"
         self.n_checked = 0
         self.n = self.contract["action_space"]["n"]
@@ -162,9 +167,9 @@ def test_package(tmp):
     n = verify_checksums(d)
     fc = Forecaster(str(d), str(d / pg.CHECKPOINT.name))
     st = fc.self_test()
-    assert fc.model_version == load_contract(CONTRACT)["gatgru_model_version"] == pg.MODEL_VERSION
+    assert fc.model_version == load_contract(CONTRACT, "e89-gatgru")["gatgru_model_version"] == pg.MODEL_VERSION
     ok(f"checksum {n} file, self-test max_abs_diff={st['max_abs_diff']:.2e}, "
-       f"model_version '{fc.model_version}' khớp hợp đồng PPO E80")
+       f"model_version '{fc.model_version}' khớp hợp đồng nhánh e89-gatgru")
     return fc
 
 
@@ -230,13 +235,20 @@ def test_golden_forecast():
     ok(f"{len(picks)} cửa sổ của {len(picks) // 3} run test khớp dự báo đã lưu (max_abs_diff={worst:.2e})")
 
 
-def notebook_reference(contract, fc):
-    """Chạy nguyên văn cell reference_functions.py của notebook E80 trong một namespace có đúng các
-    hằng số notebook dùng (environment.scope), với FROZEN_PREDICTOR = GAT-GRU fine-tune đang triển khai."""
+def notebook_cell(name):
+    """Mã nguồn của cell %%writefile <name> trong notebook E89 (bỏ dòng %%writefile)."""
     nb = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
     srcs = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
-    cell = next(s for s in srcs if s.startswith("%%writefile") and s.splitlines()[0].endswith("reference_functions.py"))
-    code = cell.split("\n", 1)[1]
+    cell = next(s for s in srcs if s.startswith("%%writefile") and s.splitlines()[0].endswith(name))
+    return cell.split("\n", 1)[1]
+
+
+def notebook_reference(contract, fc):
+    """Chạy nguyên văn các cell của notebook E89 trong một namespace có đúng các hằng số notebook dùng
+    (environment.scope), với FROZEN_PREDICTOR = GAT-GRU fine-tune đang triển khai:
+      reference_functions.py  (build_raw_observation, policy_observation, ..., build_action_mask)
+      forecast_innovation.py  (reference, encode; bỏ phần sau `from matched_observation import`, cần simulator)
+      matched_observation.py  (observation_226; bỏ dòng import environment, thay bằng hằng số tương ứng)."""
     S, C = list(contract["all_services"]), list(contract["scaled_services"])
     SI = {s: i for i, s in enumerate(S)}
     CI = np.array([SI[s] for s in C])
@@ -245,24 +257,47 @@ def notebook_reference(contract, fc):
     for j, i in enumerate(CI):                               # đúng environment.scope của notebook
         cpu_s[i], rps_s[i] = scale[65 + 4 * j], scale[66 + 4 * j]
     ns = {"np": np, "S": S, "C": C, "SI": SI, "CI": CI, "NODE": list(fc.node_features),
-          "EDGE": list(fc.edge_features), "DT": 10.0, "K": 12, "_OBS_SCALE_105": scale, "_OBS_SCALE_65": None,
+          "EDGE": list(fc.edge_features), "DT": 10.0, "K": 12, "_OBS_SCALE_105": scale, "_OBS_SCALE_65": scale[:65],
           "_CPU_SCALE": cpu_s, "_RPS_SCALE": rps_s, "FROZEN_PREDICTOR": fc.predictor}
-    exec(compile(code, "reference_functions.py", "exec"), ns)
+    exec(compile(notebook_cell("reference_functions.py"), "reference_functions.py", "exec"), ns)
+    fi = notebook_cell("forecast_innovation.py").split("from matched_observation import")[0]
+    exec(compile(fi, "forecast_innovation.py", "exec"), ns)
+    mo_code = "\n".join(line for line in notebook_cell("matched_observation.py").splitlines()
+                        if not line.startswith("from environment import"))
+    mo = {"OriginalEngine": object, "CI": CI, "NODE": list(fc.node_features),
+          "CAL": {"deadline_ms": contract["client_qos"]["scale_ms"]}}
+    exec(compile(mo_code, "matched_observation.py", "exec"), mo)
+    ns["observation_226"] = mo["observation_226"]
     return ns
 
 
+class _NotebookEngine:
+    """Đủ thuộc tính để gọi matched_observation.observation_226 của notebook (engine.core, engine.ns)."""
+
+    def __init__(self, ns, x, e, desired, ready, physical, cooldown, req, p95):
+        self.ns = ns
+        self.core = type("Core", (), {})()
+        self.core.observe = lambda predictive: ns["build_raw_observation"](
+            x, e, desired, ready, physical, cooldown, req, predictive=predictive)
+        self.core.history = x
+        self.core.last_stats = {"p95_proxy_ms": p95}
+
+
 def test_contract_parity(fc):
-    print("5. Observation 226 chiều và mặt nạ action == hàm tham chiếu của notebook E80")
-    contract = load_contract(CONTRACT)
+    print("5. Observation 226 chiều (hai nhánh E89) và mặt nạ action == hàm tham chiếu của notebook E89")
     # Notebook kiểm: meta.node_features == NODE, targets == ['rps_in', 'cpu_cores'], window 18, horizon 6
     assert fc.targets == ["rps_in", "cpu_cores"] and fc.window == 18 and fc.horizon == 6, (fc.targets, fc.window)
+    contracts = {arm: load_contract(CONTRACT, arm) for arm in ARMS}
+    contract = contracts["e89-gatgru"]
     ns = notebook_reference(contract, fc)
-    b = ObservationBuilder(contract, fc.node_features, fc.targets)
+    builders = {arm: ObservationBuilder(c, fc.node_features, fc.targets) for arm, c in contracts.items()}
     req = np.array([contract["app_cpu_request_per_pod"][s] for s in contract["all_services"]])
     cpu_i, rps_i = fc.node_features.index("cpu_cores"), fc.node_features.index("rps_in")
+    fs = slice(65, 105)
     rng = np.random.default_rng(7)
     n_obs = n_mask = 0
-    worst = 0.0
+    worst = {arm: 0.0 for arm in ARMS}
+    neg = 0
     for run in ["mmpp/run_01", "nhpp/run_03", "onoff/run_05"]:
         src = ReplaySource(RAW / run)
         for L in (20, 60, 100, 140):
@@ -274,15 +309,24 @@ def test_contract_parity(fc):
                 desired = np.maximum(1, ready + rng.integers(-1, 2, 11))
                 cooldown = np.where(rng.random(11) < 0.5, 0.0, rng.random(11))
                 p95 = float(rng.uniform(0, 3000))
+                # Nhánh GAT-GRU: OriginalEngine._observe (predictive=True) rồi forecast_innovation.encode
                 ref_raw = ns["build_raw_observation"](x, e, desired, ready, physical, cooldown, req, predictive=True)
-                ref = ns["append_client_qos"](
+                ref = ns["encode"](ns["append_client_qos"](
                     np.r_[ns["policy_observation"](ref_raw, True),
                           ns["causal_telemetry_history"](x, ns["CI"], cpu_i, rps_i, ns["_CPU_SCALE"], ns["_RPS_SCALE"])],
-                    p95, contract["client_qos"]["scale_ms"])
-                obs, raw = b.build(x, fc.forecast(arr), desired, ready, physical, cooldown, p95)
+                    p95, contract["client_qos"]["scale_ms"]), "predictive")
+                obs, raw = builders["e89-gatgru"].build(x, fc.forecast(arr), desired, ready, physical, cooldown, p95)
                 np.testing.assert_allclose(raw, ref_raw, rtol=1e-6, atol=1e-6)
                 np.testing.assert_allclose(obs, ref, rtol=1e-6, atol=1e-6)
-                worst = max(worst, float(np.max(np.abs(obs - ref))))
+                worst["e89-gatgru"] = max(worst["e89-gatgru"], float(np.max(np.abs(obs - ref))))
+                neg += int(np.any(obs[fs] < 0))
+                # Nhánh reactive: matched_observation.observation_226(engine, 'reactive') rồi encode (giữ nguyên)
+                eng = _NotebookEngine(ns, x, e, desired, ready, physical, cooldown, req, p95)
+                ref = ns["encode"](ns["observation_226"](eng, "reactive"), "reactive")
+                obs, raw = builders["e89-reactive"].build(x, None, desired, ready, physical, cooldown, p95)
+                np.testing.assert_allclose(obs, ref, rtol=1e-6, atol=1e-6)
+                assert not np.any(obs[fs]) and not np.any(raw[65:])
+                worst["e89-reactive"] = max(worst["e89-reactive"], float(np.max(np.abs(obs - ref))))
                 n_obs += 1
                 # Mặt nạ: không trần (giống lúc huấn luyện) và trần mỗi service 15
                 for cap in (None, 15):
@@ -295,14 +339,20 @@ def test_contract_parity(fc):
                 assert np.array_equal(action_mask(contract, stable, stable, stable, np.zeros(11), 1, 10 ** 9),
                                       m_ref) and m_ref[2::2].all()
                 n_mask += 1
-    assert obs.shape == (226,)
-    ok(f"observation: {n_obs} trường hợp (12 cửa sổ thật x trạng thái ngẫu nhiên) khớp notebook "
-       f"(max_abs_diff={worst:.2e}); mặt nạ: {n_mask} trường hợp khớp build_action_mask")
+    assert obs.shape == (226,) and neg > 0, "slot innovation phải có giá trị âm ở ít nhất một trường hợp"
+    try:
+        builders["e89-reactive"].build(x, fc.forecast(arr), desired, ready, physical, cooldown, p95)
+        raise AssertionError("nhánh reactive phải từ chối dự báo")
+    except ValueError:
+        pass
+    ok(f"observation: {n_obs} trường hợp x 2 nhánh (12 cửa sổ thật x trạng thái ngẫu nhiên) khớp notebook E89 "
+       f"(max_abs_diff gatgru={worst['e89-gatgru']:.2e}, reactive={worst['e89-reactive']:.2e}; "
+       f"slot innovation âm ở {neg} trường hợp); mặt nạ: {n_mask} trường hợp khớp build_action_mask")
 
 
 def test_mask_and_bounds():
     print("6. Mặt nạ action, giải mã action, kiểm tra biên cuối")
-    c = load_contract(CONTRACT)
+    c = load_contract(CONTRACT, "e89-gatgru")
     S, C = c["all_services"], c["scaled_services"]
     one = np.ones(11)
     m = action_mask(c, one, one, one, np.zeros(11), 1, 15)
@@ -402,7 +452,44 @@ def test_loop(fc):
     k8s = FakeK8s(ppo.contract, req_override={"frontend": 0.1})
     _, k8s, recs, _ = run_loop(fc, src, "gatgru-ppo", ppo, k8s=k8s)
     assert all(r["policy_used"] == "hold" and "CPU request" in r["hold_reason"] for r in recs) and not k8s.calls
-    ok("CPU request của container ứng dụng khác hợp đồng E80 -> hold")
+    ok("CPU request của container ứng dụng khác hợp đồng E89 -> hold")
+
+    # Nhánh reactive: không gọi GAT-GRU; slot dự báo = 0; Decision Log không có dự báo
+    class NoForecast:
+        """Bọc Forecaster: giữ lược đồ feature/cạnh/cửa sổ, cấm gọi predictor."""
+
+        def __init__(self, inner):
+            self.inner = inner
+
+        def __getattr__(self, name):
+            return getattr(self.inner, name)
+
+        def forecast(self, arrays):
+            raise AssertionError("nhánh reactive không được gọi GAT-GRU")
+
+    ppo = StubPPO("e89-reactive")
+    ctrl, k8s, recs, lines = run_loop(NoForecast(fc), src, "reactive-ppo", ppo)
+    assert len(recs) == 4 and lines == 4 and all(r["policy_used"] == "reactive-ppo" for r in recs)
+    assert all(r["arm"] == "e89-reactive" and "forecast" not in r and r["forecast_mae"] is None for r in recs)
+    assert k8s.calls == [("frontend", 2), ("frontend", 3)], k8s.calls
+    assert all(not np.any(np.asarray(r["observation"][65:105])) for r in recs)
+    assert all(not np.any(o[65:105]) for o in ppo.seen)
+    ok("reactive-ppo: không gọi GAT-GRU, 40 slot dự báo = 0, Decision Log không có dự báo; "
+       "cùng nhịp ±1 và cooldown như gatgru-ppo")
+
+    for mode, arm in (("reactive-ppo", "e89-gatgru"), ("gatgru-ppo", "e89-reactive")):
+        try:
+            check_mode(mode, load_contract(CONTRACT, arm))
+            raise AssertionError(f"mode {mode} với gói {arm} phải bị từ chối")
+        except ValueError:
+            pass
+        try:
+            Controller(Policy.from_dict({"mode": mode}), ReplayMonitor(src), FakeK8s(ppo.contract), fc,
+                       StubPPO(arm), None)
+            raise AssertionError(f"Controller mode {mode} với gói {arm} phải bị từ chối")
+        except ValueError:
+            pass
+    ok("mode không khớp nhánh của gói PPO (gatgru-ppo + reactive, reactive-ppo + gatgru) -> từ chối khởi động")
 
     with tempfile.TemporaryDirectory() as t:
         now = time.time()
@@ -415,48 +502,64 @@ def test_loop(fc):
 
 
 def test_real_ppo(fc, tmp):
-    print("8. PPO E80 thật: đóng gói, self-test, vòng lặp")
+    print("8. PPO E89 thật (hai nhánh): đóng gói, nhận dạng nhánh, self-test, vòng lặp")
     try:
         import sb3_contrib  # noqa: F401
         import stable_baselines3  # noqa: F401
     except ImportError:
         skip("chưa cài sb3-contrib/stable-baselines3: bỏ qua (máy build PHẢI chạy được phần này)")
         return
-    if not E80_ZIP.exists():
-        skip(f"thiếu {E80_ZIP.relative_to(ROOT)}: bỏ qua")
-        return
     import package_ppo as pp
+    from controller.env import arm_contract
     from controller.plan import PPOPolicy
-    d = Path(tmp) / "ppo" / "e80"
-    info = pp.build_package(d)
-    assert info["files"] == sorted(["policy.zip", "observation_contract.json", "training_meta.json",
-                                    "reference_policy.npz", "SHA256SUMS"]), info["files"]
-    ppo = PPOPolicy(str(d), str(d / "policy.zip"), fc.model_version)
-    st = ppo.self_test()
-    ok(f"gói 5 file, checksum {ppo.n_checked} file, self-test {st['n']} mẫu (max_abs_diff={st['max_abs_diff']:.2e}), "
-       f"phân bố action trên mẫu {info['action_counts']}")
+    base = json.loads(CONTRACT.read_text(encoding="utf-8"))
+    zips = {arm: ROOT / base["arms"][arm]["source_checkpoint"] for arm in ARMS}
+    missing = [str(z.relative_to(ROOT)) for z in zips.values() if not z.exists()]
+    if missing:
+        skip(f"thiếu {', '.join(missing)}: bỏ qua")
+        return
 
-    rng = np.random.default_rng(3)
-    for _ in range(32):
-        obs = rng.uniform(0, 3, 226).astype(np.float32)
-        mask = rng.random(21) < 0.3
-        mask[0] = True
-        a, prob = ppo.act(obs, mask)
-        assert mask[a] and np.all(prob[~mask] < 1e-8) and abs(prob.sum() - 1) < 1e-5
-    ok("32 mặt nạ ngẫu nhiên: action luôn được phép, xác suất action bị chặn = 0")
+    # Chép nhầm checkpoint giữa hai nhánh phải bị phát hiện trước khi đóng gói
+    for arm, other in (("e89-gatgru", "e89-reactive"), ("e89-reactive", "e89-gatgru")):
+        try:
+            pp.check_arm_identity(zips[other], pp.zip_data(zips[other]), arm_contract(base, arm))
+            raise AssertionError(f"checkpoint {other} không được nhận là nhánh {arm}")
+        except ValueError:
+            pass
+    ok("nhận dạng nhánh: checkpoint của nhánh này bị từ chối khi đóng gói cho nhánh kia")
 
     src = ReplaySource(RAW / "mmpp/run_01")
-    for mode in ("shadow", "gatgru-ppo"):
+    for arm in ARMS:
+        d = Path(tmp) / "ppo" / arm
+        info = pp.build_package(arm, d)
+        assert info["files"] == sorted(["policy.zip", "observation_contract.json", "training_meta.json",
+                                        "reference_policy.npz", "SHA256SUMS"]), info["files"]
+        ppo = PPOPolicy(str(d), str(d / "policy.zip"), fc.model_version)
+        st = ppo.self_test()
+        assert ppo.contract["arm"] == arm and info["meta"]["arm"] == arm
+        ok(f"{arm}: gói 5 file, checksum {ppo.n_checked} file, self-test {st['n']} mẫu "
+           f"(max_abs_diff={st['max_abs_diff']:.2e}), kiểm nhánh {info['meta']['arm_identity_check']}")
+
+        rng = np.random.default_rng(3)
+        for _ in range(32):
+            obs = rng.uniform(0, 3, 226).astype(np.float32)
+            if arm == "e89-reactive":
+                obs[65:105] = 0
+            mask = rng.random(21) < 0.3
+            mask[0] = True
+            a, prob = ppo.act(obs, mask)
+            assert mask[a] and np.all(prob[~mask] < 1e-8) and abs(prob.sum() - 1) < 1e-5
+        ok(f"{arm}: 32 mặt nạ ngẫu nhiên: action luôn được phép, xác suất action bị chặn = 0")
+
+        mode = MODE_OF[arm]
         _, k8s, recs, _ = run_loop(fc, src, mode, ppo, decisions=6)
-        assert recs and all(r["policy_used"] == "gatgru-ppo" for r in recs)
+        assert recs and all(r["policy_used"] == mode and r["arm"] == arm for r in recs)
         for r in recs:
             assert r["action_mask"][r["action"]] == "1" and len(r["scaled"]) <= 1
             for s, n in r["scaled"].items():
                 assert abs(n - r["desired"][s]) == 1 and 1 <= n <= 15
-        if mode == "shadow":
-            assert not k8s.calls
-        else:
-            assert len(k8s.calls) == sum(len(r["scaled"]) for r in recs)
+            assert ("forecast" in r) == (arm == "e89-gatgru")
+        assert len(k8s.calls) == sum(len(r["scaled"]) for r in recs)
         ok(f"{mode}: {len(recs)} quyết định trên run mmpp/run_01: {[r['action_label'] for r in recs]}, PATCH {k8s.calls}")
 
 

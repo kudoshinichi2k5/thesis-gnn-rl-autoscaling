@@ -1,0 +1,7 @@
+quyết định trong 3900 s gần nhất: 108
+mode: {'reactive-ppo': 108}
+arm: {'e89-reactive': 108}
+contract_id: {'ppo_e89_reactive_obs226_discrete21': 108}
+policy_used: {'reactive-ppo': 108}
+PATCH đã thực thi: 72
+có trường forecast: 0

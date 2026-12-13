@@ -18,7 +18,7 @@ COPY modeling-common/forecast_data.py modeling-common/forecast_torch.py \
      modeling-common/gatgru_inference.py load-testing/collect_metrics.py \
      load-testing/calibration.py /app/modeling_common/
 COPY autoscaler/controller/ /app/controller/
-# Lớp policy của PPO E80 (code của notebook huấn luyện); checkpoint tham chiếu module tên structured_actor
+# Lớp policy của PPO E89 (code của notebook huấn luyện, giống hệt E80); checkpoint tham chiếu module tên structured_actor
 COPY autoscaler/rl/structured_actor.py /app/structured_actor.py
 
 ENV PYTHONPATH=/app/modeling_common:/app PYTHONUNBUFFERED=1 CONFIG_DIR=/config
