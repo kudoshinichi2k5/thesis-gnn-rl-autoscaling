@@ -39,7 +39,7 @@ class K8sClient:
                      'cpu_request': CPU request (core) của container ứng dụng}}
 
         physical lấy status.replicas (pod đang tồn tại, kể cả chưa Ready), không nhỏ hơn ready: tương ứng
-        biến `physical` của bộ mô phỏng E80 (pod đã cấp phát).
+        biến `physical` của bộ mô phỏng E78/E89 (pod đã cấp phát).
         """
         out = {}
         for d in self.apps.list_namespaced_deployment(self.ns).items:

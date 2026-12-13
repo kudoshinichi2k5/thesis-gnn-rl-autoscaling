@@ -1,0 +1,22 @@
+{
+ "ready_metric": "kube_deployment_status_replicas_ready",
+ "desired_metric": "kube_deployment_spec_replicas",
+ "start": 1797128749,
+ "end": 1797131814,
+ "step": 10,
+ "namespace": "online-boutique",
+ "deployments": [
+  "adservice",
+  "cartservice",
+  "checkoutservice",
+  "currencyservice",
+  "emailservice",
+  "frontend",
+  "paymentservice",
+  "productcatalogservice",
+  "recommendationservice",
+  "redis-cart",
+  "shippingservice"
+ ],
+ "samples": 3377
+}

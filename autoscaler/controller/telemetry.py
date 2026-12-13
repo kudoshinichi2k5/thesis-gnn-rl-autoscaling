@@ -12,7 +12,7 @@ from prometheus_client import CONTENT_TYPE_LATEST, CollectorRegistry, Counter, G
 REGISTRY = CollectorRegistry()
 FORECAST = Gauge("autoscaler_forecast", "Dự báo GAT-GRU", ["service", "target", "horizon"], registry=REGISTRY)
 FORECAST_ERR = Gauge("autoscaler_forecast_error", "MAE online của dự báo t+1 (trượt 10 phút)", ["target"], registry=REGISTRY)
-ACTION = Gauge("autoscaler_action", "Δ replica của quyết định gần nhất (E80: chỉ một service ±1)", ["service"],
+ACTION = Gauge("autoscaler_action", "Δ replica của quyết định gần nhất (E89: chỉ một service ±1)", ["service"],
                registry=REGISTRY)
 ACTION_INDEX = Gauge("autoscaler_action_index", "Action PPO gần nhất trong Discrete(21) (0 = HOLD)", registry=REGISTRY)
 ACTION_ALLOWED = Gauge("autoscaler_action_allowed", "Số action mặt nạ cho phép ở quyết định gần nhất", registry=REGISTRY)

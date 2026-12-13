@@ -1,6 +1,7 @@
-# Controller autoscaler: 1 replica, ghim vào control-plane (node-app), không inject Istio.
+# Controller autoscaler: tối đa 1 replica, ghim vào control-plane (node-app), không inject Istio.
 # Image được import thủ công vào containerd của node-app nên imagePullPolicy: Never.
 # node-app chỉ có 2 vCPU (đã chạy K3s server + istiod) nên requests/limits để thấp.
+# replicas: 0 khi cài: controller chỉ chạy khi set-context.sh gatgru|reactive đặt nhánh và bật lên 1.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -9,7 +10,7 @@ metadata:
   labels:
     part-of: gnn-rl-autoscaler
 spec:
-  replicas: 1
+  replicas: 0
   strategy:
     type: Recreate            # PVC ReadWriteOnce: không để hai pod cùng chạy
   selector:

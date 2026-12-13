@@ -7,7 +7,7 @@
 # Kết quả trong OUT_DIR:
 #   pods.txt, controller-deployment.yaml, policy-configmap.yaml   controller có chạy, cấu hình gì
 #   controller.log                                                 log controller trong khoảng --since
-#   decision-log/                                                  Decision Log (forecast, action, action sau lớp an toàn)
+#   decision-log/, decision-summary.txt                            Decision Log (nhánh, dự báo nếu có, action, PATCH) và tóm tắt
 #   model-files.txt                                                checksum + training_meta của model đang mount
 #   deployments.json, replica-managers.tsv                         AI đã đặt spec.replicas của từng Deployment (managedFields)
 #   events-online-boutique.txt, events-autoscaler.txt              sự kiện scale của Kubernetes
@@ -50,7 +50,8 @@ fi
 
 # Ai đã đặt spec.replicas: managedFields ghi manager/thao tác/subresource cuối cùng sở hữu trường.
 # Controller PATCH với field_manager=gnn-rl-autoscaler; HPA là kube-controller-manager; kubectl scale là kubectl.
-k -n "$NS_APP" get deploy -o json > "$OUT/deployments.json" 2>/dev/null
+# --show-managed-fields: từ kubectl 1.21, -o json mặc định bỏ managedFields.
+k -n "$NS_APP" get deploy -o json --show-managed-fields > "$OUT/deployments.json" 2>/dev/null
 python3 - "$OUT/deployments.json" > "$OUT/replica-managers.tsv" <<'EOF' || note "không phân tích được managedFields"
 import json, sys
 data = json.load(open(sys.argv[1]))
@@ -66,6 +67,30 @@ for d in data.get("items", []):
         print("\t".join([name, str(reps), str(m.get("manager")), str(m.get("operation")),
                          str(m.get("subresource", "")), str(m.get("time"))]))
 EOF
+
+# Tóm tắt Decision Log trong khoảng --since: nhánh/contract, số quyết định theo policy_used, số PATCH
+if [[ -d "$OUT/decision-log" ]]; then
+  python3 - "$OUT/decision-log" "$SINCE" > "$OUT/decision-summary.txt" <<'EOF' || note "không tóm tắt được Decision Log"
+import collections, glob, json, os, sys, time
+d, since = sys.argv[1], float(sys.argv[2])
+t0 = time.time() - since
+recs = []
+for f in sorted(glob.glob(os.path.join(d, "**", "*.jsonl"), recursive=True)):
+    for line in open(f, encoding="utf-8"):
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if float(r.get("ts", 0)) >= t0:
+            recs.append(r)
+print(f"quyết định trong {since:.0f} s gần nhất: {len(recs)}")
+for k in ("mode", "arm", "contract_id", "policy_used"):
+    print(f"{k}: {dict(collections.Counter(str(r.get(k)) for r in recs))}")
+print(f"PATCH đã thực thi: {sum(len(r.get('scaled') or {}) for r in recs)}")
+print(f"có trường forecast: {sum(1 for r in recs if 'forecast' in r)}")
+EOF
+  sed 's/^/[evidence]   /' "$OUT/decision-summary.txt"
+fi
 
 k -n "$NS_APP" get events --sort-by=.lastTimestamp > "$OUT/events-online-boutique.txt" 2>&1
 k -n "$NS_AS"  get events --sort-by=.lastTimestamp > "$OUT/events-autoscaler.txt" 2>&1

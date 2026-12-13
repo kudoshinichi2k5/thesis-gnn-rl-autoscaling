@@ -1,0 +1,38 @@
+{
+ "evaluation_window_sec": [
+  600,
+  3000
+ ],
+ "slo_p95_ms": 500,
+ "metrics": {
+  "hpa": {
+   "instances_mean": 21.233333333333334,
+   "p95_ms": 1785.288,
+   "slo_violation_sec": 380,
+   "success_ratio_mean": 0.9998043441967447,
+   "response_time_mean_ms": 543.9377029225859
+  },
+  "autoscaler": {
+   "instances_mean": 12.05,
+   "p95_ms": 1200.874,
+   "slo_violation_sec": 494,
+   "success_ratio_mean": 0.999310005771237,
+   "response_time_mean_ms": 423.5291040127458
+  }
+ },
+ "instances_diff_pct": -43.24960753532182,
+ "sessions": {
+  "hpa": {
+   "trace_sha256": "7253c144058445405163c654cb36f630a68565f35fa715d913e5140d2e8026c8",
+   "trace_start_epoch": 1796650400.75387,
+   "dropped": 32,
+   "requests_censored": 0
+  },
+  "autoscaler": {
+   "trace_sha256": "7253c144058445405163c654cb36f630a68565f35fa715d913e5140d2e8026c8",
+   "trace_start_epoch": 1796743314.9322686,
+   "dropped": 0,
+   "requests_censored": 0
+  }
+ }
+}

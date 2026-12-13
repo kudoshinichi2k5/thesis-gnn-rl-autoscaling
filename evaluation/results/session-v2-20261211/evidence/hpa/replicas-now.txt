@@ -1,0 +1,12 @@
+NAME                    DESIRED   READY
+adservice               1         1
+cartservice             1         1
+checkoutservice         1         1
+currencyservice         1         1
+emailservice            1         1
+frontend                1         1
+paymentservice          1         1
+productcatalogservice   1         1
+recommendationservice   1         1
+redis-cart              1         1
+shippingservice         1         1

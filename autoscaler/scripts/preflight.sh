@@ -71,8 +71,9 @@ build)
     && ok "có dataset/processed/gatgru/runs_raw.npz (cho test offline)" \
     || warn "thiếu dataset/processed/gatgru/runs_raw.npz: không có trong Git, chép từ máy huấn luyện trước Bước 4.1"
   for f in autoscaler/rl/observation_contract.json autoscaler/rl/structured_actor.py \
-           artifacts/rl/e80/ppo_e80_predictive_seed2028_step491520.zip \
-           notebooks/rl/E80_SINGLE_PREDICTIVE_CRITIC_REUSE_491520.ipynb; do
+           artifacts/rl/e89/ppo_e89_gat_gru_seed2027_step491520.zip \
+           artifacts/rl/e89/ppo_e89_reactive_seed2027_step491520.zip \
+           notebooks/rl/KLTN_R57_2_E89_SINGLE_MODEL_SEED2027_KAGGLE.ipynb; do
     [[ -f "$f" ]] && ok "có $f" || fail "thiếu $f (sai nhánh, hoặc đang đứng sai thư mục)"
   done
   if [[ -f autoscaler/controller/main.py ]]; then ok "có autoscaler/controller/main.py"; else fail "thiếu autoscaler/controller/main.py (sai nhánh hoặc sai thư mục)"; fi
@@ -125,14 +126,14 @@ node-app)
   if [[ -n "${OBS_IP:-}" ]]; then
     check_http "Prometheus" "http://${OBS_IP}:9090/-/ready"
     check_http "Jaeger" "http://${OBS_IP}:16686/api/services"
-    # PPO E80 cần p95 phía client: controller lấy p95 Istio tại sidecar frontend (reporter=destination).
+    # PPO E89 (cả hai nhánh) cần p95 phía client: controller lấy p95 Istio tại sidecar frontend (reporter=destination).
     q='count(istio_request_duration_milliseconds_bucket{reporter="destination",destination_workload_namespace="'"$NS_APP"'",destination_workload="frontend"})'
     n_istio="$(curl -fsS --max-time 10 -G "http://${OBS_IP}:9090/api/v1/query" --data-urlencode "query=$q" 2>/dev/null \
       | python3 -c 'import json,sys; r=json.load(sys.stdin)["data"]["result"]; print(int(float(r[0]["value"][1])) if r else 0)' 2>/dev/null || echo 0)"
     if (( n_istio > 0 )); then
       ok "Prometheus có histogram Istio của frontend ($n_istio series): controller lấy được p95 client"
     else
-      fail "Prometheus không có istio_request_duration_milliseconds_bucket của frontend: controller E80 sẽ luôn hold (kiểm tra job scrape Istio)"
+      fail "Prometheus không có istio_request_duration_milliseconds_bucket của frontend: controller E89 sẽ luôn hold (kiểm tra job scrape Istio)"
     fi
   else
     warn "chưa đặt OBS_IP: bỏ qua kiểm tra Prometheus/Jaeger (OBS_IP=<fixed IP node-observability>)"
@@ -141,7 +142,7 @@ node-app)
 
 loadgen)
   echo "== Kiểm tra node-loadgen =="
-  # evaluation/ (run-comparison.sh tự rsync lên ~/evaluation) chỉ cần node-ips.env có sẵn từ lúc thu dataset.
+  # evaluation/ (máy build chép lên ~/evaluation ở Bước 10.1) chỉ cần node-ips.env có sẵn từ lúc thu dataset.
   [[ -f "$HOME/load-testing/node-ips.env" ]] && ok "có ~/load-testing/node-ips.env" || fail "thiếu ~/load-testing/node-ips.env"
   if [[ -f "$HOME/load-testing/node-ips.env" ]]; then
     # shellcheck disable=SC1091

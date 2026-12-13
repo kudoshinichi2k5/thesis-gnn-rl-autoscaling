@@ -1,0 +1,5 @@
+Method,Name,Error,Occurrences
+GET,GET /product/[id],HTTPError('503 Server Error: Service Unavailable for url: GET /product/[id]'),3
+POST,POST /setCurrency,HTTPError('503 Server Error: Service Unavailable for url: POST /setCurrency'),1
+GET,GET /cart,HTTPError('503 Server Error: Service Unavailable for url: GET /cart'),2
+GET,GET /,HTTPError('503 Server Error: Service Unavailable for url: GET /'),3

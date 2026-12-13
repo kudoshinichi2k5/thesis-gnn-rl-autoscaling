@@ -1,0 +1,7 @@
+quyết định trong 3900 s gần nhất: 108
+mode: {'gatgru-ppo': 108}
+arm: {'e89-gatgru': 108}
+contract_id: {'ppo_e89_gatgru_obs226_discrete21': 108}
+policy_used: {'gatgru-ppo': 108}
+PATCH đã thực thi: 36
+có trường forecast: 108

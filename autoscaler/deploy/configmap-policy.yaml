@@ -12,10 +12,12 @@ metadata:
   labels:
     part-of: gnn-rl-autoscaler
 data:
-  # shadow      : GAT-GRU dự báo -> PPO E80 chọn action (HOLD hoặc một service ±1), KHÔNG scale (chỉ ghi log)
-  # gatgru-ppo  : GAT-GRU dự báo -> mặt nạ action -> PPO E80 chọn action -> scale
+  # gatgru-ppo   : nhánh E89 GAT-GRU: GAT-GRU dự báo -> mặt nạ action -> PPO chọn action -> scale
+  # reactive-ppo : nhánh E89 reactive: PPO chỉ dùng số đo hiện tại và lịch sử (không dự báo) -> scale
+  # shadow       : PPO của gói đang nạp chọn action, KHÔNG scale (giá trị an toàn khi controller được bật tay)
+  # mode phải khớp gói PPO ở ppo_dir; set-context.sh gatgru|reactive đặt cả hai trước mỗi phiên đối chứng.
   # Thiếu dữ liệu (mất Prometheus, mất Jaeger jaeger_fail_cycles_before_hold chu kỳ, không có p95 Istio,
-  # CPU request khác hợp đồng E80): giữ nguyên replica
+  # CPU request khác hợp đồng E89): giữ nguyên replica
   mode: "shadow"
   namespace: "online-boutique"
   prometheus_url: "http://<OBS_IP>:9090"
@@ -34,18 +36,19 @@ data:
 
   min_replicas: "1"
   max_replicas: "15"
-  # Mỗi quyết định PPO E80 chỉ đổi MỘT service ±1; cooldown 90 s mỗi service nằm trong hợp đồng
+  # Mỗi quyết định PPO E89 chỉ đổi MỘT service ±1; cooldown 90 s mỗi service nằm trong hợp đồng
   # (cooldown_sec), không đặt ở đây để không lệch với lúc huấn luyện.
 
-  # p95 phía client cho observation E80: p95 Istio tại sidecar frontend, cửa sổ này (cần >= 2 lần scrape).
+  # p95 phía client cho observation E89: p95 Istio tại sidecar frontend, cửa sổ này (cần >= 2 lần scrape).
   client_p95_window: "30s"
 
-  # GAT-GRU triển khai: fine-tune trên D1 TRAIN, khởi tạo từ v05 seed 4 (autoscaler/scripts/package_gatgru.py)
+  # GAT-GRU triển khai: fine-tune trên D1 TRAIN, khởi tạo từ v05 seed 4 (autoscaler/scripts/package_gatgru.py).
+  # Nhánh reactive vẫn nạp gói này để lấy lược đồ feature và cửa sổ, nhưng không gọi dự báo.
   gatgru_checkpoint: "/models/gatgru/d1ft-v05s4/final_gatgru_finetuned.pt"
   gatgru_dir: "/models/gatgru/d1ft-v05s4"
-  # PPO E80 (autoscaler/scripts/package_ppo.py)
-  ppo_policy: "/models/ppo/e80/policy.zip"
-  ppo_dir: "/models/ppo/e80"
+  # PPO E89 (autoscaler/scripts/package_ppo.py): /models/ppo/e89-gatgru hoặc /models/ppo/e89-reactive
+  ppo_policy: "/models/ppo/e89-gatgru/policy.zip"
+  ppo_dir: "/models/ppo/e89-gatgru"
 
   # Tên field manager khi PATCH deployments/scale. Nhờ đó managedFields của Deployment ghi
   # rõ controller là bên đã đặt spec.replicas (bằng chứng triển khai, xem collect-evidence.sh).

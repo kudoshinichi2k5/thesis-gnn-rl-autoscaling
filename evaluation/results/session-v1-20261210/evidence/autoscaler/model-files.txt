@@ -1,0 +1,30 @@
+== /models/gatgru/d1ft-v05s4
+7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c  final_gatgru_finetuned.pt
+6c7360316b65386d7dd4268f2bb1c97b7b379e3982c4c22cd1308d76ef45f389  graph_metadata.json
+f87a6b79a4a335b8511567be0c3f3f9a2dc3361c5595b9541c9cd6d333b4976e  reference_input.npz
+c0e956db2f5a78dc1c0e41f74c74a63771814001b53eaf8afd5ae65960e2f334  reference_output.npz
+
+== /models/ppo/e80
+0059ea0aaa596e7721d12a5303418a02a1c8aade261d43609cc023d4db8db4e1  observation_contract.json
+3d66c91f661496fe06812a43ad48aa7b58c6756c4d67a4fdf5639384c28e130e  policy.zip
+2abb872b9cb3929b831c0e42fb2fdf977a3de9d789f7d9df92d4d6a193a55ff0  reference_policy.npz
+7deee42c7e41463ddbf96660becf433b5f77f25dd003f3bb8845da08c8fc1469  training_meta.json
+{
+  "ppo_version": "e80_seed2028_step491520",
+  "source_checkpoint": "artifacts/rl/e80/ppo_e80_predictive_seed2028_step491520.zip",
+  "source_checkpoint_sha256": "3d66c91f661496fe06812a43ad48aa7b58c6756c4d67a4fdf5639384c28e130e",
+  "notebook": "notebooks/rl/E80_SINGLE_PREDICTIVE_CRITIC_REUSE_491520.ipynb",
+  "algorithm": "sb3_contrib.MaskablePPO",
+  "policy_class": "structured_actor.ServiceSharedMaskablePolicy",
+  "seed": 2028,
+  "num_timesteps": 491520,
+  "gatgru_model_version": "gatgru_d1_finetuned_v05_seed4",
+  "gatgru_checkpoint_sha256_in_repo": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+  "gatgru_note": "Notebook huấn luyện nạp final_gatgru_finetuned.pt từ Kaggle model input; chưa đối chiếu sha256 của file đó với file trong repo.",
+  "status_from_notebook": {
+    "scientific_go": false,
+    "deployable": false,
+    "research_only": true
+  }
+}
+

@@ -1,0 +1,38 @@
+{
+ "session_id": "eval-session-v1",
+ "seed": 3001,
+ "duration": 3000,
+ "phases": [
+  [
+   "P0",
+   0,
+   600,
+   false
+  ],
+  [
+   "NHPP",
+   600,
+   1500,
+   true
+  ],
+  [
+   "MMPP",
+   1500,
+   2400,
+   true
+  ],
+  [
+   "P4",
+   2400,
+   3000,
+   true
+  ]
+ ],
+ "evaluation_window": [
+  600,
+  3000
+ ],
+ "n_events": 11736,
+ "trace_sha256": "7253c144058445405163c654cb36f630a68565f35fa715d913e5140d2e8026c8",
+ "designed_mean_rps": 23.221999999999966
+}

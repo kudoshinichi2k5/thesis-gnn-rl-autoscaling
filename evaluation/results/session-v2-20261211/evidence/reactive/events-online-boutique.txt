@@ -1,0 +1,413 @@
+LAST SEEN   TYPE      REASON              OBJECT                                        MESSAGE
+57m         Normal    Scheduled           pod/productcatalogservice-5997888965-tl6ts    Successfully assigned online-boutique/productcatalogservice-5997888965-tl6ts to node-app-worker-2
+36m         Normal    Scheduled           pod/emailservice-6b65b6d8cb-9wwkd             Successfully assigned online-boutique/emailservice-6b65b6d8cb-9wwkd to node-app-worker-1
+32m         Normal    Scheduled           pod/emailservice-6b65b6d8cb-pp8zt             Successfully assigned online-boutique/emailservice-6b65b6d8cb-pp8zt to node-app-worker-1
+49m         Normal    Scheduled           pod/productcatalogservice-5997888965-22mx8    Successfully assigned online-boutique/productcatalogservice-5997888965-22mx8 to node-app-worker-2
+14m         Normal    Scheduled           pod/emailservice-6b65b6d8cb-zknkz             Successfully assigned online-boutique/emailservice-6b65b6d8cb-zknkz to node-app-worker-1
+3m24s       Normal    Scheduled           pod/emailservice-6b65b6d8cb-xdtxl             Successfully assigned online-boutique/emailservice-6b65b6d8cb-xdtxl to node-app-worker-1
+21m         Normal    Scheduled           pod/emailservice-6b65b6d8cb-wlnc8             Successfully assigned online-boutique/emailservice-6b65b6d8cb-wlnc8 to node-app-worker-1
+17m         Normal    Scheduled           pod/emailservice-6b65b6d8cb-tznfw             Successfully assigned online-boutique/emailservice-6b65b6d8cb-tznfw to node-app-worker-1
+13m         Normal    Scheduled           pod/productcatalogservice-5997888965-259p6    Successfully assigned online-boutique/productcatalogservice-5997888965-259p6 to node-app-worker-2
+32m         Normal    Scheduled           pod/productcatalogservice-5997888965-84mk5    Successfully assigned online-boutique/productcatalogservice-5997888965-84mk5 to node-app-worker-2
+17m         Normal    Scheduled           pod/productcatalogservice-5997888965-9czmc    Successfully assigned online-boutique/productcatalogservice-5997888965-9czmc to node-app-worker-2
+50m         Normal    Scheduled           pod/emailservice-6b65b6d8cb-2hqnd             Successfully assigned online-boutique/emailservice-6b65b6d8cb-2hqnd to node-app-worker-1
+42m         Normal    Scheduled           pod/productcatalogservice-5997888965-fkl8d    Successfully assigned online-boutique/productcatalogservice-5997888965-fkl8d to node-app-worker-2
+28m         Normal    Scheduled           pod/emailservice-6b65b6d8cb-2xfv2             Successfully assigned online-boutique/emailservice-6b65b6d8cb-2xfv2 to node-app-worker-1
+28m         Normal    Scheduled           pod/productcatalogservice-5997888965-jcs7v    Successfully assigned online-boutique/productcatalogservice-5997888965-jcs7v to node-app-worker-2
+24m         Normal    Scheduled           pod/emailservice-6b65b6d8cb-k5ctc             Successfully assigned online-boutique/emailservice-6b65b6d8cb-k5ctc to node-app-worker-1
+20m         Normal    Scheduled           pod/productcatalogservice-5997888965-hwf46    Successfully assigned online-boutique/productcatalogservice-5997888965-hwf46 to node-app-worker-2
+10m         Normal    Scheduled           pod/productcatalogservice-5997888965-hhfnf    Successfully assigned online-boutique/productcatalogservice-5997888965-hhfnf to node-app-worker-2
+7m5s        Normal    Scheduled           pod/emailservice-6b65b6d8cb-hxglg             Successfully assigned online-boutique/emailservice-6b65b6d8cb-hxglg to node-app-worker-1
+2m55s       Normal    Scheduled           pod/productcatalogservice-5997888965-vfcns    Successfully assigned online-boutique/productcatalogservice-5997888965-vfcns to node-app-worker-2
+39m         Normal    Scheduled           pod/emailservice-6b65b6d8cb-8gptw             Successfully assigned online-boutique/emailservice-6b65b6d8cb-8gptw to node-app-worker-1
+6m24s       Normal    Scheduled           pod/productcatalogservice-5997888965-hgzsn    Successfully assigned online-boutique/productcatalogservice-5997888965-hgzsn to node-app-worker-2
+54m         Normal    Scheduled           pod/emailservice-6b65b6d8cb-trxtg             Successfully assigned online-boutique/emailservice-6b65b6d8cb-trxtg to node-app-worker-1
+46m         Normal    Scheduled           pod/productcatalogservice-5997888965-ggsqh    Successfully assigned online-boutique/productcatalogservice-5997888965-ggsqh to node-app-worker-2
+60m         Normal    Scheduled           pod/productcatalogservice-5997888965-zbltz    Successfully assigned online-boutique/productcatalogservice-5997888965-zbltz to node-app-worker-2
+57m         Normal    Scheduled           pod/emailservice-6b65b6d8cb-8dtlp             Successfully assigned online-boutique/emailservice-6b65b6d8cb-8dtlp to node-app-worker-1
+53m         Normal    Scheduled           pod/productcatalogservice-5997888965-s4h9g    Successfully assigned online-boutique/productcatalogservice-5997888965-s4h9g to node-app-worker-2
+35m         Normal    Scheduled           pod/productcatalogservice-5997888965-qnm5f    Successfully assigned online-boutique/productcatalogservice-5997888965-qnm5f to node-app-worker-2
+46m         Normal    Scheduled           pod/emailservice-6b65b6d8cb-mxbt6             Successfully assigned online-boutique/emailservice-6b65b6d8cb-mxbt6 to node-app-worker-1
+26m         Normal    Scheduled           pod/productcatalogservice-5997888965-ldbrj    Successfully assigned online-boutique/productcatalogservice-5997888965-ldbrj to node-app-worker-1
+10m         Normal    Scheduled           pod/emailservice-6b65b6d8cb-fh78w             Successfully assigned online-boutique/emailservice-6b65b6d8cb-fh78w to node-app-worker-1
+43m         Normal    Scheduled           pod/emailservice-6b65b6d8cb-tdw4h             Successfully assigned online-boutique/emailservice-6b65b6d8cb-tdw4h to node-app-worker-1
+39m         Normal    Scheduled           pod/productcatalogservice-5997888965-s5mlj    Successfully assigned online-boutique/productcatalogservice-5997888965-s5mlj to node-app-worker-2
+60m         Normal    Pulled              pod/productcatalogservice-5997888965-zbltz    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+60m         Normal    Started             pod/productcatalogservice-5997888965-zbltz    Started container istio-init
+60m         Normal    Created             pod/productcatalogservice-5997888965-zbltz    Created container: istio-init
+60m         Normal    Started             pod/productcatalogservice-5997888965-zbltz    Started container istio-proxy
+60m         Normal    Pulled              pod/productcatalogservice-5997888965-zbltz    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+60m         Normal    Created             pod/productcatalogservice-5997888965-zbltz    Created container: istio-proxy
+60m         Normal    Started             pod/productcatalogservice-5997888965-zbltz    Started container server
+60m         Normal    Created             pod/productcatalogservice-5997888965-zbltz    Created container: server
+60m         Normal    Pulled              pod/productcatalogservice-5997888965-zbltz    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+59m         Normal    Killing             pod/emailservice-6b65b6d8cb-8n6hp             Stopping container istio-proxy
+59m         Normal    Killing             pod/emailservice-6b65b6d8cb-8n6hp             Stopping container server
+59m         Normal    Killing             pod/productcatalogservice-5997888965-zbltz    Stopping container istio-proxy
+59m         Normal    Killing             pod/productcatalogservice-5997888965-zbltz    Stopping container server
+57m         Normal    Created             pod/emailservice-6b65b6d8cb-8dtlp             Created container: istio-proxy
+57m         Normal    Pulled              pod/emailservice-6b65b6d8cb-8dtlp             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+57m         Normal    Created             pod/emailservice-6b65b6d8cb-8dtlp             Created container: istio-init
+57m         Normal    Started             pod/emailservice-6b65b6d8cb-8dtlp             Started container istio-init
+57m         Normal    Pulled              pod/emailservice-6b65b6d8cb-8dtlp             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+57m         Normal    Started             pod/emailservice-6b65b6d8cb-8dtlp             Started container istio-proxy
+57m         Normal    Pulled              pod/emailservice-6b65b6d8cb-8dtlp             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+57m         Normal    Created             pod/emailservice-6b65b6d8cb-8dtlp             Created container: server
+57m         Normal    Started             pod/emailservice-6b65b6d8cb-8dtlp             Started container server
+57m         Normal    Pulled              pod/productcatalogservice-5997888965-tl6ts    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+57m         Normal    Created             pod/productcatalogservice-5997888965-tl6ts    Created container: istio-init
+57m         Normal    Started             pod/productcatalogservice-5997888965-tl6ts    Started container istio-init
+57m         Normal    Pulled              pod/productcatalogservice-5997888965-tl6ts    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+57m         Normal    Started             pod/productcatalogservice-5997888965-tl6ts    Started container istio-proxy
+57m         Normal    Created             pod/productcatalogservice-5997888965-tl6ts    Created container: istio-proxy
+57m         Normal    Created             pod/productcatalogservice-5997888965-tl6ts    Created container: server
+57m         Normal    Pulled              pod/productcatalogservice-5997888965-tl6ts    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+57m         Normal    Started             pod/productcatalogservice-5997888965-tl6ts    Started container server
+55m         Normal    Killing             pod/emailservice-6b65b6d8cb-8dtlp             Stopping container istio-proxy
+55m         Normal    Killing             pod/emailservice-6b65b6d8cb-8dtlp             Stopping container server
+55m         Normal    Killing             pod/productcatalogservice-5997888965-tl6ts    Stopping container istio-proxy
+55m         Normal    Killing             pod/productcatalogservice-5997888965-tl6ts    Stopping container server
+54m         Normal    Pulled              pod/emailservice-6b65b6d8cb-trxtg             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+54m         Normal    Created             pod/emailservice-6b65b6d8cb-trxtg             Created container: istio-init
+54m         Normal    Started             pod/emailservice-6b65b6d8cb-trxtg             Started container istio-init
+54m         Normal    Pulled              pod/emailservice-6b65b6d8cb-trxtg             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+54m         Normal    Created             pod/emailservice-6b65b6d8cb-trxtg             Created container: istio-proxy
+54m         Normal    Started             pod/emailservice-6b65b6d8cb-trxtg             Started container istio-proxy
+54m         Normal    Pulled              pod/emailservice-6b65b6d8cb-trxtg             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+54m         Normal    Created             pod/emailservice-6b65b6d8cb-trxtg             Created container: server
+54m         Normal    Started             pod/emailservice-6b65b6d8cb-trxtg             Started container server
+53m         Normal    Pulled              pod/productcatalogservice-5997888965-s4h9g    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+53m         Normal    Created             pod/productcatalogservice-5997888965-s4h9g    Created container: istio-init
+53m         Normal    Started             pod/productcatalogservice-5997888965-s4h9g    Started container istio-init
+53m         Normal    Started             pod/productcatalogservice-5997888965-s4h9g    Started container istio-proxy
+53m         Normal    Pulled              pod/productcatalogservice-5997888965-s4h9g    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+53m         Normal    Created             pod/productcatalogservice-5997888965-s4h9g    Created container: istio-proxy
+53m         Normal    Created             pod/productcatalogservice-5997888965-s4h9g    Created container: server
+53m         Normal    Started             pod/productcatalogservice-5997888965-s4h9g    Started container server
+53m         Normal    Pulled              pod/productcatalogservice-5997888965-s4h9g    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+52m         Normal    Killing             pod/emailservice-6b65b6d8cb-trxtg             Stopping container istio-proxy
+52m         Normal    Killing             pod/emailservice-6b65b6d8cb-trxtg             Stopping container server
+51m         Warning   Unhealthy           pod/productcatalogservice-5997888965-s4h9g    Readiness probe failed: Get "http://10.244.3.51:15021/healthz/ready": read tcp 10.244.3.1:57820->10.244.3.51:15021: read: connection reset by peer
+51m         Normal    Killing             pod/productcatalogservice-5997888965-s4h9g    Stopping container istio-proxy
+51m         Normal    Killing             pod/productcatalogservice-5997888965-s4h9g    Stopping container server
+50m         Normal    Pulled              pod/emailservice-6b65b6d8cb-2hqnd             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+50m         Normal    Created             pod/emailservice-6b65b6d8cb-2hqnd             Created container: istio-init
+50m         Normal    Started             pod/emailservice-6b65b6d8cb-2hqnd             Started container istio-init
+50m         Normal    Pulled              pod/emailservice-6b65b6d8cb-2hqnd             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+50m         Normal    Created             pod/emailservice-6b65b6d8cb-2hqnd             Created container: istio-proxy
+50m         Normal    Started             pod/emailservice-6b65b6d8cb-2hqnd             Started container istio-proxy
+50m         Normal    Pulled              pod/emailservice-6b65b6d8cb-2hqnd             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+50m         Normal    Created             pod/emailservice-6b65b6d8cb-2hqnd             Created container: server
+50m         Normal    Started             pod/emailservice-6b65b6d8cb-2hqnd             Started container server
+49m         Normal    Pulled              pod/productcatalogservice-5997888965-22mx8    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+49m         Normal    Started             pod/productcatalogservice-5997888965-22mx8    Started container istio-init
+49m         Normal    Created             pod/productcatalogservice-5997888965-22mx8    Created container: istio-init
+49m         Normal    Started             pod/productcatalogservice-5997888965-22mx8    Started container istio-proxy
+49m         Normal    Pulled              pod/productcatalogservice-5997888965-22mx8    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+49m         Normal    Created             pod/productcatalogservice-5997888965-22mx8    Created container: istio-proxy
+49m         Normal    Created             pod/productcatalogservice-5997888965-22mx8    Created container: server
+49m         Normal    Started             pod/productcatalogservice-5997888965-22mx8    Started container server
+49m         Normal    Pulled              pod/productcatalogservice-5997888965-22mx8    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+48m         Normal    Killing             pod/emailservice-6b65b6d8cb-2hqnd             Stopping container istio-proxy
+48m         Normal    Killing             pod/emailservice-6b65b6d8cb-2hqnd             Stopping container server
+48m         Warning   Unhealthy           pod/emailservice-6b65b6d8cb-2hqnd             Readiness probe failed: Get "http://10.244.2.9:15020/app-health/server/readyz": dial tcp 10.244.2.9:15020: connect: connection refused
+48m         Normal    Killing             pod/productcatalogservice-5997888965-22mx8    Stopping container istio-proxy
+48m         Normal    Killing             pod/productcatalogservice-5997888965-22mx8    Stopping container server
+46m         Normal    Started             pod/emailservice-6b65b6d8cb-mxbt6             Started container istio-init
+46m         Normal    Pulled              pod/emailservice-6b65b6d8cb-mxbt6             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+46m         Normal    Pulled              pod/emailservice-6b65b6d8cb-mxbt6             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+46m         Normal    Created             pod/emailservice-6b65b6d8cb-mxbt6             Created container: istio-init
+46m         Normal    Started             pod/emailservice-6b65b6d8cb-mxbt6             Started container istio-proxy
+46m         Normal    Created             pod/emailservice-6b65b6d8cb-mxbt6             Created container: istio-proxy
+46m         Normal    Pulled              pod/emailservice-6b65b6d8cb-mxbt6             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+46m         Normal    Created             pod/emailservice-6b65b6d8cb-mxbt6             Created container: server
+46m         Normal    Started             pod/emailservice-6b65b6d8cb-mxbt6             Started container server
+46m         Normal    Started             pod/productcatalogservice-5997888965-ggsqh    Started container istio-proxy
+46m         Normal    Pulled              pod/productcatalogservice-5997888965-ggsqh    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+46m         Normal    Created             pod/productcatalogservice-5997888965-ggsqh    Created container: istio-init
+46m         Normal    Started             pod/productcatalogservice-5997888965-ggsqh    Started container istio-init
+46m         Normal    Pulled              pod/productcatalogservice-5997888965-ggsqh    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+46m         Normal    Created             pod/productcatalogservice-5997888965-ggsqh    Created container: istio-proxy
+46m         Normal    Pulled              pod/productcatalogservice-5997888965-ggsqh    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+46m         Normal    Started             pod/productcatalogservice-5997888965-ggsqh    Started container server
+46m         Normal    Created             pod/productcatalogservice-5997888965-ggsqh    Created container: server
+45m         Normal    Killing             pod/emailservice-6b65b6d8cb-mxbt6             Stopping container istio-proxy
+45m         Normal    Killing             pod/emailservice-6b65b6d8cb-mxbt6             Stopping container server
+44m         Normal    Killing             pod/productcatalogservice-5997888965-ggsqh    Stopping container istio-proxy
+44m         Normal    Killing             pod/productcatalogservice-5997888965-ggsqh    Stopping container server
+43m         Normal    Started             pod/emailservice-6b65b6d8cb-tdw4h             Started container istio-init
+43m         Normal    Created             pod/emailservice-6b65b6d8cb-tdw4h             Created container: istio-init
+43m         Normal    Pulled              pod/emailservice-6b65b6d8cb-tdw4h             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+43m         Normal    Started             pod/emailservice-6b65b6d8cb-tdw4h             Started container istio-proxy
+43m         Normal    Created             pod/emailservice-6b65b6d8cb-tdw4h             Created container: istio-proxy
+43m         Normal    Pulled              pod/emailservice-6b65b6d8cb-tdw4h             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+43m         Normal    Started             pod/emailservice-6b65b6d8cb-tdw4h             Started container server
+43m         Normal    Created             pod/emailservice-6b65b6d8cb-tdw4h             Created container: server
+43m         Normal    Pulled              pod/emailservice-6b65b6d8cb-tdw4h             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+42m         Normal    Pulled              pod/productcatalogservice-5997888965-fkl8d    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+42m         Normal    Created             pod/productcatalogservice-5997888965-fkl8d    Created container: istio-init
+42m         Normal    Created             pod/productcatalogservice-5997888965-fkl8d    Created container: istio-proxy
+42m         Normal    Started             pod/productcatalogservice-5997888965-fkl8d    Started container istio-init
+42m         Normal    Pulled              pod/productcatalogservice-5997888965-fkl8d    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+42m         Normal    Started             pod/productcatalogservice-5997888965-fkl8d    Started container istio-proxy
+42m         Normal    Pulled              pod/productcatalogservice-5997888965-fkl8d    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+42m         Normal    Created             pod/productcatalogservice-5997888965-fkl8d    Created container: server
+42m         Normal    Started             pod/productcatalogservice-5997888965-fkl8d    Started container server
+41m         Normal    Killing             pod/emailservice-6b65b6d8cb-tdw4h             Stopping container istio-proxy
+41m         Normal    Killing             pod/emailservice-6b65b6d8cb-tdw4h             Stopping container server
+41m         Warning   Unhealthy           pod/emailservice-6b65b6d8cb-tdw4h             Readiness probe failed: Get "http://10.244.2.11:15020/app-health/server/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+41m         Normal    Killing             pod/productcatalogservice-5997888965-fkl8d    Stopping container server
+41m         Normal    Killing             pod/productcatalogservice-5997888965-fkl8d    Stopping container istio-proxy
+39m         Normal    Pulled              pod/emailservice-6b65b6d8cb-8gptw             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+39m         Normal    Created             pod/emailservice-6b65b6d8cb-8gptw             Created container: istio-init
+39m         Normal    Started             pod/emailservice-6b65b6d8cb-8gptw             Started container istio-init
+39m         Normal    Pulled              pod/emailservice-6b65b6d8cb-8gptw             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+39m         Normal    Created             pod/emailservice-6b65b6d8cb-8gptw             Created container: istio-proxy
+39m         Normal    Started             pod/emailservice-6b65b6d8cb-8gptw             Started container istio-proxy
+39m         Normal    Pulled              pod/emailservice-6b65b6d8cb-8gptw             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+39m         Normal    Created             pod/emailservice-6b65b6d8cb-8gptw             Created container: server
+39m         Normal    Started             pod/emailservice-6b65b6d8cb-8gptw             Started container server
+39m         Normal    Pulled              pod/productcatalogservice-5997888965-s5mlj    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+39m         Normal    Created             pod/productcatalogservice-5997888965-s5mlj    Created container: istio-proxy
+39m         Normal    Started             pod/productcatalogservice-5997888965-s5mlj    Started container istio-proxy
+39m         Normal    Started             pod/productcatalogservice-5997888965-s5mlj    Started container istio-init
+39m         Normal    Pulled              pod/productcatalogservice-5997888965-s5mlj    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+39m         Normal    Created             pod/productcatalogservice-5997888965-s5mlj    Created container: istio-init
+39m         Normal    Started             pod/productcatalogservice-5997888965-s5mlj    Started container server
+39m         Normal    Pulled              pod/productcatalogservice-5997888965-s5mlj    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+39m         Normal    Created             pod/productcatalogservice-5997888965-s5mlj    Created container: server
+37m         Normal    Killing             pod/emailservice-6b65b6d8cb-8gptw             Stopping container server
+37m         Normal    Killing             pod/emailservice-6b65b6d8cb-8gptw             Stopping container istio-proxy
+37m         Normal    Killing             pod/productcatalogservice-5997888965-s5mlj    Stopping container istio-proxy
+37m         Normal    Killing             pod/productcatalogservice-5997888965-s5mlj    Stopping container server
+36m         Normal    Started             pod/emailservice-6b65b6d8cb-9wwkd             Started container istio-init
+36m         Normal    Created             pod/emailservice-6b65b6d8cb-9wwkd             Created container: istio-init
+36m         Normal    Pulled              pod/emailservice-6b65b6d8cb-9wwkd             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+36m         Normal    Pulled              pod/emailservice-6b65b6d8cb-9wwkd             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+36m         Normal    Created             pod/emailservice-6b65b6d8cb-9wwkd             Created container: istio-proxy
+36m         Normal    Started             pod/emailservice-6b65b6d8cb-9wwkd             Started container istio-proxy
+36m         Normal    Pulled              pod/emailservice-6b65b6d8cb-9wwkd             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+36m         Normal    Started             pod/emailservice-6b65b6d8cb-9wwkd             Started container server
+36m         Normal    Created             pod/emailservice-6b65b6d8cb-9wwkd             Created container: server
+35m         Normal    Started             pod/productcatalogservice-5997888965-qnm5f    Started container istio-init
+35m         Normal    Pulled              pod/productcatalogservice-5997888965-qnm5f    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+35m         Normal    Created             pod/productcatalogservice-5997888965-qnm5f    Created container: istio-init
+35m         Normal    Pulled              pod/productcatalogservice-5997888965-qnm5f    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+35m         Normal    Created             pod/productcatalogservice-5997888965-qnm5f    Created container: istio-proxy
+35m         Normal    Started             pod/productcatalogservice-5997888965-qnm5f    Started container istio-proxy
+35m         Normal    Created             pod/productcatalogservice-5997888965-qnm5f    Created container: server
+35m         Normal    Started             pod/productcatalogservice-5997888965-qnm5f    Started container server
+35m         Normal    Pulled              pod/productcatalogservice-5997888965-qnm5f    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+34m         Normal    Killing             pod/emailservice-6b65b6d8cb-9wwkd             Stopping container server
+34m         Normal    Killing             pod/emailservice-6b65b6d8cb-9wwkd             Stopping container istio-proxy
+33m         Normal    Killing             pod/productcatalogservice-5997888965-qnm5f    Stopping container istio-proxy
+33m         Normal    Killing             pod/productcatalogservice-5997888965-qnm5f    Stopping container server
+32m         Normal    Created             pod/emailservice-6b65b6d8cb-pp8zt             Created container: istio-init
+32m         Normal    Pulled              pod/emailservice-6b65b6d8cb-pp8zt             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+32m         Normal    Started             pod/emailservice-6b65b6d8cb-pp8zt             Started container istio-init
+32m         Normal    Started             pod/emailservice-6b65b6d8cb-pp8zt             Started container istio-proxy
+32m         Normal    Pulled              pod/emailservice-6b65b6d8cb-pp8zt             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+32m         Normal    Created             pod/emailservice-6b65b6d8cb-pp8zt             Created container: istio-proxy
+32m         Normal    Pulled              pod/emailservice-6b65b6d8cb-pp8zt             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+32m         Normal    Created             pod/emailservice-6b65b6d8cb-pp8zt             Created container: server
+32m         Normal    Started             pod/emailservice-6b65b6d8cb-pp8zt             Started container server
+32m         Normal    Pulled              pod/productcatalogservice-5997888965-84mk5    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+32m         Normal    Started             pod/productcatalogservice-5997888965-84mk5    Started container istio-init
+32m         Normal    Created             pod/productcatalogservice-5997888965-84mk5    Created container: istio-init
+32m         Normal    Pulled              pod/productcatalogservice-5997888965-84mk5    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+32m         Normal    Created             pod/productcatalogservice-5997888965-84mk5    Created container: istio-proxy
+32m         Normal    Started             pod/productcatalogservice-5997888965-84mk5    Started container istio-proxy
+32m         Normal    Started             pod/productcatalogservice-5997888965-84mk5    Started container server
+32m         Normal    Pulled              pod/productcatalogservice-5997888965-84mk5    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+32m         Normal    Created             pod/productcatalogservice-5997888965-84mk5    Created container: server
+30m         Normal    Killing             pod/emailservice-6b65b6d8cb-pp8zt             Stopping container server
+30m         Normal    Killing             pod/emailservice-6b65b6d8cb-pp8zt             Stopping container istio-proxy
+30m         Normal    Killing             pod/productcatalogservice-5997888965-84mk5    Stopping container server
+30m         Normal    Killing             pod/productcatalogservice-5997888965-84mk5    Stopping container istio-proxy
+28m         Normal    Pulled              pod/emailservice-6b65b6d8cb-2xfv2             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+28m         Normal    Created             pod/emailservice-6b65b6d8cb-2xfv2             Created container: istio-init
+28m         Normal    Started             pod/emailservice-6b65b6d8cb-2xfv2             Started container istio-init
+28m         Normal    Created             pod/emailservice-6b65b6d8cb-2xfv2             Created container: istio-proxy
+28m         Normal    Pulled              pod/emailservice-6b65b6d8cb-2xfv2             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+28m         Normal    Started             pod/emailservice-6b65b6d8cb-2xfv2             Started container istio-proxy
+28m         Normal    Started             pod/emailservice-6b65b6d8cb-2xfv2             Started container server
+28m         Normal    Pulled              pod/emailservice-6b65b6d8cb-2xfv2             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+28m         Normal    Created             pod/emailservice-6b65b6d8cb-2xfv2             Created container: server
+28m         Normal    Created             pod/productcatalogservice-5997888965-jcs7v    Created container: istio-init
+28m         Normal    Pulled              pod/productcatalogservice-5997888965-jcs7v    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+28m         Normal    Started             pod/productcatalogservice-5997888965-jcs7v    Started container istio-init
+28m         Normal    Pulled              pod/productcatalogservice-5997888965-jcs7v    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+28m         Normal    Created             pod/productcatalogservice-5997888965-jcs7v    Created container: istio-proxy
+28m         Normal    Started             pod/productcatalogservice-5997888965-jcs7v    Started container istio-proxy
+28m         Normal    Started             pod/productcatalogservice-5997888965-jcs7v    Started container server
+28m         Normal    Created             pod/productcatalogservice-5997888965-jcs7v    Created container: server
+28m         Normal    Pulled              pod/productcatalogservice-5997888965-jcs7v    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+26m         Normal    Killing             pod/emailservice-6b65b6d8cb-2xfv2             Stopping container istio-proxy
+26m         Normal    Killing             pod/emailservice-6b65b6d8cb-2xfv2             Stopping container server
+26m         Normal    Pulled              pod/productcatalogservice-5997888965-ldbrj    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+26m         Normal    Started             pod/productcatalogservice-5997888965-ldbrj    Started container istio-init
+26m         Normal    Created             pod/productcatalogservice-5997888965-ldbrj    Created container: istio-init
+26m         Normal    Created             pod/productcatalogservice-5997888965-ldbrj    Created container: istio-proxy
+26m         Normal    Pulled              pod/productcatalogservice-5997888965-ldbrj    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+26m         Normal    Started             pod/productcatalogservice-5997888965-ldbrj    Started container istio-proxy
+26m         Normal    Started             pod/productcatalogservice-5997888965-ldbrj    Started container server
+26m         Normal    Pulled              pod/productcatalogservice-5997888965-ldbrj    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+26m         Normal    Created             pod/productcatalogservice-5997888965-ldbrj    Created container: server
+24m         Normal    Pulled              pod/emailservice-6b65b6d8cb-k5ctc             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+24m         Normal    Created             pod/emailservice-6b65b6d8cb-k5ctc             Created container: istio-init
+24m         Normal    Started             pod/emailservice-6b65b6d8cb-k5ctc             Started container istio-init
+24m         Normal    Created             pod/emailservice-6b65b6d8cb-k5ctc             Created container: istio-proxy
+24m         Normal    Started             pod/emailservice-6b65b6d8cb-k5ctc             Started container istio-proxy
+24m         Normal    Pulled              pod/emailservice-6b65b6d8cb-k5ctc             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+24m         Normal    Pulled              pod/emailservice-6b65b6d8cb-k5ctc             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+24m         Normal    Started             pod/emailservice-6b65b6d8cb-k5ctc             Started container server
+24m         Normal    Created             pod/emailservice-6b65b6d8cb-k5ctc             Created container: server
+24m         Normal    Killing             pod/productcatalogservice-5997888965-ldbrj    Stopping container istio-proxy
+24m         Normal    Killing             pod/productcatalogservice-5997888965-ldbrj    Stopping container server
+24m         Normal    ScalingReplicaSet   deployment/productcatalogservice              Scaled down replica set productcatalogservice-5997888965 from 3 to 2
+23m         Normal    Killing             pod/emailservice-6b65b6d8cb-k5ctc             Stopping container istio-proxy
+23m         Normal    Killing             pod/emailservice-6b65b6d8cb-k5ctc             Stopping container server
+22m         Normal    Killing             pod/productcatalogservice-5997888965-jcs7v    Stopping container istio-proxy
+22m         Normal    Killing             pod/productcatalogservice-5997888965-jcs7v    Stopping container server
+21m         Normal    Pulled              pod/emailservice-6b65b6d8cb-wlnc8             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+21m         Normal    Created             pod/emailservice-6b65b6d8cb-wlnc8             Created container: istio-init
+21m         Normal    Started             pod/emailservice-6b65b6d8cb-wlnc8             Started container istio-init
+21m         Normal    Started             pod/emailservice-6b65b6d8cb-wlnc8             Started container istio-proxy
+21m         Normal    Created             pod/emailservice-6b65b6d8cb-wlnc8             Created container: istio-proxy
+21m         Normal    Pulled              pod/emailservice-6b65b6d8cb-wlnc8             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+21m         Normal    Pulled              pod/emailservice-6b65b6d8cb-wlnc8             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+21m         Normal    Started             pod/emailservice-6b65b6d8cb-wlnc8             Started container server
+21m         Normal    Created             pod/emailservice-6b65b6d8cb-wlnc8             Created container: server
+20m         Normal    Started             pod/productcatalogservice-5997888965-hwf46    Started container istio-init
+20m         Normal    Created             pod/productcatalogservice-5997888965-hwf46    Created container: istio-init
+20m         Normal    Pulled              pod/productcatalogservice-5997888965-hwf46    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+20m         Normal    Pulled              pod/productcatalogservice-5997888965-hwf46    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+20m         Normal    Created             pod/productcatalogservice-5997888965-hwf46    Created container: istio-proxy
+20m         Normal    Started             pod/productcatalogservice-5997888965-hwf46    Started container istio-proxy
+20m         Normal    Pulled              pod/productcatalogservice-5997888965-hwf46    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+20m         Normal    Created             pod/productcatalogservice-5997888965-hwf46    Created container: server
+20m         Normal    Started             pod/productcatalogservice-5997888965-hwf46    Started container server
+19m         Normal    Killing             pod/emailservice-6b65b6d8cb-wlnc8             Stopping container server
+19m         Normal    Killing             pod/emailservice-6b65b6d8cb-wlnc8             Stopping container istio-proxy
+18m         Normal    Killing             pod/productcatalogservice-5997888965-hwf46    Stopping container server
+18m         Normal    Killing             pod/productcatalogservice-5997888965-hwf46    Stopping container istio-proxy
+17m         Normal    Pulled              pod/emailservice-6b65b6d8cb-tznfw             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+17m         Normal    Created             pod/emailservice-6b65b6d8cb-tznfw             Created container: istio-proxy
+17m         Normal    Started             pod/emailservice-6b65b6d8cb-tznfw             Started container istio-proxy
+17m         Normal    Pulled              pod/emailservice-6b65b6d8cb-tznfw             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+17m         Normal    Created             pod/emailservice-6b65b6d8cb-tznfw             Created container: istio-init
+17m         Normal    Started             pod/emailservice-6b65b6d8cb-tznfw             Started container istio-init
+17m         Normal    Pulled              pod/emailservice-6b65b6d8cb-tznfw             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+17m         Normal    Created             pod/emailservice-6b65b6d8cb-tznfw             Created container: server
+17m         Normal    Started             pod/emailservice-6b65b6d8cb-tznfw             Started container server
+17m         Normal    Pulled              pod/productcatalogservice-5997888965-9czmc    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+17m         Normal    Created             pod/productcatalogservice-5997888965-9czmc    Created container: istio-init
+17m         Normal    Pulled              pod/productcatalogservice-5997888965-9czmc    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+17m         Normal    Started             pod/productcatalogservice-5997888965-9czmc    Started container istio-init
+17m         Normal    Started             pod/productcatalogservice-5997888965-9czmc    Started container istio-proxy
+17m         Normal    Created             pod/productcatalogservice-5997888965-9czmc    Created container: istio-proxy
+17m         Normal    Pulled              pod/productcatalogservice-5997888965-9czmc    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+17m         Normal    Started             pod/productcatalogservice-5997888965-9czmc    Started container server
+17m         Normal    Created             pod/productcatalogservice-5997888965-9czmc    Created container: server
+15m         Normal    Killing             pod/emailservice-6b65b6d8cb-tznfw             Stopping container istio-proxy
+15m         Normal    Killing             pod/emailservice-6b65b6d8cb-tznfw             Stopping container server
+15m         Normal    Killing             pod/productcatalogservice-5997888965-9czmc    Stopping container server
+15m         Normal    Killing             pod/productcatalogservice-5997888965-9czmc    Stopping container istio-proxy
+14m         Normal    SuccessfulCreate    replicaset/emailservice-6b65b6d8cb            (combined from similar events): Created pod: emailservice-6b65b6d8cb-zknkz
+14m         Normal    ScalingReplicaSet   deployment/emailservice                       Scaled up replica set emailservice-6b65b6d8cb from 1 to 2
+14m         Normal    Started             pod/emailservice-6b65b6d8cb-zknkz             Started container istio-proxy
+14m         Normal    Created             pod/emailservice-6b65b6d8cb-zknkz             Created container: istio-proxy
+14m         Normal    Pulled              pod/emailservice-6b65b6d8cb-zknkz             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+14m         Normal    Started             pod/emailservice-6b65b6d8cb-zknkz             Started container istio-init
+14m         Normal    Created             pod/emailservice-6b65b6d8cb-zknkz             Created container: istio-init
+14m         Normal    Pulled              pod/emailservice-6b65b6d8cb-zknkz             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+14m         Normal    Started             pod/emailservice-6b65b6d8cb-zknkz             Started container server
+14m         Normal    Created             pod/emailservice-6b65b6d8cb-zknkz             Created container: server
+14m         Normal    Pulled              pod/emailservice-6b65b6d8cb-zknkz             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+13m         Normal    Pulled              pod/productcatalogservice-5997888965-259p6    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+13m         Normal    Created             pod/productcatalogservice-5997888965-259p6    Created container: istio-init
+13m         Normal    Started             pod/productcatalogservice-5997888965-259p6    Started container istio-init
+13m         Normal    Pulled              pod/productcatalogservice-5997888965-259p6    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+13m         Normal    Started             pod/productcatalogservice-5997888965-259p6    Started container istio-proxy
+13m         Normal    Created             pod/productcatalogservice-5997888965-259p6    Created container: istio-proxy
+13m         Normal    Created             pod/productcatalogservice-5997888965-259p6    Created container: server
+13m         Normal    Started             pod/productcatalogservice-5997888965-259p6    Started container server
+13m         Normal    Pulled              pod/productcatalogservice-5997888965-259p6    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+12m         Normal    Killing             pod/emailservice-6b65b6d8cb-zknkz             Stopping container server
+12m         Normal    Killing             pod/emailservice-6b65b6d8cb-zknkz             Stopping container istio-proxy
+12m         Warning   Unhealthy           pod/emailservice-6b65b6d8cb-zknkz             Readiness probe failed: Get "http://10.244.2.20:15020/app-health/server/readyz": dial tcp 10.244.2.20:15020: connect: connection refused
+11m         Normal    Killing             pod/productcatalogservice-5997888965-259p6    Stopping container istio-proxy
+11m         Normal    Killing             pod/productcatalogservice-5997888965-259p6    Stopping container server
+10m         Normal    Pulled              pod/emailservice-6b65b6d8cb-fh78w             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+10m         Normal    Started             pod/emailservice-6b65b6d8cb-fh78w             Started container istio-proxy
+10m         Normal    Created             pod/emailservice-6b65b6d8cb-fh78w             Created container: istio-proxy
+10m         Normal    Created             pod/emailservice-6b65b6d8cb-fh78w             Created container: istio-init
+10m         Normal    Started             pod/emailservice-6b65b6d8cb-fh78w             Started container istio-init
+10m         Normal    Pulled              pod/emailservice-6b65b6d8cb-fh78w             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+10m         Normal    Created             pod/emailservice-6b65b6d8cb-fh78w             Created container: server
+10m         Normal    Started             pod/emailservice-6b65b6d8cb-fh78w             Started container server
+10m         Normal    Pulled              pod/emailservice-6b65b6d8cb-fh78w             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+10m         Normal    Pulled              pod/productcatalogservice-5997888965-hhfnf    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+10m         Normal    SuccessfulCreate    replicaset/productcatalogservice-5997888965   (combined from similar events): Created pod: productcatalogservice-5997888965-hhfnf
+10m         Normal    ScalingReplicaSet   deployment/productcatalogservice              Scaled up replica set productcatalogservice-5997888965 from 1 to 2
+10m         Normal    Created             pod/productcatalogservice-5997888965-hhfnf    Created container: istio-init
+10m         Normal    Started             pod/productcatalogservice-5997888965-hhfnf    Started container istio-init
+10m         Normal    Pulled              pod/productcatalogservice-5997888965-hhfnf    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+10m         Normal    Created             pod/productcatalogservice-5997888965-hhfnf    Created container: istio-proxy
+10m         Normal    Started             pod/productcatalogservice-5997888965-hhfnf    Started container istio-proxy
+10m         Normal    Pulled              pod/productcatalogservice-5997888965-hhfnf    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+10m         Normal    Created             pod/productcatalogservice-5997888965-hhfnf    Created container: server
+10m         Normal    Started             pod/productcatalogservice-5997888965-hhfnf    Started container server
+8m55s       Normal    Killing             pod/emailservice-6b65b6d8cb-fh78w             Stopping container server
+8m55s       Normal    Killing             pod/emailservice-6b65b6d8cb-fh78w             Stopping container istio-proxy
+8m25s       Normal    Killing             pod/productcatalogservice-5997888965-hhfnf    Stopping container istio-proxy
+8m25s       Normal    Killing             pod/productcatalogservice-5997888965-hhfnf    Stopping container server
+7m5s        Normal    Created             pod/emailservice-6b65b6d8cb-hxglg             Created container: istio-init
+7m5s        Normal    Pulled              pod/emailservice-6b65b6d8cb-hxglg             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+7m4s        Normal    Created             pod/emailservice-6b65b6d8cb-hxglg             Created container: istio-proxy
+7m4s        Normal    Started             pod/emailservice-6b65b6d8cb-hxglg             Started container istio-proxy
+7m4s        Normal    Started             pod/emailservice-6b65b6d8cb-hxglg             Started container istio-init
+7m4s        Normal    Pulled              pod/emailservice-6b65b6d8cb-hxglg             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+7m2s        Normal    Started             pod/emailservice-6b65b6d8cb-hxglg             Started container server
+7m2s        Normal    Created             pod/emailservice-6b65b6d8cb-hxglg             Created container: server
+7m2s        Normal    Pulled              pod/emailservice-6b65b6d8cb-hxglg             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+6m24s       Normal    Created             pod/productcatalogservice-5997888965-hgzsn    Created container: istio-init
+6m24s       Normal    Pulled              pod/productcatalogservice-5997888965-hgzsn    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+6m24s       Normal    Started             pod/productcatalogservice-5997888965-hgzsn    Started container istio-init
+6m23s       Normal    Pulled              pod/productcatalogservice-5997888965-hgzsn    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+6m23s       Normal    Created             pod/productcatalogservice-5997888965-hgzsn    Created container: istio-proxy
+6m23s       Normal    Started             pod/productcatalogservice-5997888965-hgzsn    Started container istio-proxy
+6m21s       Normal    Started             pod/productcatalogservice-5997888965-hgzsn    Started container server
+6m21s       Normal    Created             pod/productcatalogservice-5997888965-hgzsn    Created container: server
+6m21s       Normal    Pulled              pod/productcatalogservice-5997888965-hgzsn    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+5m15s       Normal    SuccessfulDelete    replicaset/emailservice-6b65b6d8cb            (combined from similar events): Deleted pod: emailservice-6b65b6d8cb-hxglg
+5m15s       Normal    Killing             pod/emailservice-6b65b6d8cb-hxglg             Stopping container istio-proxy
+5m15s       Normal    Killing             pod/emailservice-6b65b6d8cb-hxglg             Stopping container server
+5m15s       Normal    ScalingReplicaSet   deployment/emailservice                       Scaled down replica set emailservice-6b65b6d8cb from 2 to 1
+5m10s       Warning   Unhealthy           pod/emailservice-6b65b6d8cb-hxglg             Readiness probe failed: Get "http://10.244.2.22:15020/app-health/server/readyz": dial tcp 10.244.2.22:15020: connect: connection refused
+4m35s       Normal    Killing             pod/productcatalogservice-5997888965-hgzsn    Stopping container istio-proxy
+4m35s       Normal    Killing             pod/productcatalogservice-5997888965-hgzsn    Stopping container server
+4m35s       Normal    SuccessfulDelete    replicaset/productcatalogservice-5997888965   (combined from similar events): Deleted pod: productcatalogservice-5997888965-hgzsn
+4m35s       Normal    ScalingReplicaSet   deployment/productcatalogservice              Scaled down replica set productcatalogservice-5997888965 from 2 to 1
+3m24s       Normal    Created             pod/emailservice-6b65b6d8cb-xdtxl             Created container: istio-init
+3m24s       Normal    Pulled              pod/emailservice-6b65b6d8cb-xdtxl             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+3m24s       Normal    Started             pod/emailservice-6b65b6d8cb-xdtxl             Started container istio-init
+3m23s       Normal    Created             pod/emailservice-6b65b6d8cb-xdtxl             Created container: istio-proxy
+3m23s       Normal    Pulled              pod/emailservice-6b65b6d8cb-xdtxl             Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+3m23s       Normal    Started             pod/emailservice-6b65b6d8cb-xdtxl             Started container istio-proxy
+3m21s       Normal    Created             pod/emailservice-6b65b6d8cb-xdtxl             Created container: server
+3m21s       Normal    Started             pod/emailservice-6b65b6d8cb-xdtxl             Started container server
+3m21s       Normal    Pulled              pod/emailservice-6b65b6d8cb-xdtxl             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7" already present on machine
+2m55s       Normal    Pulled              pod/productcatalogservice-5997888965-vfcns    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+2m54s       Normal    Created             pod/productcatalogservice-5997888965-vfcns    Created container: istio-init
+2m54s       Normal    Started             pod/productcatalogservice-5997888965-vfcns    Started container istio-init
+2m53s       Normal    Started             pod/productcatalogservice-5997888965-vfcns    Started container istio-proxy
+2m53s       Normal    Created             pod/productcatalogservice-5997888965-vfcns    Created container: istio-proxy
+2m53s       Normal    Pulled              pod/productcatalogservice-5997888965-vfcns    Container image "docker.io/istio/proxyv2:1.31.0" already present on machine
+2m51s       Normal    Pulled              pod/productcatalogservice-5997888965-vfcns    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine
+2m51s       Normal    Created             pod/productcatalogservice-5997888965-vfcns    Created container: server
+2m51s       Normal    Started             pod/productcatalogservice-5997888965-vfcns    Started container server
+105s        Normal    Killing             pod/emailservice-6b65b6d8cb-xdtxl             Stopping container istio-proxy
+105s        Normal    Killing             pod/emailservice-6b65b6d8cb-xdtxl             Stopping container server
+65s         Normal    Killing             pod/productcatalogservice-5997888965-vfcns    Stopping container server
+65s         Normal    Killing             pod/productcatalogservice-5997888965-vfcns    Stopping container istio-proxy
