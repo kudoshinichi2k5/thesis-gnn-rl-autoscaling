@@ -1,0 +1,30 @@
+Method,Name,Error,Occurrences
+GET,GET /,"ConnectionRefusedError(111, 'Connection refused')",8
+GET,GET /product/[id],HTTPError('503 Server Error: Service Unavailable for url: GET /product/[id]'),10
+GET,GET /,"ConnectTimeoutError(<HTTPConnection(host='192.168.120.242', port=32058) at 0x7f39b94f49d0>, 'Connection to 192.168.120.242 timed out. (connect timeout=None)')",1
+GET,GET /product/[id],RemoteDisconnected('Remote end closed connection without response'),2
+POST,POST /cart,HTTPError('503 Server Error: Service Unavailable for url: POST /cart'),2
+POST,POST /cart,"ConnectTimeoutError(<HTTPConnection(host='192.168.120.242', port=32058) at 0x7f39b83f3280>, 'Connection to 192.168.120.242 timed out. (connect timeout=None)')",1
+GET,GET /,"ConnectTimeoutError(<HTTPConnection(host='192.168.120.242', port=32058) at 0x7f39b94f6ec0>, 'Connection to 192.168.120.242 timed out. (connect timeout=None)')",1
+POST,POST /setCurrency,HTTPError('503 Server Error: Service Unavailable for url: POST /setCurrency'),5
+GET,GET /,"ConnectTimeoutError(<HTTPConnection(host='192.168.120.242', port=32058) at 0x7f39b98a31f0>, 'Connection to 192.168.120.242 timed out. (connect timeout=None)')",1
+GET,GET /cart,"ConnectTimeoutError(<HTTPConnection(host='192.168.120.242', port=32058) at 0x7f39b84c8580>, 'Connection to 192.168.120.242 timed out. (connect timeout=None)')",1
+POST,POST /setCurrency,"ConnectionRefusedError(111, 'Connection refused')",1
+GET,GET /cart,"ConnectionRefusedError(111, 'Connection refused')",2
+GET,GET /,"ConnectTimeoutError(<HTTPConnection(host='192.168.120.242', port=32058) at 0x7f39b836e380>, 'Connection to 192.168.120.242 timed out. (connect timeout=None)')",1
+POST,POST /cart/checkout,HTTPError('503 Server Error: Service Unavailable for url: POST /cart/checkout'),1
+GET,GET /cart,HTTPError('503 Server Error: Service Unavailable for url: GET /cart'),2
+GET,GET /,HTTPError('503 Server Error: Service Unavailable for url: GET /'),38
+GET,GET /cart,"ConnectTimeoutError(<HTTPConnection(host='192.168.120.242', port=32058) at 0x7f39b98a0250>, 'Connection to 192.168.120.242 timed out. (connect timeout=None)')",1
+GET,GET /,"ConnectTimeoutError(<HTTPConnection(host='192.168.120.242', port=32058) at 0x7f39b9634220>, 'Connection to 192.168.120.242 timed out. (connect timeout=None)')",1
+POST,POST /cart,"ConnectionRefusedError(111, 'Connection refused')",1
+GET,GET /cart,"ConnectTimeoutError(<HTTPConnection(host='192.168.120.242', port=32058) at 0x7f39b952b0d0>, 'Connection to 192.168.120.242 timed out. (connect timeout=None)')",1
+GET,GET /,"OSError(113, 'No route to host')",5
+GET,GET /,"ConnectTimeoutError(<HTTPConnection(host='192.168.120.242', port=32058) at 0x7f39b84e51b0>, 'Connection to 192.168.120.242 timed out. (connect timeout=None)')",1
+GET,GET /,"ConnectionResetError(104, 'Connection reset by peer')",3
+GET,GET /,"ConnectTimeoutError(<HTTPConnection(host='192.168.120.242', port=32058) at 0x7f39b838bbe0>, 'Connection to 192.168.120.242 timed out. (connect timeout=None)')",1
+GET,GET /product/[id],"ConnectionRefusedError(111, 'Connection refused')",2
+POST,POST /cart,"OSError(113, 'No route to host')",2
+GET,GET /,RemoteDisconnected('Remote end closed connection without response'),3
+GET,GET /product/[id],"OSError(113, 'No route to host')",1
+GET,GET /product/[id],"ConnectTimeoutError(<HTTPConnection(host='192.168.120.242', port=32058) at 0x7f39b9deb430>, 'Connection to 192.168.120.242 timed out. (connect timeout=None)')",1

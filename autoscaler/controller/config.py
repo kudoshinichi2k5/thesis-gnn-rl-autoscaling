@@ -26,18 +26,21 @@ DEFAULTS = {
     "fixed_services": "redis-cart",
     "min_replicas": "1",
     "max_replicas": "15",
-    "client_p95_window": "30s",         # cửa sổ p95 Istio của frontend (slot client_qos của E80)
+    "client_p95_window": "30s",         # cửa sổ p95 Istio của frontend (slot client_qos của E89)
     "gatgru_checkpoint": "/models/gatgru/d1ft-v05s4/final_gatgru_finetuned.pt",
     "gatgru_dir": "/models/gatgru/d1ft-v05s4",
-    "ppo_policy": "/models/ppo/e80/policy.zip",
-    "ppo_dir": "/models/ppo/e80",
+    "ppo_policy": "/models/ppo/e89-gatgru/policy.zip",
+    "ppo_dir": "/models/ppo/e89-gatgru",
     "field_manager": "gnn-rl-autoscaler",
     "jaeger_fail_cycles_before_hold": "3",
     "decision_log_dir": "/decision-log",
     "http_port": "8000",
 }
 
-MODES = ("shadow", "gatgru-ppo")
+# shadow       : chọn action theo gói PPO đang nạp (nhánh nào cũng được), KHÔNG scale
+# gatgru-ppo   : nhánh E89 GAT-GRU (dự báo GAT-GRU -> PPO) và scale; gói PPO phải là nhánh dùng dự báo
+# reactive-ppo : nhánh E89 reactive (PPO chỉ dùng số đo hiện tại/lịch sử, không dự báo) và scale
+MODES = ("shadow", "gatgru-ppo", "reactive-ppo")
 
 
 def _bool(v: str) -> bool:

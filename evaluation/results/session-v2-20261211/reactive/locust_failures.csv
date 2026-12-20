@@ -1,0 +1,8 @@
+Method,Name,Error,Occurrences
+GET,GET /product/[id],HTTPError('503 Server Error: Service Unavailable for url: GET /product/[id]'),2
+POST,POST /cart,HTTPError('503 Server Error: Service Unavailable for url: POST /cart'),2
+POST,POST /cart/checkout,HTTPError('503 Server Error: Service Unavailable for url: POST /cart/checkout'),1
+GET,GET /cart,HTTPError('503 Server Error: Service Unavailable for url: GET /cart'),3
+GET,GET /,HTTPError('503 Server Error: Service Unavailable for url: GET /'),8
+POST,POST /cart,RemoteDisconnected('Remote end closed connection without response'),1
+GET,GET /,RemoteDisconnected('Remote end closed connection without response'),1

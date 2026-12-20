@@ -1,0 +1,2 @@
+LAST SEEN   TYPE     REASON                OBJECT                      MESSAGE
+32m         Normal   UpdatedLoadBalancer   service/frontend-external   Updated LoadBalancer with new IPs: [10.42.0.29 10.42.0.67] -> [10.42.0.29 10.42.0.67]

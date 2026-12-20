@@ -1,0 +1,11 @@
+NAME                    REFERENCE                          TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+adservice               Deployment/adservice               cpu: 0%/70%   1         15        1          7h40m
+cartservice             Deployment/cartservice             cpu: 1%/70%   1         15        1          7h40m
+checkoutservice         Deployment/checkoutservice         cpu: 0%/70%   1         15        1          7h40m
+currencyservice         Deployment/currencyservice         cpu: 0%/70%   1         15        1          7h40m
+emailservice            Deployment/emailservice            cpu: 3%/70%   1         15        1          7h40m
+frontend                Deployment/frontend                cpu: 0%/70%   1         15        1          7h40m
+paymentservice          Deployment/paymentservice          cpu: 0%/70%   1         15        1          7h40m
+productcatalogservice   Deployment/productcatalogservice   cpu: 0%/70%   1         15        1          7h40m
+recommendationservice   Deployment/recommendationservice   cpu: 2%/70%   1         15        1          7h40m
+shippingservice         Deployment/shippingservice         cpu: 0%/70%   1         15        1          7h40m

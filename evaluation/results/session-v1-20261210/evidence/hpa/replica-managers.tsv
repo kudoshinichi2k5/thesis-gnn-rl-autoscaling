@@ -1,0 +1,12 @@
+deployment	spec.replicas	manager	operation	subresource	time
+adservice	1	-	-	-	-
+cartservice	1	-	-	-	-
+checkoutservice	1	-	-	-	-
+currencyservice	1	-	-	-	-
+emailservice	1	-	-	-	-
+frontend	1	-	-	-	-
+paymentservice	1	-	-	-	-
+productcatalogservice	1	-	-	-	-
+recommendationservice	1	-	-	-	-
+redis-cart	1	-	-	-	-
+shippingservice	1	-	-	-	-

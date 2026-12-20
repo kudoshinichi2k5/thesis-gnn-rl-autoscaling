@@ -1,0 +1,70 @@
+== /models/gatgru/d1ft-v05s4
+7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c  final_gatgru_finetuned.pt
+6c7360316b65386d7dd4268f2bb1c97b7b379e3982c4c22cd1308d76ef45f389  graph_metadata.json
+f87a6b79a4a335b8511567be0c3f3f9a2dc3361c5595b9541c9cd6d333b4976e  reference_input.npz
+c0e956db2f5a78dc1c0e41f74c74a63771814001b53eaf8afd5ae65960e2f334  reference_output.npz
+
+== /models/ppo/e89-gatgru
+887b6c779340e65c56f234566a8fb7de8c465ff81138ed0c436c71828de77470  observation_contract.json
+c0e01577a7e79cc9e34a8fe48de79f329e33815870fece742ded60f5d11abdca  policy.zip
+5fa0c6f0fcf05ed77263525d47de9d0d17220574f77a702c16c4656d06e206d3  reference_policy.npz
+1f9101e9541585c5cfe5bbcb0fd532a0dd4d2efc3037fe3a39cc5547d69ce784  training_meta.json
+{
+  "ppo_version": "e89_gatgru_seed2027_step491520",
+  "arm": "e89-gatgru",
+  "forecast_representation": "causal_log_forecast_innovation_v1",
+  "source_checkpoint": "artifacts/rl/e89/ppo_e89_gat_gru_seed2027_step491520.zip",
+  "source_checkpoint_sha256": "c0e01577a7e79cc9e34a8fe48de79f329e33815870fece742ded60f5d11abdca",
+  "notebook": "notebooks/rl/KLTN_R57_2_E89_SINGLE_MODEL_SEED2027_KAGGLE.ipynb",
+  "training_note": null,
+  "algorithm": "sb3_contrib.MaskablePPO",
+  "policy_class": "structured_actor.ServiceSharedMaskablePolicy",
+  "seed": 2027,
+  "num_timesteps": 491520,
+  "arm_identity_check": {
+    "negative_slots": 41,
+    "forecast_input_adam_exp_avg_sq_max": 7.988660217961296e-05
+  },
+  "gatgru_model_version": "gatgru_d1_finetuned_v05_seed4",
+  "gatgru_checkpoint_sha256_in_repo": "7ea7cab1c1634278dd2c1f4cc07985e9e54993231daadf060318ec8c18feac5c",
+  "gatgru_note": "Notebook E89 nạp final_gatgru_finetuned.pt từ Kaggle model input với EXPECTED_MODEL_SHA 7ea7cab1...; so với sha256 của file trong repo ở trường trên.",
+  "status_from_notebook": {
+    "scientific_go": false,
+    "deployable": false,
+    "automatic_promotion": false,
+    "evaluation_scope": "reused development only"
+  }
+}
+
+== /models/ppo/e89-reactive
+89a30a161be378c2844eb7190dc4b422ff6c5f85cb2ef9a2850cbc162f9edd0f  observation_contract.json
+4ef7324eaf3411e9cb197cf3ab4dfa01d5c8a86de1fe9ea8a7bcae71c6030ace  policy.zip
+8a553ccbc9508ddefd768d3d0b505bb4c4496093090cd990a6469b943b69f9e9  reference_policy.npz
+e8ceb8e862e90d1c304ac60d1218f39ddf4f649c415e827c95caf35fa9cd83dd  training_meta.json
+{
+  "ppo_version": "e89_reactive_seed2027_step491520",
+  "arm": "e89-reactive",
+  "forecast_representation": "zero_forecast_slots",
+  "source_checkpoint": "artifacts/rl/e89/ppo_e89_reactive_seed2027_step491520.zip",
+  "source_checkpoint_sha256": "4ef7324eaf3411e9cb197cf3ab4dfa01d5c8a86de1fe9ea8a7bcae71c6030ace",
+  "notebook": null,
+  "training_note": "Notebook E89 trong repo khóa ARMS=('predictive',); notebook/status.json của lần huấn luyện nhánh reactive chưa có trong repo. package_ppo.py kiểm gián tiếp: seed, số bước, và mô-men Adam của 40 cột dự báo bằng 0 tuyệt đối (đầu vào luôn 0 khi huấn luyện).",
+  "algorithm": "sb3_contrib.MaskablePPO",
+  "policy_class": "structured_actor.ServiceSharedMaskablePolicy",
+  "seed": 2027,
+  "num_timesteps": 491520,
+  "arm_identity_check": {
+    "negative_slots": 1,
+    "forecast_input_adam_exp_avg_sq_max": 0.0
+  },
+  "gatgru_model_version": null,
+  "gatgru_checkpoint_sha256_in_repo": null,
+  "gatgru_note": "Nhánh reactive không dùng GAT-GRU để quyết định.",
+  "status_from_notebook": {
+    "scientific_go": false,
+    "deployable": false,
+    "automatic_promotion": false,
+    "evaluation_scope": "reused development only"
+  }
+}
+

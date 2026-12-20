@@ -1,0 +1,3 @@
+{"controller": "autoscaler", "tag": "session-v1-20261210", "frontend_url": "http://192.168.120.242:32058", "prometheus_url": "http://10.42.0.216:9090",
+ "start": 1796743313, "end": 1796746379, "duration_sec": 3000, "drain_sec": 60,
+ "max_concurrent": 400, "locust_exit_code": 1}

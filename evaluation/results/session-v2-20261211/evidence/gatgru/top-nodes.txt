@@ -1,0 +1,4 @@
+NAME                CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+node-app            327m         16%      1419Mi          72%         
+node-app-worker-1   154m         3%       2026Mi          51%         
+node-app-worker-2   290m         7%       2172Mi          55%         

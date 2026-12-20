@@ -1,0 +1,6 @@
+metric,hpa,autoscaler
+instances_mean,21.233333333333334,12.05
+p95_ms,1785.288,1200.874
+slo_violation_sec,380.0,494.0
+success_ratio_mean,0.9998043441967447,0.999310005771237
+response_time_mean_ms,543.9377029225859,423.5291040127458

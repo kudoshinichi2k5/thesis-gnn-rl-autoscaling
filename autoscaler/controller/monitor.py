@@ -11,7 +11,7 @@ thúc ít nhất ingest_lag_sec giây, vì span Jaeger đến trễ.
 Jaeger được thu theo từng bước và lưu đệm: mỗi chu kỳ chỉ truy vấn bước mới (khoảng 10 request),
 không truy vấn lại cả cửa sổ. Prometheus truy vấn lại cả cửa sổ (12 query_range, rẻ).
 
-p95 phía client cho slot cuối của observation E80: p95 thời gian xử lý request tại sidecar Istio của
+p95 phía client cho slot cuối của observation E89: p95 thời gian xử lý request tại sidecar Istio của
 frontend (reporter=destination), cửa sổ client_p95_window, tính tại cuối cửa sổ. Không có series Istio
 thì istio_ok=false (controller giữ nguyên replica); có series nhưng không có request thì p95 = 0.
 """

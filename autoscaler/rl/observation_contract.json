@@ -1,9 +1,9 @@
 {
-  "schema_version": 2,
-  "contract_id": "ppo_e80_obs226_discrete21",
-  "source_notebook": "notebooks/rl/E80_SINGLE_PREDICTIVE_CRITIC_REUSE_491520.ipynb",
+  "schema_version": 3,
+  "contract_id": "ppo_e89_obs226_discrete21",
+  "source_notebook": "notebooks/rl/KLTN_R57_2_E89_SINGLE_MODEL_SEED2027_KAGGLE.ipynb",
   "source_schema": "deployment_observable_signed_log1p_v4",
-  "gatgru_model_version": "gatgru_d1_finetuned_v05_seed4",
+  "note": "Phần chung của hai nhánh E89. package_ppo.py ghép phần chung với một mục của \"arms\" thành hợp đồng của gói. Hai nhánh chỉ khác cách điền 40 slot dự báo (65-104). Thang obs_scale_105, deadline_ms và CPU request lấy từ reduced_calibration.json / resource_config_snapshot.json mà notebook E89 yêu cầu (sha256 4e627cee..., 0efd6d08...), trùng từng byte với bản nhúng trong notebook E80.",
   "algorithm": "sb3_contrib.MaskablePPO",
   "policy_class": "structured_actor.ServiceSharedMaskablePolicy",
   "all_services": [
@@ -206,7 +206,7 @@
   "observation_layout": [
     "0-59: scaled_services x per_service_features",
     "60-64: global_features",
-    "65-104: dự báo GAT-GRU (forecast)",
+    "65-104: slot dự báo, cách điền theo forecast_representation của nhánh",
     "105-224: lịch sử telemetry (history)",
     "225: client_qos"
   ],
@@ -223,13 +223,37 @@
     "min": 1,
     "max": 15
   },
+  "forecast_representations": {
+    "causal_log_forecast_innovation_v1": "slot = sign·log1p(|F|/obs_scale_105) của dự báo GAT-GRU (F chặn tại 0) trừ đi khối lịch sử 30 s mới nhất cùng service/target (slot 205-224, lặp cho 2 horizon). Có thể âm. forecast_innovation.encode của notebook E89",
+    "zero_forecast_slots": "40 slot = 0, không dùng predictor (matched_observation.observation_226, arm 'reactive')"
+  },
   "training": {
-    "seed": 2028,
+    "seed": 2027,
     "timesteps": 491520,
     "status_from_notebook": {
       "scientific_go": false,
       "deployable": false,
-      "research_only": true
+      "automatic_promotion": false,
+      "evaluation_scope": "reused development only"
+    }
+  },
+  "arms": {
+    "e89-gatgru": {
+      "contract_id": "ppo_e89_gatgru_obs226_discrete21",
+      "forecast_representation": "causal_log_forecast_innovation_v1",
+      "gatgru_model_version": "gatgru_d1_finetuned_v05_seed4",
+      "source_checkpoint": "artifacts/rl/e89/ppo_e89_gat_gru_seed2027_step491520.zip",
+      "ppo_version": "e89_gatgru_seed2027_step491520",
+      "training_notebook": "notebooks/rl/KLTN_R57_2_E89_SINGLE_MODEL_SEED2027_KAGGLE.ipynb"
+    },
+    "e89-reactive": {
+      "contract_id": "ppo_e89_reactive_obs226_discrete21",
+      "forecast_representation": "zero_forecast_slots",
+      "gatgru_model_version": null,
+      "source_checkpoint": "artifacts/rl/e89/ppo_e89_reactive_seed2027_step491520.zip",
+      "ppo_version": "e89_reactive_seed2027_step491520",
+      "training_notebook": null,
+      "training_note": "Notebook E89 trong repo khóa ARMS=('predictive',); notebook/status.json của lần huấn luyện nhánh reactive chưa có trong repo. package_ppo.py kiểm gián tiếp: seed, số bước, và mô-men Adam của 40 cột dự báo bằng 0 tuyệt đối (đầu vào luôn 0 khi huấn luyện)."
     }
   }
 }

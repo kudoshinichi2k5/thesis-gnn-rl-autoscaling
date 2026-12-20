@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Gỡ toàn bộ autoscaler khỏi cụm. Chạy trên node-app (cần sudo).
 # Usage:
-#   bash teardown.sh                      # gỡ khi chỉ dùng shadow (cụm chưa bị thay đổi)
+#   bash teardown.sh                      # gỡ khi chưa chạy đối chứng (cụm chưa bị đổi replica)
 #   bash teardown.sh --restore <SNAP_DIR> # gỡ và khôi phục trạng thái trong snapshot (sau khi đã chạy active):
 #                                         # HPA như snapshot (kể cả khi snapshot không có HPA) và số replica
 #   (--restore-hpa là tên cũ của --restore, vẫn dùng được)

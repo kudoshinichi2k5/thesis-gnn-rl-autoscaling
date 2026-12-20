@@ -1,8 +1,11 @@
-"""Vòng lặp MAPE-K của controller autoscaler (GAT-GRU fine-tune + PPO E80).
+"""Vòng lặp MAPE-K của controller autoscaler (PPO E89, hai nhánh).
 
-Mỗi step_sec (10 s):  Monitor (Prometheus + Jaeger + p95 Istio) -> Analyze (GAT-GRU dự báo t+1..t+6)
-Mỗi decision_period_sec (30 s): Plan (observation 226 chiều -> mặt nạ action -> PPO E80 chọn HOLD hoặc
+Mỗi step_sec (10 s):  Monitor (Prometheus + Jaeger + p95 Istio) -> Analyze (nhánh GAT-GRU: GAT-GRU dự báo
+                      t+1..t+6; nhánh reactive: không dự báo, chỉ dựng cửa sổ 18 bước)
+Mỗi decision_period_sec (30 s): Plan (observation 226 chiều -> mặt nạ action -> PPO E89 chọn HOLD hoặc
 một service ±1; giữ nguyên replica khi thiếu dữ liệu) -> Execute (PATCH deployments/scale)
+Nhánh do gói PPO quyết định (forecast_representation của hợp đồng); mode phải khớp nhánh.
+Ở nhánh reactive, gói GAT-GRU chỉ cung cấp lược đồ feature/cạnh/độ dài cửa sổ; predictor không được gọi.
 Knowledge: /metrics, /healthz, Decision Log JSONL trong decision_log_dir.
 
 Chạy trong pod:   python -m controller.main          (CONFIG_DIR=/config)
@@ -23,7 +26,7 @@ import forecast_data as fd
 from . import telemetry as tm
 from .analyze import Forecaster, ForecastErrorTracker, verify_checksums
 from .config import Policy, load_policy
-from .env import ObservationBuilder, action_mask, decode_action, mask_string
+from .env import ObservationBuilder, action_mask, decode_action, mask_string, uses_forecast
 from .features import build_window, select
 from .plan import PPOPolicy, check_bounds
 
@@ -34,7 +37,7 @@ class Controller:
     def __init__(self, policy: Policy, monitor, k8s, forecaster: Forecaster, ppo: PPOPolicy,
                  decision_log: tm.DecisionLog | None = None, health: tm.Health | None = None):
         if ppo is None:
-            raise RuntimeError("Controller cần PPO E80 đã nạp")
+            raise RuntimeError("Controller cần PPO E89 đã nạp")
         self.p = policy
         self.monitor, self.k8s, self.fc, self.ppo = monitor, k8s, forecaster, ppo
         self.contract = ppo.contract
@@ -43,6 +46,9 @@ class Controller:
         if policy.decision_period_sec != self.contract["decision_period_sec"]:
             raise ValueError(f"decision_period_sec của ConfigMap ({policy.decision_period_sec}) khác hợp đồng PPO "
                              f"({self.contract['decision_period_sec']})")
+        self.uses_forecast = uses_forecast(self.contract)
+        check_mode(policy.mode, self.contract)
+        self.policy_label = "gatgru-ppo" if self.uses_forecast else "reactive-ppo"
         self.S = list(self.contract["all_services"])
         self.C = list(self.contract["scaled_services"])
         self.cooldown_sec = float(self.contract["cooldown_sec"])
@@ -67,9 +73,10 @@ class Controller:
             snap = self.monitor.fetch(now)
             self.quality = snap.quality
             self.arrays = build_window(snap, self.fc.edges, self.fc.window)
-            self.errors.observe(self.arrays)
-            self.forecast = self.fc.forecast(self.arrays)
-            self.errors.add_forecast(self.arrays.step_ts[-1], self.p.step_sec, self.forecast)
+            if self.uses_forecast:
+                self.errors.observe(self.arrays)
+                self.forecast = self.fc.forecast(self.arrays)
+                self.errors.add_forecast(self.arrays.step_ts[-1], self.p.step_sec, self.forecast)
         except Exception as exc:  # noqa: BLE001  (giữ vòng lặp sống, ghi lý do)
             log.exception("Monitor/Analyze lỗi: %s", exc)
             self.quality = {"prometheus_ok": False, "jaeger_ok": False, "istio_ok": False, "error": str(exc)}
@@ -103,13 +110,15 @@ class Controller:
             return f"mất Jaeger {self.jaeger_fail} chu kỳ"
         if not q.get("istio_ok") or q.get("client_p95_ms") is None:
             return f"không có p95 Istio của frontend ({q.get('note', '')})"
-        if self.arrays is None or self.forecast is None:
-            return "chưa có cửa sổ 18 bước hoặc dự báo GAT-GRU"
+        if self.arrays is None:
+            return "chưa có cửa sổ 18 bước"
+        if self.uses_forecast and self.forecast is None:
+            return "chưa có dự báo GAT-GRU"
         req = self.contract["app_cpu_request_per_pod"]
         bad = [f"{s}={state[s]['cpu_request']}" for s in self.S
                if state[s].get("cpu_request") is not None and abs(state[s]["cpu_request"] - float(req[s])) > 1e-9]
         if bad:
-            return "CPU request của container ứng dụng khác hợp đồng E80: " + ", ".join(bad)
+            return "CPU request của container ứng dụng khác hợp đồng E89: " + ", ".join(bad)
         return None
 
     def decide(self, now: float) -> dict:
@@ -121,9 +130,10 @@ class Controller:
         cooldown = np.array([min(1.0, max(0.0, 1.0 - (now - self.last_scale.get(s, -1e18)) / self.cooldown_sec))
                              for s in S])
         reason = self._hold_reason(state)
-        used = "hold" if reason else "gatgru-ppo"
-        record = {"ts": now, "mode": self.p.mode, "policy_used": used, "hold_reason": reason,
-                  "quality": self.quality, "forecast_mae": self.errors.mae(),
+        used = "hold" if reason else self.policy_label
+        record = {"ts": now, "mode": self.p.mode, "arm": self.contract.get("arm"),
+                  "contract_id": self.contract["contract_id"], "policy_used": used, "hold_reason": reason,
+                  "quality": self.quality, "forecast_mae": self.errors.mae() if self.uses_forecast else None,
                   "client_p95_ms": self.quality.get("client_p95_ms"),
                   "desired": {s: int(desired[i]) for i, s in enumerate(S)},
                   "ready": {s: int(ready[i]) for i, s in enumerate(S)},
@@ -135,7 +145,8 @@ class Controller:
             action = 0
         else:
             x, _ = select(self.arrays, self.fc.node_features, self.fc.edge_features)
-            obs, _ = self.builder.build(x, self.forecast, desired, ready, physical, cooldown,
+            obs, _ = self.builder.build(x, self.forecast if self.uses_forecast else None,
+                                          desired, ready, physical, cooldown,
                                           self.quality["client_p95_ms"])
             mask = action_mask(self.contract, desired, ready, physical, cooldown,
                                self.p.min_replicas, self.p.max_replicas)
@@ -198,8 +209,16 @@ class Controller:
         return None
 
 
+def check_mode(mode: str, contract: dict) -> None:
+    """gatgru-ppo cần gói nhánh dùng dự báo, reactive-ppo cần gói nhánh không dự báo; shadow nhận cả hai."""
+    need = {"gatgru-ppo": True, "reactive-ppo": False}.get(mode)
+    if need is not None and need != uses_forecast(contract):
+        raise ValueError(f"mode '{mode}' không khớp gói PPO đang nạp (nhánh '{contract.get('arm')}', "
+                         f"{contract['forecast_representation']}): sửa ppo_dir/ppo_policy trong ConfigMap")
+
+
 def startup(policy: Policy):
-    """Kiểm tra gói model, nạp GAT-GRU và PPO E80. Lỗi ở đây làm pod khởi động thất bại."""
+    """Kiểm tra gói model, nạp GAT-GRU và PPO E89. Lỗi ở đây làm pod khởi động thất bại."""
     n = verify_checksums(policy.gatgru_dir)
     log.info("GAT-GRU: checksum %d file OK", n)
     fc = Forecaster(policy.gatgru_dir, policy.gatgru_checkpoint)
@@ -209,8 +228,12 @@ def startup(policy: Policy):
 
     ppo = PPOPolicy(policy.ppo_dir, policy.ppo_policy, fc.model_version)
     pt = ppo.self_test()
-    log.info("PPO: %s (contract %s), checksum %d file, self-test OK (%d mẫu, max_abs_diff=%.2e)",
-             ppo.version, ppo.contract["contract_id"], ppo.n_checked, pt["n"], pt["max_abs_diff"])
+    check_mode(policy.mode, ppo.contract)
+    log.info("PPO: %s (contract %s, nhánh %s), checksum %d file, self-test OK (%d mẫu, max_abs_diff=%.2e)",
+             ppo.version, ppo.contract["contract_id"], ppo.contract.get("arm"), ppo.n_checked, pt["n"],
+             pt["max_abs_diff"])
+    if not ppo.uses_forecast:
+        log.info("Nhánh reactive: GAT-GRU chỉ dùng cho lược đồ feature và cửa sổ, KHÔNG dự báo")
     if set(ppo.contract["scaled_services"]) != set(policy.scaled_services):
         raise ValueError("scaled_services của PPO khác ConfigMap")
     b = ppo.contract["replica_bounds"]
@@ -240,7 +263,8 @@ def main() -> int:
                       tm.DecisionLog(policy.decision_log_dir), health)
     if ctrl.last_scale:
         log.info("Cooldown khôi phục từ Decision Log: %s", ctrl.last_scale)
-    tm.INFO.labels(policy.mode, ppo.contract["contract_id"], fc.model_version or "-", ppo.version).set(1)
+    tm.INFO.labels(policy.mode, ppo.contract["contract_id"],
+                   (fc.model_version or "-") if ppo.uses_forecast else "-", ppo.version).set(1)
 
     stop = {"flag": False}
     signal.signal(signal.SIGTERM, lambda *_: stop.update(flag=True))

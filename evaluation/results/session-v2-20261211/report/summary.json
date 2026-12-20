@@ -1,0 +1,62 @@
+{
+ "evaluation_window_sec": [
+  600,
+  3000
+ ],
+ "slo_p95_ms": 500,
+ "labels": {
+  "hpa": "HPA (CPU 70%)",
+  "gatgru": "E89 GAT-GRU + PPO",
+  "reactive": "E89 PPO reactive (không dự báo)"
+ },
+ "metrics": {
+  "hpa": {
+   "instances_mean": 20.495833333333334,
+   "p95_ms": 754.4755999999998,
+   "slo_violation_sec": 238,
+   "success_ratio_mean": 0.9997727675473485,
+   "response_time_mean_ms": 258.70378079328685
+  },
+  "gatgru": {
+   "instances_mean": 12.058333333333334,
+   "p95_ms": 1123.50795,
+   "slo_violation_sec": 363,
+   "success_ratio_mean": 0.9998817034700316,
+   "response_time_mean_ms": 349.0637260404318
+  },
+  "reactive": {
+   "instances_mean": 12.366666666666667,
+   "p95_ms": 972.2721499999998,
+   "slo_violation_sec": 372,
+   "success_ratio_mean": 0.9998526631800126,
+   "response_time_mean_ms": 338.0903028828154
+  }
+ },
+ "instances_diff_pct": {
+  "gatgru_vs_hpa": -41.16690384224436,
+  "reactive_vs_gatgru": 2.5570145127850745
+ },
+ "sessions": {
+  "hpa": {
+   "trace_sha256": "7253c144058445405163c654cb36f630a68565f35fa715d913e5140d2e8026c8",
+   "trace_start_epoch": 1797100825.3294675,
+   "dropped": 0,
+   "requests_censored": 0,
+   "mode": "shadow"
+  },
+  "gatgru": {
+   "trace_sha256": "7253c144058445405163c654cb36f630a68565f35fa715d913e5140d2e8026c8",
+   "trace_start_epoch": 1797128750.307008,
+   "dropped": 0,
+   "requests_censored": 0,
+   "mode": "gatgru-ppo"
+  },
+  "reactive": {
+   "trace_sha256": "7253c144058445405163c654cb36f630a68565f35fa715d913e5140d2e8026c8",
+   "trace_start_epoch": 1797136318.1571503,
+   "dropped": 0,
+   "requests_censored": 0,
+   "mode": "reactive-ppo"
+  }
+ }
+}
